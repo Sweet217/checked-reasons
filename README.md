@@ -59,9 +59,8 @@ licenses: [ATTRIBUTION.md](ATTRIBUTION.md).
 - `reference/`: the opening markers only; the gold stays local.
 - `results/`: the run records (`runs/`), the freezes, seals and analysis record (`frozen/`), the compressed gateway
   call log (`calls/`), the night's queue (`night/`), the run logs (`run/`), the measured budget (`budget/`), the
-  room gate result (`room_gate.json`) and the runs and freezes set aside at the restart (`superseded/`,
-  `frozen/superseded/`).
-- `paper/`: the paper's source (`parts/`) and its build (`build.py`, `figures.py`).
+  room gate result (`room_gate.json`), the runs and freezes set aside at the restart (`superseded/`,
+  `frozen/superseded/`) and the held-out analysis output (`figdata/`).
 - `notes/`: the engineering log, the decisions and the pre-registration, dated.
 - `tests/`: the test suite (a stub model server, no real model).
 
@@ -77,13 +76,41 @@ smoke-cord-spare-trial, judge-smoke, judge-smoke-planted, the eight loop-smoke f
 reflect-smoke.e2e.planted). The held-out analysis is written down in
 `notes/preregistration.md`, and the sha256 of that file and of the analysis script (`scripts/make_figdata.py`)
 were recorded in `results/frozen/analysis.json` at 2026-12-29 23:22 UTC, after the dev opening and before the
-held-out one. When this repository was made public, on 2026-12-30, the held-out answers had not been opened:
-their opening marker (`reference/opened.json`) and the scores and figure data that need them (`results/scores/`,
-`results/figdata/`) do not exist yet. The paper in `paper/` is a draft until they do.
+held-out one. The held-out answers were opened once, at 2026-12-30 08:25:08 UTC
+(`reference/opened.json`, which holds the hash of each task's ids and answers, not the answers), and
+`scripts/make_figdata.py` then ran once and wrote `results/figdata/`. Its header in `values_meta.json` records the
+hashes it checked against `results/frozen/analysis.json`.
 
 Records written during the runs keep the absolute paths of the machine they ran on. They are left as written: the
 sealed records because their seals hash every file, and the unsealed ones (the run logs in `results/run/` and a few
 files in the unsealed folders) so that every record stays as the runs wrote it.
+
+## Results
+
+Held-out items, folds 1 and 2 pooled, 1,250 items per variant, the four tasks weighted equally. Differences are
+in score points with 95% item-bootstrap intervals; "helped" and "hurt" count items that scored higher or lower
+than the condition compared with.
+
+| | natural prompts | planted prompts |
+|---|---|---|
+| CR minus BASE | 1.3 (0.9 to 1.8), 56 helped, 13 hurt | 2.8 (2.3 to 3.3), 108 helped, 14 hurt |
+| REFLECT minus BASE | 1.9 (1.1 to 2.8), 243 helped, 130 hurt | 0.2 (-0.5 to 1.0), 198 helped, 163 hurt |
+| CR minus REFLECT | -0.6 (-1.4 to 0.2) | 2.6 (1.7 to 3.5) |
+| PLACEBO minus BASE | -3.1 (-4.5 to -1.7) | -1.5 (-2.4 to -0.6) |
+
+CR kept 3 corrections in its 16 main-tier dev runs, all on fold 2: banking77 on both prompts and e2e on the
+planted one. Every other run kept the starting prompt, so on squad2, cord and e2e's natural prompt its held-out
+outputs are BASE's. By the pre-registered rules (`notes/preregistration.md`):
+
+- "CR helps" fails on both variants, since it needs a gain on each fold and fold 1 kept nothing;
+- "CR does no harm" holds on the natural prompts and fails on the planted ones, where the e2e rule hurt 13 of
+  250 items of its fold (the bar is 5%);
+- "CR beats REFLECT" holds on the planted prompts and not on the natural ones, where REFLECT scored higher on
+  more items (227 against 154).
+
+So CR was cautious: it changed little, and when it changed a prompt it hurt few items. REFLECT changed more,
+gained more on the natural prompts, and hurt about ten times as many items. Every number the paper uses is in
+`results/figdata/values.json`.
 
 ## Running it
 

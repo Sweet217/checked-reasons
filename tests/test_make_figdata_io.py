@@ -70,6 +70,9 @@ def _load(name: str, path: Path):
     return mod
 
 
+if not (REPO / "paper" / "build.py").exists():
+    pytest.skip("paper/ (the paper's build) is not in this copy of the repository", allow_module_level=True)
+
 build = _load("cr_paper_build_io", REPO / "paper" / "build.py")
 figures = _load("cr_paper_figures_io", REPO / "paper" / "figures.py")
 

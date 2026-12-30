@@ -1,0 +1,66 @@
+{
+ "format": "checked-reasons/figdata/1",
+ "name": "r0",
+ "made_at": "2026-12-30T08:31:15Z",
+ "script_sha256": "8180449b3a14fef68326756309025fba5a8f1dffffa8ed8c3a787f7286b04246",
+ "record": "results/frozen/analysis.json",
+ "deviation": null,
+ "mode": "default",
+ "plan": {
+  "d_tier2": true,
+  "jobs": 311
+ },
+ "inputs": {
+  "heldout_seal": "f3ad6221c47c9c9784cdd0f9cab4e56f367f58ab7e5e9dcb302dea1cf0aff48d",
+  "dev_seal": "f5cbb87b021af90c049e0a679be858eaa3b6df8b8e326f0ffefff7cb4dec5228",
+  "queue": "ad2a11bd4fb3198bae9b56d3193b9055d6e92e5a2fe79eb5575bad3ba4f4ebd9",
+  "registry": "df11cd6c60c25cc1a9dd926cc20951aec7738bbab207355cbf625f72bdcc6d04",
+  "call_log_prefix": "cf665a4e4808fac95fe5366a75a6fffe77ded6cd055450d30aa32159f70ccc70"
+ },
+ "left_out": [],
+ "rows": [
+  {
+   "role": "task",
+   "k": 0,
+   "n": 100,
+   "lo": 0.0,
+   "hi": 0.03699349820698568,
+   "errors": 0,
+   "extra": {
+    "first_uncached": 0
+   }
+  },
+  {
+   "role": "task_parsed",
+   "k": 0,
+   "n": 100,
+   "lo": 0.0,
+   "hi": 0.03699349820698568,
+   "errors": 0,
+   "extra": {}
+  },
+  {
+   "role": "critic",
+   "k": 0,
+   "n": 100,
+   "lo": 0.0,
+   "hi": 0.03699349820698568,
+   "errors": null,
+   "extra": {
+    "flips_any_field": 0,
+    "call_failed": 0
+   }
+  },
+  {
+   "role": "second",
+   "k": 0,
+   "n": 50,
+   "lo": 0.0,
+   "hi": 0.07134759913335872,
+   "errors": null,
+   "extra": {
+    "call_failed": 0
+   }
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "format": "checked-reasons/figdata/1",
+ "name": "cost",
+ "made_at": "2026-12-30T08:31:15Z",
+ "script_sha256": "8180449b3a14fef68326756309025fba5a8f1dffffa8ed8c3a787f7286b04246",
+ "record": "results/frozen/analysis.json",
+ "deviation": null,
+ "mode": "default",
+ "plan": {
+  "d_tier2": true,
+  "jobs": 311
+ },
+ "inputs": {
+  "heldout_seal": "f3ad6221c47c9c9784cdd0f9cab4e56f367f58ab7e5e9dcb302dea1cf0aff48d",
+  "dev_seal": "f5cbb87b021af90c049e0a679be858eaa3b6df8b8e326f0ffefff7cb4dec5228",
+  "queue": "ad2a11bd4fb3198bae9b56d3193b9055d6e92e5a2fe79eb5575bad3ba4f4ebd9",
+  "registry": "df11cd6c60c25cc1a9dd926cc20951aec7738bbab207355cbf625f72bdcc6d04",
+  "call_log_prefix": "cf665a4e4808fac95fe5366a75a6fffe77ded6cd055450d30aa32159f70ccc70"
+ },
+ "left_out": [],
+ "rows": [
+  {
+   "model": "qwen2.5:1.5b",
+   "scope": "night",
+   "calls": 23444,
+   "failed": {
+    "499": 1,
+    "503": 1
+   },
+   "failed_total": 2,
+   "prompt_tokens": 12059449,
+   "completion_tokens": 952635,
+   "wall_s": 14057.94
+  },
+  {
+   "model": "qwen3:32b",
+   "scope": "night",
+   "calls": 311,
+   "failed": {},
+   "failed_total": 0,
+   "prompt_tokens": 247077,
+   "completion_tokens": 15777,
+   "wall_s": 3807.153
+  },
+  {
+   "model": "qwen3:8b",
+   "scope": "night",
+   "calls": 5811,
+   "failed": {},
+   "failed_total": 0,
+   "prompt_tokens": 4244628,
+   "completion_tokens": 261121,
+   "wall_s": 13809.841
+  },
+  {
+   "model": "all",
+   "scope": "other",
+   "calls": 806,
+   "failed": {
+    "429": 50
+   },
+   "failed_total": 50,
+   "prompt_tokens": 489613,
+   "completion_tokens": 37862,
+   "wall_s": 1439.813
+  }
+ ],
+ "night_wall_s": 54681.0,
+ "note": "gateway calls only: the client's full-request cache logs no hits"
+}

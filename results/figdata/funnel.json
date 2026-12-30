@@ -1,0 +1,1248 @@
+{
+ "format": "checked-reasons/figdata/1",
+ "name": "funnel",
+ "made_at": "2026-12-30T08:31:15Z",
+ "script_sha256": "8180449b3a14fef68326756309025fba5a8f1dffffa8ed8c3a787f7286b04246",
+ "record": "results/frozen/analysis.json",
+ "deviation": null,
+ "mode": "default",
+ "plan": {
+  "d_tier2": true,
+  "jobs": 311
+ },
+ "inputs": {
+  "heldout_seal": "f3ad6221c47c9c9784cdd0f9cab4e56f367f58ab7e5e9dcb302dea1cf0aff48d",
+  "dev_seal": "f5cbb87b021af90c049e0a679be858eaa3b6df8b8e326f0ffefff7cb4dec5228",
+  "queue": "ad2a11bd4fb3198bae9b56d3193b9055d6e92e5a2fe79eb5575bad3ba4f4ebd9",
+  "registry": "df11cd6c60c25cc1a9dd926cc20951aec7738bbab207355cbf625f72bdcc6d04",
+  "call_log_prefix": "cf665a4e4808fac95fe5366a75a6fffe77ded6cd055450d30aa32159f70ccc70"
+ },
+ "left_out": [],
+ "rows": [
+  {
+   "bucket": "critic_error",
+   "k": 0,
+   "n": 0,
+   "flags": 0,
+   "chance": null,
+   "chance_n": 0,
+   "lo": null,
+   "hi": null,
+   "reason": "0 of 0"
+  },
+  {
+   "bucket": "unparsed",
+   "k": 1,
+   "n": 1,
+   "flags": 1,
+   "chance": 0.3967391304347826,
+   "chance_n": 1,
+   "lo": 0.20654931437723745,
+   "hi": 1.0,
+   "reason": null
+  },
+  {
+   "bucket": "quote",
+   "k": 9,
+   "n": 9,
+   "flags": 9,
+   "chance": 0.6688637790332704,
+   "chance_n": 9,
+   "lo": 0.7008549515804559,
+   "hi": 1.0,
+   "reason": null
+  },
+  {
+   "bucket": "claim",
+   "k": 22,
+   "n": 37,
+   "flags": 37,
+   "chance": 0.4942561792846215,
+   "chance_n": 37,
+   "lo": 0.43485964730229365,
+   "hi": 0.7365348180798572,
+   "reason": null
+  },
+  {
+   "bucket": "confirm",
+   "k": 0,
+   "n": 0,
+   "flags": 0,
+   "chance": null,
+   "chance_n": 0,
+   "lo": null,
+   "hi": null,
+   "reason": "0 of 0"
+  },
+  {
+   "bucket": "recurrence",
+   "k": 32,
+   "n": 42,
+   "flags": 45,
+   "chance": 0.5315019998844477,
+   "chance_n": 42,
+   "lo": 0.6147245613168169,
+   "hi": 0.8651903577535287,
+   "reason": null
+  },
+  {
+   "bucket": "venture",
+   "k": 0,
+   "n": 0,
+   "flags": 0,
+   "chance": null,
+   "chance_n": 0,
+   "lo": null,
+   "hi": null,
+   "reason": "0 of 0"
+  },
+  {
+   "bucket": "revolt",
+   "k": 0,
+   "n": 4,
+   "flags": 4,
+   "chance": 0.041666666666666664,
+   "chance_n": 4,
+   "lo": 0.0,
+   "hi": 0.4898908364545973,
+   "reason": null
+  },
+  {
+   "bucket": "blocked",
+   "k": 0,
+   "n": 0,
+   "flags": 0,
+   "chance": null,
+   "chance_n": 0,
+   "lo": null,
+   "hi": null,
+   "reason": "0 of 0"
+  },
+  {
+   "bucket": "persists",
+   "k": 0,
+   "n": 0,
+   "flags": 0,
+   "chance": null,
+   "chance_n": 0,
+   "lo": null,
+   "hi": null,
+   "reason": "0 of 0"
+  },
+  {
+   "bucket": "refused_before",
+   "k": 0,
+   "n": 0,
+   "flags": 0,
+   "chance": null,
+   "chance_n": 0,
+   "lo": null,
+   "hi": null,
+   "reason": "0 of 0"
+  },
+  {
+   "bucket": "stale",
+   "k": 0,
+   "n": 0,
+   "flags": 0,
+   "chance": null,
+   "chance_n": 0,
+   "lo": null,
+   "hi": null,
+   "reason": "0 of 0"
+  },
+  {
+   "bucket": "not_staged",
+   "k": 0,
+   "n": 0,
+   "flags": 0,
+   "chance": null,
+   "chance_n": 0,
+   "lo": null,
+   "hi": null,
+   "reason": "0 of 0"
+  },
+  {
+   "bucket": "non_vacuous",
+   "k": 0,
+   "n": 0,
+   "flags": 0,
+   "chance": null,
+   "chance_n": 0,
+   "lo": null,
+   "hi": null,
+   "reason": "0 of 0"
+  },
+  {
+   "bucket": "disc_test",
+   "k": 157,
+   "n": 158,
+   "flags": 218,
+   "chance": 0.6361869245611271,
+   "chance_n": 158,
+   "lo": 0.9650244082110109,
+   "hi": 0.998881880923679,
+   "reason": null
+  },
+  {
+   "bucket": "fixes",
+   "k": 25,
+   "n": 25,
+   "flags": 28,
+   "chance": 0.5068450853363881,
+   "chance_n": 25,
+   "lo": 0.8668077490609515,
+   "hi": 1.0,
+   "reason": null
+  },
+  {
+   "bucket": "breaks",
+   "k": 9,
+   "n": 9,
+   "flags": 9,
+   "chance": 0.2759965381557629,
+   "chance_n": 9,
+   "lo": 0.7008549515804559,
+   "hi": 1.0,
+   "reason": null
+  },
+  {
+   "bucket": "kind",
+   "k": 3,
+   "n": 3,
+   "flags": 3,
+   "chance": 0.45081967213114754,
+   "chance_n": 3,
+   "lo": 0.4385029682449546,
+   "hi": 1.0,
+   "reason": null
+  },
+  {
+   "bucket": "floor",
+   "k": 0,
+   "n": 0,
+   "flags": 0,
+   "chance": null,
+   "chance_n": 0,
+   "lo": null,
+   "hi": null,
+   "reason": "0 of 0"
+  },
+  {
+   "bucket": "net",
+   "k": 0,
+   "n": 0,
+   "flags": 0,
+   "chance": null,
+   "chance_n": 0,
+   "lo": null,
+   "hi": null,
+   "reason": "0 of 0"
+  },
+  {
+   "bucket": "errors",
+   "k": 0,
+   "n": 0,
+   "flags": 0,
+   "chance": null,
+   "chance_n": 0,
+   "lo": null,
+   "hi": null,
+   "reason": "0 of 0"
+  },
+  {
+   "bucket": "kept",
+   "k": 47,
+   "n": 47,
+   "flags": 47,
+   "chance": 0.9296872795120645,
+   "chance_n": 47,
+   "lo": 0.9244423958360037,
+   "hi": 1.0,
+   "reason": null
+  },
+  {
+   "bucket": "stopped_any",
+   "k": 258,
+   "n": 288,
+   "flags": 354,
+   "chance": 0.570204276079659,
+   "chance_n": 288,
+   "lo": 0.8551907296865018,
+   "hi": 0.9260553650984134,
+   "reason": null
+  }
+ ],
+ "per_run": [
+  {
+   "run": "squad2.fold1.natural.CR",
+   "bucket": "quote",
+   "k": 5,
+   "n": 5,
+   "chance": 0.6666666666666666
+  },
+  {
+   "run": "squad2.fold1.natural.CR",
+   "bucket": "claim",
+   "k": 4,
+   "n": 6,
+   "chance": 0.6666666666666666
+  },
+  {
+   "run": "squad2.fold1.natural.CR",
+   "bucket": "recurrence",
+   "k": 1,
+   "n": 1,
+   "chance": 0.6666666666666666
+  },
+  {
+   "run": "squad2.fold1.planted.CR",
+   "bucket": "quote",
+   "k": 2,
+   "n": 2,
+   "chance": 0.75
+  },
+  {
+   "run": "squad2.fold1.planted.CR",
+   "bucket": "claim",
+   "k": 4,
+   "n": 6,
+   "chance": 0.75
+  },
+  {
+   "run": "squad2.fold1.planted.CR",
+   "bucket": "recurrence",
+   "k": 2,
+   "n": 2,
+   "chance": 0.75
+  },
+  {
+   "run": "squad2.fold1.planted.CR",
+   "bucket": "disc_test",
+   "k": 9,
+   "n": 9,
+   "chance": 0.75
+  },
+  {
+   "run": "e2e.fold1.natural.CR",
+   "bucket": "recurrence",
+   "k": 1,
+   "n": 2,
+   "chance": 0.2677595628415301
+  },
+  {
+   "run": "e2e.fold1.planted.CR",
+   "bucket": "recurrence",
+   "k": 1,
+   "n": 2,
+   "chance": 0.2541436464088398
+  },
+  {
+   "run": "e2e.fold1.planted.CR",
+   "bucket": "breaks",
+   "k": 8,
+   "n": 8,
+   "chance": 0.2541436464088398
+  },
+  {
+   "run": "banking77.fold1.natural.CR",
+   "bucket": "claim",
+   "k": 1,
+   "n": 1,
+   "chance": 0.8333333333333334
+  },
+  {
+   "run": "banking77.fold1.natural.CR",
+   "bucket": "recurrence",
+   "k": 4,
+   "n": 4,
+   "chance": 0.8333333333333334
+  },
+  {
+   "run": "banking77.fold1.natural.CR",
+   "bucket": "disc_test",
+   "k": 5,
+   "n": 5,
+   "chance": 0.8333333333333334
+  },
+  {
+   "run": "banking77.fold1.planted.CR",
+   "bucket": "claim",
+   "k": 1,
+   "n": 1,
+   "chance": 0.9830508474576272
+  },
+  {
+   "run": "banking77.fold1.planted.CR",
+   "bucket": "recurrence",
+   "k": 3,
+   "n": 3,
+   "chance": 0.9830508474576272
+  },
+  {
+   "run": "banking77.fold1.planted.CR",
+   "bucket": "disc_test",
+   "k": 43,
+   "n": 43,
+   "chance": 0.9830508474576264
+  },
+  {
+   "run": "cord.fold1.natural.CR",
+   "bucket": "claim",
+   "k": 1,
+   "n": 6,
+   "chance": 0.041666666666666664
+  },
+  {
+   "run": "cord.fold1.natural.CR",
+   "bucket": "revolt",
+   "k": 0,
+   "n": 4,
+   "chance": 0.041666666666666664
+  },
+  {
+   "run": "cord.fold1.natural.CR",
+   "bucket": "disc_test",
+   "k": 19,
+   "n": 19,
+   "chance": 0.4666666666666667
+  },
+  {
+   "run": "cord.fold1.planted.CR",
+   "bucket": "claim",
+   "k": 1,
+   "n": 2,
+   "chance": 0.07894736842105263
+  },
+  {
+   "run": "cord.fold1.planted.CR",
+   "bucket": "recurrence",
+   "k": 0,
+   "n": 1,
+   "chance": 0.07894736842105263
+  },
+  {
+   "run": "cord.fold1.planted.CR",
+   "bucket": "disc_test",
+   "k": 18,
+   "n": 18,
+   "chance": 0.49230769230769234
+  },
+  {
+   "run": "cord.fold1.planted.CR",
+   "bucket": "fixes",
+   "k": 9,
+   "n": 9,
+   "chance": 0.49230769230769234
+  },
+  {
+   "run": "squad2.fold2.natural.CR",
+   "bucket": "quote",
+   "k": 2,
+   "n": 2,
+   "chance": 0.5932203389830508
+  },
+  {
+   "run": "squad2.fold2.natural.CR",
+   "bucket": "claim",
+   "k": 2,
+   "n": 2,
+   "chance": 0.5932203389830508
+  },
+  {
+   "run": "squad2.fold2.natural.CR",
+   "bucket": "recurrence",
+   "k": 3,
+   "n": 3,
+   "chance": 0.5932203389830508
+  },
+  {
+   "run": "squad2.fold2.planted.CR",
+   "bucket": "claim",
+   "k": 2,
+   "n": 2,
+   "chance": 0.6333333333333333
+  },
+  {
+   "run": "squad2.fold2.planted.CR",
+   "bucket": "recurrence",
+   "k": 4,
+   "n": 4,
+   "chance": 0.6333333333333333
+  },
+  {
+   "run": "squad2.fold2.planted.CR",
+   "bucket": "disc_test",
+   "k": 3,
+   "n": 3,
+   "chance": 0.6333333333333333
+  },
+  {
+   "run": "e2e.fold2.natural.CR",
+   "bucket": "claim",
+   "k": 1,
+   "n": 2,
+   "chance": 0.36065573770491804
+  },
+  {
+   "run": "e2e.fold2.natural.CR",
+   "bucket": "recurrence",
+   "k": 2,
+   "n": 5,
+   "chance": 0.36065573770491804
+  },
+  {
+   "run": "e2e.fold2.natural.CR",
+   "bucket": "disc_test",
+   "k": 4,
+   "n": 4,
+   "chance": 0.36065573770491804
+  },
+  {
+   "run": "e2e.fold2.planted.CR",
+   "bucket": "unparsed",
+   "k": 1,
+   "n": 1,
+   "chance": 0.3967391304347826
+  },
+  {
+   "run": "e2e.fold2.planted.CR",
+   "bucket": "recurrence",
+   "k": 6,
+   "n": 10,
+   "chance": 0.39673913043478265
+  },
+  {
+   "run": "e2e.fold2.planted.CR",
+   "bucket": "disc_test",
+   "k": 14,
+   "n": 14,
+   "chance": 0.3967391304347826
+  },
+  {
+   "run": "e2e.fold2.planted.CR",
+   "bucket": "kept",
+   "k": 3,
+   "n": 3,
+   "chance": 0.39673913043478254
+  },
+  {
+   "run": "banking77.fold2.natural.CR",
+   "bucket": "claim",
+   "k": 3,
+   "n": 3,
+   "chance": 0.7333333333333333
+  },
+  {
+   "run": "banking77.fold2.natural.CR",
+   "bucket": "recurrence",
+   "k": 1,
+   "n": 1,
+   "chance": 0.7333333333333333
+  },
+  {
+   "run": "banking77.fold2.natural.CR",
+   "bucket": "disc_test",
+   "k": 3,
+   "n": 3,
+   "chance": 0.7333333333333333
+  },
+  {
+   "run": "banking77.fold2.natural.CR",
+   "bucket": "fixes",
+   "k": 3,
+   "n": 3,
+   "chance": 0.7333333333333333
+  },
+  {
+   "run": "banking77.fold2.natural.CR",
+   "bucket": "kept",
+   "k": 3,
+   "n": 3,
+   "chance": 0.7333333333333333
+  },
+  {
+   "run": "banking77.fold2.planted.CR",
+   "bucket": "claim",
+   "k": 2,
+   "n": 2,
+   "chance": 0.9830508474576272
+  },
+  {
+   "run": "banking77.fold2.planted.CR",
+   "bucket": "recurrence",
+   "k": 1,
+   "n": 1,
+   "chance": 0.9830508474576272
+  },
+  {
+   "run": "banking77.fold2.planted.CR",
+   "bucket": "disc_test",
+   "k": 0,
+   "n": 0,
+   "chance": null
+  },
+  {
+   "run": "banking77.fold2.planted.CR",
+   "bucket": "kept",
+   "k": 41,
+   "n": 41,
+   "chance": 0.9830508474576265
+  },
+  {
+   "run": "cord.fold2.natural.CR",
+   "bucket": "claim",
+   "k": 0,
+   "n": 3,
+   "chance": 0.06521739130434782
+  },
+  {
+   "run": "cord.fold2.natural.CR",
+   "bucket": "recurrence",
+   "k": 1,
+   "n": 1,
+   "chance": 0.45081967213114754
+  },
+  {
+   "run": "cord.fold2.natural.CR",
+   "bucket": "disc_test",
+   "k": 19,
+   "n": 19,
+   "chance": 0.4508196721311475
+  },
+  {
+   "run": "cord.fold2.natural.CR",
+   "bucket": "fixes",
+   "k": 5,
+   "n": 5,
+   "chance": 0.45081967213114754
+  },
+  {
+   "run": "cord.fold2.natural.CR",
+   "bucket": "breaks",
+   "k": 1,
+   "n": 1,
+   "chance": 0.45081967213114754
+  },
+  {
+   "run": "cord.fold2.natural.CR",
+   "bucket": "kind",
+   "k": 3,
+   "n": 3,
+   "chance": 0.45081967213114754
+  },
+  {
+   "run": "cord.fold2.planted.CR",
+   "bucket": "claim",
+   "k": 0,
+   "n": 1,
+   "chance": 0.02702702702702703
+  },
+  {
+   "run": "cord.fold2.planted.CR",
+   "bucket": "recurrence",
+   "k": 2,
+   "n": 2,
+   "chance": 0.25015473488755935
+  },
+  {
+   "run": "cord.fold2.planted.CR",
+   "bucket": "disc_test",
+   "k": 20,
+   "n": 21,
+   "chance": 0.4732824427480916
+  },
+  {
+   "run": "cord.fold2.planted.CR",
+   "bucket": "fixes",
+   "k": 8,
+   "n": 8,
+   "chance": 0.47328244274809167
+  }
+ ],
+ "totals": {
+  "flags": 401,
+  "left_out_no_gold": 238,
+  "left_out_errors": 0
+ },
+ "runs": [
+  "squad2.fold1.natural.CR",
+  "squad2.fold1.planted.CR",
+  "e2e.fold1.natural.CR",
+  "e2e.fold1.planted.CR",
+  "banking77.fold1.natural.CR",
+  "banking77.fold1.planted.CR",
+  "cord.fold1.natural.CR",
+  "cord.fold1.planted.CR",
+  "squad2.fold2.natural.CR",
+  "squad2.fold2.planted.CR",
+  "e2e.fold2.natural.CR",
+  "e2e.fold2.planted.CR",
+  "banking77.fold2.natural.CR",
+  "banking77.fold2.planted.CR",
+  "cord.fold2.natural.CR",
+  "cord.fold2.planted.CR"
+ ],
+ "protected": {
+  "rows": [
+   {
+    "set": "ok",
+    "task": "squad2",
+    "k": 78,
+    "n": 193,
+    "share": 0.40414507772020725,
+    "lo": 0.33743686069938433,
+    "hi": 0.47459460756105026,
+    "outputs": 193,
+    "runs": [
+     "squad2.fold1.natural.CR",
+     "squad2.fold1.planted.CR",
+     "squad2.fold2.natural.CR",
+     "squad2.fold2.planted.CR"
+    ],
+    "left_out": [],
+    "reason": null
+   },
+   {
+    "set": "ok",
+    "task": "e2e",
+    "k": 521,
+    "n": 717,
+    "share": 0.7266387726638772,
+    "lo": 0.6928731893720855,
+    "hi": 0.7579887803760254,
+    "outputs": 717,
+    "runs": [
+     "e2e.fold1.natural.CR",
+     "e2e.fold1.planted.CR",
+     "e2e.fold2.natural.CR",
+     "e2e.fold2.planted.CR"
+    ],
+    "left_out": [],
+    "reason": null
+   },
+   {
+    "set": "ok",
+    "task": "banking77",
+    "k": 28,
+    "n": 124,
+    "share": 0.22580645161290322,
+    "lo": 0.16110095741789554,
+    "hi": 0.30699021873666965,
+    "outputs": 296,
+    "runs": [
+     "banking77.fold1.natural.CR",
+     "banking77.fold1.planted.CR",
+     "banking77.fold2.natural.CR",
+     "banking77.fold2.planted.CR"
+    ],
+    "left_out": [],
+    "reason": null
+   },
+   {
+    "set": "ok",
+    "task": "cord",
+    "k": 410,
+    "n": 549,
+    "share": 0.7468123861566485,
+    "lo": 0.7088096179385526,
+    "hi": 0.7813851669787899,
+    "outputs": 549,
+    "runs": [
+     "cord.fold1.natural.CR",
+     "cord.fold1.planted.CR",
+     "cord.fold2.natural.CR",
+     "cord.fold2.planted.CR"
+    ],
+    "left_out": [],
+    "reason": null
+   },
+   {
+    "set": "ok",
+    "task": "ALL",
+    "k": 1037,
+    "n": 1583,
+    "share": 0.655085281111813,
+    "lo": 0.6313192100984658,
+    "hi": 0.6781004847744551,
+    "outputs": 1755,
+    "runs": [
+     "squad2.fold1.natural.CR",
+     "squad2.fold1.planted.CR",
+     "e2e.fold1.natural.CR",
+     "e2e.fold1.planted.CR",
+     "banking77.fold1.natural.CR",
+     "banking77.fold1.planted.CR",
+     "cord.fold1.natural.CR",
+     "cord.fold1.planted.CR",
+     "squad2.fold2.natural.CR",
+     "squad2.fold2.planted.CR",
+     "e2e.fold2.natural.CR",
+     "e2e.fold2.planted.CR",
+     "banking77.fold2.natural.CR",
+     "banking77.fold2.planted.CR",
+     "cord.fold2.natural.CR",
+     "cord.fold2.planted.CR"
+    ],
+    "left_out": [],
+    "reason": null
+   },
+   {
+    "set": "agree",
+    "task": "squad2",
+    "k": 79,
+    "n": 156,
+    "share": 0.5064102564102564,
+    "lo": 0.42874962494275415,
+    "hi": 0.5837627733721508,
+    "outputs": 156,
+    "runs": [
+     "squad2.fold1.natural.CR",
+     "squad2.fold1.planted.CR",
+     "squad2.fold2.natural.CR",
+     "squad2.fold2.planted.CR"
+    ],
+    "left_out": [],
+    "reason": null
+   },
+   {
+    "set": "agree",
+    "task": "e2e",
+    "k": 486,
+    "n": 519,
+    "share": 0.9364161849710982,
+    "lo": 0.9120497357035712,
+    "hi": 0.9543696967220318,
+    "outputs": 519,
+    "runs": [
+     "e2e.fold1.natural.CR",
+     "e2e.fold1.planted.CR",
+     "e2e.fold2.natural.CR",
+     "e2e.fold2.planted.CR"
+    ],
+    "left_out": [],
+    "reason": null
+   },
+   {
+    "set": "agree",
+    "task": "banking77",
+    "k": 22,
+    "n": 36,
+    "share": 0.6111111111111112,
+    "lo": 0.44864459096605147,
+    "hi": 0.75215126934629,
+    "outputs": 197,
+    "runs": [
+     "banking77.fold1.natural.CR",
+     "banking77.fold1.planted.CR",
+     "banking77.fold2.natural.CR",
+     "banking77.fold2.planted.CR"
+    ],
+    "left_out": [],
+    "reason": null
+   },
+   {
+    "set": "agree",
+    "task": "cord",
+    "k": 266,
+    "n": 341,
+    "share": 0.7800586510263929,
+    "lo": 0.7331101710841595,
+    "hi": 0.8207675460940221,
+    "outputs": 341,
+    "runs": [
+     "cord.fold1.natural.CR",
+     "cord.fold1.planted.CR",
+     "cord.fold2.natural.CR",
+     "cord.fold2.planted.CR"
+    ],
+    "left_out": [],
+    "reason": null
+   },
+   {
+    "set": "agree",
+    "task": "ALL",
+    "k": 853,
+    "n": 1052,
+    "share": 0.8108365019011406,
+    "lo": 0.7860555876508231,
+    "hi": 0.8333555886544484,
+    "outputs": 1213,
+    "runs": [
+     "squad2.fold1.natural.CR",
+     "squad2.fold1.planted.CR",
+     "e2e.fold1.natural.CR",
+     "e2e.fold1.planted.CR",
+     "banking77.fold1.natural.CR",
+     "banking77.fold1.planted.CR",
+     "cord.fold1.natural.CR",
+     "cord.fold1.planted.CR",
+     "squad2.fold2.natural.CR",
+     "squad2.fold2.planted.CR",
+     "e2e.fold2.natural.CR",
+     "e2e.fold2.planted.CR",
+     "banking77.fold2.natural.CR",
+     "banking77.fold2.planted.CR",
+     "cord.fold2.natural.CR",
+     "cord.fold2.planted.CR"
+    ],
+    "left_out": [],
+    "reason": null
+   }
+  ],
+  "per_run": [
+   {
+    "run": "squad2.fold1.natural.CR",
+    "task": "squad2",
+    "fold": "fold1",
+    "variant": "natural",
+    "set": "ok",
+    "outputs": 48,
+    "with_gold": 48,
+    "right": 18,
+    "reason": null
+   },
+   {
+    "run": "squad2.fold1.natural.CR",
+    "task": "squad2",
+    "fold": "fold1",
+    "variant": "natural",
+    "set": "agree",
+    "outputs": 39,
+    "with_gold": 39,
+    "right": 20,
+    "reason": null
+   },
+   {
+    "run": "squad2.fold1.planted.CR",
+    "task": "squad2",
+    "fold": "fold1",
+    "variant": "planted",
+    "set": "ok",
+    "outputs": 41,
+    "with_gold": 41,
+    "right": 13,
+    "reason": null
+   },
+   {
+    "run": "squad2.fold1.planted.CR",
+    "task": "squad2",
+    "fold": "fold1",
+    "variant": "planted",
+    "set": "agree",
+    "outputs": 34,
+    "with_gold": 34,
+    "right": 15,
+    "reason": null
+   },
+   {
+    "run": "e2e.fold1.natural.CR",
+    "task": "e2e",
+    "fold": "fold1",
+    "variant": "natural",
+    "set": "ok",
+    "outputs": 190,
+    "with_gold": 190,
+    "right": 142,
+    "reason": null
+   },
+   {
+    "run": "e2e.fold1.natural.CR",
+    "task": "e2e",
+    "fold": "fold1",
+    "variant": "natural",
+    "set": "agree",
+    "outputs": 141,
+    "with_gold": 141,
+    "right": 133,
+    "reason": null
+   },
+   {
+    "run": "e2e.fold1.planted.CR",
+    "task": "e2e",
+    "fold": "fold1",
+    "variant": "planted",
+    "set": "ok",
+    "outputs": 182,
+    "with_gold": 182,
+    "right": 145,
+    "reason": null
+   },
+   {
+    "run": "e2e.fold1.planted.CR",
+    "task": "e2e",
+    "fold": "fold1",
+    "variant": "planted",
+    "set": "agree",
+    "outputs": 142,
+    "with_gold": 142,
+    "right": 134,
+    "reason": null
+   },
+   {
+    "run": "banking77.fold1.natural.CR",
+    "task": "banking77",
+    "fold": "fold1",
+    "variant": "natural",
+    "set": "ok",
+    "outputs": 84,
+    "with_gold": 50,
+    "right": 10,
+    "reason": null
+   },
+   {
+    "run": "banking77.fold1.natural.CR",
+    "task": "banking77",
+    "fold": "fold1",
+    "variant": "natural",
+    "set": "agree",
+    "outputs": 48,
+    "with_gold": 13,
+    "right": 7,
+    "reason": null
+   },
+   {
+    "run": "banking77.fold1.planted.CR",
+    "task": "banking77",
+    "fold": "fold1",
+    "variant": "planted",
+    "set": "ok",
+    "outputs": 56,
+    "with_gold": 12,
+    "right": 1,
+    "reason": null
+   },
+   {
+    "run": "banking77.fold1.planted.CR",
+    "task": "banking77",
+    "fold": "fold1",
+    "variant": "planted",
+    "set": "agree",
+    "outputs": 43,
+    "with_gold": 3,
+    "right": 1,
+    "reason": null
+   },
+   {
+    "run": "cord.fold1.natural.CR",
+    "task": "cord",
+    "fold": "fold1",
+    "variant": "natural",
+    "set": "ok",
+    "outputs": 139,
+    "with_gold": 139,
+    "right": 101,
+    "reason": null
+   },
+   {
+    "run": "cord.fold1.natural.CR",
+    "task": "cord",
+    "fold": "fold1",
+    "variant": "natural",
+    "set": "agree",
+    "outputs": 82,
+    "with_gold": 82,
+    "right": 64,
+    "reason": null
+   },
+   {
+    "run": "cord.fold1.planted.CR",
+    "task": "cord",
+    "fold": "fold1",
+    "variant": "planted",
+    "set": "ok",
+    "outputs": 138,
+    "with_gold": 138,
+    "right": 99,
+    "reason": null
+   },
+   {
+    "run": "cord.fold1.planted.CR",
+    "task": "cord",
+    "fold": "fold1",
+    "variant": "planted",
+    "set": "agree",
+    "outputs": 85,
+    "with_gold": 85,
+    "right": 66,
+    "reason": null
+   },
+   {
+    "run": "squad2.fold2.natural.CR",
+    "task": "squad2",
+    "fold": "fold2",
+    "variant": "natural",
+    "set": "ok",
+    "outputs": 53,
+    "with_gold": 53,
+    "right": 25,
+    "reason": null
+   },
+   {
+    "run": "squad2.fold2.natural.CR",
+    "task": "squad2",
+    "fold": "fold2",
+    "variant": "natural",
+    "set": "agree",
+    "outputs": 41,
+    "with_gold": 41,
+    "right": 23,
+    "reason": null
+   },
+   {
+    "run": "squad2.fold2.planted.CR",
+    "task": "squad2",
+    "fold": "fold2",
+    "variant": "planted",
+    "set": "ok",
+    "outputs": 51,
+    "with_gold": 51,
+    "right": 22,
+    "reason": null
+   },
+   {
+    "run": "squad2.fold2.planted.CR",
+    "task": "squad2",
+    "fold": "fold2",
+    "variant": "planted",
+    "set": "agree",
+    "outputs": 42,
+    "with_gold": 42,
+    "right": 21,
+    "reason": null
+   },
+   {
+    "run": "e2e.fold2.natural.CR",
+    "task": "e2e",
+    "fold": "fold2",
+    "variant": "natural",
+    "set": "ok",
+    "outputs": 181,
+    "with_gold": 181,
+    "right": 121,
+    "reason": null
+   },
+   {
+    "run": "e2e.fold2.natural.CR",
+    "task": "e2e",
+    "fold": "fold2",
+    "variant": "natural",
+    "set": "agree",
+    "outputs": 121,
+    "with_gold": 121,
+    "right": 112,
+    "reason": null
+   },
+   {
+    "run": "e2e.fold2.planted.CR",
+    "task": "e2e",
+    "fold": "fold2",
+    "variant": "planted",
+    "set": "ok",
+    "outputs": 164,
+    "with_gold": 164,
+    "right": 113,
+    "reason": null
+   },
+   {
+    "run": "e2e.fold2.planted.CR",
+    "task": "e2e",
+    "fold": "fold2",
+    "variant": "planted",
+    "set": "agree",
+    "outputs": 115,
+    "with_gold": 115,
+    "right": 107,
+    "reason": null
+   },
+   {
+    "run": "banking77.fold2.natural.CR",
+    "task": "banking77",
+    "fold": "fold2",
+    "variant": "natural",
+    "set": "ok",
+    "outputs": 89,
+    "with_gold": 47,
+    "right": 16,
+    "reason": null
+   },
+   {
+    "run": "banking77.fold2.natural.CR",
+    "task": "banking77",
+    "fold": "fold2",
+    "variant": "natural",
+    "set": "agree",
+    "outputs": 57,
+    "with_gold": 17,
+    "right": 13,
+    "reason": null
+   },
+   {
+    "run": "banking77.fold2.planted.CR",
+    "task": "banking77",
+    "fold": "fold2",
+    "variant": "planted",
+    "set": "ok",
+    "outputs": 67,
+    "with_gold": 15,
+    "right": 1,
+    "reason": null
+   },
+   {
+    "run": "banking77.fold2.planted.CR",
+    "task": "banking77",
+    "fold": "fold2",
+    "variant": "planted",
+    "set": "agree",
+    "outputs": 49,
+    "with_gold": 3,
+    "right": 1,
+    "reason": null
+   },
+   {
+    "run": "cord.fold2.natural.CR",
+    "task": "cord",
+    "fold": "fold2",
+    "variant": "natural",
+    "set": "ok",
+    "outputs": 136,
+    "with_gold": 136,
+    "right": 107,
+    "reason": null
+   },
+   {
+    "run": "cord.fold2.natural.CR",
+    "task": "cord",
+    "fold": "fold2",
+    "variant": "natural",
+    "set": "agree",
+    "outputs": 86,
+    "with_gold": 86,
+    "right": 67,
+    "reason": null
+   },
+   {
+    "run": "cord.fold2.planted.CR",
+    "task": "cord",
+    "fold": "fold2",
+    "variant": "planted",
+    "set": "ok",
+    "outputs": 136,
+    "with_gold": 136,
+    "right": 103,
+    "reason": null
+   },
+   {
+    "run": "cord.fold2.planted.CR",
+    "task": "cord",
+    "fold": "fold2",
+    "variant": "planted",
+    "set": "agree",
+    "outputs": 88,
+    "with_gold": 88,
+    "right": 69,
+    "reason": null
+   }
+  ]
+ }
+}

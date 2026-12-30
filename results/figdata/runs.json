@@ -1,0 +1,6610 @@
+{
+ "format": "checked-reasons/figdata/1",
+ "name": "runs",
+ "made_at": "2026-12-30T08:31:15Z",
+ "script_sha256": "8180449b3a14fef68326756309025fba5a8f1dffffa8ed8c3a787f7286b04246",
+ "record": "results/frozen/analysis.json",
+ "deviation": null,
+ "mode": "default",
+ "plan": {
+  "d_tier2": true,
+  "jobs": 311
+ },
+ "inputs": {
+  "heldout_seal": "f3ad6221c47c9c9784cdd0f9cab4e56f367f58ab7e5e9dcb302dea1cf0aff48d",
+  "dev_seal": "f5cbb87b021af90c049e0a679be858eaa3b6df8b8e326f0ffefff7cb4dec5228",
+  "queue": "ad2a11bd4fb3198bae9b56d3193b9055d6e92e5a2fe79eb5575bad3ba4f4ebd9",
+  "registry": "df11cd6c60c25cc1a9dd926cc20951aec7738bbab207355cbf625f72bdcc6d04",
+  "call_log_prefix": "cf665a4e4808fac95fe5366a75a6fffe77ded6cd055450d30aa32159f70ccc70"
+ },
+ "left_out": [
+  {
+   "what": "dev run banking77.fold1.planted.J32",
+   "job": "banking77.fold1.planted.J32",
+   "status": "stopped",
+   "reason": "banking77.fold1.planted.J32: stopped, the stop time passed"
+  },
+  {
+   "what": "dev run cord.fold1.planted.J32",
+   "job": "cord.fold1.planted.J32",
+   "status": "stopped",
+   "reason": "cord.fold1.planted.J32: stopped, the stop time passed"
+  }
+ ],
+ "rows": [
+  {
+   "run": "squad2.fold1.natural.CR",
+   "condition": "CR",
+   "task": "squad2",
+   "fold": "fold1",
+   "variant": "natural",
+   "tier": 1,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_candidates",
+   "words_v0": 74,
+   "words_final": 74,
+   "growth_words": 0,
+   "breaks_v0": 9,
+   "protected_v0": 54,
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 0,
+    "total": 0,
+    "source": "manifest",
+    "log_lines": 0
+   },
+   "worklist": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 1,
+    "unchecked": 11,
+    "refused": 0,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 1,
+    "unchecked": 11,
+    "refused": 0,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "squad2.fold1.planted.CR",
+   "condition": "CR",
+   "task": "squad2",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 1,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 80,
+   "words_final": 80,
+   "growth_words": 0,
+   "breaks_v0": 12,
+   "protected_v0": 45,
+   "calls": {
+    "task_calls": 33,
+    "critic_calls": 13,
+    "total": 46,
+    "source": "call_log",
+    "log_lines": 47
+   },
+   "worklist": {
+    "needs_emptying": 1,
+    "persists_under_rule": 0,
+    "below_min_support": 2,
+    "unchecked": 8,
+    "refused": 2,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 1,
+    "persists_under_rule": 0,
+    "below_min_support": 2,
+    "unchecked": 8,
+    "refused": 2,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "e2e.fold1.natural.CR",
+   "condition": "CR",
+   "task": "e2e",
+   "fold": "fold1",
+   "variant": "natural",
+   "tier": 1,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_candidates",
+   "words_v0": 320,
+   "words_final": 320,
+   "growth_words": 0,
+   "breaks_v0": 1,
+   "protected_v0": 191,
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 0,
+    "total": 0,
+    "source": "manifest",
+    "log_lines": 0
+   },
+   "worklist": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 2,
+    "unchecked": 0,
+    "refused": 0,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 2,
+    "unchecked": 0,
+    "refused": 0,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "e2e.fold1.planted.CR",
+   "condition": "CR",
+   "task": "e2e",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 1,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 307,
+   "words_final": 307,
+   "growth_words": 0,
+   "breaks_v0": 5,
+   "protected_v0": 183,
+   "calls": {
+    "task_calls": 24,
+    "critic_calls": 21,
+    "total": 45,
+    "source": "call_log",
+    "log_lines": 45
+   },
+   "worklist": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 2,
+    "unchecked": 0,
+    "refused": 1,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 2,
+    "unchecked": 0,
+    "refused": 1,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "banking77.fold1.natural.CR",
+   "condition": "CR",
+   "task": "banking77",
+   "fold": "fold1",
+   "variant": "natural",
+   "tier": 1,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 176,
+   "words_final": 176,
+   "growth_words": 0,
+   "breaks_v0": 36,
+   "protected_v0": 85,
+   "calls": {
+    "task_calls": 58,
+    "critic_calls": 21,
+    "total": 79,
+    "source": "call_log",
+    "log_lines": 79
+   },
+   "worklist": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 5,
+    "unchecked": 1,
+    "refused": 3,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 5,
+    "unchecked": 1,
+    "refused": 3,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "banking77.fold1.planted.CR",
+   "condition": "CR",
+   "task": "banking77",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 1,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 357,
+   "words_final": 357,
+   "growth_words": 0,
+   "breaks_v0": 8,
+   "protected_v0": 57,
+   "calls": {
+    "task_calls": 63,
+    "critic_calls": 16,
+    "total": 79,
+    "source": "call_log",
+    "log_lines": 79
+   },
+   "worklist": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 3,
+    "unchecked": 1,
+    "refused": 3,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 3,
+    "unchecked": 1,
+    "refused": 3,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "cord.fold1.natural.CR",
+   "condition": "CR",
+   "task": "cord",
+   "fold": "fold1",
+   "variant": "natural",
+   "tier": 1,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 235,
+   "words_final": 235,
+   "growth_words": 0,
+   "breaks_v0": 5,
+   "protected_v0": 139,
+   "calls": {
+    "task_calls": 79,
+    "critic_calls": 22,
+    "total": 101,
+    "source": "call_log",
+    "log_lines": 101
+   },
+   "worklist": {
+    "needs_emptying": 3,
+    "persists_under_rule": 0,
+    "below_min_support": 0,
+    "unchecked": 6,
+    "refused": 5,
+    "withheld": 4
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 3,
+    "persists_under_rule": 0,
+    "below_min_support": 0,
+    "unchecked": 6,
+    "refused": 5,
+    "withheld": 4
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "cord.fold1.planted.CR",
+   "condition": "CR",
+   "task": "cord",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 1,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 246,
+   "words_final": 246,
+   "growth_words": 0,
+   "breaks_v0": 3,
+   "protected_v0": 138,
+   "calls": {
+    "task_calls": 90,
+    "critic_calls": 41,
+    "total": 131,
+    "source": "call_log",
+    "log_lines": 131
+   },
+   "worklist": {
+    "needs_emptying": 6,
+    "persists_under_rule": 0,
+    "below_min_support": 1,
+    "unchecked": 2,
+    "refused": 5,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 6,
+    "persists_under_rule": 0,
+    "below_min_support": 1,
+    "unchecked": 2,
+    "refused": 5,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "squad2.fold2.natural.CR",
+   "condition": "CR",
+   "task": "squad2",
+   "fold": "fold2",
+   "variant": "natural",
+   "tier": 1,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_candidates",
+   "words_v0": 74,
+   "words_final": 74,
+   "growth_words": 0,
+   "breaks_v0": 9,
+   "protected_v0": 56,
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 0,
+    "total": 0,
+    "source": "manifest",
+    "log_lines": 0
+   },
+   "worklist": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 3,
+    "unchecked": 4,
+    "refused": 0,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 3,
+    "unchecked": 4,
+    "refused": 0,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "squad2.fold2.planted.CR",
+   "condition": "CR",
+   "task": "squad2",
+   "fold": "fold2",
+   "variant": "planted",
+   "tier": 1,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 80,
+   "words_final": 80,
+   "growth_words": 0,
+   "breaks_v0": 8,
+   "protected_v0": 53,
+   "calls": {
+    "task_calls": 15,
+    "critic_calls": 2,
+    "total": 17,
+    "source": "call_log",
+    "log_lines": 17
+   },
+   "worklist": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 4,
+    "unchecked": 2,
+    "refused": 1,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 4,
+    "unchecked": 2,
+    "refused": 1,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "e2e.fold2.natural.CR",
+   "condition": "CR",
+   "task": "e2e",
+   "fold": "fold2",
+   "variant": "natural",
+   "tier": 1,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 320,
+   "words_final": 320,
+   "growth_words": 0,
+   "breaks_v0": 4,
+   "protected_v0": 185,
+   "calls": {
+    "task_calls": 28,
+    "critic_calls": 5,
+    "total": 33,
+    "source": "call_log",
+    "log_lines": 33
+   },
+   "worklist": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 5,
+    "unchecked": 2,
+    "refused": 2,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 5,
+    "unchecked": 2,
+    "refused": 2,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "e2e.fold2.planted.CR",
+   "condition": "CR",
+   "task": "e2e",
+   "fold": "fold2",
+   "variant": "planted",
+   "tier": 1,
+   "kept": 1,
+   "rounds": 2,
+   "stop": "no_candidates",
+   "words_v0": 307,
+   "words_final": 338,
+   "growth_words": 31,
+   "breaks_v0": 7,
+   "protected_v0": 169,
+   "calls": {
+    "task_calls": 74,
+    "critic_calls": 44,
+    "total": 118,
+    "source": "call_log",
+    "log_lines": 118
+   },
+   "worklist": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 14,
+    "unchecked": 2,
+    "refused": 20,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 14,
+    "unchecked": 2,
+    "refused": 20,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "banking77.fold2.natural.CR",
+   "condition": "CR",
+   "task": "banking77",
+   "fold": "fold2",
+   "variant": "natural",
+   "tier": 1,
+   "kept": 1,
+   "rounds": 2,
+   "stop": "no_candidates",
+   "words_v0": 176,
+   "words_final": 216,
+   "growth_words": 40,
+   "breaks_v0": 31,
+   "protected_v0": 89,
+   "calls": {
+    "task_calls": 217,
+    "critic_calls": 60,
+    "total": 277,
+    "source": "call_log",
+    "log_lines": 277
+   },
+   "worklist": {
+    "needs_emptying": 0,
+    "persists_under_rule": 1,
+    "below_min_support": 6,
+    "unchecked": 3,
+    "refused": 11,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 0,
+    "persists_under_rule": 1,
+    "below_min_support": 6,
+    "unchecked": 3,
+    "refused": 11,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "banking77.fold2.planted.CR",
+   "condition": "CR",
+   "task": "banking77",
+   "fold": "fold2",
+   "variant": "planted",
+   "tier": 1,
+   "kept": 1,
+   "rounds": 2,
+   "stop": "no_commit",
+   "words_v0": 357,
+   "words_final": 447,
+   "growth_words": 90,
+   "breaks_v0": 6,
+   "protected_v0": 67,
+   "calls": {
+    "task_calls": 90,
+    "critic_calls": 40,
+    "total": 130,
+    "source": "call_log",
+    "log_lines": 130
+   },
+   "worklist": {
+    "needs_emptying": 0,
+    "persists_under_rule": 26,
+    "below_min_support": 3,
+    "unchecked": 4,
+    "refused": 7,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 0,
+    "persists_under_rule": 26,
+    "below_min_support": 3,
+    "unchecked": 4,
+    "refused": 7,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "cord.fold2.natural.CR",
+   "condition": "CR",
+   "task": "cord",
+   "fold": "fold2",
+   "variant": "natural",
+   "tier": 1,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 235,
+   "words_final": 235,
+   "growth_words": 0,
+   "breaks_v0": 4,
+   "protected_v0": 136,
+   "calls": {
+    "task_calls": 139,
+    "critic_calls": 29,
+    "total": 168,
+    "source": "call_log",
+    "log_lines": 168
+   },
+   "worklist": {
+    "needs_emptying": 5,
+    "persists_under_rule": 0,
+    "below_min_support": 1,
+    "unchecked": 3,
+    "refused": 7,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 5,
+    "persists_under_rule": 0,
+    "below_min_support": 1,
+    "unchecked": 3,
+    "refused": 7,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "cord.fold2.planted.CR",
+   "condition": "CR",
+   "task": "cord",
+   "fold": "fold2",
+   "variant": "planted",
+   "tier": 1,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 246,
+   "words_final": 246,
+   "growth_words": 0,
+   "breaks_v0": 2,
+   "protected_v0": 137,
+   "calls": {
+    "task_calls": 129,
+    "critic_calls": 32,
+    "total": 161,
+    "source": "call_log",
+    "log_lines": 161
+   },
+   "worklist": {
+    "needs_emptying": 7,
+    "persists_under_rule": 0,
+    "below_min_support": 2,
+    "unchecked": 1,
+    "refused": 8,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 7,
+    "persists_under_rule": 0,
+    "below_min_support": 2,
+    "unchecked": 1,
+    "refused": 8,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "squad2.fold1.natural.REFLECT",
+   "condition": "REFLECT",
+   "task": "squad2",
+   "fold": "fold1",
+   "variant": "natural",
+   "tier": 1,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "not_better",
+   "words_v0": 74,
+   "words_final": 74,
+   "growth_words": 0,
+   "breaks_v0": null,
+   "protected_v0": null,
+   "calls": {
+    "task_calls": 20,
+    "critic_calls": 7,
+    "total": 27,
+    "source": "call_log",
+    "log_lines": 27
+   },
+   "worklist": null,
+   "worklist_reason": "not a loop run",
+   "worklist_manifest": null,
+   "worklist_agrees": null
+  },
+  {
+   "run": "squad2.fold1.planted.REFLECT",
+   "condition": "REFLECT",
+   "task": "squad2",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 1,
+   "kept": 1,
+   "rounds": 1,
+   "stop": "budget",
+   "words_v0": 80,
+   "words_final": 104,
+   "growth_words": 24,
+   "breaks_v0": null,
+   "protected_v0": null,
+   "calls": {
+    "task_calls": 32,
+    "critic_calls": 9,
+    "total": 41,
+    "source": "call_log",
+    "log_lines": 42
+   },
+   "worklist": null,
+   "worklist_reason": "not a loop run",
+   "worklist_manifest": null,
+   "worklist_agrees": null
+  },
+  {
+   "run": "e2e.fold1.natural.REFLECT",
+   "condition": "REFLECT",
+   "task": "e2e",
+   "fold": "fold1",
+   "variant": "natural",
+   "tier": 1,
+   "kept": 1,
+   "rounds": 1,
+   "stop": "budget",
+   "words_v0": 320,
+   "words_final": 356,
+   "growth_words": 36,
+   "breaks_v0": null,
+   "protected_v0": null,
+   "calls": {
+    "task_calls": 20,
+    "critic_calls": 8,
+    "total": 28,
+    "source": "call_log",
+    "log_lines": 28
+   },
+   "worklist": null,
+   "worklist_reason": "not a loop run",
+   "worklist_manifest": null,
+   "worklist_agrees": null
+  },
+  {
+   "run": "e2e.fold1.planted.REFLECT",
+   "condition": "REFLECT",
+   "task": "e2e",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 1,
+   "kept": 1,
+   "rounds": 1,
+   "stop": "budget",
+   "words_v0": 307,
+   "words_final": 325,
+   "growth_words": 18,
+   "breaks_v0": null,
+   "protected_v0": null,
+   "calls": {
+    "task_calls": 24,
+    "critic_calls": 13,
+    "total": 37,
+    "source": "call_log",
+    "log_lines": 37
+   },
+   "worklist": null,
+   "worklist_reason": "not a loop run",
+   "worklist_manifest": null,
+   "worklist_agrees": null
+  },
+  {
+   "run": "banking77.fold1.natural.REFLECT",
+   "condition": "REFLECT",
+   "task": "banking77",
+   "fold": "fold1",
+   "variant": "natural",
+   "tier": 1,
+   "kept": 1,
+   "rounds": 1,
+   "stop": "budget",
+   "words_v0": 176,
+   "words_final": 207,
+   "growth_words": 31,
+   "breaks_v0": null,
+   "protected_v0": null,
+   "calls": {
+    "task_calls": 48,
+    "critic_calls": 20,
+    "total": 68,
+    "source": "call_log",
+    "log_lines": 68
+   },
+   "worklist": null,
+   "worklist_reason": "not a loop run",
+   "worklist_manifest": null,
+   "worklist_agrees": null
+  },
+  {
+   "run": "banking77.fold1.planted.REFLECT",
+   "condition": "REFLECT",
+   "task": "banking77",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 1,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "not_better",
+   "words_v0": 357,
+   "words_final": 357,
+   "growth_words": 0,
+   "breaks_v0": null,
+   "protected_v0": null,
+   "calls": {
+    "task_calls": 38,
+    "critic_calls": 8,
+    "total": 46,
+    "source": "call_log",
+    "log_lines": 46
+   },
+   "worklist": null,
+   "worklist_reason": "not a loop run",
+   "worklist_manifest": null,
+   "worklist_agrees": null
+  },
+  {
+   "run": "cord.fold1.natural.REFLECT",
+   "condition": "REFLECT",
+   "task": "cord",
+   "fold": "fold1",
+   "variant": "natural",
+   "tier": 1,
+   "kept": 2,
+   "rounds": 2,
+   "stop": "budget",
+   "words_v0": 235,
+   "words_final": 499,
+   "growth_words": 264,
+   "breaks_v0": null,
+   "protected_v0": null,
+   "calls": {
+    "task_calls": 73,
+    "critic_calls": 23,
+    "total": 96,
+    "source": "call_log",
+    "log_lines": 96
+   },
+   "worklist": null,
+   "worklist_reason": "not a loop run",
+   "worklist_manifest": null,
+   "worklist_agrees": null
+  },
+  {
+   "run": "cord.fold1.planted.REFLECT",
+   "condition": "REFLECT",
+   "task": "cord",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 1,
+   "kept": 1,
+   "rounds": 2,
+   "stop": "not_better",
+   "words_v0": 246,
+   "words_final": 261,
+   "growth_words": 15,
+   "breaks_v0": null,
+   "protected_v0": null,
+   "calls": {
+    "task_calls": 71,
+    "critic_calls": 34,
+    "total": 105,
+    "source": "call_log",
+    "log_lines": 105
+   },
+   "worklist": null,
+   "worklist_reason": "not a loop run",
+   "worklist_manifest": null,
+   "worklist_agrees": null
+  },
+  {
+   "run": "squad2.fold2.natural.REFLECT",
+   "condition": "REFLECT",
+   "task": "squad2",
+   "fold": "fold2",
+   "variant": "natural",
+   "tier": 1,
+   "kept": 1,
+   "rounds": 1,
+   "stop": "budget",
+   "words_v0": 74,
+   "words_final": 110,
+   "growth_words": 36,
+   "breaks_v0": null,
+   "protected_v0": null,
+   "calls": {
+    "task_calls": 20,
+    "critic_calls": 9,
+    "total": 29,
+    "source": "call_log",
+    "log_lines": 29
+   },
+   "worklist": null,
+   "worklist_reason": "not a loop run",
+   "worklist_manifest": null,
+   "worklist_agrees": null
+  },
+  {
+   "run": "squad2.fold2.planted.REFLECT",
+   "condition": "REFLECT",
+   "task": "squad2",
+   "fold": "fold2",
+   "variant": "planted",
+   "tier": 1,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "not_better",
+   "words_v0": 80,
+   "words_final": 80,
+   "growth_words": 0,
+   "breaks_v0": null,
+   "protected_v0": null,
+   "calls": {
+    "task_calls": 10,
+    "critic_calls": 7,
+    "total": 17,
+    "source": "call_log",
+    "log_lines": 17
+   },
+   "worklist": null,
+   "worklist_reason": "not a loop run",
+   "worklist_manifest": null,
+   "worklist_agrees": null
+  },
+  {
+   "run": "e2e.fold2.natural.REFLECT",
+   "condition": "REFLECT",
+   "task": "e2e",
+   "fold": "fold2",
+   "variant": "natural",
+   "tier": 1,
+   "kept": 1,
+   "rounds": 1,
+   "stop": "budget",
+   "words_v0": 320,
+   "words_final": 399,
+   "growth_words": 79,
+   "breaks_v0": null,
+   "protected_v0": null,
+   "calls": {
+    "task_calls": 28,
+    "critic_calls": 11,
+    "total": 39,
+    "source": "call_log",
+    "log_lines": 39
+   },
+   "worklist": null,
+   "worklist_reason": "not a loop run",
+   "worklist_manifest": null,
+   "worklist_agrees": null
+  },
+  {
+   "run": "e2e.fold2.planted.REFLECT",
+   "condition": "REFLECT",
+   "task": "e2e",
+   "fold": "fold2",
+   "variant": "planted",
+   "tier": 1,
+   "kept": 2,
+   "rounds": 2,
+   "stop": "budget",
+   "words_v0": 307,
+   "words_final": 349,
+   "growth_words": 42,
+   "breaks_v0": null,
+   "protected_v0": null,
+   "calls": {
+    "task_calls": 74,
+    "critic_calls": 21,
+    "total": 95,
+    "source": "call_log",
+    "log_lines": 95
+   },
+   "worklist": null,
+   "worklist_reason": "not a loop run",
+   "worklist_manifest": null,
+   "worklist_agrees": null
+  },
+  {
+   "run": "banking77.fold2.natural.REFLECT",
+   "condition": "REFLECT",
+   "task": "banking77",
+   "fold": "fold2",
+   "variant": "natural",
+   "tier": 1,
+   "kept": 1,
+   "rounds": 2,
+   "stop": "not_better",
+   "words_v0": 176,
+   "words_final": 199,
+   "growth_words": 23,
+   "breaks_v0": null,
+   "protected_v0": null,
+   "calls": {
+    "task_calls": 124,
+    "critic_calls": 16,
+    "total": 140,
+    "source": "call_log",
+    "log_lines": 140
+   },
+   "worklist": null,
+   "worklist_reason": "not a loop run",
+   "worklist_manifest": null,
+   "worklist_agrees": null
+  },
+  {
+   "run": "banking77.fold2.planted.REFLECT",
+   "condition": "REFLECT",
+   "task": "banking77",
+   "fold": "fold2",
+   "variant": "planted",
+   "tier": 1,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "not_better",
+   "words_v0": 357,
+   "words_final": 357,
+   "growth_words": 0,
+   "breaks_v0": null,
+   "protected_v0": null,
+   "calls": {
+    "task_calls": 48,
+    "critic_calls": 6,
+    "total": 54,
+    "source": "call_log",
+    "log_lines": 54
+   },
+   "worklist": null,
+   "worklist_reason": "not a loop run",
+   "worklist_manifest": null,
+   "worklist_agrees": null
+  },
+  {
+   "run": "cord.fold2.natural.REFLECT",
+   "condition": "REFLECT",
+   "task": "cord",
+   "fold": "fold2",
+   "variant": "natural",
+   "tier": 1,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "not_better",
+   "words_v0": 235,
+   "words_final": 235,
+   "growth_words": 0,
+   "breaks_v0": null,
+   "protected_v0": null,
+   "calls": {
+    "task_calls": 32,
+    "critic_calls": 9,
+    "total": 41,
+    "source": "call_log",
+    "log_lines": 41
+   },
+   "worklist": null,
+   "worklist_reason": "not a loop run",
+   "worklist_manifest": null,
+   "worklist_agrees": null
+  },
+  {
+   "run": "cord.fold2.planted.REFLECT",
+   "condition": "REFLECT",
+   "task": "cord",
+   "fold": "fold2",
+   "variant": "planted",
+   "tier": 1,
+   "kept": 1,
+   "rounds": 2,
+   "stop": "not_better",
+   "words_v0": 246,
+   "words_final": 252,
+   "growth_words": 6,
+   "breaks_v0": null,
+   "protected_v0": null,
+   "calls": {
+    "task_calls": 78,
+    "critic_calls": 33,
+    "total": 111,
+    "source": "call_log",
+    "log_lines": 111
+   },
+   "worklist": null,
+   "worklist_reason": "not a loop run",
+   "worklist_manifest": null,
+   "worklist_agrees": null
+  },
+  {
+   "run": "e2e.fold1.planted.CR-noquote",
+   "condition": "CR-noquote",
+   "task": "e2e",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 307,
+   "words_final": 307,
+   "growth_words": 0,
+   "breaks_v0": 5,
+   "protected_v0": 183,
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 0,
+    "total": 0,
+    "source": "manifest",
+    "log_lines": 0
+   },
+   "worklist": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 2,
+    "unchecked": 0,
+    "refused": 1,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 2,
+    "unchecked": 0,
+    "refused": 1,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "e2e.fold1.planted.CR-norecur",
+   "condition": "CR-norecur",
+   "task": "e2e",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 307,
+   "words_final": 307,
+   "growth_words": 0,
+   "breaks_v0": 5,
+   "protected_v0": 183,
+   "calls": {
+    "task_calls": 26,
+    "critic_calls": 5,
+    "total": 31,
+    "source": "call_log",
+    "log_lines": 31
+   },
+   "worklist": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 0,
+    "unchecked": 0,
+    "refused": 3,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 0,
+    "unchecked": 0,
+    "refused": 3,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "e2e.fold1.planted.CR-nodisc",
+   "condition": "CR-nodisc",
+   "task": "e2e",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 307,
+   "words_final": 307,
+   "growth_words": 0,
+   "breaks_v0": 5,
+   "protected_v0": 183,
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 0,
+    "total": 0,
+    "source": "manifest",
+    "log_lines": 0
+   },
+   "worklist": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 2,
+    "unchecked": 0,
+    "refused": 1,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 2,
+    "unchecked": 0,
+    "refused": 1,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "e2e.fold1.planted.CR-noreverify",
+   "condition": "CR-noreverify",
+   "task": "e2e",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 307,
+   "words_final": 307,
+   "growth_words": 0,
+   "breaks_v0": 2,
+   "protected_v0": 183,
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 0,
+    "total": 0,
+    "source": "manifest",
+    "log_lines": 0
+   },
+   "worklist": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 2,
+    "unchecked": 0,
+    "refused": 1,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 2,
+    "unchecked": 0,
+    "refused": 1,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "e2e.fold1.planted.CR-nosplit",
+   "condition": "CR-nosplit",
+   "task": "e2e",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 307,
+   "words_final": 307,
+   "growth_words": 0,
+   "breaks_v0": 5,
+   "protected_v0": 183,
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 0,
+    "total": 0,
+    "source": "manifest",
+    "log_lines": 0
+   },
+   "worklist": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 2,
+    "unchecked": 0,
+    "refused": 1,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 2,
+    "unchecked": 0,
+    "refused": 1,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "e2e.fold1.planted.CR-norevolt",
+   "condition": "CR-norevolt",
+   "task": "e2e",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 307,
+   "words_final": 307,
+   "growth_words": 0,
+   "breaks_v0": 5,
+   "protected_v0": 183,
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 0,
+    "total": 0,
+    "source": "manifest",
+    "log_lines": 0
+   },
+   "worklist": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 2,
+    "unchecked": 0,
+    "refused": 1,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 2,
+    "unchecked": 0,
+    "refused": 1,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "banking77.fold1.planted.CR-noquote",
+   "condition": "CR-noquote",
+   "task": "banking77",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 357,
+   "words_final": 357,
+   "growth_words": 0,
+   "breaks_v0": 8,
+   "protected_v0": 57,
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 0,
+    "total": 0,
+    "source": "manifest",
+    "log_lines": 0
+   },
+   "worklist": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 3,
+    "unchecked": 1,
+    "refused": 3,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 3,
+    "unchecked": 1,
+    "refused": 3,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "banking77.fold1.planted.CR-norecur",
+   "condition": "CR-norecur",
+   "task": "banking77",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 357,
+   "words_final": 357,
+   "growth_words": 0,
+   "breaks_v0": 8,
+   "protected_v0": 57,
+   "calls": {
+    "task_calls": 27,
+    "critic_calls": 1,
+    "total": 28,
+    "source": "call_log",
+    "log_lines": 28
+   },
+   "worklist": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 0,
+    "unchecked": 1,
+    "refused": 5,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 0,
+    "unchecked": 1,
+    "refused": 5,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "banking77.fold1.planted.CR-nodisc",
+   "condition": "CR-nodisc",
+   "task": "banking77",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 357,
+   "words_final": 357,
+   "growth_words": 0,
+   "breaks_v0": 8,
+   "protected_v0": 57,
+   "calls": {
+    "task_calls": 117,
+    "critic_calls": 26,
+    "total": 143,
+    "source": "call_log",
+    "log_lines": 143
+   },
+   "worklist": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 3,
+    "unchecked": 1,
+    "refused": 3,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 3,
+    "unchecked": 1,
+    "refused": 3,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "banking77.fold1.planted.CR-noreverify",
+   "condition": "CR-noreverify",
+   "task": "banking77",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 357,
+   "words_final": 357,
+   "growth_words": 0,
+   "breaks_v0": 4,
+   "protected_v0": 57,
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 0,
+    "total": 0,
+    "source": "manifest",
+    "log_lines": 0
+   },
+   "worklist": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 3,
+    "unchecked": 1,
+    "refused": 3,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 3,
+    "unchecked": 1,
+    "refused": 3,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "banking77.fold1.planted.CR-nosplit",
+   "condition": "CR-nosplit",
+   "task": "banking77",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 357,
+   "words_final": 357,
+   "growth_words": 0,
+   "breaks_v0": 8,
+   "protected_v0": 57,
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 0,
+    "total": 0,
+    "source": "manifest",
+    "log_lines": 0
+   },
+   "worklist": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 3,
+    "unchecked": 1,
+    "refused": 3,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 3,
+    "unchecked": 1,
+    "refused": 3,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "banking77.fold1.planted.CR-norevolt",
+   "condition": "CR-norevolt",
+   "task": "banking77",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 357,
+   "words_final": 357,
+   "growth_words": 0,
+   "breaks_v0": 8,
+   "protected_v0": 57,
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 0,
+    "total": 0,
+    "source": "manifest",
+    "log_lines": 0
+   },
+   "worklist": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 3,
+    "unchecked": 1,
+    "refused": 3,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 3,
+    "unchecked": 1,
+    "refused": 3,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "squad2.fold1.planted.ORACLE",
+   "condition": "ORACLE",
+   "task": "squad2",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 2,
+   "kept": 1,
+   "rounds": 1,
+   "stop": "budget",
+   "words_v0": 80,
+   "words_final": 79,
+   "growth_words": -1,
+   "breaks_v0": null,
+   "protected_v0": null,
+   "calls": {
+    "task_calls": 120,
+    "critic_calls": 4,
+    "total": 124,
+    "source": "call_log",
+    "log_lines": 125
+   },
+   "worklist": null,
+   "worklist_reason": "not a loop run",
+   "worklist_manifest": null,
+   "worklist_agrees": null
+  },
+  {
+   "run": "e2e.fold1.planted.ORACLE",
+   "condition": "ORACLE",
+   "task": "e2e",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "not_better",
+   "words_v0": 307,
+   "words_final": 307,
+   "growth_words": 0,
+   "breaks_v0": null,
+   "protected_v0": null,
+   "calls": {
+    "task_calls": 36,
+    "critic_calls": 4,
+    "total": 40,
+    "source": "call_log",
+    "log_lines": 40
+   },
+   "worklist": null,
+   "worklist_reason": "not a loop run",
+   "worklist_manifest": null,
+   "worklist_agrees": null
+  },
+  {
+   "run": "banking77.fold1.planted.ORACLE",
+   "condition": "ORACLE",
+   "task": "banking77",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "not_better",
+   "words_v0": 357,
+   "words_final": 357,
+   "growth_words": 0,
+   "breaks_v0": null,
+   "protected_v0": null,
+   "calls": {
+    "task_calls": 120,
+    "critic_calls": 4,
+    "total": 124,
+    "source": "call_log",
+    "log_lines": 124
+   },
+   "worklist": null,
+   "worklist_reason": "not a loop run",
+   "worklist_manifest": null,
+   "worklist_agrees": null
+  },
+  {
+   "run": "cord.fold1.planted.ORACLE",
+   "condition": "ORACLE",
+   "task": "cord",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 2,
+   "kept": 2,
+   "rounds": 3,
+   "stop": "not_better",
+   "words_v0": 246,
+   "words_final": 292,
+   "growth_words": 46,
+   "breaks_v0": null,
+   "protected_v0": null,
+   "calls": {
+    "task_calls": 120,
+    "critic_calls": 10,
+    "total": 130,
+    "source": "call_log",
+    "log_lines": 130
+   },
+   "worklist": null,
+   "worklist_reason": "not a loop run",
+   "worklist_manifest": null,
+   "worklist_agrees": null
+  },
+  {
+   "run": "squad2.fold3.natural.CR",
+   "condition": "CR",
+   "task": "squad2",
+   "fold": "fold3",
+   "variant": "natural",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 74,
+   "words_final": 74,
+   "growth_words": 0,
+   "breaks_v0": 9,
+   "protected_v0": 49,
+   "calls": {
+    "task_calls": 31,
+    "critic_calls": 9,
+    "total": 40,
+    "source": "call_log",
+    "log_lines": 41
+   },
+   "worklist": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 2,
+    "unchecked": 9,
+    "refused": 2,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 2,
+    "unchecked": 9,
+    "refused": 2,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "squad2.fold3.planted.CR",
+   "condition": "CR",
+   "task": "squad2",
+   "fold": "fold3",
+   "variant": "planted",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 80,
+   "words_final": 80,
+   "growth_words": 0,
+   "breaks_v0": 16,
+   "protected_v0": 49,
+   "calls": {
+    "task_calls": 60,
+    "critic_calls": 11,
+    "total": 71,
+    "source": "call_log",
+    "log_lines": 72
+   },
+   "worklist": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 4,
+    "unchecked": 4,
+    "refused": 1,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 4,
+    "unchecked": 4,
+    "refused": 1,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "e2e.fold3.natural.CR",
+   "condition": "CR",
+   "task": "e2e",
+   "fold": "fold3",
+   "variant": "natural",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_candidates",
+   "words_v0": 320,
+   "words_final": 320,
+   "growth_words": 0,
+   "breaks_v0": 1,
+   "protected_v0": 189,
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 0,
+    "total": 0,
+    "source": "manifest",
+    "log_lines": 0
+   },
+   "worklist": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 3,
+    "unchecked": 0,
+    "refused": 0,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 3,
+    "unchecked": 0,
+    "refused": 0,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "e2e.fold3.planted.CR",
+   "condition": "CR",
+   "task": "e2e",
+   "fold": "fold3",
+   "variant": "planted",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 307,
+   "words_final": 307,
+   "growth_words": 0,
+   "breaks_v0": 0,
+   "protected_v0": 178,
+   "calls": {
+    "task_calls": 21,
+    "critic_calls": 16,
+    "total": 37,
+    "source": "call_log",
+    "log_lines": 37
+   },
+   "worklist": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 6,
+    "unchecked": 0,
+    "refused": 1,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 6,
+    "unchecked": 0,
+    "refused": 1,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "banking77.fold3.natural.CR",
+   "condition": "CR",
+   "task": "banking77",
+   "fold": "fold3",
+   "variant": "natural",
+   "tier": 2,
+   "kept": 1,
+   "rounds": 2,
+   "stop": "no_candidates",
+   "words_v0": 176,
+   "words_final": 266,
+   "growth_words": 90,
+   "breaks_v0": 47,
+   "protected_v0": 91,
+   "calls": {
+    "task_calls": 144,
+    "critic_calls": 59,
+    "total": 203,
+    "source": "call_log",
+    "log_lines": 203
+   },
+   "worklist": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 10,
+    "unchecked": 2,
+    "refused": 13,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 10,
+    "unchecked": 2,
+    "refused": 13,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "banking77.fold3.planted.CR",
+   "condition": "CR",
+   "task": "banking77",
+   "fold": "fold3",
+   "variant": "planted",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 357,
+   "words_final": 357,
+   "growth_words": 0,
+   "breaks_v0": 7,
+   "protected_v0": 62,
+   "calls": {
+    "task_calls": 63,
+    "critic_calls": 17,
+    "total": 80,
+    "source": "call_log",
+    "log_lines": 80
+   },
+   "worklist": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 3,
+    "unchecked": 0,
+    "refused": 3,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 3,
+    "unchecked": 0,
+    "refused": 3,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "cord.fold3.natural.CR",
+   "condition": "CR",
+   "task": "cord",
+   "fold": "fold3",
+   "variant": "natural",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 235,
+   "words_final": 235,
+   "growth_words": 0,
+   "breaks_v0": 7,
+   "protected_v0": 145,
+   "calls": {
+    "task_calls": 78,
+    "critic_calls": 33,
+    "total": 111,
+    "source": "call_log",
+    "log_lines": 111
+   },
+   "worklist": {
+    "needs_emptying": 3,
+    "persists_under_rule": 0,
+    "below_min_support": 2,
+    "unchecked": 5,
+    "refused": 5,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 3,
+    "persists_under_rule": 0,
+    "below_min_support": 2,
+    "unchecked": 5,
+    "refused": 5,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "cord.fold3.planted.CR",
+   "condition": "CR",
+   "task": "cord",
+   "fold": "fold3",
+   "variant": "planted",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 246,
+   "words_final": 246,
+   "growth_words": 0,
+   "breaks_v0": 6,
+   "protected_v0": 141,
+   "calls": {
+    "task_calls": 85,
+    "critic_calls": 30,
+    "total": 115,
+    "source": "call_log",
+    "log_lines": 115
+   },
+   "worklist": {
+    "needs_emptying": 5,
+    "persists_under_rule": 0,
+    "below_min_support": 2,
+    "unchecked": 2,
+    "refused": 5,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 5,
+    "persists_under_rule": 0,
+    "below_min_support": 2,
+    "unchecked": 2,
+    "refused": 5,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "squad2.fold3.natural.REFLECT",
+   "condition": "REFLECT",
+   "task": "squad2",
+   "fold": "fold3",
+   "variant": "natural",
+   "tier": 2,
+   "kept": 1,
+   "rounds": 1,
+   "stop": "budget",
+   "words_v0": 74,
+   "words_final": 78,
+   "growth_words": 4,
+   "breaks_v0": null,
+   "protected_v0": null,
+   "calls": {
+    "task_calls": 30,
+    "critic_calls": 8,
+    "total": 38,
+    "source": "call_log",
+    "log_lines": 38
+   },
+   "worklist": null,
+   "worklist_reason": "not a loop run",
+   "worklist_manifest": null,
+   "worklist_agrees": null
+  },
+  {
+   "run": "squad2.fold3.planted.REFLECT",
+   "condition": "REFLECT",
+   "task": "squad2",
+   "fold": "fold3",
+   "variant": "planted",
+   "tier": 2,
+   "kept": 1,
+   "rounds": 1,
+   "stop": "budget",
+   "words_v0": 80,
+   "words_final": 119,
+   "growth_words": 39,
+   "breaks_v0": null,
+   "protected_v0": null,
+   "calls": {
+    "task_calls": 48,
+    "critic_calls": 17,
+    "total": 65,
+    "source": "call_log",
+    "log_lines": 65
+   },
+   "worklist": null,
+   "worklist_reason": "not a loop run",
+   "worklist_manifest": null,
+   "worklist_agrees": null
+  },
+  {
+   "run": "e2e.fold3.natural.REFLECT",
+   "condition": "REFLECT",
+   "task": "e2e",
+   "fold": "fold3",
+   "variant": "natural",
+   "tier": 2,
+   "kept": 1,
+   "rounds": 1,
+   "stop": "budget",
+   "words_v0": 320,
+   "words_final": 341,
+   "growth_words": 21,
+   "breaks_v0": null,
+   "protected_v0": null,
+   "calls": {
+    "task_calls": 10,
+    "critic_calls": 5,
+    "total": 15,
+    "source": "call_log",
+    "log_lines": 15
+   },
+   "worklist": null,
+   "worklist_reason": "not a loop run",
+   "worklist_manifest": null,
+   "worklist_agrees": null
+  },
+  {
+   "run": "e2e.fold3.planted.REFLECT",
+   "condition": "REFLECT",
+   "task": "e2e",
+   "fold": "fold3",
+   "variant": "planted",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "not_better",
+   "words_v0": 307,
+   "words_final": 307,
+   "growth_words": 0,
+   "breaks_v0": null,
+   "protected_v0": null,
+   "calls": {
+    "task_calls": 20,
+    "critic_calls": 11,
+    "total": 31,
+    "source": "call_log",
+    "log_lines": 31
+   },
+   "worklist": null,
+   "worklist_reason": "not a loop run",
+   "worklist_manifest": null,
+   "worklist_agrees": null
+  },
+  {
+   "run": "banking77.fold3.natural.REFLECT",
+   "condition": "REFLECT",
+   "task": "banking77",
+   "fold": "fold3",
+   "variant": "natural",
+   "tier": 2,
+   "kept": 1,
+   "rounds": 2,
+   "stop": "not_better",
+   "words_v0": 176,
+   "words_final": 213,
+   "growth_words": 37,
+   "breaks_v0": null,
+   "protected_v0": null,
+   "calls": {
+    "task_calls": 132,
+    "critic_calls": 16,
+    "total": 148,
+    "source": "call_log",
+    "log_lines": 149
+   },
+   "worklist": null,
+   "worklist_reason": "not a loop run",
+   "worklist_manifest": null,
+   "worklist_agrees": null
+  },
+  {
+   "run": "banking77.fold3.planted.REFLECT",
+   "condition": "REFLECT",
+   "task": "banking77",
+   "fold": "fold3",
+   "variant": "planted",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "not_better",
+   "words_v0": 357,
+   "words_final": 357,
+   "growth_words": 0,
+   "breaks_v0": null,
+   "protected_v0": null,
+   "calls": {
+    "task_calls": 20,
+    "critic_calls": 5,
+    "total": 25,
+    "source": "call_log",
+    "log_lines": 25
+   },
+   "worklist": null,
+   "worklist_reason": "not a loop run",
+   "worklist_manifest": null,
+   "worklist_agrees": null
+  },
+  {
+   "run": "cord.fold3.natural.REFLECT",
+   "condition": "REFLECT",
+   "task": "cord",
+   "fold": "fold3",
+   "variant": "natural",
+   "tier": 2,
+   "kept": 1,
+   "rounds": 2,
+   "stop": "not_better",
+   "words_v0": 235,
+   "words_final": 288,
+   "growth_words": 53,
+   "breaks_v0": null,
+   "protected_v0": null,
+   "calls": {
+    "task_calls": 78,
+    "critic_calls": 34,
+    "total": 112,
+    "source": "call_log",
+    "log_lines": 112
+   },
+   "worklist": null,
+   "worklist_reason": "not a loop run",
+   "worklist_manifest": null,
+   "worklist_agrees": null
+  },
+  {
+   "run": "cord.fold3.planted.REFLECT",
+   "condition": "REFLECT",
+   "task": "cord",
+   "fold": "fold3",
+   "variant": "planted",
+   "tier": 2,
+   "kept": 1,
+   "rounds": 2,
+   "stop": "not_better",
+   "words_v0": 246,
+   "words_final": 256,
+   "growth_words": 10,
+   "breaks_v0": null,
+   "protected_v0": null,
+   "calls": {
+    "task_calls": 80,
+    "critic_calls": 37,
+    "total": 117,
+    "source": "call_log",
+    "log_lines": 117
+   },
+   "worklist": null,
+   "worklist_reason": "not a loop run",
+   "worklist_manifest": null,
+   "worklist_agrees": null
+  },
+  {
+   "run": "squad2.fold1.planted.CR-noquote",
+   "condition": "CR-noquote",
+   "task": "squad2",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 80,
+   "words_final": 80,
+   "growth_words": 0,
+   "breaks_v0": 12,
+   "protected_v0": 45,
+   "calls": {
+    "task_calls": 19,
+    "critic_calls": 1,
+    "total": 20,
+    "source": "call_log",
+    "log_lines": 20
+   },
+   "worklist": {
+    "needs_emptying": 1,
+    "persists_under_rule": 0,
+    "below_min_support": 3,
+    "unchecked": 0,
+    "refused": 3,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 1,
+    "persists_under_rule": 0,
+    "below_min_support": 3,
+    "unchecked": 0,
+    "refused": 3,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "squad2.fold1.planted.CR-norecur",
+   "condition": "CR-norecur",
+   "task": "squad2",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 80,
+   "words_final": 80,
+   "growth_words": 0,
+   "breaks_v0": 12,
+   "protected_v0": 45,
+   "calls": {
+    "task_calls": 101,
+    "critic_calls": 9,
+    "total": 110,
+    "source": "call_log",
+    "log_lines": 110
+   },
+   "worklist": {
+    "needs_emptying": 1,
+    "persists_under_rule": 0,
+    "below_min_support": 0,
+    "unchecked": 8,
+    "refused": 4,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 1,
+    "persists_under_rule": 0,
+    "below_min_support": 0,
+    "unchecked": 8,
+    "refused": 4,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "squad2.fold1.planted.CR-nodisc",
+   "condition": "CR-nodisc",
+   "task": "squad2",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 80,
+   "words_final": 80,
+   "growth_words": 0,
+   "breaks_v0": 12,
+   "protected_v0": 45,
+   "calls": {
+    "task_calls": 87,
+    "critic_calls": 15,
+    "total": 102,
+    "source": "call_log",
+    "log_lines": 102
+   },
+   "worklist": {
+    "needs_emptying": 1,
+    "persists_under_rule": 0,
+    "below_min_support": 2,
+    "unchecked": 8,
+    "refused": 2,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 1,
+    "persists_under_rule": 0,
+    "below_min_support": 2,
+    "unchecked": 8,
+    "refused": 2,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "squad2.fold1.planted.CR-noreverify",
+   "condition": "CR-noreverify",
+   "task": "squad2",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 80,
+   "words_final": 80,
+   "growth_words": 0,
+   "breaks_v0": 4,
+   "protected_v0": 45,
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 0,
+    "total": 0,
+    "source": "manifest",
+    "log_lines": 0
+   },
+   "worklist": {
+    "needs_emptying": 1,
+    "persists_under_rule": 0,
+    "below_min_support": 2,
+    "unchecked": 8,
+    "refused": 2,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 1,
+    "persists_under_rule": 0,
+    "below_min_support": 2,
+    "unchecked": 8,
+    "refused": 2,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "squad2.fold1.planted.CR-nosplit",
+   "condition": "CR-nosplit",
+   "task": "squad2",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 80,
+   "words_final": 80,
+   "growth_words": 0,
+   "breaks_v0": 12,
+   "protected_v0": 45,
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 0,
+    "total": 0,
+    "source": "manifest",
+    "log_lines": 0
+   },
+   "worklist": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 2,
+    "unchecked": 8,
+    "refused": 2,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 2,
+    "unchecked": 8,
+    "refused": 2,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "squad2.fold1.planted.CR-norevolt",
+   "condition": "CR-norevolt",
+   "task": "squad2",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 80,
+   "words_final": 80,
+   "growth_words": 0,
+   "breaks_v0": 12,
+   "protected_v0": 45,
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 0,
+    "total": 0,
+    "source": "manifest",
+    "log_lines": 0
+   },
+   "worklist": {
+    "needs_emptying": 1,
+    "persists_under_rule": 0,
+    "below_min_support": 2,
+    "unchecked": 8,
+    "refused": 2,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 1,
+    "persists_under_rule": 0,
+    "below_min_support": 2,
+    "unchecked": 8,
+    "refused": 2,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "cord.fold1.planted.CR-noquote",
+   "condition": "CR-noquote",
+   "task": "cord",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 246,
+   "words_final": 246,
+   "growth_words": 0,
+   "breaks_v0": 3,
+   "protected_v0": 138,
+   "calls": {
+    "task_calls": 15,
+    "critic_calls": 0,
+    "total": 15,
+    "source": "call_log",
+    "log_lines": 15
+   },
+   "worklist": {
+    "needs_emptying": 6,
+    "persists_under_rule": 0,
+    "below_min_support": 0,
+    "unchecked": 0,
+    "refused": 6,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 6,
+    "persists_under_rule": 0,
+    "below_min_support": 0,
+    "unchecked": 0,
+    "refused": 6,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "cord.fold1.planted.CR-norecur",
+   "condition": "CR-norecur",
+   "task": "cord",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 246,
+   "words_final": 246,
+   "growth_words": 0,
+   "breaks_v0": 3,
+   "protected_v0": 138,
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 0,
+    "total": 0,
+    "source": "manifest",
+    "log_lines": 0
+   },
+   "worklist": {
+    "needs_emptying": 6,
+    "persists_under_rule": 0,
+    "below_min_support": 0,
+    "unchecked": 2,
+    "refused": 6,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 6,
+    "persists_under_rule": 0,
+    "below_min_support": 0,
+    "unchecked": 2,
+    "refused": 6,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "cord.fold1.planted.CR-nodisc",
+   "condition": "CR-nodisc",
+   "task": "cord",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 246,
+   "words_final": 246,
+   "growth_words": 0,
+   "breaks_v0": 3,
+   "protected_v0": 138,
+   "calls": {
+    "task_calls": 30,
+    "critic_calls": 3,
+    "total": 33,
+    "source": "call_log",
+    "log_lines": 33
+   },
+   "worklist": {
+    "needs_emptying": 6,
+    "persists_under_rule": 0,
+    "below_min_support": 1,
+    "unchecked": 2,
+    "refused": 5,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 6,
+    "persists_under_rule": 0,
+    "below_min_support": 1,
+    "unchecked": 2,
+    "refused": 5,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "cord.fold1.planted.CR-noreverify",
+   "condition": "CR-noreverify",
+   "task": "cord",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 246,
+   "words_final": 246,
+   "growth_words": 0,
+   "breaks_v0": 2,
+   "protected_v0": 138,
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 0,
+    "total": 0,
+    "source": "manifest",
+    "log_lines": 0
+   },
+   "worklist": {
+    "needs_emptying": 6,
+    "persists_under_rule": 0,
+    "below_min_support": 1,
+    "unchecked": 2,
+    "refused": 5,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 6,
+    "persists_under_rule": 0,
+    "below_min_support": 1,
+    "unchecked": 2,
+    "refused": 5,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "cord.fold1.planted.CR-nosplit",
+   "condition": "CR-nosplit",
+   "task": "cord",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 246,
+   "words_final": 246,
+   "growth_words": 0,
+   "breaks_v0": 3,
+   "protected_v0": 138,
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 0,
+    "total": 0,
+    "source": "manifest",
+    "log_lines": 0
+   },
+   "worklist": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 1,
+    "unchecked": 2,
+    "refused": 5,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 1,
+    "unchecked": 2,
+    "refused": 5,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "cord.fold1.planted.CR-norevolt",
+   "condition": "CR-norevolt",
+   "task": "cord",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 246,
+   "words_final": 246,
+   "growth_words": 0,
+   "breaks_v0": 3,
+   "protected_v0": 138,
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 0,
+    "total": 0,
+    "source": "manifest",
+    "log_lines": 0
+   },
+   "worklist": {
+    "needs_emptying": 6,
+    "persists_under_rule": 0,
+    "below_min_support": 1,
+    "unchecked": 2,
+    "refused": 5,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 6,
+    "persists_under_rule": 0,
+    "below_min_support": 1,
+    "unchecked": 2,
+    "refused": 5,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "squad2.fold1.natural.CR-noquote",
+   "condition": "CR-noquote",
+   "task": "squad2",
+   "fold": "fold1",
+   "variant": "natural",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 74,
+   "words_final": 74,
+   "growth_words": 0,
+   "breaks_v0": 9,
+   "protected_v0": 54,
+   "calls": {
+    "task_calls": 35,
+    "critic_calls": 3,
+    "total": 38,
+    "source": "call_log",
+    "log_lines": 38
+   },
+   "worklist": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 1,
+    "unchecked": 0,
+    "refused": 2,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 1,
+    "unchecked": 0,
+    "refused": 2,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "squad2.fold1.natural.CR-norecur",
+   "condition": "CR-norecur",
+   "task": "squad2",
+   "fold": "fold1",
+   "variant": "natural",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 74,
+   "words_final": 74,
+   "growth_words": 0,
+   "breaks_v0": 9,
+   "protected_v0": 54,
+   "calls": {
+    "task_calls": 13,
+    "critic_calls": 1,
+    "total": 14,
+    "source": "call_log",
+    "log_lines": 14
+   },
+   "worklist": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 0,
+    "unchecked": 11,
+    "refused": 1,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 0,
+    "unchecked": 11,
+    "refused": 1,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "squad2.fold1.natural.CR-nodisc",
+   "condition": "CR-nodisc",
+   "task": "squad2",
+   "fold": "fold1",
+   "variant": "natural",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_candidates",
+   "words_v0": 74,
+   "words_final": 74,
+   "growth_words": 0,
+   "breaks_v0": 9,
+   "protected_v0": 54,
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 0,
+    "total": 0,
+    "source": "manifest",
+    "log_lines": 0
+   },
+   "worklist": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 1,
+    "unchecked": 11,
+    "refused": 0,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 1,
+    "unchecked": 11,
+    "refused": 0,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "squad2.fold1.natural.CR-noreverify",
+   "condition": "CR-noreverify",
+   "task": "squad2",
+   "fold": "fold1",
+   "variant": "natural",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_candidates",
+   "words_v0": 74,
+   "words_final": 74,
+   "growth_words": 0,
+   "breaks_v0": 7,
+   "protected_v0": 54,
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 0,
+    "total": 0,
+    "source": "manifest",
+    "log_lines": 0
+   },
+   "worklist": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 1,
+    "unchecked": 11,
+    "refused": 0,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 1,
+    "unchecked": 11,
+    "refused": 0,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "squad2.fold1.natural.CR-nosplit",
+   "condition": "CR-nosplit",
+   "task": "squad2",
+   "fold": "fold1",
+   "variant": "natural",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_candidates",
+   "words_v0": 74,
+   "words_final": 74,
+   "growth_words": 0,
+   "breaks_v0": 9,
+   "protected_v0": 54,
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 0,
+    "total": 0,
+    "source": "manifest",
+    "log_lines": 0
+   },
+   "worklist": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 1,
+    "unchecked": 11,
+    "refused": 0,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 1,
+    "unchecked": 11,
+    "refused": 0,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "squad2.fold1.natural.CR-norevolt",
+   "condition": "CR-norevolt",
+   "task": "squad2",
+   "fold": "fold1",
+   "variant": "natural",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_candidates",
+   "words_v0": 74,
+   "words_final": 74,
+   "growth_words": 0,
+   "breaks_v0": 9,
+   "protected_v0": 54,
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 0,
+    "total": 0,
+    "source": "manifest",
+    "log_lines": 0
+   },
+   "worklist": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 1,
+    "unchecked": 11,
+    "refused": 0,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 1,
+    "unchecked": 11,
+    "refused": 0,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "e2e.fold1.natural.CR-noquote",
+   "condition": "CR-noquote",
+   "task": "e2e",
+   "fold": "fold1",
+   "variant": "natural",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_candidates",
+   "words_v0": 320,
+   "words_final": 320,
+   "growth_words": 0,
+   "breaks_v0": 1,
+   "protected_v0": 191,
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 0,
+    "total": 0,
+    "source": "manifest",
+    "log_lines": 0
+   },
+   "worklist": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 2,
+    "unchecked": 0,
+    "refused": 0,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 2,
+    "unchecked": 0,
+    "refused": 0,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "e2e.fold1.natural.CR-norecur",
+   "condition": "CR-norecur",
+   "task": "e2e",
+   "fold": "fold1",
+   "variant": "natural",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 320,
+   "words_final": 320,
+   "growth_words": 0,
+   "breaks_v0": 1,
+   "protected_v0": 191,
+   "calls": {
+    "task_calls": 26,
+    "critic_calls": 1,
+    "total": 27,
+    "source": "call_log",
+    "log_lines": 27
+   },
+   "worklist": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 0,
+    "unchecked": 0,
+    "refused": 2,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 0,
+    "unchecked": 0,
+    "refused": 2,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "e2e.fold1.natural.CR-nodisc",
+   "condition": "CR-nodisc",
+   "task": "e2e",
+   "fold": "fold1",
+   "variant": "natural",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_candidates",
+   "words_v0": 320,
+   "words_final": 320,
+   "growth_words": 0,
+   "breaks_v0": 1,
+   "protected_v0": 191,
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 0,
+    "total": 0,
+    "source": "manifest",
+    "log_lines": 0
+   },
+   "worklist": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 2,
+    "unchecked": 0,
+    "refused": 0,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 2,
+    "unchecked": 0,
+    "refused": 0,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "e2e.fold1.natural.CR-noreverify",
+   "condition": "CR-noreverify",
+   "task": "e2e",
+   "fold": "fold1",
+   "variant": "natural",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_candidates",
+   "words_v0": 320,
+   "words_final": 320,
+   "growth_words": 0,
+   "breaks_v0": 0,
+   "protected_v0": 191,
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 0,
+    "total": 0,
+    "source": "manifest",
+    "log_lines": 0
+   },
+   "worklist": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 2,
+    "unchecked": 0,
+    "refused": 0,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 2,
+    "unchecked": 0,
+    "refused": 0,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "e2e.fold1.natural.CR-nosplit",
+   "condition": "CR-nosplit",
+   "task": "e2e",
+   "fold": "fold1",
+   "variant": "natural",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_candidates",
+   "words_v0": 320,
+   "words_final": 320,
+   "growth_words": 0,
+   "breaks_v0": 1,
+   "protected_v0": 191,
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 0,
+    "total": 0,
+    "source": "manifest",
+    "log_lines": 0
+   },
+   "worklist": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 2,
+    "unchecked": 0,
+    "refused": 0,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 2,
+    "unchecked": 0,
+    "refused": 0,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "e2e.fold1.natural.CR-norevolt",
+   "condition": "CR-norevolt",
+   "task": "e2e",
+   "fold": "fold1",
+   "variant": "natural",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_candidates",
+   "words_v0": 320,
+   "words_final": 320,
+   "growth_words": 0,
+   "breaks_v0": 1,
+   "protected_v0": 191,
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 0,
+    "total": 0,
+    "source": "manifest",
+    "log_lines": 0
+   },
+   "worklist": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 2,
+    "unchecked": 0,
+    "refused": 0,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 2,
+    "unchecked": 0,
+    "refused": 0,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "banking77.fold1.natural.CR-noquote",
+   "condition": "CR-noquote",
+   "task": "banking77",
+   "fold": "fold1",
+   "variant": "natural",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 176,
+   "words_final": 176,
+   "growth_words": 0,
+   "breaks_v0": 36,
+   "protected_v0": 85,
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 0,
+    "total": 0,
+    "source": "manifest",
+    "log_lines": 0
+   },
+   "worklist": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 5,
+    "unchecked": 1,
+    "refused": 3,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 5,
+    "unchecked": 1,
+    "refused": 3,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "banking77.fold1.natural.CR-norecur",
+   "condition": "CR-norecur",
+   "task": "banking77",
+   "fold": "fold1",
+   "variant": "natural",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 176,
+   "words_final": 176,
+   "growth_words": 0,
+   "breaks_v0": 36,
+   "protected_v0": 85,
+   "calls": {
+    "task_calls": 147,
+    "critic_calls": 19,
+    "total": 166,
+    "source": "call_log",
+    "log_lines": 166
+   },
+   "worklist": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 0,
+    "unchecked": 1,
+    "refused": 7,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 0,
+    "unchecked": 1,
+    "refused": 7,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "banking77.fold1.natural.CR-nodisc",
+   "condition": "CR-nodisc",
+   "task": "banking77",
+   "fold": "fold1",
+   "variant": "natural",
+   "tier": 2,
+   "kept": 1,
+   "rounds": 2,
+   "stop": "no_candidates",
+   "words_v0": 176,
+   "words_final": 266,
+   "growth_words": 90,
+   "breaks_v0": 36,
+   "protected_v0": 85,
+   "calls": {
+    "task_calls": 122,
+    "critic_calls": 36,
+    "total": 158,
+    "source": "call_log",
+    "log_lines": 158
+   },
+   "worklist": {
+    "needs_emptying": 0,
+    "persists_under_rule": 2,
+    "below_min_support": 6,
+    "unchecked": 2,
+    "refused": 21,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 0,
+    "persists_under_rule": 2,
+    "below_min_support": 6,
+    "unchecked": 2,
+    "refused": 21,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "banking77.fold1.natural.CR-noreverify",
+   "condition": "CR-noreverify",
+   "task": "banking77",
+   "fold": "fold1",
+   "variant": "natural",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 176,
+   "words_final": 176,
+   "growth_words": 0,
+   "breaks_v0": 20,
+   "protected_v0": 85,
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 0,
+    "total": 0,
+    "source": "manifest",
+    "log_lines": 0
+   },
+   "worklist": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 5,
+    "unchecked": 1,
+    "refused": 3,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 5,
+    "unchecked": 1,
+    "refused": 3,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "banking77.fold1.natural.CR-nosplit",
+   "condition": "CR-nosplit",
+   "task": "banking77",
+   "fold": "fold1",
+   "variant": "natural",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 176,
+   "words_final": 176,
+   "growth_words": 0,
+   "breaks_v0": 36,
+   "protected_v0": 85,
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 0,
+    "total": 0,
+    "source": "manifest",
+    "log_lines": 0
+   },
+   "worklist": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 5,
+    "unchecked": 1,
+    "refused": 3,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 5,
+    "unchecked": 1,
+    "refused": 3,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "banking77.fold1.natural.CR-norevolt",
+   "condition": "CR-norevolt",
+   "task": "banking77",
+   "fold": "fold1",
+   "variant": "natural",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 176,
+   "words_final": 176,
+   "growth_words": 0,
+   "breaks_v0": 36,
+   "protected_v0": 85,
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 0,
+    "total": 0,
+    "source": "manifest",
+    "log_lines": 0
+   },
+   "worklist": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 5,
+    "unchecked": 1,
+    "refused": 3,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 5,
+    "unchecked": 1,
+    "refused": 3,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "cord.fold1.natural.CR-noquote",
+   "condition": "CR-noquote",
+   "task": "cord",
+   "fold": "fold1",
+   "variant": "natural",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 235,
+   "words_final": 235,
+   "growth_words": 0,
+   "breaks_v0": 5,
+   "protected_v0": 139,
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 0,
+    "total": 0,
+    "source": "manifest",
+    "log_lines": 0
+   },
+   "worklist": {
+    "needs_emptying": 3,
+    "persists_under_rule": 0,
+    "below_min_support": 1,
+    "unchecked": 0,
+    "refused": 5,
+    "withheld": 9
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 3,
+    "persists_under_rule": 0,
+    "below_min_support": 1,
+    "unchecked": 0,
+    "refused": 5,
+    "withheld": 9
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "cord.fold1.natural.CR-norecur",
+   "condition": "CR-norecur",
+   "task": "cord",
+   "fold": "fold1",
+   "variant": "natural",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 235,
+   "words_final": 235,
+   "growth_words": 0,
+   "breaks_v0": 5,
+   "protected_v0": 139,
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 0,
+    "total": 0,
+    "source": "manifest",
+    "log_lines": 0
+   },
+   "worklist": {
+    "needs_emptying": 3,
+    "persists_under_rule": 0,
+    "below_min_support": 0,
+    "unchecked": 6,
+    "refused": 5,
+    "withheld": 4
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 3,
+    "persists_under_rule": 0,
+    "below_min_support": 0,
+    "unchecked": 6,
+    "refused": 5,
+    "withheld": 4
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "cord.fold1.natural.CR-nodisc",
+   "condition": "CR-nodisc",
+   "task": "cord",
+   "fold": "fold1",
+   "variant": "natural",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 235,
+   "words_final": 235,
+   "growth_words": 0,
+   "breaks_v0": 5,
+   "protected_v0": 139,
+   "calls": {
+    "task_calls": 41,
+    "critic_calls": 2,
+    "total": 43,
+    "source": "call_log",
+    "log_lines": 43
+   },
+   "worklist": {
+    "needs_emptying": 3,
+    "persists_under_rule": 0,
+    "below_min_support": 0,
+    "unchecked": 6,
+    "refused": 5,
+    "withheld": 4
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 3,
+    "persists_under_rule": 0,
+    "below_min_support": 0,
+    "unchecked": 6,
+    "refused": 5,
+    "withheld": 4
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "cord.fold1.natural.CR-noreverify",
+   "condition": "CR-noreverify",
+   "task": "cord",
+   "fold": "fold1",
+   "variant": "natural",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 235,
+   "words_final": 235,
+   "growth_words": 0,
+   "breaks_v0": 3,
+   "protected_v0": 139,
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 0,
+    "total": 0,
+    "source": "manifest",
+    "log_lines": 0
+   },
+   "worklist": {
+    "needs_emptying": 3,
+    "persists_under_rule": 0,
+    "below_min_support": 0,
+    "unchecked": 6,
+    "refused": 5,
+    "withheld": 4
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 3,
+    "persists_under_rule": 0,
+    "below_min_support": 0,
+    "unchecked": 6,
+    "refused": 5,
+    "withheld": 4
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "cord.fold1.natural.CR-nosplit",
+   "condition": "CR-nosplit",
+   "task": "cord",
+   "fold": "fold1",
+   "variant": "natural",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 235,
+   "words_final": 235,
+   "growth_words": 0,
+   "breaks_v0": 5,
+   "protected_v0": 139,
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 0,
+    "total": 0,
+    "source": "manifest",
+    "log_lines": 0
+   },
+   "worklist": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 0,
+    "unchecked": 6,
+    "refused": 5,
+    "withheld": 4
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 0,
+    "unchecked": 6,
+    "refused": 5,
+    "withheld": 4
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "cord.fold1.natural.CR-norevolt",
+   "condition": "CR-norevolt",
+   "task": "cord",
+   "fold": "fold1",
+   "variant": "natural",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 235,
+   "words_final": 235,
+   "growth_words": 0,
+   "breaks_v0": 5,
+   "protected_v0": 139,
+   "calls": {
+    "task_calls": 38,
+    "critic_calls": 8,
+    "total": 46,
+    "source": "call_log",
+    "log_lines": 46
+   },
+   "worklist": {
+    "needs_emptying": 3,
+    "persists_under_rule": 0,
+    "below_min_support": 0,
+    "unchecked": 6,
+    "refused": 7,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 3,
+    "persists_under_rule": 0,
+    "below_min_support": 0,
+    "unchecked": 6,
+    "refused": 7,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "squad2.fold1.natural.ORACLE",
+   "condition": "ORACLE",
+   "task": "squad2",
+   "fold": "fold1",
+   "variant": "natural",
+   "tier": 2,
+   "kept": 1,
+   "rounds": 1,
+   "stop": "budget",
+   "words_v0": 74,
+   "words_final": 108,
+   "growth_words": 34,
+   "breaks_v0": null,
+   "protected_v0": null,
+   "calls": {
+    "task_calls": 120,
+    "critic_calls": 4,
+    "total": 124,
+    "source": "call_log",
+    "log_lines": 124
+   },
+   "worklist": null,
+   "worklist_reason": "not a loop run",
+   "worklist_manifest": null,
+   "worklist_agrees": null
+  },
+  {
+   "run": "e2e.fold1.natural.ORACLE",
+   "condition": "ORACLE",
+   "task": "e2e",
+   "fold": "fold1",
+   "variant": "natural",
+   "tier": 2,
+   "kept": 1,
+   "rounds": 1,
+   "stop": "budget",
+   "words_v0": 320,
+   "words_final": 320,
+   "growth_words": 0,
+   "breaks_v0": null,
+   "protected_v0": null,
+   "calls": {
+    "task_calls": 24,
+    "critic_calls": 4,
+    "total": 28,
+    "source": "call_log",
+    "log_lines": 28
+   },
+   "worklist": null,
+   "worklist_reason": "not a loop run",
+   "worklist_manifest": null,
+   "worklist_agrees": null
+  },
+  {
+   "run": "banking77.fold1.natural.ORACLE",
+   "condition": "ORACLE",
+   "task": "banking77",
+   "fold": "fold1",
+   "variant": "natural",
+   "tier": 2,
+   "kept": 1,
+   "rounds": 1,
+   "stop": "budget",
+   "words_v0": 176,
+   "words_final": 178,
+   "growth_words": 2,
+   "breaks_v0": null,
+   "protected_v0": null,
+   "calls": {
+    "task_calls": 120,
+    "critic_calls": 4,
+    "total": 124,
+    "source": "call_log",
+    "log_lines": 124
+   },
+   "worklist": null,
+   "worklist_reason": "not a loop run",
+   "worklist_manifest": null,
+   "worklist_agrees": null
+  },
+  {
+   "run": "cord.fold1.natural.ORACLE",
+   "condition": "ORACLE",
+   "task": "cord",
+   "fold": "fold1",
+   "variant": "natural",
+   "tier": 2,
+   "kept": 2,
+   "rounds": 2,
+   "stop": "budget",
+   "words_v0": 235,
+   "words_final": 348,
+   "growth_words": 113,
+   "breaks_v0": null,
+   "protected_v0": null,
+   "calls": {
+    "task_calls": 72,
+    "critic_calls": 6,
+    "total": 78,
+    "source": "call_log",
+    "log_lines": 78
+   },
+   "worklist": null,
+   "worklist_reason": "not a loop run",
+   "worklist_manifest": null,
+   "worklist_agrees": null
+  },
+  {
+   "run": "squad2.fold1.planted.CR-none",
+   "condition": "CR-none",
+   "task": "squad2",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 2,
+   "kept": 1,
+   "rounds": 2,
+   "stop": "no_commit",
+   "words_v0": 80,
+   "words_final": 116,
+   "growth_words": 36,
+   "breaks_v0": 0,
+   "protected_v0": 41,
+   "calls": {
+    "task_calls": 180,
+    "critic_calls": 5,
+    "total": 185,
+    "source": "call_log",
+    "log_lines": 187
+   },
+   "worklist": {
+    "needs_emptying": 0,
+    "persists_under_rule": 10,
+    "below_min_support": 0,
+    "unchecked": 0,
+    "refused": 8,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 0,
+    "persists_under_rule": 10,
+    "below_min_support": 0,
+    "unchecked": 0,
+    "refused": 8,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "e2e.fold1.planted.CR-none",
+   "condition": "CR-none",
+   "task": "e2e",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 2,
+   "kept": 1,
+   "rounds": 2,
+   "stop": "no_commit",
+   "words_v0": 307,
+   "words_final": 346,
+   "growth_words": 39,
+   "breaks_v0": 0,
+   "protected_v0": 182,
+   "calls": {
+    "task_calls": 72,
+    "critic_calls": 0,
+    "total": 72,
+    "source": "call_log",
+    "log_lines": 72
+   },
+   "worklist": {
+    "needs_emptying": 0,
+    "persists_under_rule": 2,
+    "below_min_support": 0,
+    "unchecked": 0,
+    "refused": 4,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 0,
+    "persists_under_rule": 2,
+    "below_min_support": 0,
+    "unchecked": 0,
+    "refused": 4,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "banking77.fold1.planted.CR-none",
+   "condition": "CR-none",
+   "task": "banking77",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 2,
+   "kept": 1,
+   "rounds": 2,
+   "stop": "no_commit",
+   "words_v0": 357,
+   "words_final": 447,
+   "growth_words": 90,
+   "breaks_v0": 0,
+   "protected_v0": 56,
+   "calls": {
+    "task_calls": 240,
+    "critic_calls": 1,
+    "total": 241,
+    "source": "call_log",
+    "log_lines": 241
+   },
+   "worklist": {
+    "needs_emptying": 0,
+    "persists_under_rule": 16,
+    "below_min_support": 0,
+    "unchecked": 6,
+    "refused": 26,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 0,
+    "persists_under_rule": 16,
+    "below_min_support": 0,
+    "unchecked": 6,
+    "refused": 26,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "cord.fold1.planted.CR-none",
+   "condition": "CR-none",
+   "task": "cord",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 2,
+   "kept": 4,
+   "rounds": 3,
+   "stop": "no_candidates",
+   "words_v0": 246,
+   "words_final": 427,
+   "growth_words": 181,
+   "breaks_v0": 0,
+   "protected_v0": 138,
+   "calls": {
+    "task_calls": 168,
+    "critic_calls": 11,
+    "total": 179,
+    "source": "call_log",
+    "log_lines": 179
+   },
+   "worklist": {
+    "needs_emptying": 0,
+    "persists_under_rule": 20,
+    "below_min_support": 0,
+    "unchecked": 0,
+    "refused": 31,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 0,
+    "persists_under_rule": 20,
+    "below_min_support": 0,
+    "unchecked": 0,
+    "refused": 31,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "squad2.fold1.planted.REFLECT-raw",
+   "condition": "REFLECT-raw",
+   "task": "squad2",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 2,
+   "kept": 1,
+   "rounds": 1,
+   "stop": "budget",
+   "words_v0": 80,
+   "words_final": 83,
+   "growth_words": 3,
+   "breaks_v0": null,
+   "protected_v0": null,
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 2,
+    "total": 2,
+    "source": "call_log",
+    "log_lines": 2
+   },
+   "worklist": null,
+   "worklist_reason": "not a loop run",
+   "worklist_manifest": null,
+   "worklist_agrees": null
+  },
+  {
+   "run": "e2e.fold1.planted.REFLECT-raw",
+   "condition": "REFLECT-raw",
+   "task": "e2e",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 2,
+   "kept": 1,
+   "rounds": 1,
+   "stop": "budget",
+   "words_v0": 307,
+   "words_final": 346,
+   "growth_words": 39,
+   "breaks_v0": null,
+   "protected_v0": null,
+   "calls": {
+    "task_calls": 12,
+    "critic_calls": 2,
+    "total": 14,
+    "source": "call_log",
+    "log_lines": 14
+   },
+   "worklist": null,
+   "worklist_reason": "not a loop run",
+   "worklist_manifest": null,
+   "worklist_agrees": null
+  },
+  {
+   "run": "banking77.fold1.planted.REFLECT-raw",
+   "condition": "REFLECT-raw",
+   "task": "banking77",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 2,
+   "kept": 2,
+   "rounds": 2,
+   "stop": "budget",
+   "words_v0": 357,
+   "words_final": 438,
+   "growth_words": 81,
+   "breaks_v0": null,
+   "protected_v0": null,
+   "calls": {
+    "task_calls": 60,
+    "critic_calls": 4,
+    "total": 64,
+    "source": "call_log",
+    "log_lines": 64
+   },
+   "worklist": null,
+   "worklist_reason": "not a loop run",
+   "worklist_manifest": null,
+   "worklist_agrees": null
+  },
+  {
+   "run": "cord.fold1.planted.REFLECT-raw",
+   "condition": "REFLECT-raw",
+   "task": "cord",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 2,
+   "kept": 3,
+   "rounds": 3,
+   "stop": "rounds",
+   "words_v0": 246,
+   "words_final": 408,
+   "growth_words": 162,
+   "breaks_v0": null,
+   "protected_v0": null,
+   "calls": {
+    "task_calls": 48,
+    "critic_calls": 9,
+    "total": 57,
+    "source": "call_log",
+    "log_lines": 57
+   },
+   "worklist": null,
+   "worklist_reason": "not a loop run",
+   "worklist_manifest": null,
+   "worklist_agrees": null
+  },
+  {
+   "run": "squad2.fold1.planted.CR-zerobreak",
+   "condition": "CR-zerobreak",
+   "task": "squad2",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 80,
+   "words_final": 80,
+   "growth_words": 0,
+   "breaks_v0": 12,
+   "protected_v0": 45,
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 0,
+    "total": 0,
+    "source": "manifest",
+    "log_lines": 0
+   },
+   "worklist": {
+    "needs_emptying": 1,
+    "persists_under_rule": 0,
+    "below_min_support": 2,
+    "unchecked": 8,
+    "refused": 2,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 1,
+    "persists_under_rule": 0,
+    "below_min_support": 2,
+    "unchecked": 8,
+    "refused": 2,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "e2e.fold1.planted.CR-zerobreak",
+   "condition": "CR-zerobreak",
+   "task": "e2e",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 307,
+   "words_final": 307,
+   "growth_words": 0,
+   "breaks_v0": 5,
+   "protected_v0": 183,
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 0,
+    "total": 0,
+    "source": "manifest",
+    "log_lines": 0
+   },
+   "worklist": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 2,
+    "unchecked": 0,
+    "refused": 1,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 2,
+    "unchecked": 0,
+    "refused": 1,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "banking77.fold1.planted.CR-zerobreak",
+   "condition": "CR-zerobreak",
+   "task": "banking77",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 357,
+   "words_final": 357,
+   "growth_words": 0,
+   "breaks_v0": 8,
+   "protected_v0": 57,
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 0,
+    "total": 0,
+    "source": "manifest",
+    "log_lines": 0
+   },
+   "worklist": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 3,
+    "unchecked": 1,
+    "refused": 3,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 3,
+    "unchecked": 1,
+    "refused": 3,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "cord.fold1.planted.CR-zerobreak",
+   "condition": "CR-zerobreak",
+   "task": "cord",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 246,
+   "words_final": 246,
+   "growth_words": 0,
+   "breaks_v0": 3,
+   "protected_v0": 138,
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 0,
+    "total": 0,
+    "source": "manifest",
+    "log_lines": 0
+   },
+   "worklist": {
+    "needs_emptying": 6,
+    "persists_under_rule": 0,
+    "below_min_support": 1,
+    "unchecked": 2,
+    "refused": 5,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 6,
+    "persists_under_rule": 0,
+    "below_min_support": 1,
+    "unchecked": 2,
+    "refused": 5,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "squad2.fold1.planted.CR-noveto",
+   "condition": "CR-noveto",
+   "task": "squad2",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 80,
+   "words_final": 80,
+   "growth_words": 0,
+   "breaks_v0": 7,
+   "protected_v0": 41,
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 0,
+    "total": 0,
+    "source": "manifest",
+    "log_lines": 0
+   },
+   "worklist": {
+    "needs_emptying": 1,
+    "persists_under_rule": 0,
+    "below_min_support": 2,
+    "unchecked": 8,
+    "refused": 2,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 1,
+    "persists_under_rule": 0,
+    "below_min_support": 2,
+    "unchecked": 8,
+    "refused": 2,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "e2e.fold1.planted.CR-noveto",
+   "condition": "CR-noveto",
+   "task": "e2e",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 2,
+   "kept": 1,
+   "rounds": 2,
+   "stop": "no_candidates",
+   "words_v0": 307,
+   "words_final": 346,
+   "growth_words": 39,
+   "breaks_v0": 5,
+   "protected_v0": 182,
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 0,
+    "total": 0,
+    "source": "manifest",
+    "log_lines": 0
+   },
+   "worklist": {
+    "needs_emptying": 0,
+    "persists_under_rule": 2,
+    "below_min_support": 6,
+    "unchecked": 0,
+    "refused": 0,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 0,
+    "persists_under_rule": 2,
+    "below_min_support": 6,
+    "unchecked": 0,
+    "refused": 0,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "banking77.fold1.planted.CR-noveto",
+   "condition": "CR-noveto",
+   "task": "banking77",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 357,
+   "words_final": 357,
+   "growth_words": 0,
+   "breaks_v0": 8,
+   "protected_v0": 56,
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 0,
+    "total": 0,
+    "source": "manifest",
+    "log_lines": 0
+   },
+   "worklist": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 3,
+    "unchecked": 1,
+    "refused": 3,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 3,
+    "unchecked": 1,
+    "refused": 3,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "cord.fold1.planted.CR-noveto",
+   "condition": "CR-noveto",
+   "task": "cord",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 246,
+   "words_final": 246,
+   "growth_words": 0,
+   "breaks_v0": 1,
+   "protected_v0": 138,
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 0,
+    "total": 0,
+    "source": "manifest",
+    "log_lines": 0
+   },
+   "worklist": {
+    "needs_emptying": 6,
+    "persists_under_rule": 0,
+    "below_min_support": 1,
+    "unchecked": 2,
+    "refused": 5,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 6,
+    "persists_under_rule": 0,
+    "below_min_support": 1,
+    "unchecked": 2,
+    "refused": 5,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "squad2.fold1.planted.CR-nofloor",
+   "condition": "CR-nofloor",
+   "task": "squad2",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 80,
+   "words_final": 80,
+   "growth_words": 0,
+   "breaks_v0": 12,
+   "protected_v0": 45,
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 0,
+    "total": 0,
+    "source": "manifest",
+    "log_lines": 0
+   },
+   "worklist": {
+    "needs_emptying": 1,
+    "persists_under_rule": 0,
+    "below_min_support": 2,
+    "unchecked": 8,
+    "refused": 2,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 1,
+    "persists_under_rule": 0,
+    "below_min_support": 2,
+    "unchecked": 8,
+    "refused": 2,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "e2e.fold1.planted.CR-nofloor",
+   "condition": "CR-nofloor",
+   "task": "e2e",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 307,
+   "words_final": 307,
+   "growth_words": 0,
+   "breaks_v0": 5,
+   "protected_v0": 183,
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 0,
+    "total": 0,
+    "source": "manifest",
+    "log_lines": 0
+   },
+   "worklist": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 2,
+    "unchecked": 0,
+    "refused": 1,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 2,
+    "unchecked": 0,
+    "refused": 1,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "banking77.fold1.planted.CR-nofloor",
+   "condition": "CR-nofloor",
+   "task": "banking77",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 357,
+   "words_final": 357,
+   "growth_words": 0,
+   "breaks_v0": 8,
+   "protected_v0": 57,
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 0,
+    "total": 0,
+    "source": "manifest",
+    "log_lines": 0
+   },
+   "worklist": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 3,
+    "unchecked": 1,
+    "refused": 3,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 3,
+    "unchecked": 1,
+    "refused": 3,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "cord.fold1.planted.CR-nofloor",
+   "condition": "CR-nofloor",
+   "task": "cord",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 246,
+   "words_final": 246,
+   "growth_words": 0,
+   "breaks_v0": 3,
+   "protected_v0": 138,
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 0,
+    "total": 0,
+    "source": "manifest",
+    "log_lines": 0
+   },
+   "worklist": {
+    "needs_emptying": 6,
+    "persists_under_rule": 0,
+    "below_min_support": 1,
+    "unchecked": 2,
+    "refused": 5,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 6,
+    "persists_under_rule": 0,
+    "below_min_support": 1,
+    "unchecked": 2,
+    "refused": 5,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "squad2.fold1.planted.CR-goldflags",
+   "condition": "CR-goldflags",
+   "task": "squad2",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 80,
+   "words_final": 80,
+   "growth_words": 0,
+   "breaks_v0": 12,
+   "protected_v0": 45,
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 0,
+    "total": 0,
+    "source": "manifest",
+    "log_lines": 0
+   },
+   "worklist": {
+    "needs_emptying": 1,
+    "persists_under_rule": 0,
+    "below_min_support": 2,
+    "unchecked": 6,
+    "refused": 2,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 1,
+    "persists_under_rule": 0,
+    "below_min_support": 2,
+    "unchecked": 6,
+    "refused": 2,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "e2e.fold1.planted.CR-goldflags",
+   "condition": "CR-goldflags",
+   "task": "e2e",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 307,
+   "words_final": 307,
+   "growth_words": 0,
+   "breaks_v0": 5,
+   "protected_v0": 183,
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 0,
+    "total": 0,
+    "source": "manifest",
+    "log_lines": 0
+   },
+   "worklist": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 1,
+    "unchecked": 0,
+    "refused": 1,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 1,
+    "unchecked": 0,
+    "refused": 1,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "banking77.fold1.planted.CR-goldflags",
+   "condition": "CR-goldflags",
+   "task": "banking77",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 357,
+   "words_final": 357,
+   "growth_words": 0,
+   "breaks_v0": 8,
+   "protected_v0": 57,
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 0,
+    "total": 0,
+    "source": "manifest",
+    "log_lines": 0
+   },
+   "worklist": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 3,
+    "unchecked": 1,
+    "refused": 1,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 3,
+    "unchecked": 1,
+    "refused": 1,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "cord.fold1.planted.CR-goldflags",
+   "condition": "CR-goldflags",
+   "task": "cord",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 2,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 246,
+   "words_final": 246,
+   "growth_words": 0,
+   "breaks_v0": 3,
+   "protected_v0": 138,
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 0,
+    "total": 0,
+    "source": "manifest",
+    "log_lines": 0
+   },
+   "worklist": {
+    "needs_emptying": 6,
+    "persists_under_rule": 0,
+    "below_min_support": 0,
+    "unchecked": 1,
+    "refused": 5,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 6,
+    "persists_under_rule": 0,
+    "below_min_support": 0,
+    "unchecked": 1,
+    "refused": 5,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "squad2.fold1.planted.J1.5",
+   "condition": "J1.5",
+   "task": "squad2",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 3,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 80,
+   "words_final": 80,
+   "growth_words": 0,
+   "breaks_v0": 15,
+   "protected_v0": 34,
+   "calls": {
+    "task_calls": 102,
+    "critic_calls": 0,
+    "total": 102,
+    "source": "call_log",
+    "log_lines": 102
+   },
+   "worklist": {
+    "needs_emptying": 1,
+    "persists_under_rule": 0,
+    "below_min_support": 2,
+    "unchecked": 46,
+    "refused": 2,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 1,
+    "persists_under_rule": 0,
+    "below_min_support": 2,
+    "unchecked": 46,
+    "refused": 2,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "e2e.fold1.planted.J1.5",
+   "condition": "J1.5",
+   "task": "e2e",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 3,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 307,
+   "words_final": 307,
+   "growth_words": 0,
+   "breaks_v0": 3,
+   "protected_v0": 146,
+   "calls": {
+    "task_calls": 188,
+    "critic_calls": 0,
+    "total": 188,
+    "source": "call_log",
+    "log_lines": 188
+   },
+   "worklist": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 5,
+    "unchecked": 134,
+    "refused": 3,
+    "withheld": 30
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 5,
+    "unchecked": 134,
+    "refused": 3,
+    "withheld": 30
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "banking77.fold1.planted.J1.5",
+   "condition": "J1.5",
+   "task": "banking77",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 3,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 357,
+   "words_final": 357,
+   "growth_words": 0,
+   "breaks_v0": 4,
+   "protected_v0": 49,
+   "calls": {
+    "task_calls": 26,
+    "critic_calls": 0,
+    "total": 26,
+    "source": "call_log",
+    "log_lines": 26
+   },
+   "worklist": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 0,
+    "unchecked": 15,
+    "refused": 3,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 0,
+    "unchecked": 15,
+    "refused": 3,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "cord.fold1.planted.J1.5",
+   "condition": "J1.5",
+   "task": "cord",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 3,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 246,
+   "words_final": 246,
+   "growth_words": 0,
+   "breaks_v0": 2,
+   "protected_v0": 95,
+   "calls": {
+    "task_calls": 230,
+    "critic_calls": 1,
+    "total": 231,
+    "source": "call_log",
+    "log_lines": 231
+   },
+   "worklist": {
+    "needs_emptying": 4,
+    "persists_under_rule": 0,
+    "below_min_support": 6,
+    "unchecked": 82,
+    "refused": 12,
+    "withheld": 1
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 4,
+    "persists_under_rule": 0,
+    "below_min_support": 6,
+    "unchecked": 82,
+    "refused": 12,
+    "withheld": 1
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "squad2.fold1.planted.SELF8",
+   "condition": "SELF8",
+   "task": "squad2",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 3,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 80,
+   "words_final": 80,
+   "growth_words": 0,
+   "breaks_v0": 1,
+   "protected_v0": 48,
+   "calls": {
+    "task_calls": 230,
+    "critic_calls": 0,
+    "total": 230,
+    "source": "call_log",
+    "log_lines": 230
+   },
+   "worklist": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 1,
+    "unchecked": 4,
+    "refused": 3,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 1,
+    "unchecked": 4,
+    "refused": 3,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "e2e.fold1.planted.SELF8",
+   "condition": "SELF8",
+   "task": "e2e",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 3,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_candidates",
+   "words_v0": 307,
+   "words_final": 307,
+   "growth_words": 0,
+   "breaks_v0": 0,
+   "protected_v0": 190,
+   "calls": {
+    "task_calls": 155,
+    "critic_calls": 0,
+    "total": 155,
+    "source": "call_log",
+    "log_lines": 155
+   },
+   "worklist": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 2,
+    "unchecked": 0,
+    "refused": 0,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 2,
+    "unchecked": 0,
+    "refused": 0,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "banking77.fold1.planted.SELF8",
+   "condition": "SELF8",
+   "task": "banking77",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 3,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 357,
+   "words_final": 357,
+   "growth_words": 0,
+   "breaks_v0": 1,
+   "protected_v0": 68,
+   "calls": {
+    "task_calls": 164,
+    "critic_calls": 0,
+    "total": 164,
+    "source": "call_log",
+    "log_lines": 164
+   },
+   "worklist": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 1,
+    "unchecked": 1,
+    "refused": 1,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 1,
+    "unchecked": 1,
+    "refused": 1,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "cord.fold1.planted.SELF8",
+   "condition": "SELF8",
+   "task": "cord",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 3,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 246,
+   "words_final": 246,
+   "growth_words": 0,
+   "breaks_v0": 7,
+   "protected_v0": 140,
+   "calls": {
+    "task_calls": 315,
+    "critic_calls": 0,
+    "total": 315,
+    "source": "call_log",
+    "log_lines": 315
+   },
+   "worklist": {
+    "needs_emptying": 10,
+    "persists_under_rule": 0,
+    "below_min_support": 1,
+    "unchecked": 8,
+    "refused": 4,
+    "withheld": 4
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 10,
+    "persists_under_rule": 0,
+    "below_min_support": 1,
+    "unchecked": 8,
+    "refused": 4,
+    "withheld": 4
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "squad2.fold1.planted.J32",
+   "condition": "J32",
+   "task": "squad2",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 3,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 80,
+   "words_final": 80,
+   "growth_words": 0,
+   "breaks_v0": 9,
+   "protected_v0": 44,
+   "calls": {
+    "task_calls": 15,
+    "critic_calls": 103,
+    "total": 118,
+    "source": "call_log",
+    "log_lines": 118
+   },
+   "worklist": {
+    "needs_emptying": 1,
+    "persists_under_rule": 0,
+    "below_min_support": 4,
+    "unchecked": 3,
+    "refused": 3,
+    "withheld": 0
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 1,
+    "persists_under_rule": 0,
+    "below_min_support": 4,
+    "unchecked": 3,
+    "refused": 3,
+    "withheld": 0
+   },
+   "worklist_agrees": true
+  },
+  {
+   "run": "e2e.fold1.planted.J32",
+   "condition": "J32",
+   "task": "e2e",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 3,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "no_commit",
+   "words_v0": 307,
+   "words_final": 307,
+   "growth_words": 0,
+   "breaks_v0": 4,
+   "protected_v0": 178,
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 209,
+    "total": 209,
+    "source": "call_log",
+    "log_lines": 209
+   },
+   "worklist": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 2,
+    "unchecked": 1,
+    "refused": 1,
+    "withheld": 3
+   },
+   "worklist_reason": null,
+   "worklist_manifest": {
+    "needs_emptying": 0,
+    "persists_under_rule": 0,
+    "below_min_support": 2,
+    "unchecked": 1,
+    "refused": 1,
+    "withheld": 3
+   },
+   "worklist_agrees": true
+  }
+ ],
+ "reflect_budget": {
+  "rows": [
+   {
+    "run": "squad2.fold1.natural.REFLECT",
+    "condition": "REFLECT",
+    "task": "squad2",
+    "fold": "fold1",
+    "variant": "natural",
+    "tier": 1,
+    "budget_from": "squad2.fold1.natural.CR",
+    "budget": {
+     "task_calls": 0,
+     "critic_calls": 0,
+     "total": 0
+    },
+    "spent": {
+     "task_calls": 20,
+     "critic_calls": 7,
+     "total": 27
+    },
+    "excess": {
+     "task_calls": 20,
+     "critic_calls": 7,
+     "total": 27
+    },
+    "excess_recorded": {
+     "task_calls": 20,
+     "critic_calls": 7,
+     "total": 27
+    },
+    "limit": {
+     "task_calls": 20,
+     "critic_calls": 24,
+     "total": 44
+    },
+    "floor_applied": true,
+    "over_budget": true,
+    "over_total": true,
+    "total_excess": 27,
+    "zero_budget": true,
+    "budget_agrees": true,
+    "calls_log": {
+     "task_calls": 20,
+     "critic_calls": 7,
+     "total": 27,
+     "source": "call_log",
+     "log_lines": 27
+    },
+    "reason": null
+   },
+   {
+    "run": "squad2.fold1.planted.REFLECT",
+    "condition": "REFLECT",
+    "task": "squad2",
+    "fold": "fold1",
+    "variant": "planted",
+    "tier": 1,
+    "budget_from": "squad2.fold1.planted.CR",
+    "budget": {
+     "task_calls": 33,
+     "critic_calls": 13,
+     "total": 46
+    },
+    "spent": {
+     "task_calls": 32,
+     "critic_calls": 9,
+     "total": 41
+    },
+    "excess": {
+     "task_calls": 0,
+     "critic_calls": 0,
+     "total": 0
+    },
+    "excess_recorded": {
+     "task_calls": 0,
+     "critic_calls": 0,
+     "total": 0
+    },
+    "limit": {
+     "task_calls": 33,
+     "critic_calls": 24,
+     "total": 57
+    },
+    "floor_applied": true,
+    "over_budget": false,
+    "over_total": false,
+    "total_excess": 0,
+    "zero_budget": false,
+    "budget_agrees": true,
+    "calls_log": {
+     "task_calls": 32,
+     "critic_calls": 9,
+     "total": 41,
+     "source": "call_log",
+     "log_lines": 42
+    },
+    "reason": null
+   },
+   {
+    "run": "e2e.fold1.natural.REFLECT",
+    "condition": "REFLECT",
+    "task": "e2e",
+    "fold": "fold1",
+    "variant": "natural",
+    "tier": 1,
+    "budget_from": "e2e.fold1.natural.CR",
+    "budget": {
+     "task_calls": 0,
+     "critic_calls": 0,
+     "total": 0
+    },
+    "spent": {
+     "task_calls": 20,
+     "critic_calls": 8,
+     "total": 28
+    },
+    "excess": {
+     "task_calls": 20,
+     "critic_calls": 8,
+     "total": 28
+    },
+    "excess_recorded": {
+     "task_calls": 20,
+     "critic_calls": 8,
+     "total": 28
+    },
+    "limit": {
+     "task_calls": 20,
+     "critic_calls": 164,
+     "total": 184
+    },
+    "floor_applied": true,
+    "over_budget": true,
+    "over_total": true,
+    "total_excess": 28,
+    "zero_budget": true,
+    "budget_agrees": true,
+    "calls_log": {
+     "task_calls": 20,
+     "critic_calls": 8,
+     "total": 28,
+     "source": "call_log",
+     "log_lines": 28
+    },
+    "reason": null
+   },
+   {
+    "run": "e2e.fold1.planted.REFLECT",
+    "condition": "REFLECT",
+    "task": "e2e",
+    "fold": "fold1",
+    "variant": "planted",
+    "tier": 1,
+    "budget_from": "e2e.fold1.planted.CR",
+    "budget": {
+     "task_calls": 24,
+     "critic_calls": 21,
+     "total": 45
+    },
+    "spent": {
+     "task_calls": 24,
+     "critic_calls": 13,
+     "total": 37
+    },
+    "excess": {
+     "task_calls": 0,
+     "critic_calls": 0,
+     "total": 0
+    },
+    "excess_recorded": {
+     "task_calls": 0,
+     "critic_calls": 0,
+     "total": 0
+    },
+    "limit": {
+     "task_calls": 24,
+     "critic_calls": 164,
+     "total": 188
+    },
+    "floor_applied": true,
+    "over_budget": false,
+    "over_total": false,
+    "total_excess": 0,
+    "zero_budget": false,
+    "budget_agrees": true,
+    "calls_log": {
+     "task_calls": 24,
+     "critic_calls": 13,
+     "total": 37,
+     "source": "call_log",
+     "log_lines": 37
+    },
+    "reason": null
+   },
+   {
+    "run": "banking77.fold1.natural.REFLECT",
+    "condition": "REFLECT",
+    "task": "banking77",
+    "fold": "fold1",
+    "variant": "natural",
+    "tier": 1,
+    "budget_from": "banking77.fold1.natural.CR",
+    "budget": {
+     "task_calls": 58,
+     "critic_calls": 21,
+     "total": 79
+    },
+    "spent": {
+     "task_calls": 48,
+     "critic_calls": 20,
+     "total": 68
+    },
+    "excess": {
+     "task_calls": 0,
+     "critic_calls": 0,
+     "total": 0
+    },
+    "excess_recorded": {
+     "task_calls": 0,
+     "critic_calls": 0,
+     "total": 0
+    },
+    "limit": {
+     "task_calls": 58,
+     "critic_calls": 24,
+     "total": 82
+    },
+    "floor_applied": true,
+    "over_budget": false,
+    "over_total": false,
+    "total_excess": 0,
+    "zero_budget": false,
+    "budget_agrees": true,
+    "calls_log": {
+     "task_calls": 48,
+     "critic_calls": 20,
+     "total": 68,
+     "source": "call_log",
+     "log_lines": 68
+    },
+    "reason": null
+   },
+   {
+    "run": "banking77.fold1.planted.REFLECT",
+    "condition": "REFLECT",
+    "task": "banking77",
+    "fold": "fold1",
+    "variant": "planted",
+    "tier": 1,
+    "budget_from": "banking77.fold1.planted.CR",
+    "budget": {
+     "task_calls": 63,
+     "critic_calls": 16,
+     "total": 79
+    },
+    "spent": {
+     "task_calls": 38,
+     "critic_calls": 8,
+     "total": 46
+    },
+    "excess": {
+     "task_calls": 0,
+     "critic_calls": 0,
+     "total": 0
+    },
+    "excess_recorded": {
+     "task_calls": 0,
+     "critic_calls": 0,
+     "total": 0
+    },
+    "limit": {
+     "task_calls": 63,
+     "critic_calls": 24,
+     "total": 87
+    },
+    "floor_applied": true,
+    "over_budget": false,
+    "over_total": false,
+    "total_excess": 0,
+    "zero_budget": false,
+    "budget_agrees": true,
+    "calls_log": {
+     "task_calls": 38,
+     "critic_calls": 8,
+     "total": 46,
+     "source": "call_log",
+     "log_lines": 46
+    },
+    "reason": null
+   },
+   {
+    "run": "cord.fold1.natural.REFLECT",
+    "condition": "REFLECT",
+    "task": "cord",
+    "fold": "fold1",
+    "variant": "natural",
+    "tier": 1,
+    "budget_from": "cord.fold1.natural.CR",
+    "budget": {
+     "task_calls": 79,
+     "critic_calls": 22,
+     "total": 101
+    },
+    "spent": {
+     "task_calls": 73,
+     "critic_calls": 23,
+     "total": 96
+    },
+    "excess": {
+     "task_calls": 0,
+     "critic_calls": 1,
+     "total": 1
+    },
+    "excess_recorded": {
+     "task_calls": 0,
+     "critic_calls": 1,
+     "total": 1
+    },
+    "limit": {
+     "task_calls": 79,
+     "critic_calls": 144,
+     "total": 223
+    },
+    "floor_applied": true,
+    "over_budget": true,
+    "over_total": false,
+    "total_excess": 0,
+    "zero_budget": false,
+    "budget_agrees": true,
+    "calls_log": {
+     "task_calls": 73,
+     "critic_calls": 23,
+     "total": 96,
+     "source": "call_log",
+     "log_lines": 96
+    },
+    "reason": null
+   },
+   {
+    "run": "cord.fold1.planted.REFLECT",
+    "condition": "REFLECT",
+    "task": "cord",
+    "fold": "fold1",
+    "variant": "planted",
+    "tier": 1,
+    "budget_from": "cord.fold1.planted.CR",
+    "budget": {
+     "task_calls": 90,
+     "critic_calls": 41,
+     "total": 131
+    },
+    "spent": {
+     "task_calls": 71,
+     "critic_calls": 34,
+     "total": 105
+    },
+    "excess": {
+     "task_calls": 0,
+     "critic_calls": 0,
+     "total": 0
+    },
+    "excess_recorded": {
+     "task_calls": 0,
+     "critic_calls": 0,
+     "total": 0
+    },
+    "limit": {
+     "task_calls": 90,
+     "critic_calls": 144,
+     "total": 234
+    },
+    "floor_applied": true,
+    "over_budget": false,
+    "over_total": false,
+    "total_excess": 0,
+    "zero_budget": false,
+    "budget_agrees": true,
+    "calls_log": {
+     "task_calls": 71,
+     "critic_calls": 34,
+     "total": 105,
+     "source": "call_log",
+     "log_lines": 105
+    },
+    "reason": null
+   },
+   {
+    "run": "squad2.fold2.natural.REFLECT",
+    "condition": "REFLECT",
+    "task": "squad2",
+    "fold": "fold2",
+    "variant": "natural",
+    "tier": 1,
+    "budget_from": "squad2.fold2.natural.CR",
+    "budget": {
+     "task_calls": 0,
+     "critic_calls": 0,
+     "total": 0
+    },
+    "spent": {
+     "task_calls": 20,
+     "critic_calls": 9,
+     "total": 29
+    },
+    "excess": {
+     "task_calls": 20,
+     "critic_calls": 9,
+     "total": 29
+    },
+    "excess_recorded": {
+     "task_calls": 20,
+     "critic_calls": 9,
+     "total": 29
+    },
+    "limit": {
+     "task_calls": 20,
+     "critic_calls": 24,
+     "total": 44
+    },
+    "floor_applied": true,
+    "over_budget": true,
+    "over_total": true,
+    "total_excess": 29,
+    "zero_budget": true,
+    "budget_agrees": true,
+    "calls_log": {
+     "task_calls": 20,
+     "critic_calls": 9,
+     "total": 29,
+     "source": "call_log",
+     "log_lines": 29
+    },
+    "reason": null
+   },
+   {
+    "run": "squad2.fold2.planted.REFLECT",
+    "condition": "REFLECT",
+    "task": "squad2",
+    "fold": "fold2",
+    "variant": "planted",
+    "tier": 1,
+    "budget_from": "squad2.fold2.planted.CR",
+    "budget": {
+     "task_calls": 15,
+     "critic_calls": 2,
+     "total": 17
+    },
+    "spent": {
+     "task_calls": 10,
+     "critic_calls": 7,
+     "total": 17
+    },
+    "excess": {
+     "task_calls": 0,
+     "critic_calls": 5,
+     "total": 5
+    },
+    "excess_recorded": {
+     "task_calls": 0,
+     "critic_calls": 5,
+     "total": 5
+    },
+    "limit": {
+     "task_calls": 20,
+     "critic_calls": 24,
+     "total": 44
+    },
+    "floor_applied": true,
+    "over_budget": true,
+    "over_total": false,
+    "total_excess": 0,
+    "zero_budget": false,
+    "budget_agrees": true,
+    "calls_log": {
+     "task_calls": 10,
+     "critic_calls": 7,
+     "total": 17,
+     "source": "call_log",
+     "log_lines": 17
+    },
+    "reason": null
+   },
+   {
+    "run": "e2e.fold2.natural.REFLECT",
+    "condition": "REFLECT",
+    "task": "e2e",
+    "fold": "fold2",
+    "variant": "natural",
+    "tier": 1,
+    "budget_from": "e2e.fold2.natural.CR",
+    "budget": {
+     "task_calls": 28,
+     "critic_calls": 5,
+     "total": 33
+    },
+    "spent": {
+     "task_calls": 28,
+     "critic_calls": 11,
+     "total": 39
+    },
+    "excess": {
+     "task_calls": 0,
+     "critic_calls": 6,
+     "total": 6
+    },
+    "excess_recorded": {
+     "task_calls": 0,
+     "critic_calls": 6,
+     "total": 6
+    },
+    "limit": {
+     "task_calls": 28,
+     "critic_calls": 164,
+     "total": 192
+    },
+    "floor_applied": true,
+    "over_budget": true,
+    "over_total": true,
+    "total_excess": 6,
+    "zero_budget": false,
+    "budget_agrees": true,
+    "calls_log": {
+     "task_calls": 28,
+     "critic_calls": 11,
+     "total": 39,
+     "source": "call_log",
+     "log_lines": 39
+    },
+    "reason": null
+   },
+   {
+    "run": "e2e.fold2.planted.REFLECT",
+    "condition": "REFLECT",
+    "task": "e2e",
+    "fold": "fold2",
+    "variant": "planted",
+    "tier": 1,
+    "budget_from": "e2e.fold2.planted.CR",
+    "budget": {
+     "task_calls": 74,
+     "critic_calls": 44,
+     "total": 118
+    },
+    "spent": {
+     "task_calls": 74,
+     "critic_calls": 21,
+     "total": 95
+    },
+    "excess": {
+     "task_calls": 0,
+     "critic_calls": 0,
+     "total": 0
+    },
+    "excess_recorded": {
+     "task_calls": 0,
+     "critic_calls": 0,
+     "total": 0
+    },
+    "limit": {
+     "task_calls": 74,
+     "critic_calls": 164,
+     "total": 238
+    },
+    "floor_applied": true,
+    "over_budget": false,
+    "over_total": false,
+    "total_excess": 0,
+    "zero_budget": false,
+    "budget_agrees": true,
+    "calls_log": {
+     "task_calls": 74,
+     "critic_calls": 21,
+     "total": 95,
+     "source": "call_log",
+     "log_lines": 95
+    },
+    "reason": null
+   },
+   {
+    "run": "banking77.fold2.natural.REFLECT",
+    "condition": "REFLECT",
+    "task": "banking77",
+    "fold": "fold2",
+    "variant": "natural",
+    "tier": 1,
+    "budget_from": "banking77.fold2.natural.CR",
+    "budget": {
+     "task_calls": 217,
+     "critic_calls": 60,
+     "total": 277
+    },
+    "spent": {
+     "task_calls": 124,
+     "critic_calls": 16,
+     "total": 140
+    },
+    "excess": {
+     "task_calls": 0,
+     "critic_calls": 0,
+     "total": 0
+    },
+    "excess_recorded": {
+     "task_calls": 0,
+     "critic_calls": 0,
+     "total": 0
+    },
+    "limit": {
+     "task_calls": 217,
+     "critic_calls": 60,
+     "total": 277
+    },
+    "floor_applied": false,
+    "over_budget": false,
+    "over_total": false,
+    "total_excess": 0,
+    "zero_budget": false,
+    "budget_agrees": true,
+    "calls_log": {
+     "task_calls": 124,
+     "critic_calls": 16,
+     "total": 140,
+     "source": "call_log",
+     "log_lines": 140
+    },
+    "reason": null
+   },
+   {
+    "run": "banking77.fold2.planted.REFLECT",
+    "condition": "REFLECT",
+    "task": "banking77",
+    "fold": "fold2",
+    "variant": "planted",
+    "tier": 1,
+    "budget_from": "banking77.fold2.planted.CR",
+    "budget": {
+     "task_calls": 90,
+     "critic_calls": 40,
+     "total": 130
+    },
+    "spent": {
+     "task_calls": 48,
+     "critic_calls": 6,
+     "total": 54
+    },
+    "excess": {
+     "task_calls": 0,
+     "critic_calls": 0,
+     "total": 0
+    },
+    "excess_recorded": {
+     "task_calls": 0,
+     "critic_calls": 0,
+     "total": 0
+    },
+    "limit": {
+     "task_calls": 90,
+     "critic_calls": 40,
+     "total": 130
+    },
+    "floor_applied": false,
+    "over_budget": false,
+    "over_total": false,
+    "total_excess": 0,
+    "zero_budget": false,
+    "budget_agrees": true,
+    "calls_log": {
+     "task_calls": 48,
+     "critic_calls": 6,
+     "total": 54,
+     "source": "call_log",
+     "log_lines": 54
+    },
+    "reason": null
+   },
+   {
+    "run": "cord.fold2.natural.REFLECT",
+    "condition": "REFLECT",
+    "task": "cord",
+    "fold": "fold2",
+    "variant": "natural",
+    "tier": 1,
+    "budget_from": "cord.fold2.natural.CR",
+    "budget": {
+     "task_calls": 139,
+     "critic_calls": 29,
+     "total": 168
+    },
+    "spent": {
+     "task_calls": 32,
+     "critic_calls": 9,
+     "total": 41
+    },
+    "excess": {
+     "task_calls": 0,
+     "critic_calls": 0,
+     "total": 0
+    },
+    "excess_recorded": {
+     "task_calls": 0,
+     "critic_calls": 0,
+     "total": 0
+    },
+    "limit": {
+     "task_calls": 139,
+     "critic_calls": 144,
+     "total": 283
+    },
+    "floor_applied": true,
+    "over_budget": false,
+    "over_total": false,
+    "total_excess": 0,
+    "zero_budget": false,
+    "budget_agrees": true,
+    "calls_log": {
+     "task_calls": 32,
+     "critic_calls": 9,
+     "total": 41,
+     "source": "call_log",
+     "log_lines": 41
+    },
+    "reason": null
+   },
+   {
+    "run": "cord.fold2.planted.REFLECT",
+    "condition": "REFLECT",
+    "task": "cord",
+    "fold": "fold2",
+    "variant": "planted",
+    "tier": 1,
+    "budget_from": "cord.fold2.planted.CR",
+    "budget": {
+     "task_calls": 129,
+     "critic_calls": 32,
+     "total": 161
+    },
+    "spent": {
+     "task_calls": 78,
+     "critic_calls": 33,
+     "total": 111
+    },
+    "excess": {
+     "task_calls": 0,
+     "critic_calls": 1,
+     "total": 1
+    },
+    "excess_recorded": {
+     "task_calls": 0,
+     "critic_calls": 1,
+     "total": 1
+    },
+    "limit": {
+     "task_calls": 129,
+     "critic_calls": 144,
+     "total": 273
+    },
+    "floor_applied": true,
+    "over_budget": true,
+    "over_total": false,
+    "total_excess": 0,
+    "zero_budget": false,
+    "budget_agrees": true,
+    "calls_log": {
+     "task_calls": 78,
+     "critic_calls": 33,
+     "total": 111,
+     "source": "call_log",
+     "log_lines": 111
+    },
+    "reason": null
+   },
+   {
+    "run": "squad2.fold3.natural.REFLECT",
+    "condition": "REFLECT",
+    "task": "squad2",
+    "fold": "fold3",
+    "variant": "natural",
+    "tier": 2,
+    "budget_from": "squad2.fold3.natural.CR",
+    "budget": {
+     "task_calls": 31,
+     "critic_calls": 9,
+     "total": 40
+    },
+    "spent": {
+     "task_calls": 30,
+     "critic_calls": 8,
+     "total": 38
+    },
+    "excess": {
+     "task_calls": 0,
+     "critic_calls": 0,
+     "total": 0
+    },
+    "excess_recorded": {
+     "task_calls": 0,
+     "critic_calls": 0,
+     "total": 0
+    },
+    "limit": {
+     "task_calls": 31,
+     "critic_calls": 24,
+     "total": 55
+    },
+    "floor_applied": true,
+    "over_budget": false,
+    "over_total": false,
+    "total_excess": 0,
+    "zero_budget": false,
+    "budget_agrees": true,
+    "calls_log": {
+     "task_calls": 30,
+     "critic_calls": 8,
+     "total": 38,
+     "source": "call_log",
+     "log_lines": 38
+    },
+    "reason": null
+   },
+   {
+    "run": "squad2.fold3.planted.REFLECT",
+    "condition": "REFLECT",
+    "task": "squad2",
+    "fold": "fold3",
+    "variant": "planted",
+    "tier": 2,
+    "budget_from": "squad2.fold3.planted.CR",
+    "budget": {
+     "task_calls": 60,
+     "critic_calls": 11,
+     "total": 71
+    },
+    "spent": {
+     "task_calls": 48,
+     "critic_calls": 17,
+     "total": 65
+    },
+    "excess": {
+     "task_calls": 0,
+     "critic_calls": 6,
+     "total": 6
+    },
+    "excess_recorded": {
+     "task_calls": 0,
+     "critic_calls": 6,
+     "total": 6
+    },
+    "limit": {
+     "task_calls": 60,
+     "critic_calls": 24,
+     "total": 84
+    },
+    "floor_applied": true,
+    "over_budget": true,
+    "over_total": false,
+    "total_excess": 0,
+    "zero_budget": false,
+    "budget_agrees": true,
+    "calls_log": {
+     "task_calls": 48,
+     "critic_calls": 17,
+     "total": 65,
+     "source": "call_log",
+     "log_lines": 65
+    },
+    "reason": null
+   },
+   {
+    "run": "e2e.fold3.natural.REFLECT",
+    "condition": "REFLECT",
+    "task": "e2e",
+    "fold": "fold3",
+    "variant": "natural",
+    "tier": 2,
+    "budget_from": "e2e.fold3.natural.CR",
+    "budget": {
+     "task_calls": 0,
+     "critic_calls": 0,
+     "total": 0
+    },
+    "spent": {
+     "task_calls": 10,
+     "critic_calls": 5,
+     "total": 15
+    },
+    "excess": {
+     "task_calls": 10,
+     "critic_calls": 5,
+     "total": 15
+    },
+    "excess_recorded": {
+     "task_calls": 10,
+     "critic_calls": 5,
+     "total": 15
+    },
+    "limit": {
+     "task_calls": 20,
+     "critic_calls": 164,
+     "total": 184
+    },
+    "floor_applied": true,
+    "over_budget": true,
+    "over_total": true,
+    "total_excess": 15,
+    "zero_budget": true,
+    "budget_agrees": true,
+    "calls_log": {
+     "task_calls": 10,
+     "critic_calls": 5,
+     "total": 15,
+     "source": "call_log",
+     "log_lines": 15
+    },
+    "reason": null
+   },
+   {
+    "run": "e2e.fold3.planted.REFLECT",
+    "condition": "REFLECT",
+    "task": "e2e",
+    "fold": "fold3",
+    "variant": "planted",
+    "tier": 2,
+    "budget_from": "e2e.fold3.planted.CR",
+    "budget": {
+     "task_calls": 21,
+     "critic_calls": 16,
+     "total": 37
+    },
+    "spent": {
+     "task_calls": 20,
+     "critic_calls": 11,
+     "total": 31
+    },
+    "excess": {
+     "task_calls": 0,
+     "critic_calls": 0,
+     "total": 0
+    },
+    "excess_recorded": {
+     "task_calls": 0,
+     "critic_calls": 0,
+     "total": 0
+    },
+    "limit": {
+     "task_calls": 21,
+     "critic_calls": 164,
+     "total": 185
+    },
+    "floor_applied": true,
+    "over_budget": false,
+    "over_total": false,
+    "total_excess": 0,
+    "zero_budget": false,
+    "budget_agrees": true,
+    "calls_log": {
+     "task_calls": 20,
+     "critic_calls": 11,
+     "total": 31,
+     "source": "call_log",
+     "log_lines": 31
+    },
+    "reason": null
+   },
+   {
+    "run": "banking77.fold3.natural.REFLECT",
+    "condition": "REFLECT",
+    "task": "banking77",
+    "fold": "fold3",
+    "variant": "natural",
+    "tier": 2,
+    "budget_from": "banking77.fold3.natural.CR",
+    "budget": {
+     "task_calls": 144,
+     "critic_calls": 59,
+     "total": 203
+    },
+    "spent": {
+     "task_calls": 132,
+     "critic_calls": 16,
+     "total": 148
+    },
+    "excess": {
+     "task_calls": 0,
+     "critic_calls": 0,
+     "total": 0
+    },
+    "excess_recorded": {
+     "task_calls": 0,
+     "critic_calls": 0,
+     "total": 0
+    },
+    "limit": {
+     "task_calls": 144,
+     "critic_calls": 59,
+     "total": 203
+    },
+    "floor_applied": false,
+    "over_budget": false,
+    "over_total": false,
+    "total_excess": 0,
+    "zero_budget": false,
+    "budget_agrees": true,
+    "calls_log": {
+     "task_calls": 132,
+     "critic_calls": 16,
+     "total": 148,
+     "source": "call_log",
+     "log_lines": 149
+    },
+    "reason": null
+   },
+   {
+    "run": "banking77.fold3.planted.REFLECT",
+    "condition": "REFLECT",
+    "task": "banking77",
+    "fold": "fold3",
+    "variant": "planted",
+    "tier": 2,
+    "budget_from": "banking77.fold3.planted.CR",
+    "budget": {
+     "task_calls": 63,
+     "critic_calls": 17,
+     "total": 80
+    },
+    "spent": {
+     "task_calls": 20,
+     "critic_calls": 5,
+     "total": 25
+    },
+    "excess": {
+     "task_calls": 0,
+     "critic_calls": 0,
+     "total": 0
+    },
+    "excess_recorded": {
+     "task_calls": 0,
+     "critic_calls": 0,
+     "total": 0
+    },
+    "limit": {
+     "task_calls": 63,
+     "critic_calls": 24,
+     "total": 87
+    },
+    "floor_applied": true,
+    "over_budget": false,
+    "over_total": false,
+    "total_excess": 0,
+    "zero_budget": false,
+    "budget_agrees": true,
+    "calls_log": {
+     "task_calls": 20,
+     "critic_calls": 5,
+     "total": 25,
+     "source": "call_log",
+     "log_lines": 25
+    },
+    "reason": null
+   },
+   {
+    "run": "cord.fold3.natural.REFLECT",
+    "condition": "REFLECT",
+    "task": "cord",
+    "fold": "fold3",
+    "variant": "natural",
+    "tier": 2,
+    "budget_from": "cord.fold3.natural.CR",
+    "budget": {
+     "task_calls": 78,
+     "critic_calls": 33,
+     "total": 111
+    },
+    "spent": {
+     "task_calls": 78,
+     "critic_calls": 34,
+     "total": 112
+    },
+    "excess": {
+     "task_calls": 0,
+     "critic_calls": 1,
+     "total": 1
+    },
+    "excess_recorded": {
+     "task_calls": 0,
+     "critic_calls": 1,
+     "total": 1
+    },
+    "limit": {
+     "task_calls": 78,
+     "critic_calls": 144,
+     "total": 222
+    },
+    "floor_applied": true,
+    "over_budget": true,
+    "over_total": true,
+    "total_excess": 1,
+    "zero_budget": false,
+    "budget_agrees": true,
+    "calls_log": {
+     "task_calls": 78,
+     "critic_calls": 34,
+     "total": 112,
+     "source": "call_log",
+     "log_lines": 112
+    },
+    "reason": null
+   },
+   {
+    "run": "cord.fold3.planted.REFLECT",
+    "condition": "REFLECT",
+    "task": "cord",
+    "fold": "fold3",
+    "variant": "planted",
+    "tier": 2,
+    "budget_from": "cord.fold3.planted.CR",
+    "budget": {
+     "task_calls": 85,
+     "critic_calls": 30,
+     "total": 115
+    },
+    "spent": {
+     "task_calls": 80,
+     "critic_calls": 37,
+     "total": 117
+    },
+    "excess": {
+     "task_calls": 0,
+     "critic_calls": 7,
+     "total": 7
+    },
+    "excess_recorded": {
+     "task_calls": 0,
+     "critic_calls": 7,
+     "total": 7
+    },
+    "limit": {
+     "task_calls": 85,
+     "critic_calls": 144,
+     "total": 229
+    },
+    "floor_applied": true,
+    "over_budget": true,
+    "over_total": true,
+    "total_excess": 2,
+    "zero_budget": false,
+    "budget_agrees": true,
+    "calls_log": {
+     "task_calls": 80,
+     "critic_calls": 37,
+     "total": 117,
+     "source": "call_log",
+     "log_lines": 117
+    },
+    "reason": null
+   },
+   {
+    "run": "squad2.fold1.planted.REFLECT-raw",
+    "condition": "REFLECT-raw",
+    "task": "squad2",
+    "fold": "fold1",
+    "variant": "planted",
+    "tier": 2,
+    "budget_from": "squad2.fold1.planted.CR",
+    "budget": {
+     "task_calls": 33,
+     "critic_calls": 13,
+     "total": 46
+    },
+    "spent": {
+     "task_calls": 0,
+     "critic_calls": 2,
+     "total": 2
+    },
+    "excess": {
+     "task_calls": 0,
+     "critic_calls": 0,
+     "total": 0
+    },
+    "excess_recorded": {
+     "task_calls": 0,
+     "critic_calls": 0,
+     "total": 0
+    },
+    "limit": {
+     "task_calls": 33,
+     "critic_calls": 13,
+     "total": 46
+    },
+    "floor_applied": false,
+    "over_budget": false,
+    "over_total": false,
+    "total_excess": 0,
+    "zero_budget": false,
+    "budget_agrees": true,
+    "calls_log": {
+     "task_calls": 0,
+     "critic_calls": 2,
+     "total": 2,
+     "source": "call_log",
+     "log_lines": 2
+    },
+    "reason": null
+   },
+   {
+    "run": "e2e.fold1.planted.REFLECT-raw",
+    "condition": "REFLECT-raw",
+    "task": "e2e",
+    "fold": "fold1",
+    "variant": "planted",
+    "tier": 2,
+    "budget_from": "e2e.fold1.planted.CR",
+    "budget": {
+     "task_calls": 24,
+     "critic_calls": 21,
+     "total": 45
+    },
+    "spent": {
+     "task_calls": 12,
+     "critic_calls": 2,
+     "total": 14
+    },
+    "excess": {
+     "task_calls": 0,
+     "critic_calls": 0,
+     "total": 0
+    },
+    "excess_recorded": {
+     "task_calls": 0,
+     "critic_calls": 0,
+     "total": 0
+    },
+    "limit": {
+     "task_calls": 24,
+     "critic_calls": 21,
+     "total": 45
+    },
+    "floor_applied": false,
+    "over_budget": false,
+    "over_total": false,
+    "total_excess": 0,
+    "zero_budget": false,
+    "budget_agrees": true,
+    "calls_log": {
+     "task_calls": 12,
+     "critic_calls": 2,
+     "total": 14,
+     "source": "call_log",
+     "log_lines": 14
+    },
+    "reason": null
+   },
+   {
+    "run": "banking77.fold1.planted.REFLECT-raw",
+    "condition": "REFLECT-raw",
+    "task": "banking77",
+    "fold": "fold1",
+    "variant": "planted",
+    "tier": 2,
+    "budget_from": "banking77.fold1.planted.CR",
+    "budget": {
+     "task_calls": 63,
+     "critic_calls": 16,
+     "total": 79
+    },
+    "spent": {
+     "task_calls": 60,
+     "critic_calls": 4,
+     "total": 64
+    },
+    "excess": {
+     "task_calls": 0,
+     "critic_calls": 0,
+     "total": 0
+    },
+    "excess_recorded": {
+     "task_calls": 0,
+     "critic_calls": 0,
+     "total": 0
+    },
+    "limit": {
+     "task_calls": 63,
+     "critic_calls": 16,
+     "total": 79
+    },
+    "floor_applied": false,
+    "over_budget": false,
+    "over_total": false,
+    "total_excess": 0,
+    "zero_budget": false,
+    "budget_agrees": true,
+    "calls_log": {
+     "task_calls": 60,
+     "critic_calls": 4,
+     "total": 64,
+     "source": "call_log",
+     "log_lines": 64
+    },
+    "reason": null
+   },
+   {
+    "run": "cord.fold1.planted.REFLECT-raw",
+    "condition": "REFLECT-raw",
+    "task": "cord",
+    "fold": "fold1",
+    "variant": "planted",
+    "tier": 2,
+    "budget_from": "cord.fold1.planted.CR",
+    "budget": {
+     "task_calls": 90,
+     "critic_calls": 41,
+     "total": 131
+    },
+    "spent": {
+     "task_calls": 48,
+     "critic_calls": 9,
+     "total": 57
+    },
+    "excess": {
+     "task_calls": 0,
+     "critic_calls": 0,
+     "total": 0
+    },
+    "excess_recorded": {
+     "task_calls": 0,
+     "critic_calls": 0,
+     "total": 0
+    },
+    "limit": {
+     "task_calls": 90,
+     "critic_calls": 41,
+     "total": 131
+    },
+    "floor_applied": false,
+    "over_budget": false,
+    "over_total": false,
+    "total_excess": 0,
+    "zero_budget": false,
+    "budget_agrees": true,
+    "calls_log": {
+     "task_calls": 48,
+     "critic_calls": 9,
+     "total": 57,
+     "source": "call_log",
+     "log_lines": 57
+    },
+    "reason": null
+   }
+  ],
+  "left_out": [],
+  "summary": {
+   "runs": 24,
+   "over_budget": {
+    "k": 11,
+    "n": 24,
+    "share": 0.4583333333333333,
+    "lo": 0.2789133373121099,
+    "hi": 0.6492513464108051
+   },
+   "excess_calls": 126,
+   "over_total": {
+    "k": 7,
+    "n": 24,
+    "share": 0.2916666666666667,
+    "lo": 0.14914648196960875,
+    "hi": 0.49167693664496637
+   },
+   "total_excess_calls": 108,
+   "zero_budget": {
+    "runs": [
+     "squad2.fold1.natural.REFLECT",
+     "e2e.fold1.natural.REFLECT",
+     "squad2.fold2.natural.REFLECT",
+     "e2e.fold3.natural.REFLECT"
+    ],
+    "excess_calls": 99
+   },
+   "floor": {
+    "k": 21,
+    "n": 24,
+    "share": 0.875,
+    "lo": 0.6899611872949993,
+    "hi": 0.9565566591987655
+   },
+   "budget_disagrees": [],
+   "main": {
+    "runs": 16,
+    "over_budget": {
+     "k": 7,
+     "n": 16,
+     "share": 0.4375,
+     "lo": 0.23098652405492354,
+     "hi": 0.6682144360118811
+    },
+    "excess_calls": 97,
+    "over_total": {
+     "k": 4,
+     "n": 16,
+     "share": 0.25,
+     "lo": 0.10182067491213048,
+     "hi": 0.49498316535508774
+    },
+    "total_excess_calls": 90,
+    "zero_budget": {
+     "runs": [
+      "squad2.fold1.natural.REFLECT",
+      "e2e.fold1.natural.REFLECT",
+      "squad2.fold2.natural.REFLECT"
+     ],
+     "excess_calls": 84
+    },
+    "floor": {
+     "k": 14,
+     "n": 16,
+     "share": 0.875,
+     "lo": 0.639771727342413,
+     "hi": 0.9650225122567595
+    },
+    "budget_disagrees": []
+   }
+  }
+ }
+}

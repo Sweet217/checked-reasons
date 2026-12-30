@@ -25,10 +25,10 @@ results/calls/*.jsonl
 # process ids of runs on this machine
 *.pid
 
-# paper build outputs (paper/build.py writes them)
-paper/proof/
-paper/checked-reasons.html
-paper/checked-reasons.pdf
+# the paper and the tests of its build stay local; the paper itself is on ResearchGate
+paper/
+tests/test_build_checks.py
+tests/test_figures_style.py
 
 # partial writes
 *.tmp

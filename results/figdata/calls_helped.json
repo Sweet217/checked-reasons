@@ -1,0 +1,708 @@
+{
+ "format": "checked-reasons/figdata/1",
+ "name": "calls_helped",
+ "made_at": "2026-12-30T08:31:15Z",
+ "script_sha256": "8180449b3a14fef68326756309025fba5a8f1dffffa8ed8c3a787f7286b04246",
+ "record": "results/frozen/analysis.json",
+ "deviation": null,
+ "mode": "default",
+ "plan": {
+  "d_tier2": true,
+  "jobs": 311
+ },
+ "inputs": {
+  "heldout_seal": "f3ad6221c47c9c9784cdd0f9cab4e56f367f58ab7e5e9dcb302dea1cf0aff48d",
+  "dev_seal": "f5cbb87b021af90c049e0a679be858eaa3b6df8b8e326f0ffefff7cb4dec5228",
+  "queue": "ad2a11bd4fb3198bae9b56d3193b9055d6e92e5a2fe79eb5575bad3ba4f4ebd9",
+  "registry": "df11cd6c60c25cc1a9dd926cc20951aec7738bbab207355cbf625f72bdcc6d04",
+  "call_log_prefix": "cf665a4e4808fac95fe5366a75a6fffe77ded6cd055450d30aa32159f70ccc70"
+ },
+ "left_out": [
+  {
+   "what": "calls per helped item squad2 natural CR",
+   "job": null,
+   "status": "left out",
+   "reason": "no helped item"
+  },
+  {
+   "what": "calls per helped item e2e natural CR",
+   "job": null,
+   "status": "left out",
+   "reason": "no helped item"
+  },
+  {
+   "what": "calls per helped item cord natural CR",
+   "job": null,
+   "status": "left out",
+   "reason": "no helped item"
+  },
+  {
+   "what": "calls per helped item squad2 planted CR",
+   "job": null,
+   "status": "left out",
+   "reason": "no helped item"
+  },
+  {
+   "what": "calls per helped item cord planted CR",
+   "job": null,
+   "status": "left out",
+   "reason": "no helped item"
+  },
+  {
+   "what": "calls per helped item banking77 planted REFLECT",
+   "job": null,
+   "status": "left out",
+   "reason": "no helped item"
+  },
+  {
+   "what": "calls per helped item squad2 natural CR+CR-only",
+   "job": null,
+   "status": "left out",
+   "reason": "no helped item"
+  },
+  {
+   "what": "calls per helped item e2e natural CR+CR-only",
+   "job": null,
+   "status": "left out",
+   "reason": "no helped item"
+  },
+  {
+   "what": "calls per helped item cord natural CR+CR-only",
+   "job": null,
+   "status": "left out",
+   "reason": "no helped item"
+  },
+  {
+   "what": "calls per helped item squad2 planted CR+CR-only",
+   "job": null,
+   "status": "left out",
+   "reason": "no helped item"
+  },
+  {
+   "what": "calls per helped item cord planted CR+CR-only",
+   "job": null,
+   "status": "left out",
+   "reason": "no helped item"
+  }
+ ],
+ "rows": [
+  {
+   "task": "squad2",
+   "variant": "natural",
+   "condition": "CR",
+   "calls": 0,
+   "task_calls": 0,
+   "critic_calls": 0,
+   "helped": 0,
+   "calls_per_helped": null,
+   "reason": "no helped item"
+  },
+  {
+   "task": "e2e",
+   "variant": "natural",
+   "condition": "CR",
+   "calls": 33,
+   "task_calls": 28,
+   "critic_calls": 5,
+   "helped": 0,
+   "calls_per_helped": null,
+   "reason": "no helped item"
+  },
+  {
+   "task": "banking77",
+   "variant": "natural",
+   "condition": "CR",
+   "calls": 356,
+   "task_calls": 275,
+   "critic_calls": 81,
+   "helped": 56,
+   "calls_per_helped": 6.357142857142857,
+   "reason": null
+  },
+  {
+   "task": "cord",
+   "variant": "natural",
+   "condition": "CR",
+   "calls": 269,
+   "task_calls": 218,
+   "critic_calls": 51,
+   "helped": 0,
+   "calls_per_helped": null,
+   "reason": "no helped item"
+  },
+  {
+   "task": "ALL",
+   "variant": "natural",
+   "condition": "CR",
+   "calls": 658,
+   "task_calls": 521,
+   "critic_calls": 137,
+   "helped": 56,
+   "calls_per_helped": 11.75,
+   "reason": null
+  },
+  {
+   "task": "squad2",
+   "variant": "planted",
+   "condition": "CR",
+   "calls": 63,
+   "task_calls": 48,
+   "critic_calls": 15,
+   "helped": 0,
+   "calls_per_helped": null,
+   "reason": "no helped item"
+  },
+  {
+   "task": "e2e",
+   "variant": "planted",
+   "condition": "CR",
+   "calls": 163,
+   "task_calls": 98,
+   "critic_calls": 65,
+   "helped": 21,
+   "calls_per_helped": 7.761904761904762,
+   "reason": null
+  },
+  {
+   "task": "banking77",
+   "variant": "planted",
+   "condition": "CR",
+   "calls": 209,
+   "task_calls": 153,
+   "critic_calls": 56,
+   "helped": 87,
+   "calls_per_helped": 2.4022988505747125,
+   "reason": null
+  },
+  {
+   "task": "cord",
+   "variant": "planted",
+   "condition": "CR",
+   "calls": 292,
+   "task_calls": 219,
+   "critic_calls": 73,
+   "helped": 0,
+   "calls_per_helped": null,
+   "reason": "no helped item"
+  },
+  {
+   "task": "ALL",
+   "variant": "planted",
+   "condition": "CR",
+   "calls": 727,
+   "task_calls": 518,
+   "critic_calls": 209,
+   "helped": 108,
+   "calls_per_helped": 6.731481481481482,
+   "reason": null
+  },
+  {
+   "task": "squad2",
+   "variant": "natural",
+   "condition": "REFLECT",
+   "calls": 56,
+   "task_calls": 40,
+   "critic_calls": 16,
+   "helped": 69,
+   "calls_per_helped": 0.8115942028985508,
+   "reason": null
+  },
+  {
+   "task": "e2e",
+   "variant": "natural",
+   "condition": "REFLECT",
+   "calls": 67,
+   "task_calls": 48,
+   "critic_calls": 19,
+   "helped": 112,
+   "calls_per_helped": 0.5982142857142857,
+   "reason": null
+  },
+  {
+   "task": "banking77",
+   "variant": "natural",
+   "condition": "REFLECT",
+   "calls": 208,
+   "task_calls": 172,
+   "critic_calls": 36,
+   "helped": 37,
+   "calls_per_helped": 5.621621621621622,
+   "reason": null
+  },
+  {
+   "task": "cord",
+   "variant": "natural",
+   "condition": "REFLECT",
+   "calls": 137,
+   "task_calls": 105,
+   "critic_calls": 32,
+   "helped": 51,
+   "calls_per_helped": 2.6862745098039214,
+   "reason": null
+  },
+  {
+   "task": "ALL",
+   "variant": "natural",
+   "condition": "REFLECT",
+   "calls": 468,
+   "task_calls": 365,
+   "critic_calls": 103,
+   "helped": 269,
+   "calls_per_helped": 1.7397769516728625,
+   "reason": null
+  },
+  {
+   "task": "squad2",
+   "variant": "planted",
+   "condition": "REFLECT",
+   "calls": 58,
+   "task_calls": 42,
+   "critic_calls": 16,
+   "helped": 45,
+   "calls_per_helped": 1.288888888888889,
+   "reason": null
+  },
+  {
+   "task": "e2e",
+   "variant": "planted",
+   "condition": "REFLECT",
+   "calls": 132,
+   "task_calls": 98,
+   "critic_calls": 34,
+   "helped": 94,
+   "calls_per_helped": 1.4042553191489362,
+   "reason": null
+  },
+  {
+   "task": "banking77",
+   "variant": "planted",
+   "condition": "REFLECT",
+   "calls": 100,
+   "task_calls": 86,
+   "critic_calls": 14,
+   "helped": 0,
+   "calls_per_helped": null,
+   "reason": "no helped item"
+  },
+  {
+   "task": "cord",
+   "variant": "planted",
+   "condition": "REFLECT",
+   "calls": 216,
+   "task_calls": 149,
+   "critic_calls": 67,
+   "helped": 165,
+   "calls_per_helped": 1.309090909090909,
+   "reason": null
+  },
+  {
+   "task": "ALL",
+   "variant": "planted",
+   "condition": "REFLECT",
+   "calls": 506,
+   "task_calls": 375,
+   "critic_calls": 131,
+   "helped": 304,
+   "calls_per_helped": 1.6644736842105263,
+   "reason": null
+  },
+  {
+   "task": "squad2",
+   "variant": "natural",
+   "condition": "CR+CR-only",
+   "calls": 275,
+   "task_calls": 120,
+   "critic_calls": 155,
+   "cronly_calls": 275,
+   "helped": 0,
+   "calls_per_helped": null,
+   "reason": "no helped item"
+  },
+  {
+   "task": "e2e",
+   "variant": "natural",
+   "condition": "CR+CR-only",
+   "calls": 147,
+   "task_calls": 76,
+   "critic_calls": 71,
+   "cronly_calls": 114,
+   "helped": 0,
+   "calls_per_helped": null,
+   "reason": "no helped item"
+  },
+  {
+   "task": "banking77",
+   "variant": "natural",
+   "condition": "CR+CR-only",
+   "calls": 625,
+   "task_calls": 395,
+   "critic_calls": 230,
+   "cronly_calls": 269,
+   "helped": 56,
+   "calls_per_helped": 11.160714285714286,
+   "reason": null
+  },
+  {
+   "task": "cord",
+   "variant": "natural",
+   "condition": "CR+CR-only",
+   "calls": 381,
+   "task_calls": 266,
+   "critic_calls": 115,
+   "cronly_calls": 112,
+   "helped": 0,
+   "calls_per_helped": null,
+   "reason": "no helped item"
+  },
+  {
+   "task": "ALL",
+   "variant": "natural",
+   "condition": "CR+CR-only",
+   "calls": 1428,
+   "task_calls": 857,
+   "critic_calls": 571,
+   "cronly_calls": 770,
+   "helped": 56,
+   "calls_per_helped": 25.5,
+   "reason": null
+  },
+  {
+   "task": "squad2",
+   "variant": "planted",
+   "condition": "CR+CR-only",
+   "calls": 332,
+   "task_calls": 168,
+   "critic_calls": 164,
+   "cronly_calls": 269,
+   "helped": 0,
+   "calls_per_helped": null,
+   "reason": "no helped item"
+  },
+  {
+   "task": "e2e",
+   "variant": "planted",
+   "condition": "CR+CR-only",
+   "calls": 271,
+   "task_calls": 146,
+   "critic_calls": 125,
+   "cronly_calls": 108,
+   "helped": 21,
+   "calls_per_helped": 12.904761904761905,
+   "reason": null
+  },
+  {
+   "task": "banking77",
+   "variant": "planted",
+   "condition": "CR+CR-only",
+   "calls": 467,
+   "task_calls": 273,
+   "critic_calls": 194,
+   "cronly_calls": 258,
+   "helped": 87,
+   "calls_per_helped": 5.367816091954023,
+   "reason": null
+  },
+  {
+   "task": "cord",
+   "variant": "planted",
+   "condition": "CR+CR-only",
+   "calls": 410,
+   "task_calls": 267,
+   "critic_calls": 143,
+   "cronly_calls": 118,
+   "helped": 0,
+   "calls_per_helped": null,
+   "reason": "no helped item"
+  },
+  {
+   "task": "ALL",
+   "variant": "planted",
+   "condition": "CR+CR-only",
+   "calls": 1480,
+   "task_calls": 854,
+   "critic_calls": 626,
+   "cronly_calls": 753,
+   "helped": 108,
+   "calls_per_helped": 13.703703703703704,
+   "reason": null
+  },
+  {
+   "task": "ALL",
+   "variant": "both",
+   "condition": "CR+shared",
+   "calls": 4806,
+   "task_calls": null,
+   "critic_calls": null,
+   "helped": 164,
+   "calls_per_helped": 29.304878048780488,
+   "reason": null
+  }
+ ],
+ "shared_first_pass_calls": 3421,
+ "shared_split": {
+  "by_prefix": {
+   "A0/BASE/fold1": {
+    "stage": "both",
+    "calls": 360,
+    "task_calls": 360,
+    "critic_calls": 0
+   },
+   "A0/BASE/fold2": {
+    "stage": "both",
+    "calls": 360,
+    "task_calls": 360,
+    "critic_calls": 0
+   },
+   "A0/PLACEBO/fold1": {
+    "stage": "cr_only",
+    "calls": 360,
+    "task_calls": 360,
+    "critic_calls": 0
+   },
+   "A0/PLACEBO/fold2": {
+    "stage": "cr_only",
+    "calls": 360,
+    "task_calls": 360,
+    "critic_calls": 0
+   },
+   "A1/BASE-natural/fold1": {
+    "stage": "both",
+    "calls": 453,
+    "task_calls": 0,
+    "critic_calls": 453
+   },
+   "A1/BASE-natural/fold2": {
+    "stage": "both",
+    "calls": 444,
+    "task_calls": 0,
+    "critic_calls": 444
+   },
+   "A1/BASE-planted/fold1": {
+    "stage": "both",
+    "calls": 276,
+    "task_calls": 0,
+    "critic_calls": 276
+   },
+   "A1/BASE-planted/fold2": {
+    "stage": "both",
+    "calls": 293,
+    "task_calls": 0,
+    "critic_calls": 293
+   },
+   "A1/PLACEBO-natural/fold1": {
+    "stage": "cr_only",
+    "calls": 49,
+    "task_calls": 0,
+    "critic_calls": 49
+   },
+   "A1/PLACEBO-natural/fold2": {
+    "stage": "cr_only",
+    "calls": 49,
+    "task_calls": 0,
+    "critic_calls": 49
+   },
+   "A1/PLACEBO-planted/fold1": {
+    "stage": "cr_only",
+    "calls": 39,
+    "task_calls": 0,
+    "critic_calls": 39
+   },
+   "A1/PLACEBO-planted/fold2": {
+    "stage": "cr_only",
+    "calls": 42,
+    "task_calls": 0,
+    "critic_calls": 42
+   },
+   "A1/SECOND/fold1": {
+    "stage": "cr_only",
+    "calls": 168,
+    "task_calls": 0,
+    "critic_calls": 168
+   },
+   "A1/SECOND/fold2": {
+    "stage": "cr_only",
+    "calls": 168,
+    "task_calls": 0,
+    "critic_calls": 168
+   }
+  },
+  "both": 2186,
+  "cr_only": 1235,
+  "reason": null,
+  "per_run": [
+   {
+    "task": "squad2",
+    "fold": "fold1",
+    "variant": "natural",
+    "task_calls": 60,
+    "critic_calls": 72,
+    "total": 132,
+    "second_read_calls": 60,
+    "reason": null
+   },
+   {
+    "task": "squad2",
+    "fold": "fold1",
+    "variant": "planted",
+    "task_calls": 60,
+    "critic_calls": 74,
+    "total": 134,
+    "second_read_calls": 60,
+    "reason": null
+   },
+   {
+    "task": "e2e",
+    "fold": "fold1",
+    "variant": "natural",
+    "task_calls": 24,
+    "critic_calls": 36,
+    "total": 60,
+    "second_read_calls": 24,
+    "reason": null
+   },
+   {
+    "task": "e2e",
+    "fold": "fold1",
+    "variant": "planted",
+    "task_calls": 24,
+    "critic_calls": 28,
+    "total": 52,
+    "second_read_calls": 24,
+    "reason": null
+   },
+   {
+    "task": "banking77",
+    "fold": "fold1",
+    "variant": "natural",
+    "task_calls": 60,
+    "critic_calls": 77,
+    "total": 137,
+    "second_read_calls": 60,
+    "reason": null
+   },
+   {
+    "task": "banking77",
+    "fold": "fold1",
+    "variant": "planted",
+    "task_calls": 60,
+    "critic_calls": 68,
+    "total": 128,
+    "second_read_calls": 60,
+    "reason": null
+   },
+   {
+    "task": "cord",
+    "fold": "fold1",
+    "variant": "natural",
+    "task_calls": 24,
+    "critic_calls": 32,
+    "total": 56,
+    "second_read_calls": 24,
+    "reason": null
+   },
+   {
+    "task": "cord",
+    "fold": "fold1",
+    "variant": "planted",
+    "task_calls": 24,
+    "critic_calls": 37,
+    "total": 61,
+    "second_read_calls": 24,
+    "reason": null
+   },
+   {
+    "task": "squad2",
+    "fold": "fold2",
+    "variant": "natural",
+    "task_calls": 60,
+    "critic_calls": 83,
+    "total": 143,
+    "second_read_calls": 60,
+    "reason": null
+   },
+   {
+    "task": "squad2",
+    "fold": "fold2",
+    "variant": "planted",
+    "task_calls": 60,
+    "critic_calls": 75,
+    "total": 135,
+    "second_read_calls": 60,
+    "reason": null
+   },
+   {
+    "task": "e2e",
+    "fold": "fold2",
+    "variant": "natural",
+    "task_calls": 24,
+    "critic_calls": 30,
+    "total": 54,
+    "second_read_calls": 24,
+    "reason": null
+   },
+   {
+    "task": "e2e",
+    "fold": "fold2",
+    "variant": "planted",
+    "task_calls": 24,
+    "critic_calls": 32,
+    "total": 56,
+    "second_read_calls": 24,
+    "reason": null
+   },
+   {
+    "task": "banking77",
+    "fold": "fold2",
+    "variant": "natural",
+    "task_calls": 60,
+    "critic_calls": 72,
+    "total": 132,
+    "second_read_calls": 60,
+    "reason": null
+   },
+   {
+    "task": "banking77",
+    "fold": "fold2",
+    "variant": "planted",
+    "task_calls": 60,
+    "critic_calls": 70,
+    "total": 130,
+    "second_read_calls": 60,
+    "reason": null
+   },
+   {
+    "task": "cord",
+    "fold": "fold2",
+    "variant": "natural",
+    "task_calls": 24,
+    "critic_calls": 32,
+    "total": 56,
+    "second_read_calls": 24,
+    "reason": null
+   },
+   {
+    "task": "cord",
+    "fold": "fold2",
+    "variant": "planted",
+    "task_calls": 24,
+    "critic_calls": 33,
+    "total": 57,
+    "second_read_calls": 24,
+    "reason": null
+   }
+  ],
+  "unattributed": {
+   "A0/PLACEBO/fold1": 24,
+   "A0/PLACEBO/fold2": 24
+  },
+  "attribution_reason": null,
+  "unattributed_both": {
+   "A0/BASE/fold1": 24,
+   "A0/BASE/fold2": 24
+  },
+  "unattributed_both_calls": 48,
+  "unattributed_cr_only_calls": 48,
+  "unattributed_both_reason": null,
+  "unattributed_cr_only_reason": null
+ }
+}
