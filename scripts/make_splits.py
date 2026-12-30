@@ -1,7 +1,11 @@
-"""Draw the splits of every task from item metadata alone, seeded, and write data/splits.json.
+"""Draw the splits of every task from item metadata alone, seeded, and write the study's splits file.
 
     uv run python -I scripts/make_splits.py            # write data/splits.json (refuses to change an existing one)
     uv run python -I scripts/make_splits.py --check    # recompute and compare with data/splits.json
+    uv run python -I scripts/make_splits.py --study v2            # write data/splits_v2.json, once
+    CR_STUDY=v2 uv run python -I scripts/make_splits.py --check   # recompute v2's and compare with the file
+
+The study is --study, else config.STUDY (CR_STUDY, default v1). v1's draw is described first, then v2's.
 
 Reads only data/<task>/items.jsonl (ids, pools and, for squad2, the article and paragraph of each question); it
 never opens reference/, so no split can depend on a gold value. Every task draws with its own random.Random seeded
@@ -22,6 +26,27 @@ it would be without the rule. The dropped ids are recorded (`same_input_excluded
 Splits: smoke, room, fold1, fold2, fold3, heldout (disjoint). The file also records, per split, how many items
 have evidence longer than config.WHOLE_INPUT_MAX_CHARS characters (the inputs with a second window), and for
 squad2 the two article sets by their position in the source file (`article_index`).
+
+v2 (data/splits_v2.json) draws fresh items only. It reads v1's splits file (ids only) and leaves out of its
+candidates every item of a v1 split and every item whose evidence text (whitespace collapsed) is also a v1 split
+item's; for squad2 the candidates are paragraphs, and a paragraph that holds a v1 item or repeats a v1 item's
+passage is left out. So no v2 dev or held-out item is a v1 item or shows a v1 input. Every task draws with its own
+random.Random seeded with v2's config.SPLIT_SEED (2), under v1's grouping rules:
+
+* squad2: v1's article sets (its file's `articles`). One question is drawn per free paragraph, paragraphs in file
+  order. Set A's drawn questions are shuffled and dealt to the folds, a question whose passage is also a set-B
+  passage dropped first; set B's are shuffled and all held out.
+* e2e, banking77: the free dev pool's ids (file order) are shuffled and dealt to the folds, a dev item whose
+  evidence is also a free held-out pool item's dropped first; the free held-out pool's ids are shuffled and the
+  first ones are held out.
+* cord: v1 held out all of validation and test, so both sides come from the free train receipts. Their ids (file
+  order) are shuffled, the first ones are held out, and the rest are dealt to the folds after dropping any receipt
+  whose text is also a held-out receipt's, so identical receipts stay on one side.
+
+v2's splits: smoke (v1's smoke split, the same ids), fold1, fold2, heldout; no room split and no fold 3. The file
+records the seed, the pools, v1's splits file with its sha256, per task the candidates each exclusion removed
+(`v1_exclusions`) and the ids dropped for an input shared across the two sides (`same_input_excluded`), the sizes
+and the long inputs. It is written once and never overwritten; --check recomputes it.
 """
 from __future__ import annotations
 
@@ -42,6 +67,7 @@ SPLITS = ("smoke", "room", "fold1", "fold2", "fold3", "heldout")
 FOLDS = 3
 
 # Pools: where dev splits (smoke, room, folds) and the held-out split come from. heldout None takes the whole pool.
+# v1's plan.
 PLAN: dict[str, dict[str, Any]] = {
     "squad2": {"dev_pool": ("dev",), "heldout_pool": ("dev",), "smoke": 10, "room": 40, "fold": 60,
                "heldout": 400, "articles_a": 12},
@@ -50,6 +76,17 @@ PLAN: dict[str, dict[str, Any]] = {
                   "heldout": 400},
     "cord": {"dev_pool": ("train",), "heldout_pool": ("validation", "test"), "smoke": 10, "room": 40, "fold": 24,
              "heldout": None},
+}
+
+
+# v2's plan: fold sizes and held-out sizes; smoke is v1's, and v2 has neither a room split nor a fold 3.
+V2_FOLDS = len(config.study_settings("v2")["FOLD_SEEDS"])
+V2_SPLITS = ("smoke",) + tuple(f"fold{k}" for k in range(1, V2_FOLDS + 1)) + ("heldout",)
+V2_PLAN: dict[str, dict[str, Any]] = {
+    "squad2": {"dev_pool": ("dev",), "heldout_pool": ("dev",), "fold": 90, "heldout": None},
+    "e2e": {"dev_pool": ("devel",), "heldout_pool": ("test",), "fold": 72, "heldout": 400},
+    "banking77": {"dev_pool": ("train",), "heldout_pool": ("test",), "fold": 120, "heldout": 600},
+    "cord": {"dev_pool": ("train",), "heldout_pool": ("train",), "fold": 72, "heldout": 400},
 }
 
 
@@ -214,15 +251,281 @@ def make_all(task_ids: Sequence[str], data_dir: Path, tasks_dir: Path, seed: int
             "tasks": {t: make_task(t, data_dir, tasks_dir, seed) for t in task_ids}}
 
 
+# --------------------------------------------------------------------------- v2: fresh items only
+
+def deal_folds(ids: Sequence[str], fold: int, folds: int = V2_FOLDS) -> dict[str, list[str]]:
+    """Cut a shuffled dev list into `folds` folds of `fold` items."""
+    if len(ids) < folds * fold:
+        raise ValueError(f"the dev side has {len(ids)} items, {folds * fold} are needed")
+    return {f"fold{k}": list(ids[(k - 1) * fold:k * fold]) for k in range(1, folds + 1)}
+
+
+def v1_ids(v1_entry: Mapping[str, Any]) -> set[str]:
+    """Every id of every split of a task's v1 entry."""
+    return {str(i) for ids in (v1_entry.get("splits") or {}).values() for i in ids}
+
+
+def free_rows(rows: Sequence[Mapping[str, Any]], pools: Sequence[str], used: set[str],
+              evidence_parts: Sequence[str]) -> tuple[list[Mapping[str, Any]], dict[str, Any]]:
+    """(the rows of `pools` that are fresh, what each exclusion removed per pool). A row is fresh when it is in no
+    v1 split (`used`) and its evidence text is no v1 split item's (inputs only, no gold)."""
+    used_text = {evidence_text(r, evidence_parts) for r in rows if r["id"] in used}
+    counts: dict[str, dict[str, int]] = {p: {"pool": 0, "in_v1_split": 0, "same_input_as_v1": 0, "free": 0}
+                                         for p in pools}
+    same: list[str] = []
+    out = []
+    for r in rows:
+        if r["split"] not in counts:
+            continue
+        c = counts[r["split"]]
+        c["pool"] += 1
+        if r["id"] in used:
+            c["in_v1_split"] += 1
+        elif evidence_text(r, evidence_parts) in used_text:
+            c["same_input_as_v1"] += 1
+            same.append(r["id"])
+        else:
+            c["free"] += 1
+            out.append(r)
+    return out, {"unit": "item", "pools": counts, "same_input_as_v1": sorted(same)}
+
+
+def draw_rows_v2(rows: Sequence[Mapping[str, Any]], plan: Mapping[str, Any], seed: int, used: set[str],
+                 evidence_parts: Sequence[str], excluded: set[str] | None = None, folds: int = V2_FOLDS
+                 ) -> tuple[dict[str, list[str]], dict[str, Any]]:
+    """Two source pools (e2e, banking77): the fresh dev pool shuffled and dealt to the folds, the fresh held-out
+    pool shuffled and cut. A dev row whose evidence is also a fresh held-out row's is dropped after the shuffle
+    (its id is added to `excluded`). Returns (splits without smoke, the exclusions)."""
+    if set(plan["dev_pool"]) & set(plan["heldout_pool"]):
+        raise ValueError("the dev and held-out pools must be different source pools")
+    fresh, record = free_rows(rows, tuple(plan["dev_pool"]) + tuple(plan["heldout_pool"]), used, evidence_parts)
+    rng = random.Random(seed)
+    dev_rows = [r for r in fresh if r["split"] in plan["dev_pool"]]
+    held_rows = [r for r in fresh if r["split"] in plan["heldout_pool"]]
+    drop = same_input(dev_rows, held_rows, evidence_parts)
+    if excluded is not None:
+        excluded |= drop
+    dev = [r["id"] for r in dev_rows]
+    held = [r["id"] for r in held_rows]
+    rng.shuffle(dev)
+    out = deal_folds([i for i in dev if i not in drop], plan["fold"], folds)
+    rng.shuffle(held)
+    n = plan["heldout"]
+    if n is not None and len(held) < n:
+        raise ValueError(f"the fresh held-out pool has {len(held)} items, {n} are needed")
+    out["heldout"] = held if n is None else held[:n]
+    return out, record
+
+
+def draw_pool_v2(rows: Sequence[Mapping[str, Any]], plan: Mapping[str, Any], seed: int, used: set[str],
+                 evidence_parts: Sequence[str], excluded: set[str] | None = None, folds: int = V2_FOLDS
+                 ) -> tuple[dict[str, list[str]], dict[str, Any]]:
+    """One source pool for both sides (cord): the fresh ids shuffled, the first ones held out, the rest dealt to
+    the folds after dropping any whose evidence is also a held-out item's (its id is added to `excluded`), so
+    identical inputs stay on one side. Returns (splits without smoke, the exclusions)."""
+    if tuple(plan["dev_pool"]) != tuple(plan["heldout_pool"]):
+        raise ValueError("one pool for both sides: the dev and held-out pools must be the same")
+    fresh, record = free_rows(rows, tuple(plan["dev_pool"]), used, evidence_parts)
+    text = {r["id"]: evidence_text(r, evidence_parts) for r in fresh}
+    rng = random.Random(seed)
+    ids = [r["id"] for r in fresh]
+    rng.shuffle(ids)
+    n = plan["heldout"]
+    if n is None or len(ids) < n:
+        raise ValueError(f"the fresh pool has {len(ids)} items, {n} are needed for the held-out side")
+    held = ids[:n]
+    held_text = {text[i] for i in held}
+    rest = ids[n:]
+    drop = {i for i in rest if text[i] in held_text}
+    if excluded is not None:
+        excluded |= drop
+    out = deal_folds([i for i in rest if i not in drop], plan["fold"], folds)
+    out["heldout"] = held
+    return out, record
+
+
+def draw_squad2_v2(rows: Sequence[Mapping[str, Any]], plan: Mapping[str, Any], seed: int,
+                   v1_entry: Mapping[str, Any], evidence_parts: Sequence[str] = ("context",),
+                   excluded: set[str] | None = None, folds: int = V2_FOLDS
+                   ) -> tuple[dict[str, list[str]], dict[str, Any]]:
+    """squad2: v1's article sets, one question per fresh paragraph (paragraphs in file order). A paragraph is fresh
+    when it holds no v1 item and its passage is no v1 item's. Set A's questions are shuffled and dealt to the folds,
+    a question whose passage is also a set-B passage dropped first (its id is added to `excluded`); set B's are
+    shuffled and held out (all of them when the plan's heldout is None). Returns (splits without smoke, the
+    exclusions, counted in paragraphs)."""
+    sets = {"A": {int(a) for a in v1_entry["articles"]["A"]}, "B": {int(b) for b in v1_entry["articles"]["B"]}}
+    used = v1_ids(v1_entry)
+    text = {r["id"]: evidence_text(r, evidence_parts) for r in rows}
+    used_text = {text[i] for i in used if i in text}
+    paragraphs: dict[tuple[int, int], list[str]] = {}
+    for r in rows:
+        paragraphs.setdefault((int(r["meta"]["article_index"]), int(r["meta"]["paragraph"])), []).append(r["id"])
+    side = {}
+    for (article, _) in paragraphs:
+        names = [k for k, v in sets.items() if article in v]
+        if len(names) != 1:
+            raise ValueError(f"article {article} is in {len(names)} of v1's article sets, not one")
+        side[article] = names[0]
+    counts = {k: {"pool": 0, "in_v1_split": 0, "same_input_as_v1": 0, "free": 0} for k in ("A", "B")}
+    same: list[str] = []
+    rng = random.Random(seed)
+    chosen: dict[str, list[str]] = {"A": [], "B": []}
+    for key, qids in paragraphs.items():
+        c = counts[side[key[0]]]
+        c["pool"] += 1
+        if any(q in used for q in qids):
+            c["in_v1_split"] += 1
+            continue
+        if any(text[q] in used_text for q in qids):
+            c["same_input_as_v1"] += 1
+            same.append(f"{key[0]}:{key[1]}")
+            continue
+        c["free"] += 1
+        chosen[side[key[0]]].append(rng.choice(qids))
+    drop = same_input([r for r in rows if side[int(r["meta"]["article_index"])] == "A"],
+                      [r for r in rows if side[int(r["meta"]["article_index"])] == "B"], evidence_parts)
+    drop &= set(chosen["A"])
+    if excluded is not None:
+        excluded |= drop
+    rng.shuffle(chosen["A"])
+    out = deal_folds([i for i in chosen["A"] if i not in drop], plan["fold"], folds)
+    rng.shuffle(chosen["B"])
+    n = plan["heldout"]
+    if n is not None and len(chosen["B"]) < n:
+        raise ValueError(f"article set B has {len(chosen['B'])} fresh paragraphs, {n} are needed")
+    out["heldout"] = chosen["B"] if n is None else chosen["B"][:n]
+    record = {"unit": "paragraph", "pools": {f"set {k}": v for k, v in counts.items()},
+              "same_input_as_v1": same}
+    return out, record
+
+
+def check_fresh(rows: Sequence[Mapping[str, Any]], evidence_parts: Sequence[str],
+                splits: Mapping[str, Sequence[str]], v1_entry: Mapping[str, Any]) -> None:
+    """Refuse a v2 draw whose dev or held-out splits hold a v1 split item or a v1 split item's input (smoke is
+    v1's by design)."""
+    used = v1_ids(v1_entry)
+    text = {r["id"]: evidence_text(r, evidence_parts) for r in rows}
+    used_text = {text[i] for i in used if i in text}
+    for name, ids in splits.items():
+        if name == "smoke":
+            continue
+        again = [i for i in ids if i in used]
+        if again:
+            raise ValueError(f"{name} holds v1 split items: {again[:3]}")
+        shared = [i for i in ids if text[i] in used_text]
+        if shared:
+            raise ValueError(f"{name} shares its input with a v1 split item: {shared[:3]}")
+
+
+def make_task_v2(task_id: str, data_dir: Path, tasks_dir: Path, seed: int, v1_doc: Mapping[str, Any]
+                 ) -> dict[str, Any]:
+    spec = json.loads((tasks_dir / f"{task_id}.json").read_text(encoding="utf-8"))
+    path = data_dir / task_id / "items.jsonl"
+    rows = read_rows(path, spec["parts"])
+    v1_entry = (v1_doc.get("tasks") or {}).get(task_id)
+    if not v1_entry:
+        raise ValueError(f"v1's splits file has no entry for {task_id}")
+    digest = sha256_file(path)
+    if digest != v1_entry.get("items_sha256"):
+        raise ValueError(f"data/{task_id}/items.jsonl is not the items file v1's splits were drawn from")
+    plan = V2_PLAN[task_id]
+    ep = spec["evidence_parts"]
+    entry: dict[str, Any] = {"items_sha256": digest, "seed": seed,
+                             "pools": {"dev": list(plan["dev_pool"]), "heldout": list(plan["heldout_pool"])}}
+    excluded: set[str] = set()
+    if task_id == "squad2":
+        splits, record = draw_squad2_v2(rows, plan, seed, v1_entry, ep, excluded)
+        entry["articles"] = {k: list(v) for k, v in v1_entry["articles"].items()}
+    elif tuple(plan["dev_pool"]) == tuple(plan["heldout_pool"]):
+        splits, record = draw_pool_v2(rows, plan, seed, v1_ids(v1_entry), ep, excluded)
+    else:
+        splits, record = draw_rows_v2(rows, plan, seed, v1_ids(v1_entry), ep, excluded)
+    splits = {"smoke": [str(i) for i in v1_entry["splits"]["smoke"]], **splits}
+    entry["v1_exclusions"] = record
+    entry["same_input_excluded"] = sorted(excluded)
+    check_disjoint(splits)
+    check_no_shared_input(rows, ep, splits)
+    check_fresh(rows, ep, splits, v1_entry)
+    ordered = {k: splits[k] for k in V2_SPLITS}
+    entry["sizes"] = {k: len(v) for k, v in ordered.items()}
+    entry["splits"] = ordered
+    entry["long_inputs"] = long_inputs(rows, ep, ordered)
+    return entry
+
+
+def make_all_v2(task_ids: Sequence[str], data_dir: Path, tasks_dir: Path, seed: int,
+                v1_path: Path) -> dict[str, Any]:
+    v1_doc = json.loads(Path(v1_path).read_text(encoding="utf-8"))
+    return {"study": "v2", "seed": seed, "splits": list(V2_SPLITS),
+            "v1_splits": {"file": f"data/{Path(v1_path).name}", "sha256": sha256_file(Path(v1_path))},
+            "tasks": {t: make_task_v2(t, data_dir, tasks_dir, seed, v1_doc) for t in task_ids}}
+
+
+def _print_sizes(data: Mapping[str, Any], names: Sequence[str]) -> None:
+    for t, e in data["tasks"].items():
+        print(f"{t}: " + ", ".join(f"{k} {n}" for k, n in e["sizes"].items())
+              + f"; evidence over {e['long_inputs']['threshold_chars']} characters: "
+              + ", ".join(f"{k} {e['long_inputs'][k]}" for k in names))
+        rec = e.get("v1_exclusions")
+        if rec:
+            for pool, c in rec["pools"].items():
+                print(f"  {pool} ({rec['unit']}s): {c['pool']} in the pool, {c['in_v1_split']} in a v1 split, "
+                      f"{c['same_input_as_v1']} with a v1 item's input, {c['free']} fresh")
+            print(f"  dropped for an input on the other side: {len(e['same_input_excluded'])}")
+
+
+def main_v2(args: argparse.Namespace) -> int:
+    """v2's splits file: written once, never overwritten; --check recomputes and compares."""
+    st = config.study_settings("v2")
+    out_path = args.data_dir / st["SPLITS_FILE"]
+    v1_path = args.data_dir / config.study_settings("v1")["SPLITS_FILE"]
+    if args.force:
+        print("v2's splits file is written once: --force is refused (it never overwrites)")
+        return 2
+    if not v1_path.is_file():
+        print(f"{v1_path} does not exist: v2 draws only items that are in no v1 split")
+        return 1
+    data = make_all_v2(args.tasks, args.data_dir, args.tasks_dir, int(st["SPLIT_SEED"]), v1_path)
+    text = json.dumps(data, indent=1, ensure_ascii=False) + "\n"
+    if args.check:
+        if not out_path.exists():
+            print(f"{out_path}: does not exist")
+            return 1
+        if sorted(args.tasks) == sorted(TASKS):
+            same = out_path.read_text(encoding="utf-8") == text
+        else:
+            old = json.loads(out_path.read_text(encoding="utf-8"))
+            same = ({k: v for k, v in old.items() if k != "tasks"} == {k: v for k, v in data.items() if k != "tasks"}
+                    and all((old.get("tasks") or {}).get(t) == data["tasks"][t] for t in args.tasks))
+        print(f"{out_path}: {'reproduced exactly' if same else 'DIFFERS from a fresh draw'}")
+        return 0 if same else 1
+    if out_path.exists():
+        same = out_path.read_text(encoding="utf-8") == text
+        print(f"{out_path} exists and {'is this draw' if same else 'differs from this draw'}; not overwritten "
+              "(v2's splits are written once)")
+        return 0 if same else 1
+    if sorted(args.tasks) != sorted(TASKS):
+        print("v2's splits file is written once, for every task: run it without --tasks")
+        return 2
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(text, encoding="utf-8")
+    _print_sizes(data, V2_SPLITS)
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--study", choices=config.studies(), default=None,
+                    help="the study whose splits file to draw (default: config.STUDY, from CR_STUDY)")
     ap.add_argument("--tasks", nargs="*", default=list(TASKS))
     ap.add_argument("--data-dir", type=Path, default=REPO / "data")
     ap.add_argument("--tasks-dir", type=Path, default=REPO / "tasks")
     ap.add_argument("--check", action="store_true", help="recompute and compare with the existing file")
-    ap.add_argument("--force", action="store_true", help="overwrite an existing, different file")
+    ap.add_argument("--force", action="store_true", help="v1: overwrite an existing, different file (v2 refuses)")
     args = ap.parse_args(argv)
-    out_path = args.data_dir / "splits.json"
+    if (args.study or config.STUDY) == "v2":
+        return main_v2(args)
+    out_path = args.data_dir / config.study_settings("v1")["SPLITS_FILE"]
     data = make_all(args.tasks, args.data_dir, args.tasks_dir, int(config.SEED))
     if out_path.exists():                     # a subset of tasks keeps the other tasks' entries as they are
         old = json.loads(out_path.read_text(encoding="utf-8"))
@@ -240,10 +543,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(text, encoding="utf-8")
-    for t, e in data["tasks"].items():
-        print(f"{t}: " + ", ".join(f"{k} {n}" for k, n in e["sizes"].items())
-              + f"; evidence over {e['long_inputs']['threshold_chars']} characters: "
-              + ", ".join(f"{k} {e['long_inputs'][k]}" for k in SPLITS))
+    _print_sizes(data, SPLITS)
     return 0
 
 

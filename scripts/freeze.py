@@ -1,6 +1,13 @@
 """Staged freezes: F1 (task layer), F2 (judge layer), F3 (loop layer).
 
-Each freeze writes `results/frozen/F<n>.json` once, before the calls it guards:
+Each freeze writes `<results>/frozen/F<n>.json` once, before the calls it guards. `<results>` is the current
+study's results folder (config.STUDY: results/ for v1, results/v2/ for v2), and each study freezes its own files:
+its splits file (data/splits.json or data/splits_v2.json) at F1, its conditions file (tasks/conditions.json or
+tasks/conditions_v2.json) at F3, and v1's room gate result at v1's F3 (v2 has no room split, so its F3 hashes no
+room gate). A layer never lists another study's conditions file or a later study's splits file. A later study's
+F1 also hashes every earlier study's splits file, which never changes (v2's F1 hashes data/splits.json: its splits
+leave out v1's items and its e2e sensitivity row reads v1's held-out ids), and checks the sha256 its own splits
+file records of it.
 
     F1  before any task-model call on dev or held-out: the task specs, base, planted and placebo prompts and parse
         profiles (and their hash lists, which must check), splits and items, the reference files (hashes only, so
@@ -12,23 +19,26 @@ Each freeze writes `results/frozen/F<n>.json` once, before the calls it guards:
         retrieval code, windows, the peers rule and max_tokens per role;
     F3  before any staged re-run: every threshold (the hash of the whole config but the run id and the gateway
         address, CONFIG_HASH_EXCLUDE), the templates, the keep rule,
-        the loop, REFLECT, conditions.json, planted_registry.json, the scorers and the room gate result.
+        the loop, REFLECT, the conditions file, planted_registry.json, the scorers and the room gate result (v1).
 
 A layer is written only after every earlier layer still checks, and it records the hash of each earlier freeze
 file, so a later layer can never change an earlier one. A layer is refused while one of its code files still
 holds a builder's stub. An existing freeze is never overwritten. Scripts that only orchestrate calls or built the
 data (fetch, build, split and runner scripts, pyproject.toml, uv.lock) are recorded under `provenance` and never
-compared, so a runner fix does not block the next layer; the data they built is hashed and compared.
+compared, so a runner fix does not block the next layer; the data they built is hashed and compared. The analysis
+(scripts/make_figdata.py) does compare them: v1's refuses a provenance file that changed, and v2's lets one through
+only with --deviation, listing it with its old and new sha256.
 
 Parse fixes after F1 are allowed only because outputs are re-parsed from cached replies with no new calls. Each is
-recorded with `amend` in `results/frozen/F1.amendments.jsonl` (append-only) with its reason, and only the parser
+recorded with `amend` in `<results>/frozen/F1.amendments.jsonl` (append-only) with its reason, and only the parser
 files may be amended (task.py, evidence.py and types.py, whose value types the parser returns). A record that is
 not a valid amendment is never applied and makes `check` fail. Nothing else may change after its freeze.
 
-    uv run python scripts/freeze.py F1                 # build, check, write results/frozen/F1.json
+    uv run python scripts/freeze.py F1                 # build, check, write <results>/frozen/F1.json
     uv run python scripts/freeze.py F1 --dry-run       # print what would be written (add --no-probe offline)
     uv run python scripts/freeze.py check [F1 F2 F3] [--probe]
     uv run python scripts/freeze.py amend F1 checked_reasons/task.py --reason "why"
+    CR_STUDY=v2 uv run python scripts/freeze.py F1     # v2's freezes, in results/v2/frozen/
 
 The probe reads Ollama's /api/version, /api/tags and /api/show (metadata only; no model is loaded or called), the
 Ollama service's launchd plist, and the gatewise checkout with read-only git commands.
@@ -64,7 +74,8 @@ PLIST_GLOBS = ("~/Library/LaunchAgents/*ollama*.plist", "/opt/homebrew/opt/ollam
 OLLAMA_SERVICE_KEYS = ("OLLAMA_FLASH_ATTENTION", "OLLAMA_KV_CACHE_TYPE", "OLLAMA_CONTEXT_LENGTH",
                        "OLLAMA_NUM_PARALLEL", "OLLAMA_MAX_LOADED_MODELS", "OLLAMA_KEEP_ALIVE")
 SPEC_LISTS = ("tasks/FROZEN.sha256", "tasks/PARSE.sha256")
-NOT_SPECS = {"conditions.json", "planted_registry.json"}
+# Files of tasks/ that are F3's, not task specs: every study's conditions file and the planted registry.
+NOT_SPECS = {config.study_settings(s)["CONDITIONS_FILE"] for s in config.studies()} | {"planted_registry.json"}
 # Plan 1.9 pins these Ollama service settings next to the version and the digests (value as the plist holds it).
 PINNED_SERVICE = {"OLLAMA_FLASH_ATTENTION": ("1", "true"), "OLLAMA_KV_CACHE_TYPE": ("q8_0",)}
 # Settings left out of F3's config hash: the run id, and the gateway address (CR_GATEWAY_URL), which says where a
@@ -75,6 +86,67 @@ CONFIG_HASH_EXCLUDE = ("RUN_ID", "GATEWAY_URL")
 
 class FreezeError(Exception):
     """A freeze cannot be written (a check failed, a file is missing, an earlier layer changed)."""
+
+
+def default_frozen_dir(root: Path) -> Path:
+    """The current study's freeze folder in a repository at `root` (<root>/<results>/frozen)."""
+    return config.study_settings(config.STUDY, root)["FROZEN_DIR"]
+
+
+def default_room_gate() -> str:
+    """F3's room gate result file, repository-relative: the study's <results>/room_gate.json when the study has a
+    room opening (v1), else "" (v2: its F3 hashes no room gate)."""
+    return f"{config.RESULTS_PLACE}/room_gate.json" if "room" in config.OPENINGS else ""
+
+
+def earlier_splits_files() -> list[str]:
+    """The splits files of the studies before the current one (repository-relative), in study order. A later study
+    reads them: its own splits leave out their items and inputs (v2's splits file records v1's with its sha256,
+    `v1_splits`), and v2's e2e sensitivity row reads v1's held-out ids. So its F1 hashes them too, as files it
+    compares (they never change)."""
+    out: list[str] = []
+    for s in config.studies():
+        if s == config.STUDY:
+            break
+        out.append(f"data/{config.study_settings(s)['SPLITS_FILE']}")
+    return out
+
+
+def other_study_files() -> set[str]:
+    """The splits and conditions files of the other studies (repository-relative) that no layer of this study
+    lists: every other study's conditions file and the splits file of every later study (an earlier study's
+    splits file is an input of this one, earlier_splits_files)."""
+    out: set[str] = set()
+    for s in config.studies():
+        if s == config.STUDY:
+            continue
+        row = config.study_settings(s)
+        out |= {f"data/{row['SPLITS_FILE']}", f"tasks/{row['CONDITIONS_FILE']}"}
+    return out - set(earlier_splits_files())
+
+
+def earlier_splits_problems(root: Path) -> list[str]:
+    """F1: the current splits file was drawn against the earlier studies' splits files as they are now. A splits
+    file that records an earlier one (`<study>_splits`, its file and sha256, as v2's records v1's) must name its
+    path and its present sha256."""
+    path = root / "data" / config.SPLITS_FILE
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as e:
+        return [f"data/{config.SPLITS_FILE} does not read: {e}"]
+    problems = []
+    for rel in earlier_splits_files():
+        study = next(s for s in config.studies() if f"data/{config.study_settings(s)['SPLITS_FILE']}" == rel)
+        rec = data.get(f"{study}_splits") if isinstance(data, dict) else None
+        if rec is None:
+            continue
+        p = root / rel
+        now = sha256_file(p) if p.is_file() else None
+        recorded = rec.get("sha256") if isinstance(rec, dict) else None
+        if not isinstance(rec, dict) or rec.get("file") != rel or recorded != now:
+            problems.append(f"data/{config.SPLITS_FILE} was drawn against another {rel} (it records sha256 "
+                            f"{recorded}, the file has {now}): draw it again with scripts/make_splits.py")
+    return problems
 
 
 # --------------------------------------------------------------------------- small helpers
@@ -171,7 +243,7 @@ def gateway_env(root: Path, script: Path | None = None) -> dict[str, str]:
     if not script.is_file():
         raise FreezeError(f"missing: {display_path(script, root)}")
     env = {"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "HOME": os.environ.get("HOME", ""),
-           "CR_REPO": str(root)}
+           "CR_REPO": str(root), "CR_STUDY": config.STUDY}
     out = subprocess.run(["/bin/sh", str(script), "--print"], capture_output=True, text=True, env=env,
                          timeout=30, check=False)
     if out.returncode != 0:
@@ -369,7 +441,7 @@ def _f1_required(root: Path) -> list[str]:
         raise FreezeError("no task parse profiles in tasks/")
     req = [f"tasks/{i}.json" for i in ids] + [f"tasks/{i}.parse.json" for i in ids]
     req += [f"tasks/prompts/{i}.base_prompt.txt" for i in ids] + [f"tasks/prompts/{i}.planted_prompt.txt" for i in ids]
-    req += list(SPEC_LISTS) + ["data/splits.json"]
+    req += list(SPEC_LISTS) + [f"data/{config.SPLITS_FILE}"] + earlier_splits_files()
     req += [f"data/{i}/items.jsonl" for i in ids] + [f"reference/{i}/reference.jsonl" for i in ids]
     req += F1_CODE + ["scripts/gateway_experiment.sh"]
     return req
@@ -430,6 +502,13 @@ THRESHOLDS = ("MIN_SUPPORT", "HIT_RATE", "MAX_FALSE_FIRE", "BREAK_ALLOWANCE", "M
               "QUOTE_MAX_WORDS", "SAME_JACCARD", "PEERS", "PEER_CHARS", "INDUCER_REJECTED", "INDUCER_ACCEPTED",
               "INDUCER_VALUE_CHARS", "DISC_TARGETS", "DISC_CONTROLS", "ROUNDS", "SEED", "FOLD_SEEDS", "QUOTE_CHECK",
               "DISC_TEST", "REVERIFY", "REVOLT_GUARD", "LANES")
+# Thresholds added after v1 ran, recorded by the freezes of a later study only (so v1's F3 settings still check).
+THRESHOLDS_SINCE_V1 = ("K1_FIELD_MIN", "K3_TEST", "K3_ALPHA")
+
+
+def thresholds() -> tuple[str, ...]:
+    """The thresholds F3 records for the current study."""
+    return THRESHOLDS if config.STUDY == "v1" else THRESHOLDS + THRESHOLDS_SINCE_V1
 
 
 def _f3_settings(root: Path, extra: Mapping[str, Any]) -> dict[str, Any]:
@@ -438,9 +517,10 @@ def _f3_settings(root: Path, extra: Mapping[str, Any]) -> dict[str, Any]:
         templates = instruct.template_sha256()
     except NotImplementedError as e:
         raise FreezeError(f"instruct.template_sha256 is not built yet ({e})") from None
-    room = extra.get("room_gate") or "results/room_gate.json"
+    room = extra.get("room_gate")
+    room = default_room_gate() if room is None else room
     return {"config_sha256": config_sha256(), "config_sha256_excludes": list(CONFIG_HASH_EXCLUDE),
-            "thresholds": {n: _jsonable(getattr(config, n, None)) for n in THRESHOLDS},
+            "thresholds": {n: _jsonable(getattr(config, n, None)) for n in thresholds()},
             "template_sha256": templates, "room_gate_file": room}
 
 
@@ -461,7 +541,8 @@ def _f3_required_for(room_gate: str) -> Callable[[Path], list[str]]:
         scorers = sorted(p.relative_to(root).as_posix() for p in (root / "cr_eval").glob("*.py"))
         if not scorers:
             raise FreezeError("no scorers in cr_eval/")
-        return F3_CODE + ["tasks/conditions.json", "tasks/planted_registry.json", room_gate] + scorers
+        room = [room_gate] if room_gate else []
+        return F3_CODE + [f"tasks/{config.CONDITIONS_FILE}", "tasks/planted_registry.json"] + room + scorers
     return required
 
 
@@ -475,7 +556,8 @@ def _jsonable(v: Any) -> Any:
     return v
 
 
-def layer(layer_id: str, *, room_gate: str = "results/room_gate.json") -> Layer:
+def layer(layer_id: str, *, room_gate: str | None = None) -> Layer:
+    room_gate = default_room_gate() if room_gate is None else room_gate
     if layer_id == "F1":
         return Layer("F1", "task layer", "any task-model call on dev or held-out", _f1_required,
                      ["tasks/*.json", "tasks/*.parse.json", "tasks/prompts/*", "tasks/*.sha256", "data/**/*",
@@ -500,7 +582,9 @@ def layer(layer_id: str, *, room_gate: str = "results/room_gate.json") -> Layer:
 def _excluded(rel: str, layer_id: str) -> bool:
     name = rel.rsplit("/", 1)[-1]
     if layer_id == "F1" and rel.startswith("tasks/") and "/" not in rel[len("tasks/"):] and name in NOT_SPECS:
-        return True    # conditions.json and planted_registry.json are F3's
+        return True    # the conditions files and planted_registry.json are F3's
+    if rel in other_study_files():
+        return True    # another study's conditions file, or a later study's splits file
     if name.endswith("opened.json"):
         return True    # an opening's marker is written after the freezes by design
     return name.startswith(".") or name.endswith((".pyc", ".tmp", ".partial")) or "/__pycache__/" in f"/{rel}"
@@ -554,11 +638,12 @@ def _earlier(layer_id: str) -> list[str]:
 
 
 def build(layer_id: str, *, root: Path = ROOT, frozen_dir: Path | None = None,
-          probe: Callable[[Path], dict[str, Any]] | None = None, room_gate: str = "results/room_gate.json",
+          probe: Callable[[Path], dict[str, Any]] | None = None, room_gate: str | None = None,
           require_earlier: bool = True) -> dict[str, Any]:
     """The manifest of a layer, after every check that guards it; raises FreezeError when one fails."""
     root = Path(root)
-    frozen_dir = Path(frozen_dir) if frozen_dir is not None else root / "results" / "frozen"
+    frozen_dir = Path(frozen_dir) if frozen_dir is not None else default_frozen_dir(root)
+    room_gate = default_room_gate() if room_gate is None else room_gate
     lay = layer(layer_id, room_gate=room_gate)
     problems = stub_problems(lay, root)
     requires = {}
@@ -571,6 +656,7 @@ def build(layer_id: str, *, root: Path = ROOT, frozen_dir: Path | None = None,
     if layer_id == "F1":
         for lp in SPEC_LISTS:
             problems += check_hash_list(root, lp)
+        problems += earlier_splits_problems(root)
     files = layer_files(lay, root)
     settings = lay.settings(root, {"room_gate": room_gate})
     if layer_id == "F1":
@@ -600,10 +686,10 @@ def build(layer_id: str, *, root: Path = ROOT, frozen_dir: Path | None = None,
 
 
 def write(layer_id: str, *, root: Path = ROOT, frozen_dir: Path | None = None,
-          probe: Callable[[Path], dict[str, Any]] | None = None, room_gate: str = "results/room_gate.json") -> Path:
+          probe: Callable[[Path], dict[str, Any]] | None = None, room_gate: str | None = None) -> Path:
     """Build and write F<n>.json; an existing freeze is never overwritten. F1 needs the probe."""
     root = Path(root)
-    frozen_dir = Path(frozen_dir) if frozen_dir is not None else root / "results" / "frozen"
+    frozen_dir = Path(frozen_dir) if frozen_dir is not None else default_frozen_dir(root)
     target = frozen_path(layer_id, frozen_dir)
     if target.exists():
         raise FreezeError(f"{display_path(target, root)} exists: a freeze is written once")
@@ -674,7 +760,7 @@ def check(layer_id: str, *, root: Path = ROOT, frozen_dir: Path | None = None,
     changed earlier freeze, and (with a probe) a changed environment. `prefixes` limits the file check to paths
     under those prefixes (for example ("reference/",) at an opening) and skips the rest."""
     root = Path(root)
-    frozen_dir = Path(frozen_dir) if frozen_dir is not None else root / "results" / "frozen"
+    frozen_dir = Path(frozen_dir) if frozen_dir is not None else default_frozen_dir(root)
     fp = frozen_path(layer_id, frozen_dir)
     if not fp.is_file():
         return [f"{layer_id} is not frozen ({display_path(fp, root)} is missing)"]
@@ -694,7 +780,7 @@ def check(layer_id: str, *, root: Path = ROOT, frozen_dir: Path | None = None,
             problems.append(f"missing: {rel}")
         elif sha256_file(p) != digest:
             problems.append(f"changed: {rel}")
-    lay = layer(layer_id, room_gate=(manifest.get("settings") or {}).get("room_gate_file", "results/room_gate.json"))
+    lay = layer(layer_id, room_gate=(manifest.get("settings") or {}).get("room_gate_file", default_room_gate()))
     for rel in _matches(lay, root):
         if rel not in frozen and wanted(rel):
             problems.append(f"added: {rel}")
@@ -738,7 +824,7 @@ def check(layer_id: str, *, root: Path = ROOT, frozen_dir: Path | None = None,
 def amend(layer_id: str, rel: str, reason: str, *, root: Path = ROOT, frozen_dir: Path | None = None) -> dict:
     """Record a parse fix after a freeze: only amendable files, with a reason, append-only."""
     root = Path(root)
-    frozen_dir = Path(frozen_dir) if frozen_dir is not None else root / "results" / "frozen"
+    frozen_dir = Path(frozen_dir) if frozen_dir is not None else default_frozen_dir(root)
     fp = frozen_path(layer_id, frozen_dir)
     if not fp.is_file():
         raise FreezeError(f"{layer_id} is not frozen")
@@ -773,11 +859,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     ap.add_argument("--probe", action="store_true", help="check: also compare Ollama and gatewise")
     ap.add_argument("--ollama-url", default=OLLAMA_URL)
     ap.add_argument("--gatewise-dir", type=Path, default=None)
-    ap.add_argument("--room-gate", default="results/room_gate.json", help="F3: the room gate result file")
+    ap.add_argument("--room-gate", default=None,
+                    help="F3: the room gate result file (default: the study's, results/room_gate.json for v1, none "
+                         "for v2)")
     ap.add_argument("--reason", default="", help="amend: why the file changed")
     a = ap.parse_args(argv)
     root = a.root.resolve()
-    frozen_dir = a.frozen_dir or (Path(config.FROZEN_DIR) if root == ROOT else root / "results" / "frozen")
+    frozen_dir = a.frozen_dir or (Path(config.FROZEN_DIR) if root == ROOT else default_frozen_dir(root))
     probe = Probe(a.ollama_url, a.gatewise_dir)
     try:
         if a.command in LAYER_IDS:

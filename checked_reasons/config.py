@@ -2,7 +2,18 @@
 
 Read values as `config.NAME` at call time (never `from checked_reasons.config import NAME`): conditions and tests
 override these module attributes, and `override()` restores them. No value here was tuned on the data of this
-repository; they were fixed before any of it was read.
+repository: v1's values were fixed before any of it was read, and v2's row (below) was chosen from v1's records
+before any v2 item was read.
+
+The study. `STUDY` (the environment variable CR_STUDY, default "v1") names the study a process runs. v1 is the
+finished study (tag v1), and its settings are exactly the ones it ran with. v2 changes three things, each chosen
+from v1's dev records (after v1's held-out opening): larger, fresh dev folds and a fresh held-out split (its own
+splits file and seed, two folds, no room split), K3's control test (a one-sided exact binomial test against the
+placebo break rate instead of the floor rule) and K1 at field level (MIN_SUPPORT checked members in the staged field
+instead of one). Every setting that differs between the studies is one row of `_STUDIES`; the module holds the row
+of STUDY, and `study_settings()` gives any study's row with its paths under any repository folder. Each study writes
+its records under its own results folder and its opening markers under its own folder of `reference/`; the gold
+files are shared, and an opening releases only the ids of its own study's splits.
 """
 from __future__ import annotations
 
@@ -10,24 +21,71 @@ import contextlib
 import hashlib
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from typing import Any, Iterator, Mapping
+
+# --------------------------------------------------------------------------- the study
+STUDY = os.environ.get("CR_STUDY", "v1")            # "v1" (the finished study, tag v1) or "v2"
+
+# Every setting that differs between the studies. Names starting with "_" are not settings (names() skips them).
+_STUDIES: dict[str, dict[str, Any]] = {
+    "v1": {
+        "RESULTS_PLACE": "results",                 # the study's results folder, relative to the repository
+        "CALL_LOG_NAME": "night1.jsonl",            # in CALLS_DIR
+        "SPLITS_FILE": "splits.json",               # in DATA_DIR
+        "CONDITIONS_FILE": "conditions.json",       # in TASKS_DIR
+        "MARKER_SUBDIR": "",                        # the opening markers' folder in REFERENCE_DIR ("": itself)
+        "OPENINGS": {"room": ("room",), "dev": ("fold1", "fold2", "fold3"), "heldout": ("heldout",)},
+        "FOLD_SEEDS": (1, 2, 3),
+        "SPLIT_SEED": None,                         # None: SEED (v1's draws used it)
+        "K1_FIELD_MIN": 1,
+        "K3_TEST": "floor",
+        "K3_ALPHA": 0.05,
+    },
+    "v2": {
+        "RESULTS_PLACE": "results/v2",
+        "CALL_LOG_NAME": "v2.jsonl",
+        "SPLITS_FILE": "splits_v2.json",
+        "CONDITIONS_FILE": "conditions_v2.json",
+        "MARKER_SUBDIR": "v2",
+        "OPENINGS": {"dev": ("fold1", "fold2"), "heldout": ("heldout",)},
+        "FOLD_SEEDS": (1, 2),
+        "SPLIT_SEED": 2,
+        "K1_FIELD_MIN": 3,                          # MIN_SUPPORT (a test checks that the two agree)
+        "K3_TEST": "binomial",
+        "K3_ALPHA": 0.05,
+    },
+}
+# Settings that say where a study's files are, like the paths: never in the config hash, never overridden.
+_PLACES: tuple[str, ...] = ("RESULTS_PLACE", "CALL_LOG_NAME", "SPLITS_FILE", "CONDITIONS_FILE", "MARKER_SUBDIR")
+# Settings added after v1 ran: hashed only when they differ from v1's value, so v1's config hash is still the one
+# its freezes and seals recorded.
+_SINCE_V1: tuple[str, ...] = ("STUDY", "OPENINGS", "SPLIT_SEED", "K1_FIELD_MIN", "K3_TEST", "K3_ALPHA")
+if STUDY not in _STUDIES:
+    raise ValueError(f"CR_STUDY must be one of {', '.join(_STUDIES)}, not {STUDY!r}")
+_ROW = _STUDIES[STUDY]
 
 # --------------------------------------------------------------------------- paths
 REPO_ROOT = Path(__file__).resolve().parent.parent
-TASKS_DIR = REPO_ROOT / "tasks"                     # specs, parse profiles, prompts, frozen hashes
-DATA_DIR = REPO_ROOT / "data"                       # inputs only: data/<task>/items.jsonl, data/splits.json
-REFERENCE_DIR = REPO_ROOT / "reference"             # gold: read only by cr_eval, never by this package
-RESULTS_DIR = REPO_ROOT / "results"
-RUNS_DIR = RESULTS_DIR / "runs"                     # results/runs/<run_id>/ artifacts
+TASKS_DIR = REPO_ROOT / "tasks"                     # specs, parse profiles, prompts, conditions, frozen hashes
+DATA_DIR = REPO_ROOT / "data"                       # inputs only: data/<task>/items.jsonl and the splits files
+REFERENCE_DIR = REPO_ROOT / "reference"             # gold (both studies): read only by cr_eval, never by this package
+RESULTS_PLACE: str = _ROW["RESULTS_PLACE"]          # results (v1) or results/v2 (v2)
+RESULTS_DIR = REPO_ROOT / RESULTS_PLACE
+RUNS_DIR = RESULTS_DIR / "runs"                     # <results>/runs/<run_id>/ artifacts
 FROZEN_DIR = RESULTS_DIR / "frozen"                 # F1.json, F2.json, F3.json
 CALLS_DIR = RESULTS_DIR / "calls"                   # gateway call logs
 CACHE_DIR = RESULTS_DIR / "cache"                   # the full-request response cache
-CALL_LOG = CALLS_DIR / "night1.jsonl"               # GATEWISE_CALL_LOG of the experiment instance (absolute)
+CALL_LOG_NAME: str = _ROW["CALL_LOG_NAME"]          # night1.jsonl (v1) or v2.jsonl (v2)
+CALL_LOG = CALLS_DIR / CALL_LOG_NAME                # GATEWISE_CALL_LOG of the experiment instance (absolute)
+SPLITS_FILE: str = _ROW["SPLITS_FILE"]              # data/splits.json (v1) or data/splits_v2.json (v2): splits_path()
+CONDITIONS_FILE: str = _ROW["CONDITIONS_FILE"]      # tasks/conditions.json or tasks/conditions_v2.json
+MARKER_SUBDIR: str = _ROW["MARKER_SUBDIR"]          # markers in reference/ (v1) or reference/v2/ (v2)
 
 # --------------------------------------------------------------------------- run identity and seeds
 SEED = 0                                            # every seeded choice and every request's seed
-FOLD_SEEDS = (1, 2, 3)                              # dev folds 1, 2, 3
+FOLD_SEEDS: tuple[int, ...] = tuple(_ROW["FOLD_SEEDS"])   # dev folds 1, 2, 3 (v1) or 1, 2 (v2)
+SPLIT_SEED: int | None = _ROW["SPLIT_SEED"]         # scripts/make_splits.py's draws: None is SEED (v1), 2 (v2)
 RUN_ID = os.environ.get("CR_RUN_ID", "")            # set by the run scripts
 
 # --------------------------------------------------------------------------- thresholds (keep rule and induction)
@@ -35,6 +93,9 @@ MIN_SUPPORT = 3                 # K1 recurrence, K2 non-vacuous, pattern shape t
 HIT_RATE = 0.6                  # K3 changed targets, K4 fixes, pattern hit rate
 MAX_FALSE_FIRE = 0.0            # pattern on accepted values; the allowance of CR-zerobreak
 BREAK_ALLOWANCE = "placebo"     # K3, K5: "placebo" (rate measured on the placebo version) or "zero" (strict)
+K1_FIELD_MIN: int = _ROW["K1_FIELD_MIN"]    # K1: checked members the staged field must still hold (v1 1, v2 3)
+K3_TEST: str = _ROW["K3_TEST"]              # K3's controls: "floor" (floor(p0 * n), v1) or "binomial" (v2)
+K3_ALPHA: float = _ROW["K3_ALPHA"]          # K3 "binomial": the one-sided level of the exact test against p0
 MAX_COLUMN_REVOLT = 0.34        # revolt guard: share of a field's parsed critiques one verdict may cover
 COVERAGE_FLOOR = 0.34           # K7: outputs emptied since v0 / outputs filled in v0, per field, cumulative
 ACT_ON_SUPPORT = False          # K6: support-kind rules may rewrite but never empty
@@ -168,13 +229,15 @@ RESTORATION_MIN_DAMAGE = 0.05    # restoration is reported only when the planted
 BOOTSTRAP_RESAMPLES = 10000
 HARM_MAX_SHARE = 0.05            # "does no harm": hurt items at most 5% of held-out items
 PARSE_FAIL_MAX = 0.05            # smoke run: parse failures at most 5% per role
+# The study's openings and the splits each releases (v1: room, dev with folds 1 to 3, heldout; v2: dev, heldout)
+OPENINGS: dict[str, tuple[str, ...]] = {k: tuple(v) for k, v in _ROW["OPENINGS"].items()}
 
 
 # --------------------------------------------------------------------------- helpers
 
 def names() -> list[str]:
-    """Every setting's name (upper case, not a helper)."""
-    return sorted(n for n, v in globals().items() if n.isupper() and not callable(v))
+    """Every setting's name (upper case, not a helper, not starting with "_")."""
+    return sorted(n for n, v in globals().items() if n.isupper() and not n.startswith("_") and not callable(v))
 
 
 def as_dict() -> dict[str, Any]:
@@ -191,16 +254,70 @@ def as_dict() -> dict[str, Any]:
 
 
 def sha256(exclude: tuple[str, ...] = ("RUN_ID",)) -> str:
-    """Hash of every setting except paths and `exclude`, stable across machines."""
-    data = {k: v for k, v in as_dict().items() if k not in exclude and not isinstance(globals()[k], Path)}
+    """Hash of every setting except paths, the study's places and `exclude`, stable across machines. A setting
+    added after v1 ran enters only when it differs from v1's value, so under v1's settings the hash is the one
+    v1's freezes and seals recorded."""
+    g = globals()
+    data = {k: v for k, v in as_dict().items()
+            if k not in exclude and k not in _PLACES and not isinstance(g[k], Path)
+            and not (k in _SINCE_V1 and g[k] == _v1_value(k))}
     return hashlib.sha256(json.dumps(data, sort_keys=True, default=str).encode("utf-8")).hexdigest()
+
+
+def _v1_value(name: str) -> Any:
+    if name == "STUDY":
+        return "v1"
+    v = _STUDIES["v1"][name]
+    return {k: tuple(x) for k, x in v.items()} if isinstance(v, dict) else v
+
+
+def studies() -> tuple[str, ...]:
+    """The studies, in order."""
+    return tuple(_STUDIES)
+
+
+def study_settings(study: str, root: Path | str | None = None) -> dict[str, Any]:
+    """Every setting that depends on the study, as a process started with CR_STUDY=`study` holds it, with the
+    paths under `root` (default REPO_ROOT). Tests pass their own folder, so a study's layout never points at this
+    repository."""
+    if study not in _STUDIES:
+        raise ValueError(f"unknown study {study!r} (one of {', '.join(_STUDIES)})")
+    row = _STUDIES[study]
+    r = Path(root) if root is not None else REPO_ROOT
+    results = r.joinpath(*PurePosixPath(row["RESULTS_PLACE"]).parts)
+    out: dict[str, Any] = {"STUDY": study}
+    for k, v in row.items():
+        out[k] = ({n: tuple(x) for n, x in v.items()} if isinstance(v, dict)
+                  else tuple(v) if isinstance(v, (list, tuple)) else v)
+    out.update(RESULTS_DIR=results, RUNS_DIR=results / "runs", FROZEN_DIR=results / "frozen",
+               CALLS_DIR=results / "calls", CACHE_DIR=results / "cache",
+               CALL_LOG=results / "calls" / row["CALL_LOG_NAME"])
+    return out
+
+
+def repo_of(results_dir: Path | str) -> Path:
+    """The repository folder that holds `results_dir` as the study's results folder (RESULTS_PLACE)."""
+    p = Path(results_dir)
+    for _ in PurePosixPath(RESULTS_PLACE).parts:
+        p = p.parent
+    return p
+
+
+def splits_path() -> Path:
+    """The study's splits file (DATA_DIR / SPLITS_FILE, read at call time)."""
+    return Path(DATA_DIR) / SPLITS_FILE
+
+
+def conditions_path() -> Path:
+    """The study's conditions file (TASKS_DIR / CONDITIONS_FILE, read at call time)."""
+    return Path(TASKS_DIR) / CONDITIONS_FILE
 
 
 @contextlib.contextmanager
 def override(values: Mapping[str, Any]) -> Iterator[None]:
     """Set settings for the duration of a block (a condition's overrides); restores them afterwards."""
     g = globals()
-    unknown = [k for k in values if k not in g or not k.isupper()]
+    unknown = [k for k in values if k not in g or not k.isupper() or k.startswith("_")]
     if unknown:
         raise KeyError(f"unknown settings: {unknown}")
     old = {k: g[k] for k in values}

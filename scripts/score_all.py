@@ -1,7 +1,8 @@
 """Scoring after the openings: the room gate, per-condition scores, paired comparisons, the flag audit, and the
 planted-cause judgments. Every gold read goes through cr_eval.reference, which refuses before its opening, so
-nothing here can score a run whose gold is still closed. Results go to results/scores/ (the room gate to
-results/room_gate.json, which F3 freezes).
+nothing here can score a run whose gold is still closed. Results go to the study's results folder (config.STUDY:
+results/ for v1, results/v2/ for v2), under scores/ (v1's room gate to results/room_gate.json, which F3 freezes; v2
+has no room opening, so its --kind is dev or heldout).
 
     uv run python -I scripts/score_all.py room-gate [--run room] [--tasks squad2 e2e ...]
     uv run python -I scripts/score_all.py score --task e2e --kind heldout FILE [--label NAME]
@@ -170,12 +171,12 @@ def main(argv: Sequence[str] | None = None) -> int:
     s = sub.add_parser("score", help="score one outputs file")
     s.add_argument("file", type=Path)
     s.add_argument("--task", required=True)
-    s.add_argument("--kind", required=True, choices=reference.KINDS)
+    s.add_argument("--kind", required=True, choices=reference.kinds())
     s.add_argument("--label", default=None)
 
     c = sub.add_parser("compare", help="paired comparison against a base")
     c.add_argument("--task", required=True)
-    c.add_argument("--kind", required=True, choices=reference.KINDS)
+    c.add_argument("--kind", required=True, choices=reference.kinds())
     c.add_argument("--base", type=Path, required=True)
     c.add_argument("--other", type=Path, action="append", required=True)
     c.add_argument("--field", default=None, help="compare one field's scores (a planted cause's field)")

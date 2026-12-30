@@ -75,6 +75,10 @@ CHECK_TEXT: dict[str, str] = {
     "errors": "a staging call failed",
     "deferred": "the staging was put off to a later round (not a final refusal)",
 }
+# K1's text when the run asked the staged field for more than one checked member (config.K1_FIELD_MIN, v2's 3);
+# with one (v1) CHECK_TEXT's is used, so a v1 report reads as before
+RECURRENCE_FIELD_TEXT = ("the cluster had too few checked members, or the staged field kept fewer than {n} of them "
+                         "after the stale refresh")
 INTERRUPTED = ".interrupted-"   # a folder left by an interrupted run, renamed aside by the loop or the night runner
 RUN_RECORDS = ("manifest.json", "history.json", "worklist.jsonl", "candidates.jsonl")
 WORK_TEXT: dict[str, str] = {
@@ -151,6 +155,20 @@ class Run:
             return Allowance(**{k: v for k, v in data.items() if k in names})
         except TypeError:
             return None
+
+    @property
+    def k1_field_min(self) -> int:
+        """The checked members K1 asked the staged field to keep (K1_FIELD_MIN): the setting the run recorded in its
+        manifest, else 1 (v1's value; v1's runs predate the setting)."""
+        v = (self.manifest.get("settings") or {}).get("K1_FIELD_MIN")
+        return v if isinstance(v, int) and not isinstance(v, bool) and v >= 1 else 1
+
+    def check_text(self, check: str) -> str:
+        """What a keep check found, as the report says it, for this run (K1 names the run's field minimum)."""
+        name = KEEP_CHECK_IDS.get(check, check)
+        if name == "recurrence" and self.k1_field_min > 1:
+            return RECURRENCE_FIELD_TEXT.format(n=self.k1_field_min)
+        return CHECK_TEXT.get(name, "")
 
     def allowed_breaks(self, effect: Mapping[str, Any] | None) -> int | None:
         """Breaks plus vetoes a staging with this Effect was allowed (K5), or None when unknown."""
@@ -525,7 +543,7 @@ def refused_section(run: Run) -> list[str]:
         if "strict_kept" in outcome:
             strict = "kept" if outcome.get("strict_kept") else check_label(str(outcome.get("strict_decided_by", "")))
         rows.append((r.get("round", ""), rule.get("id", r.get("rule_id", "")), f, check_label(str(r.get("check", ""))),
-                     CHECK_TEXT.get(KEEP_CHECK_IDS.get(str(r.get("check", "")), str(r.get("check", ""))), ""),
+                     run.check_text(str(r.get("check", ""))),
                      fixed, breaks, strict, r.get("instruction", "")))
     out += md_table(("round", "rule", "field", "refused by", "what that check found", "fixed of FLAG",
                      "breaks and vetoes", "strict reading", "instruction"), rows, limit=220)

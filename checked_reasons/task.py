@@ -3,7 +3,8 @@
 A Task is `tasks/<id>.json` (the spec: fields, definitions, allowed values, empty rules, the starting and planted
 prompts with one `{rules:<field>}` slot per field, the placebo sentence) plus `tasks/<id>.parse.json` (its number
 format and spelling aliases). Items come from `data/<id>/items.jsonl` (rows of id, split, parts and optional
-metadata); named splits come from `data/splits.json`. No task has code of its own.
+metadata); named splits come from the study's splits file (config.SPLITS_FILE in the data folder:
+`data/splits.json` for v1, `data/splits_v2.json` for v2). No task has code of its own.
 
 Loading rules:
 
@@ -388,7 +389,8 @@ class JsonTask:
 
     @classmethod
     def load(cls, task_id: str, *, tasks_dir: Path | None = None, data_dir: Path | None = None) -> "JsonTask":
-        """Load a task by id (defaults: config.TASKS_DIR, config.DATA_DIR at call time)."""
+        """Load a task by id (defaults: config.TASKS_DIR, config.DATA_DIR at call time); its named splits are the
+        study's splits file in the data folder (config.SPLITS_FILE)."""
         tasks_dir = refuse_reference(Path(tasks_dir) if tasks_dir is not None else config.TASKS_DIR)
         data_dir = refuse_reference(Path(data_dir) if data_dir is not None else config.DATA_DIR)
         spec = json.loads((tasks_dir / f"{task_id}.json").read_text(encoding="utf-8"))
@@ -396,7 +398,7 @@ class JsonTask:
             raise ValueError(f"tasks/{task_id}.json holds task {spec.get('id')!r}")
         profile = load_profile(task_id, tasks_dir)
         return cls(spec, profile, items_path=data_dir / task_id / "items.jsonl",
-                   splits_path=data_dir / "splits.json")
+                   splits_path=data_dir / config.SPLITS_FILE)
 
     @property
     def task_model(self) -> str:
@@ -446,15 +448,15 @@ class JsonTask:
         return self._splits
 
     def splits(self) -> list[str]:
-        """Names of the splits items() accepts: the named splits of data/splits.json, the source pools of the
-        items file, and "all"."""
+        """Names of the splits items() accepts: the named splits of the study's splits file, the source pools of
+        the items file, and "all"."""
         rows = self._load_rows()
         pools = sorted({r.get("split", "") for r in rows if r.get("split")})
         return sorted(self._load_splits()) + [p for p in pools if p not in self._load_splits()] + ["all"]
 
     def items(self, split: str) -> list[Item]:
-        """Items of one split, in file order: a named split of data/splits.json (smoke, room, fold1 to fold3,
-        heldout), else a source pool of the items file, else "all"."""
+        """Items of one split, in file order: a named split of the study's splits file (v1: smoke, room, fold1 to
+        fold3, heldout; v2: smoke, fold1, fold2, heldout), else a source pool of the items file, else "all"."""
         rows = self._load_rows()
         assert self._items is not None
         named = self._load_splits()

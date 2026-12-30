@@ -673,3 +673,127 @@ files, so the CR-only stage counts 2 calls both methods read; the pre-registrati
 **Status.** Done. In the script and its tests (161 pass in the two figdata test files, 1563 in all), in the
 gold-free check, and in the pre-registration. Fixed by the record of 2026-12-29 17:22:25, before the held-out
 opening.
+
+## D27. Study v2 (2026-12-30)
+
+**Decision.** A second study, v2, run from the same code on the main branch and selected by `CR_STUDY=v2` (unset
+means v1). Its settings are the "v2" row of `_STUDIES` in `checked_reasons/config.py`: folds 1 and 2 only
+(`FOLD_SEEDS` 1, 2), `SPLIT_SEED` 2, `K1_FIELD_MIN` 3, `K3_TEST` "binomial" at `K3_ALPHA` 0.05, and the openings
+dev and heldout (no room opening). Its files are its own: `data/splits_v2.json`, `tasks/conditions_v2.json` (v1's
+conditions plus CR-floorK3), `results/v2/` for every record and `reference/v2/` for its opening markers. Its
+analysis is pre-registered in `notes/v2-preregistration.md`, its commands are in `docs/V2-RUNBOOK.md`.
+
+**Why.** v1's dev records, read without gold, showed where the loop stopped: 46 of 49 stagings refused, 38 of them
+by K3, whose floor allowance was 0 controls on every cord and e2e run, and most stagings read on very few items.
+v2 changes the fold sizes, K3's control test and K1's field minimum, each chosen from those records after v1's
+held-out results were open, so the choice was not blind to them (v2's pre-registration, sections 1 and 3). v1's
+settings, paths and config hash are unchanged with `CR_STUDY` unset.
+
+**Alternatives.** Changing v1's settings in place: rejected, since v1's freezes and seals fix them and its
+held-out answers are open. A copy of the repository for v2: rejected, since the method code must be the same
+files, and two copies could drift.
+
+**Review of the v2 build.** A review of the build found fifteen points. Each was fixed or decided as follows.
+
+- **a. K3's rule lives in an F3 file.** The binomial test was first written into `checked_reasons/types.py`, which
+  F1 lets be amended after a smoke check. It is now `apply.k3_allowed` (with `binomial_tail` and
+  `binomial_allowance`) in `checked_reasons/apply.py`, and `K3_TESTS` is in `checked_reasons/conditions.py`; F3
+  hashes both and nothing may amend them. `types.py` is v1's file byte for byte again (its sha256 equals v1's F1
+  record), and a test checks that no parser file mentions K3's test. K5's floor rule
+  (`Allowance.breaks_allowed`) stays in `types.py`, where v1 had it.
+- **b. The queue order.** The held-out runs of B (CR) and C (REFLECT) now run right after C, before D
+  (CR-floorK3), whose held-out runs come last. Why: a night that runs out of time cuts from the end, and D is
+  descriptive while the B and C rows are confirmatory.
+- **c. Every night queue is read.** The analysis first read only the night queue that started last. A later
+  `--only` run under a new `--night` records only its own jobs, so every other job would have read as absent. It
+  now merges every night queue of v2 in start order (`make_figdata.queue_jobs`): a done record stays with the
+  night that ran it, any other job has the last recorded status, and each coverage row names its night.
+- **d. `R_NIGHT_HOURS`** is the sum of every night queue's span, defined in the pre-registration (section 11).
+  It was the span of the last queue only.
+- **e. The R0 pool.** v2's A0 runs the dev passes only (the held-out task passes run in H0), so its R0 repeats
+  are drawn from the dev passes of folds 1 and 2, where v1's came from its held-out and dev passes. Kept and
+  written down (pre-registration, section 4): R0 measures repeat flips of the task model, and the dev passes are
+  the same prompts and model.
+- **f. K1's refusal stays final.** A field that keeps one or two checked members is refused by K1, finally on
+  that field's block, as any v1 K1 refusal is. Deferring these was considered and rejected: the flag audit and the
+  planted accounting (`cr_eval/audit.py`, `cr_eval/planted.py`) read a deferral as a staging whose every member
+  went stale, so they would have counted these as stale. Only a field with none left is deferred, as in v1.
+- **g. The report's K1 text.** `scripts/report_reasons.py` gave v1's K1 sentence ("one checked member") for v2
+  runs. It now reads the run's recorded `K1_FIELD_MIN` and names it when it is above 1; v1's reports read as
+  before.
+- **h. The budget model refuses under v2.** `scripts/budget.py` models v1's plan (its split sizes, fold 3, the
+  ablations and tier 2); under v2 it would have priced v1's plan with v2's measured seconds. It now exits 2 with
+  that reason; the run book gives v2's estimates.
+- **i. The run book's record time.** It said the analysis needs "the record made before the held-out opening",
+  which is v1's rule. v2's record comes before the first v2 night queue started; the line now says so.
+- **j. v2's F1 hashes v1's splits file.** v2's splits leave out every v1 item and input, and its e2e sensitivity
+  row reads v1's held-out ids, so `data/splits.json` is an input of v2. v2's F1 now hashes it (as an earlier
+  study's splits file, `freeze.earlier_splits_files`). F1's build refuses when the sha256 that
+  `data/splits_v2.json` records of it (`v1_splits`) is not the file's, and F1's check then reports any change to
+  either file. v1's layers still list no v2 file.
+- **k. v1 reproduces from tag `v1`.** On main, v1's F1 reports `checked_reasons/task.py` and
+  `scripts/gateway_experiment.sh` as changed, and v1's F3 reports `checked_reasons/apply.py`,
+  `checked_reasons/conditions.py`, `cr_eval/__init__.py` and `cr_eval/reference.py`. The README now says to check
+  v1 out at its tag. A separate v2 copy of the gateway script, so that v1's F1 would see its own file unchanged,
+  was rejected: v1's F1 fails on `task.py` on main anyway, and two copies of the gateway settings could drift.
+- **l. `SPLIT_SEED` 2 is kept.** The review read seed 2 as reused from v1. v1's split draws used `SEED` (0); 2 is
+  one of v1's `FOLD_SEEDS`, which seed the loop's samples within a fold, a different draw. A new draw would also
+  replace a split the pre-registration already describes. The pre-registration now says why 2.
+- **m. The gateway must have been started for v2.** A gateway on port 8100 started without `CR_STUDY=v2` answers
+  the health check and writes v1's call log; only the smoke check caught it, after its calls. Started with
+  `CR_STUDY=v2`, `scripts/gateway_experiment.sh` now writes `results/v2/run/gateway8100.json` (its pid, which the
+  gateway keeps since the script execs it, the study, the port and the call log), and under v2 the preflight and
+  the night refuse unless it names v2, the night's port and v2's call log, and its pid is a running gateway
+  (`run_night.gateway_log_problems`). Reading the gateway's environment from the process table (`ps -E`) was
+  considered and rejected: on this machine `ps` shows no environment of other processes. gatewise has no endpoint
+  that names its log.
+- **n. The suite under `CR_STUDY=v2`.** The test isolation fixture took the results folders of the process's
+  study and left its other settings, so a v1 test run with `CR_STUDY=v2` ran with v2's folds, seeds and keep
+  checks. Every test now starts as v1 with all of v1's study settings, whatever `CR_STUDY` is, and a v2 test sets
+  v2's itself. Two v1 test files read the script's import-time study names; they now name v1's.
+- **o. The docs.** This entry, a log entry, the notes README, a v2 section in the README, and the run book and
+  pre-registration lines above.
+
+**Pre-freeze check.** An independent check before the freezes found twenty points (engineering log, 2026-12-30,
+the pre-freeze check). The decisions among them:
+
+- **p. A deviation route after the record.** v2's record comes before any run, so a runner fix between the nights,
+  a new `uv.lock` or a freeze taken again (as v1's F3 was, D23) would have refused the analysis even with
+  `--deviation`, with no way to report v2 but as stopped. Under v2 only, `--deviation` now lets through a freeze
+  taken again after the record and a provenance file that differs from the record's copy, and lists each in every
+  output's header with its old and new sha256 (`make_figdata.freeze_changes`). A file or setting a freeze compares
+  still refuses even with `--deviation`, also through a freeze taken again: the record keeps a copy of what each
+  freeze holds (`freeze_contents`), and a retaken freeze must hold the same method. Only documenting the refusal
+  was rejected: a study with a known, likely failure and no route out should not be frozen. v1 is unchanged.
+- **q. CR-floorK3 waits for its CR run.** The response cache has no run in its key, so a CR-floorK3 run made
+  before its CR run (after a failed CR, say) would have answered CR's shared calls from the cache, leaving CR's
+  call log lines, REFLECT's budget, short. Each CR-floorK3 job now depends on A1 and its CR job.
+- **r. The runner's refusals.** v2 reads no room gate result (main passes None), `--blocks` with no block name and
+  `--call-log` under v2 are refused, and the gateway's start record must name the pid that listens on the port, or
+  its parent (`uv run`), and a `ps` that gives nothing is a problem, not a pass.
+
+**Second pre-freeze check.** A second check before the freezes found nine more points (engineering log,
+2026-12-30, the pre-freeze check, its second part). The decisions among them:
+
+- **s. No analysis and no night without the record.** A missing or unreadable record was a record problem that
+  `--deviation` let through, and without the record's copy of the freezes a method change through a freeze taken
+  again passed with it unseen. Under v2 the analysis now refuses such a record even with `--deviation`, and the
+  night (before any call) and its preflight refuse to start without a record that names v2 and holds
+  `freeze_contents`, since `--record` is refused once any v2 run exists. v1 keeps its rule: a missing record is
+  one of the seven problems `--deviation` lets through.
+- **t. A retaken F1 lists its environment.** The record's copy of each freeze now holds the parts of its
+  environment F1's check compares with the probe (the Ollama version, each model's digest, the gatewise code hash,
+  its `pyproject.toml` and `uv.lock`, the Ollama service settings), and a retaken freeze that holds another value
+  of one lists it as kind "environment" with its old and new value. It stays outside the method, so `--deviation`
+  lets it through and every output's header lists it: the method being tested is what the freezes compare, a
+  retaken F1 is still built only with flash attention on and the q8_0 KV cache, and the pinned Ollama version and
+  digests are F1's settings, which a retake may not change. The gatewise commit alone is still not compared, as
+  F1's check does not compare it.
+
+The rest: `--only` with no job id is refused under v2 (it ran the whole queue, as an empty `--blocks` did), the
+refusal names every change outside the method, and five texts were made exact (the config docstring, two
+paragraphs of the run book, the runner's and the analysis's docstrings), with two long lines wrapped.
+
+**Status.** Built, not run. After the second pre-freeze check, the full suite passes with `CR_STUDY` unset and
+with `CR_STUDY=v2`: 1676 tests with `CR_STUDY` unset in 3 min 22 s and 1676 with `CR_STUDY=v2` in 3 min 21 s
+(engineering log, 2026-12-30, the pre-freeze check). After the first pre-freeze check it was 1669 each way.

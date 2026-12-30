@@ -2909,3 +2909,156 @@ status, the layout of every committed folder, how to run, rebuild and check it, 
 condition, and two corrections to older text: the cord spec and planted prompt were changed at the smoke check
 (D11), and only the 32 main-tier dev runs are in the dev stage seal. The paper's data statement in the appendix
 says the same about the quoted data. D2 has a dated note.
+
+## 2026-12-30: study v2, the review of its build
+
+Study v2 (decision D27) was built on main after tag `v1`: the study switch (`CR_STUDY`), the fresh splits
+(`data/splits_v2.json`), v2's conditions (`tasks/conditions_v2.json`), K3's binomial control test, K1 at field
+level, CR-floorK3, v2's queue in `scripts/run_night.py`, v2's analysis in `scripts/make_figdata.py`, the
+pre-registration (`notes/v2-preregistration.md`) and the run book (`docs/V2-RUNBOOK.md`). A review of the build
+found fifteen points; D27 gives each and what was done. In order of how much they could have cost:
+
+- K3's new test sat in `checked_reasons/types.py`, a parser file that F1 lets be amended after a smoke check, so
+  an amendment could have changed the keep rule after the freezes. Moved into `checked_reasons/apply.py` and
+  `checked_reasons/conditions.py` (F3). `types.py` was restored from tag `v1` (`git checkout v1 --
+  checked_reasons/types.py`); its sha256 equals v1's F1 record again.
+- The analysis read only the night queue that started last, so a one-job rerun under a new `--night` would have
+  left every other job absent. It now merges every night queue; a test runs a third night holding one job and
+  finds every job where the earlier nights recorded it, with `R_JOBS_ABSENT` 1 (the seal no queue recorded) and
+  `R_NIGHT_HOURS` the sum of the three spans.
+- A gateway started without `CR_STUDY=v2` would have taken v2's smoke calls into v1's log before the smoke check
+  caught it. The v2 start of the gateway script now writes a start record that the preflight and the night check
+  first. `ps -E` and `ps eww` were tried first, to read the gateway's environment: on this machine they show no
+  environment of another process, even of a child started here with `env -i`.
+- v2's held-out runs of B and C were queued after D; they now come before it.
+
+The rest (the report's K1 sentence, the budget model under v2, v1's splits file in v2's F1, the run book's record
+line, the suite under `CR_STUDY=v2`, the docs) are in D27, with the three points kept as they were (the R0 pool,
+K1's final refusal, `SPLIT_SEED` 2) and why.
+
+Checked:
+
+- The full suite: 1655 passed with `CR_STUDY` unset and 1655 passed with `CR_STUDY=v2`, each in about 3 min 20 s.
+  After the pre-freeze check (the next entry), 1669 passed with `CR_STUDY` unset and 1669 with `CR_STUDY=v2`, each
+  in 3 min 21 s.
+  The v2 test files alone (`tests/test_study_v2.py`, `tests/test_run_night_v2.py`, `tests/test_make_figdata_v2.py`)
+  pass under both.
+- `scripts/freeze.py`'s new check on the repository's files: `data/splits_v2.json` records the present sha256 of
+  `data/splits.json`.
+- No test reads gold, calls a model, or reaches the gateway, Ollama or Redis: the gateway tests use the isolated
+  port and a stand-in `uv`.
+
+## 2026-12-30: study v2, the pre-freeze check
+
+An independent check of the v2 build before the freezes found twenty points (one blocker, six minor, thirteen
+nits). Each was read against the code first; all twenty were fixed. In order of how much they could have cost:
+
+- **No deviation route after the record (the blocker).** v2's record comes before any run, and the default mode
+  refused a freeze whose sha256 differed from the record and any frozen file without its freeze hash, the
+  provenance scripts included, even with `--deviation`. A runner fix between the nights, a new `uv.lock` or a
+  freeze taken again (v1 took F3 again on its own night, D23) would have left v2 with no analysis. Documenting the
+  refusal was not enough, so under v2 only the record now keeps a copy of what each freeze holds
+  (`make_figdata.freeze_contents`: the compared files, the amendable list, a hash of the settings and the
+  provenance files), and `--deviation` lets through a freeze taken again and a provenance file that differs from
+  that copy. Each is listed with its old and new sha256 under "deviations" in every output's header, beside the
+  record problems (`make_figdata.freeze_changes`). Without `--deviation` both still refuse. A file or setting a
+  freeze compares (the loop, `apply.py`, the conditions, the scorers, the task files, the data, the templates' and
+  the config hash) still refuses even with `--deviation`, also when a freeze was taken again over it, and the
+  refusal says why: it would change the method being tested. v1's default mode is unchanged. Tests: refused
+  without `--deviation`, run and listed with it in every output, a parse fix listed with its hashes, five ways a
+  method change refuses even with it (changed under its freeze, F3 taken again over it, other settings, made
+  amendable, a record without the copy), and v1 still refusing both changes. The pre-registration (row 4 of
+  section 12, section 13), the run book ("A fix after the record") and D27 (p) state the rule with the list of
+  provenance files.
+- **CR-floorK3 waited only for A1.** The response cache has no run in its key, so a CR-floorK3 run made before its
+  CR run (after a failed CR, say) would have answered CR's shared calls from the cache, and CR's call log lines,
+  REFLECT's budget, would have been short, in CR's favor on family S. Each CR-floorK3 job now also depends on its
+  CR job; the plan test checks all 16, and the failed-smoke test names both dependencies.
+- **The gateway pid check.** A stale start record whose pid was reused by another process with "gateway" in its
+  command line (a gatewise instance on port 8000) would have passed, and so would a `ps` that gave nothing. Now the
+  process listening on the night's port (`lsof -nP -t -iTCP:<port> -sTCP:LISTEN`) must be the record's pid or a
+  child of it (`ps -o ppid=`), and an empty `ps` answer or an `lsof` that does not run is a problem. A test starts
+  the process tree of the run book (sh execs a stand-in for `uv run`, whose python child listens on a free local
+  port) and the check passes on it; a record naming another live "gateway" process for that port is refused as
+  stale. The stubbed tests cover the child, the pid itself, another listener, no listener, no `lsof` and an empty
+  `ps`.
+- **The runner's options under v2.** `main()` read `results/v2/room_gate.json` when one existed, which would have
+  closed natural arms and shrunk the held-out seal's list without a word; v2 now plans with no room gate result,
+  in the runner and in the analysis's rebuilt plan. `--blocks` with no block name ran the whole queue, held-out
+  seal included; it is refused. `--call-log` let the runner read another log than the one the gateway's start
+  record names; it is refused under v2.
+- **The text.** The pre-registration now says that v2's smaller scope (no room gate, fold 3, ablations, ORACLE,
+  PLACEBO planted, tiers 2 and 3) was chosen after v1's held-out opening; that v1's dev gold and its dev-gold
+  analyses had also been seen; that v1's held-out results stand as reported and are not pooled, a prior or a bar;
+  and how v2's `values.json` rounds (a half away from zero). Eleven wordings were made exact: the seed, the
+  exclusion record, H0, the cut order (also in the run book and the runner's docstring), the A family,
+  `R_NIGHT_HOURS` with a missing time, the queue that must have stopped, K3's control part, K1's checked members,
+  the held-out opening, and the CR-floorK3 wait. The README, the config docstring and D27 now say the three
+  changes were chosen after v1's held-out results were open, and the README that v2's smoke split is v1's. The
+  freeze script's docstring says the analysis compares the provenance files.
+
+Checked:
+
+- The full suite: 1669 passed with `CR_STUDY` unset in 3 min 21 s, and 1669 passed with `CR_STUDY=v2` in 3 min
+  21 s. The v2 entry above counted 1655 each way; the check found 1656 (one test was added after that entry), and
+  this round adds 13. That entry now gives these counts.
+- No test reads gold, calls a model, or reaches the gateway, Ollama or Redis. The new gateway test binds a free
+  local port in a child process of its own, sends nothing to it, and stops its processes when it ends.
+
+### The second pre-freeze check
+
+A second independent check before the freezes found nine more points (one minor, eight nits). Each was read
+against the code first; all nine were fixed as given, the optional one included. In order of how much they could
+have cost:
+
+- **No record let a method change through (the minor one).** With `results/v2/frozen/analysis.json` missing or
+  unreadable, `freeze_changes` had no copy of the freezes, so it could not see that a freeze had been taken again,
+  and a missing record was only a record problem, which `--deviation` lets through. A scratch test outside the
+  repository showed it: no record, `apply.py` changed, F3 taken again over it, and the analysis ran with
+  `--deviation`, listing neither change. And since `--record` refuses once any v2 run exists, a skipped step 3 of
+  the run book could never be repaired. Now, under v2 only: the default mode refuses a record that does not exist
+  or does not read, even with `--deviation` and with `--dry-run` (`refuse_default`), and `freeze_changes(None)`
+  gives a method problem for every freeze, so that path refuses too; the night refuses before any call, next to
+  the gateway check and not skipped by any flag, and the preflight has a new check, "the analysis record exists",
+  both passing only a record that reads as a JSON object naming the study and holding `freeze_contents`
+  (`run_night.analysis_record_problem`). v1 is unchanged: its missing record is still a record problem that
+  `--deviation` lets through. Section 13 of the pre-registration now names five record problems, and six things
+  with figure data that exists, that `--deviation` lets through, and the missing record among what it does not;
+  run book steps 3 and 5 name the check. Tests: no record, an unreadable one and one that is not an object, each
+  with F3 taken again over a method change, refused the same way with and without `--deviation` and with
+  `--dry-run`; `freeze_changes(None)`; the night and the preflight refusing a missing, an unreadable, another
+  study's and a copy-less record and passing a good one; v1's night and preflight reading none. The stub v2 night
+  writes the record first, as the run book does.
+- **The environment of a retaken F1 (the optional one).** A retaken F1 whose gatewise code, its `pyproject.toml`
+  or `uv.lock`, the Ollama version, a model digest or the Ollama service settings differ was listed only as "F1
+  taken again after the record". The record's copy of each freeze now also holds the parts of its environment
+  that `scripts/freeze.py check --probe` compares, under the names its problems give them
+  (`make_figdata.freeze_environment`; empty for F2 and F3), and each one a retaken freeze holds otherwise is
+  listed as kind "environment" with its "key" and its "old" and "new" value. Values, not sha256s: the Ollama
+  version and the service settings are not hashes, and the gatewise and model hashes are shown as recorded. The
+  gatewise commit alone is still not compared, as F1's check does not compare it. The run printout reads "old" and
+  "new" for these entries. A test retakes F1 over another gateway code hash, another service setting and a new
+  commit, and finds the first two listed in every output and the commit not. Section 13 and the run book say so.
+- **`--only` with no job id under v2** ran the whole queue, held-out seal included, as an empty `--blocks` did. It
+  is refused under v2, in `--plan` too; v1 still runs the whole queue then. A test covers both.
+- **The refusal named only three changes.** Without `--deviation` the refusal now names every change outside the
+  method, as the run book says.
+- **The text.** The config docstring no longer says every value was fixed before any data was read: v1's were,
+  and v2's row was chosen from v1's records before any v2 item was read. The run book now says that taking F1 or
+  F2 again means taking every later layer again too (a later layer records the earlier one's sha256), and that a
+  method change cannot be analyzed as v2: log it and report v2 as stopped. That sentence replaces the item's last
+  one ("Log any such change ... before the next night"), which it covers. The runner's docstring says the D runs
+  are cut first, and `make_figdata`'s that a freeze records a provenance script and never compares it. Two lines
+  over 120 characters were wrapped.
+
+Adapted against the code, each a small step past the fix as written: the refusal names the study from
+`config.STUDY` (it reads "v2's record", as given); the night's check wants `freeze_contents` to be an object, not
+only present; and `freeze_changes(None)` refuses as well as `refuse_default`, so the two fixes the check offered as
+alternatives are both in.
+
+Checked:
+
+- The full suite: 1676 passed with `CR_STUDY` unset in 3 min 22 s, and 1676 passed with `CR_STUDY=v2` in 3 min
+  21 s. This round adds 7 tests to the 1669 of the first check.
+- No test reads gold, calls a model, or reaches the gateway, Ollama or Redis. The new runner tests stub the health
+  check and the queue and point the gateway at the isolated closed port.

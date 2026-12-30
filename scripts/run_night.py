@@ -7,8 +7,9 @@
     uv run python -I scripts/run_night.py --tiers 1 --tasks e2e banking77
     uv run python -I scripts/run_night.py --d-tier2                # block D opens tier 2, after the dev opening
     uv run python -I scripts/run_night.py --only e2e.fold1.planted.CR e2e.fold1.planted.CR.heldout
+    CR_STUDY=v2 uv run python -I scripts/run_night.py --blocks S A0 A1 H0    # v2's queue, night 1 only
 
-The queue, in priority order (an overrun cuts from the end, never from A0 to C):
+The queue of study v1 (the default), in priority order (an overrun cuts from the end, never from A0 to C):
 
 Main tier (tier 1)
   A0   scripts/run_task_passes.py: held-out BASE natural, BASE planted and PLACEBO natural; dev v0 and placebo on
@@ -35,6 +36,44 @@ Tier 3: J1.5, SELF8 (with a BASE held-out run on the same task model), J32, TT-r
 At the end, whatever stopped the queue: the held-out stage seal, expecting every tier-1 held-out run of every
 task (the pre-registered main tier, whatever part of the queue this invocation ran).
 
+Study v2 (CR_STUDY=v2, config.STUDY) has a queue of its own (plan_v2), tier 1 only: folds 1 and 2 of
+data/splits_v2.json, both variants, every task. Every path is v2's (config): the run folders, freezes, stage seals
+and the queue under results/v2/, the call log results/v2/calls/v2.jsonl, the opening markers under reference/v2/.
+In priority order:
+
+  S    the smoke check (job smoke): scripts/run_task_passes.py --blocks smoke on v1's smoke ids (10 items x 3
+       prompts x 4 tasks), then two checks, written to its run folder as smoke_check.json: the task role's parse
+       failures over the whole smoke are at most config.PARSE_FAIL_MAX (the rule v1's smoke was held to), and
+       every smoke answer is a line of the study's call log (an experiment gateway started with another CR_STUDY
+       writes another log, and REFLECT's budget and the run seals read this one). A failed check fails the job;
+       A0 and the fixed-prompt runs wait for it and every later job waits for them, so no dev or held-out call
+       is made after a failed smoke.
+  A0   the dev task passes of folds 1 and 2 (v0 and placebo, both variants) and the R0 task repeats, drawn from
+       those passes (v1's A0 also held the held-out passes; v2 makes them in H0, after the first pass).
+  A1   the judges on folds 1 and 2 with the R0 judge repeats, as in v1. A0 and A1 are the shared first pass.
+  H0   the fixed-prompt held-out runs, BASE natural, BASE planted and PLACEBO natural of every task, each in a
+       run folder of its own: the BASE and PLACEBO held-out passes.
+  B    CR on every (task, fold, variant), each after A1.
+  C    REFLECT on the same, each after its CR run, with the budget read from that CR run's lines in the call log
+       and the floor of one round, as in v1.
+  H    the held-out run of every B and C run, in that order, on the whole held-out split. A run whose final
+       prompt is still v0 is answered from H0's cache, so only the runs whose prompt changed make held-out
+       calls (each held-out job records prompt_changed in the queue).
+  D    CR-floorK3 (v2 with K3's v1 floor rule) on the same, each after A1 and its CR run, then (block H again)
+       the held-out run of every D run. The descriptive ablation comes last, so an overrun cuts from the end:
+       the D runs are cut before anything from S to the held-out runs of B and C (the runs the confirmatory
+       families read), as in v1.
+  then the dev stage seal (it waits for every B, C and D run), the dev opening (reference/v2/dev_opened.json)
+  and, at the end, the held-out stage seal (every H0 and H run). The held-out opening is made by hand
+  (scripts/open_reference.py heldout). v2 has no room gate: every natural arm runs.
+
+--blocks runs only the jobs of some blocks (night 1 of docs/V2-RUNBOOK.md is --blocks S A0 A1 H0; night 2 runs the
+whole queue and finds night 1's jobs done, so its queue holds every job's status); --blocks with no block name is
+refused, and under v2 so is --only with no job id (each would run the whole queue, held-out seal included). --tiers
+2 or 3 and --d-tier2 are v1's and are refused under v2, and so is --call-log: v2's call log is config.CALL_LOG, the
+one the gateway's start record names. v2 reads no room gate result, even when one exists. Resuming, the stop time,
+the job limit, an interrupt and the wait for another runner work as in v1.
+
 The room gate (results/room_gate.json, frozen at F3) decides each task's natural arm: when it is closed, the
 task's natural-prompt correction jobs stay in the queue as skipped ("no room at this model size") and no seal
 expects them; its fixed-prompt held-out runs still run (answered from A0's cache).
@@ -44,18 +83,26 @@ seal; a stage seal or an opening: its file), whatever night wrote it, so running
 the last one stopped, and every call made before is answered from the full-request cache. A run folder left by
 an interrupted job is moved aside by the loop (never deleted). A failed job is recorded with its error and the
 queue goes on; a job whose dependency did not finish is skipped. The queue state is written atomically to
-results/night/<night>/queue.json after every job; errors with their tracebacks go to errors.log beside it.
+results/night/<night>/queue.json (results/v2/night/<night>/ for v2) after every job; errors with their
+tracebacks go to errors.log beside it.
 
-Before any call: the freezes the selected jobs need are checked (A0 and the fixed-prompt runs F1, A1 F2, every
-loop and every corrected held-out run F3), the gateway must answer /healthz, and the live instance on port 8000 is
-refused unless --allow-live-gateway. While a runner started by hand is alive (a pid file in results/run/ other than
-the gateway's, naming a process of this repository's scripts, such as A0's a0.pid), the night waits for it (or
-refuses with --no-wait): the experiment gateway admits one call in flight per model, so two runners on the task
-model fail each other's calls. A0 counts as done when every held-out and dev pass of folds 1 and 2 ran under the
-current prompt of its task, with no failed call a new attempt could change, and its R0 repeats exist; A0.fold3 the
-same for the dev passes of fold 3 (it makes no R0 repeats). A1 and A1.fold3 are done when their manifest is
-finished and covers their tasks and folds. The fold-3 jobs have run folders of their own, so A0's and A1's
-manifests are never touched by them.
+Before any call: the freezes the selected jobs need are checked (v2's smoke, A0 and the fixed-prompt runs F1, A1 F2,
+every loop and every corrected held-out run F3), the gateway must answer /healthz, and the live instance on port
+8000 is refused unless --allow-live-gateway. Under v2 the experiment gateway must also have been started for v2: its
+start record (results/v2/run/gateway8100.json, written by scripts/gateway_experiment.sh with CR_STUDY=v2) must name
+a running gateway on the night's port that writes the study's call log, and the process listening on that port must
+be the record's pid or a child of it (gateway_log_problems; skipped with the health check by --no-health-check).
+Under v2 the analysis record (results/v2/frozen/analysis.json, scripts/make_figdata.py --record) must exist too, as
+the preflight also checks: it is made after the freezes and refused once any v2 run exists, so a night without it
+would leave the study with no record to analyze it by (analysis_record_problem; never skipped).
+While a runner started by hand is alive (a pid file in the study's <results>/run/ other than the gateway's, naming a
+process of this repository's scripts, such as A0's a0.pid), the night waits for it (or refuses with --no-wait): the
+experiment gateway admits one call in flight per model, so two runners on the task model fail each other's calls. A0
+counts as done when every held-out and dev pass of folds 1 and 2 ran under the current prompt of its task, with no
+failed call a new attempt could change, and its R0 repeats exist (v2's A0: its dev passes and R0; v2's smoke: its
+passes and a passed smoke_check.json); A0.fold3 the same for the dev passes of fold 3 (it makes no R0 repeats). A1
+and A1.fold3 are done when their manifest is finished and covers their tasks and folds. The fold-3 jobs have run
+folders of their own, so A0's and A1's manifests are never touched by them.
 
 The stop time (default 07:00, the next one after the start) is checked before each job; a job that is running is
 never cut.
@@ -128,7 +175,16 @@ NO_ROOM = "no room at this model size (the room gate closed the natural arm)"
 
 RUN_KINDS = ("fixed", "loop", "reflect", "oracle", "heldout")
 NEEDS = {"passes": "F1", "fixed": "F1", "judges": "F2", "loop": "F3", "reflect": "F3", "oracle": "F3",
-         "heldout": "F3"}
+         "heldout": "F3", "smoke": "F1"}
+
+# Study v2 (plan_v2)
+V2_STUDIES = ("v2",)              # the studies whose queue is plan_v2's (tier 1 only, no room gate)
+V2_TIERS = (1,)
+V2_BLOCKS = ("S", "A0", "A1", "H0", "B", "C", "D", "H", "seal")
+SMOKE_JOB = "smoke"               # the smoke check's job and run id
+SMOKE_CHECK_FILE = "smoke_check.json"
+SMOKE_FORMAT = "checked-reasons/smoke/1"
+FLOOR_K3 = "CR-floorK3"           # v2 with K3's v1 floor rule (tasks/conditions_v2.json)
 
 
 class JobError(Exception):
@@ -140,9 +196,9 @@ class JobError(Exception):
 @dataclass(frozen=True)
 class Job:
     id: str                      # the run id for runs; a block name for the passes, seals and openings
-    block: str                   # A0, A1, B, C, D, T2, T3, seal
+    block: str                   # A0, A1, B, C, D, T2, T3, seal (v2 adds S, H0 and H)
     kind: str                    # passes, judges, fixed, loop, reflect, oracle, heldout, seal_dev, open_dev,
-                                 # seal_heldout, test_time
+                                 # seal_heldout, test_time, smoke (v2)
     tier: int
     task: str = ""
     fold: str = ""               # passes, judges: "" for folds 1 and 2 (A0, A1), else the one fold covered
@@ -154,6 +210,8 @@ class Job:
     after: str = ""              # "dev_opening": waits for the dev opening
     subsample: int = 0           # held-out runs: items used (0: the whole held-out split)
     tasks: tuple[str, ...] = ()  # passes, judges: the tasks covered
+    passes: tuple[str, ...] = () # passes, smoke (v2): the run_task_passes blocks, r0 among them when the job makes
+                                 # the R0 repeats (empty: v1's rule, see _pass_blocks)
     note: str = ""
     skip: str = ""               # why the job is planned but never run (a natural arm the room gate closed)
 
@@ -186,6 +244,11 @@ def _kind_of(cond: conditions.Condition) -> str:
             "none": "fixed"}[cond.loop]
 
 
+def is_v2() -> bool:
+    """Whether the current study (config.STUDY, read at call time) is planned by plan_v2."""
+    return config.STUDY in V2_STUDIES
+
+
 def plan(conds: Mapping[str, conditions.Condition], *, tasks: Sequence[str] | None = None,
          tiers: Sequence[int] = (1, 2, 3), d_tier2: bool = False,
          natural_arm: Mapping[str, bool] | None = None) -> list[Job]:
@@ -194,14 +257,18 @@ def plan(conds: Mapping[str, conditions.Condition], *, tasks: Sequence[str] | No
     `natural_arm` is the room gate's verdict per task (read_natural_arm); a task whose natural arm is closed
     keeps every natural-prompt correction job in the queue with a skip reason (it is recorded, never run, and no
     seal expects it). Its fixed-prompt held-out runs stay: BASE natural is the clean reference of the planted
-    causes, and they are answered from A0's cache."""
+    causes, and they are answered from A0's cache.
+
+    Under study v2 the queue is plan_v2's (d_tier2 and tiers 2 and 3 add nothing to it)."""
+    if is_v2():
+        return plan_v2(conds, tasks=tasks, tiers=tiers, natural_arm=natural_arm)
     tasks = list(TASKS if tasks is None else tasks)
     tiers = set(tiers)
     jobs: list[Job] = []
 
     def need(cid: str) -> conditions.Condition:
         if cid not in conds:
-            raise KeyError(f"condition {cid} is not in conditions.json")
+            raise KeyError(f"condition {cid} is not in {config.CONDITIONS_FILE}")
         return conds[cid]
 
     def closed(task: str, variant: str) -> str:
@@ -309,6 +376,86 @@ def plan(conds: Mapping[str, conditions.Condition], *, tasks: Sequence[str] | No
                 pair(task, "fold1", "planted", cid, tier=3, block="T3", subsample=sub)
         for task in tasks:
             pair(task, "fold1", "planted", "TT-repair", tier=3, block="T3")
+    jobs.append(Job("heldout_seal", "seal", "seal_heldout", 0, note="held-out stage seal"))
+    ids = [j.id for j in jobs]
+    dup = sorted({i for i in ids if ids.count(i) > 1})
+    if dup:
+        raise ValueError(f"duplicate job ids: {dup}")
+    return jobs
+
+
+def plan_v2(conds: Mapping[str, conditions.Condition], *, tasks: Sequence[str] | None = None,
+            tiers: Sequence[int] = V2_TIERS, natural_arm: Mapping[str, bool] | None = None) -> list[Job]:
+    """Study v2's queue in priority order (the module docstring): S, A0, A1, H0, B, C, then H for B and C (the
+    held-out run of every CR and REFLECT run, in the same order), then D and H for D (the held-out run of every
+    CR-floorK3 run), then the dev seal, the dev opening and the held-out seal. So an overrun cuts from the end:
+    the descriptive CR-floorK3 runs come after every run the confirmatory families read, as v1's ablations did.
+    Tier 1 only: tiers without 1 plan the held-out seal alone. Each dev and held-out job means what v1's means
+    (the same runners and run ids); what differs is the order, the smoke check before any other call, and
+    CR-floorK3 in place of v1's ablations, on both folds, both variants and every task, with the whole held-out
+    split, waiting for A1 as CR does and for its CR run (the response cache has no run in its key, so a
+    CR-floorK3 run made first would answer CR's calls up to its first different K3 decision from the cache, and
+    those calls would be missing from CR's call log lines, which are REFLECT's budget). `natural_arm` closes
+    natural arms as in plan() (v2 has no room gate, so main() passes None)."""
+    tasks = list(TASKS if tasks is None else tasks)
+    jobs: list[Job] = []
+    heldout: dict[str, list[Job]] = {"B": [], "C": [], "D": []}
+
+    def need(cid: str) -> conditions.Condition:
+        if cid not in conds:
+            raise KeyError(f"condition {cid} is not in {config.CONDITIONS_FILE}")
+        return conds[cid]
+
+    def closed(task: str, variant: str) -> str:
+        if variant == "natural" and natural_arm is not None and not natural_arm.get(task, True):
+            return NO_ROOM
+        return ""
+
+    def dev(task: str, fold: str, variant: str, cid: str, block: str) -> None:
+        c = need(cid)
+        kind = _kind_of(c)
+        if kind not in ("loop", "reflect", "oracle"):
+            raise ValueError(f"{cid} is a {kind} condition: the v2 queue runs dev runs only in blocks B to D")
+        rid = dev_run_id(task, fold, variant, cid)
+        skip = closed(task, variant)
+        source = ""
+        if kind in ("reflect", "oracle"):
+            source = dev_run_id(task, fold, variant, "CR")
+            depends: tuple[str, ...] = (source,)
+        elif cid == FLOOR_K3:
+            # its CR run too: the response cache has no run in its key, so a CR-floorK3 run made before its CR run
+            # would answer CR's shared calls from the cache, and CR's call log lines (REFLECT's budget) would be
+            # short
+            depends = (judges_job_id(fold), dev_run_id(task, fold, variant, "CR"))
+        else:
+            depends = (judges_job_id(fold),)      # the first pass is in the cache, so no run makes it again
+        jobs.append(Job(rid, block, kind, 1, task=task, fold=fold, variant=variant, condition=cid, source=source,
+                        depends=depends, after=c.after, skip=skip))
+        heldout[block].append(Job(rid + ".heldout", "H", "heldout", 1, task=task, fold=fold, variant=variant,
+                                  condition=cid, source=rid, depends=(rid,), after=c.after, skip=skip))
+
+    if 1 in set(tiers):
+        jobs.append(Job(SMOKE_JOB, "S", "smoke", 1, tasks=tuple(tasks), passes=("smoke",),
+                        note="smoke split, v0 natural, v0 planted, placebo natural; parse failures and the call log"))
+        jobs.append(Job("A0", "A0", "passes", 1, tasks=tuple(tasks), passes=("dev", "r0"), depends=(SMOKE_JOB,),
+                        note="task passes, dev folds 1 and 2, R0"))
+        jobs.append(Job("A1", "A1", "judges", 1, tasks=tuple(tasks), depends=("A0",),
+                        note="critiques of v0 and placebo, second reads, R0"))
+        for task in tasks:
+            for variant, cid in (("natural", "BASE"), ("planted", "BASE"), ("natural", "PLACEBO")):
+                c = need(cid)
+                jobs.append(Job(fixed_run_id(task, variant, cid), "H0", "fixed", 1, task=task, variant=variant,
+                                condition=cid, version=c.version, depends=(SMOKE_JOB,), after=c.after))
+        for blocks in ((("B", "CR"), ("C", "REFLECT")), (("D", FLOOR_K3),)):
+            for block, cid in blocks:
+                for fold in MAIN_FOLDS:
+                    for task in tasks:
+                        for variant in VARIANTS:
+                            dev(task, fold, variant, cid, block)
+            for block, _ in blocks:
+                jobs.extend(heldout[block])     # the held-out runs of these dev runs, before the next blocks
+        jobs.append(Job("dev_seal", "seal", "seal_dev", 1, note="dev stage seal"))
+        jobs.append(Job("dev_opening", "seal", "open_dev", 1, depends=("dev_seal",), note="dev gold opens"))
     jobs.append(Job("heldout_seal", "seal", "seal_heldout", 0, note="held-out stage seal"))
     ids = [j.id for j in jobs]
     dup = sorted({i for i in ids if ids.count(i) > 1})
@@ -430,11 +577,20 @@ def dev_opened() -> bool:
 # --------------------------------------------------------------------------- done or not
 
 def _pass_blocks(job: Job) -> tuple[list[str], list[int]]:
-    """(blocks, folds) of a task-pass job's passes: held-out and dev of folds 1 and 2 for A0, the dev passes of
-    its one fold otherwise."""
+    """(blocks, folds) of a task-pass job's passes (r0 left out): the job's own blocks when it names them (v2),
+    on its one fold or folds 1 and 2; else held-out and dev of folds 1 and 2 for A0, the dev passes of its one
+    fold otherwise."""
+    folds = [int(job.fold.removeprefix("fold"))] if job.fold else list(MAIN_FOLDS_N)
+    if job.passes:
+        return [b for b in job.passes if b != "r0"], folds
     if job.fold:
-        return ["dev"], [int(job.fold.removeprefix("fold"))]
-    return ["heldout", "dev"], list(MAIN_FOLDS_N)
+        return ["dev"], folds
+    return ["heldout", "dev"], folds
+
+
+def _wants_r0(job: Job) -> bool:
+    """Whether a task-pass job makes the R0 task repeats: r0 among its blocks (v2), else A0 (no fold)."""
+    return "r0" in job.passes if job.passes else not job.fold
 
 
 def _judge_splits(job: Job) -> tuple[str, ...]:
@@ -442,9 +598,9 @@ def _judge_splits(job: Job) -> tuple[str, ...]:
 
 
 def stale_passes(job: Job, night: Night) -> list[str]:
-    """The passes of a task-pass job (A0: held-out and dev, folds 1 and 2; A0.fold3: the dev passes of fold 3) that
-    are missing, ran under another prompt than the current version of their task (a spec changed after they ran),
-    or hold failed calls. Each is listed with why."""
+    """The passes of a task-pass job (A0: held-out and dev, folds 1 and 2; A0.fold3: the dev passes of fold 3; a v2
+    job: the passes of its blocks, _pass_blocks) that are missing, ran under another prompt than the current
+    version of their task (a spec changed after they ran), or hold failed calls. Each is listed with why."""
     rd = night.runs_dir
     m = _read_json(rd / job.id / "manifest.json") or {}
     done = {s.get("id"): s for s in m.get("passes") or () if isinstance(s, dict)}
@@ -494,7 +650,11 @@ def is_done(job: Job, night: Night) -> bool:
     rd = night.runs_dir
     if job.kind == "passes":
         m = _read_json(rd / job.id / "manifest.json")
-        return bool(m and m.get("finished") and (job.fold or "r0" in m) and not stale_passes(job, night))
+        return bool(m and m.get("finished") and (not _wants_r0(job) or "r0" in m) and not stale_passes(job, night))
+    if job.kind == "smoke":
+        m = _read_json(rd / job.id / "manifest.json")
+        check = _read_json(rd / job.id / SMOKE_CHECK_FILE) or {}
+        return bool(m and m.get("finished") and check.get("passed") is True and not stale_passes(job, night))
     if job.kind == "judges":
         m = _read_json(rd / job.id / "manifest.json")
         return bool(m and m.get("finished") and set(job.tasks) <= set(m.get("tasks") or ())
@@ -580,13 +740,14 @@ def _seal(job: Job, night: Night, extra: Mapping[str, Any] | None = None) -> dic
 
 
 def run_passes(job: Job, night: Night) -> dict[str, Any]:
-    """Block A0, or the dev passes of one more fold (A0.fold3, in its own run folder, without R0). Passes already
-    run under the current prompts are answered from the cache; A0's R0 repeats are made only when its run folder
-    has none yet (they bypass the cache, so a second set would be new calls)."""
+    """Block A0, or the dev passes of one more fold (A0.fold3, in its own run folder, without R0), or the blocks a
+    v2 job names (its smoke passes; its A0, the dev passes of folds 1 and 2 with R0). Passes already run under the
+    current prompts are answered from the cache; the R0 repeats are made only when the run folder has none yet
+    (they bypass the cache, so a second set would be new calls)."""
     mod = _script("run_task_passes")
     m = _read_json(night.runs_dir / job.id / "manifest.json") or {}
     blocks, folds = _pass_blocks(job)
-    if not job.fold and "r0" not in m:
+    if _wants_r0(job) and "r0" not in m:
         blocks = blocks + ["r0"]
     argv = ["--blocks", *blocks, "--tasks", *job.tasks, "--folds", *(str(n) for n in folds), "--run-id",
             job.id, "--gateway", night.gateway, "--no-health-check"]
@@ -603,6 +764,71 @@ def run_passes(job: Job, night: Night) -> dict[str, Any]:
     if stale:
         raise JobError(f"{len(stale)} {job.id} passes are still not done: {', '.join(stale[:5])}")
     return {}
+
+
+def smoke_check(job: Job, night: Night) -> dict[str, Any]:
+    """The smoke's checks, from its run folder and the study's call log (reads no gold): the task role's parse
+    failures (failed calls and replies that are not JSON) over every smoke pass at most config.PARSE_FAIL_MAX,
+    and every answer of a smoke pass (cached or not: a cached answer keeps the call id of the call that made it)
+    a line of the call log answered by a model (status 200)."""
+    rd = night.runs_dir / job.id
+    m = _read_json(rd / "manifest.json") or {}
+    mod = _script("run_task_passes")
+    blocks, folds = _pass_blocks(job)
+    want = [p.id for p in mod.plan(blocks, list(job.tasks), folds)]
+    by_id = {s.get("id"): s for s in m.get("passes") or () if isinstance(s, dict)}
+    problems: list[str] = []
+    missing_passes = [pid for pid in want if pid not in by_id]
+    if missing_passes:
+        problems.append(f"{len(missing_passes)} smoke passes did not run, first {missing_passes[0]}")
+    done = [by_id[pid] for pid in want if pid in by_id]
+    items = sum(int(s.get("items") or 0) for s in done)
+    failed = sum(int(s.get("errors") or 0) + int(s.get("not_json") or 0) for s in done)
+    share = failed / items if items else None
+    if not items:
+        problems.append("the smoke passes hold no item")
+    elif share > config.PARSE_FAIL_MAX:
+        problems.append(f"task parse failures {failed} of {items} ({share:.1%}), over {config.PARSE_FAIL_MAX:.0%}")
+    answers: list[str] = []
+    for pid in want:
+        try:
+            lines = (rd / "passes" / f"{pid}.jsonl").read_text(encoding="utf-8").splitlines()
+        except OSError:
+            continue
+        for line in lines:
+            try:
+                row = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if isinstance(row, dict) and row.get("call_id") and not row.get("error"):
+                answers.append(str(row["call_id"]))
+    log = night.log_path()
+    logged = {str(rec.get("call_id")) for rec in _log_records(log)
+              if rec.get("status") == reflect.CALL_LOG_ANSWERED and rec.get("call_id")}
+    missing = [c for c in answers if c not in logged]
+    if not answers:
+        problems.append("no smoke answer to look up in the call log")
+    elif missing:
+        problems.append(f"{len(missing)} of {len(answers)} smoke answers are not in the call log {log} (start the "
+                        f"experiment gateway with CR_STUDY={config.STUDY}; see docs/V2-RUNBOOK.md)")
+    return {"format": SMOKE_FORMAT, "study": config.STUDY, "run": job.id, "passed": not problems,
+            "problems": problems, "checked": _now(),
+            "parse": {"passes": len(done), "items": items, "failed": failed,
+                      "share": round(share, 4) if share is not None else None, "max": config.PARSE_FAIL_MAX},
+            "call_log": {"path": str(log), "answers": len(answers), "found": len(answers) - len(missing),
+                         "missing_first": missing[:5]},
+            "smoke_changes": m.get("smoke_changes")}
+
+
+def run_smoke(job: Job, night: Night) -> dict[str, Any]:
+    """The smoke check (v2): the smoke passes (answered from the cache when they already ran), then smoke_check,
+    written to the run folder. A failed check fails the job, so every job that waits for it is skipped."""
+    run_passes(job, night)
+    check = smoke_check(job, night)
+    _write_json(night.runs_dir / job.id / SMOKE_CHECK_FILE, check)
+    if not check["passed"]:
+        raise JobError("smoke check failed: " + "; ".join(check["problems"]))
+    return {"parse_fail_share": check["parse"]["share"], "answers_logged": check["call_log"]["found"]}
 
 
 def run_judge_block(job: Job, night: Night) -> dict[str, Any]:
@@ -827,6 +1053,7 @@ def run_heldout(job: Job, night: Night) -> dict[str, Any]:
             _heldout_dir(job, night)
             outputs, _ = apply.run_version(task, head, items, experiment=experiment)
             source.update(kind="history", version=head.id)
+            system = task.system_text(head)
         else:
             system = _final_system(None, src_dir)
             record = dict(_read_json(src_dir / "prompt_final.json") or {})
@@ -838,7 +1065,9 @@ def run_heldout(job: Job, night: Night) -> dict[str, Any]:
                                      prompt_sha8=str(record["prompt_sha8"]))
             source.update(kind="system")
         _write_heldout(job, night, task, items, outputs, record, source=source, started=started)
-    return _seal(job, night)
+        changed = system != task.system_text(prompts.v0(task, job.variant))
+    # prompt_changed: the final prompt is not v0's; only such a run can make held-out calls (v0's are cached)
+    return {**_seal(job, night), "prompt_changed": changed}
 
 
 def _dev_runs(jobs: Sequence[Job], night: Night, upto: str) -> list[str]:
@@ -890,6 +1119,11 @@ def run_open_dev(job: Job, night: Night, jobs: Sequence[Job]) -> dict[str, Any]:
     return {"opened_at": marker.get("opened_at")}
 
 
+def study_prefix() -> str:
+    """The environment a command of another study needs ("CR_STUDY=v2 "), empty for v1."""
+    return "" if config.STUDY == "v1" else f"CR_STUDY={config.STUDY} "
+
+
 def run_seal_heldout(job: Job, night: Night, jobs: Sequence[Job]) -> dict[str, Any]:
     expect = night.expect_heldout if night.expect_heldout is not None else expected_heldout(jobs)
     runs = [j.id for j in jobs if j.kind in ("heldout", "fixed")
@@ -898,15 +1132,15 @@ def run_seal_heldout(job: Job, night: Night, jobs: Sequence[Job]) -> dict[str, A
     try:
         s = seal.seal_stage("heldout", runs, expect=expect, call_log=night.log_path())
     except seal.SealError as e:
-        raise JobError(f"held-out seal refused: {e}. When the missing runs are done: uv run python -I "
-                       f"scripts/seal.py heldout --all --expect "
+        raise JobError(f"held-out seal refused: {e}. When the missing runs are done: {study_prefix()}uv run "
+                       f"python -I scripts/seal.py heldout --all --expect "
                        f"{(night.night_dir / 'heldout_expect.json').as_posix()}") from None
     return {"runs": len(s["runs"]), "expected": len(expect)}
 
 
 RUNNERS: dict[str, Callable[[Job, Night], dict[str, Any]]] = {
     "passes": run_passes, "judges": run_judge_block, "fixed": run_fixed, "loop": run_loop_job,
-    "reflect": run_reflect_job, "oracle": run_oracle_job, "heldout": run_heldout,
+    "reflect": run_reflect_job, "oracle": run_oracle_job, "heldout": run_heldout, "smoke": run_smoke,
 }
 STAGE_RUNNERS = {"seal_dev": run_seal_dev, "open_dev": run_open_dev, "seal_heldout": run_seal_heldout}
 
@@ -1062,7 +1296,7 @@ def run_queue(jobs: Sequence[Job], night: Night, *, stop_at: _dt.datetime | None
 
 # --------------------------------------------------------------------------- other runners
 
-RUNNER_PID_DIR = "run"            # results/run/<name>.pid: a runner started by hand (A0 before the night)
+RUNNER_PID_DIR = "run"            # <results>/run/<name>.pid: a runner started by hand (A0 before the night)
 SERVICE_PID_PREFIXES = ("gateway",)   # pid files of services the night needs running, never waited for
 WAIT_POLL_S = 30
 WAIT_LOG_EVERY_S = 300
@@ -1084,7 +1318,7 @@ def _pid_command(pid: int) -> str | None:
 
 
 def other_runners(pid_dir: Path | None = None) -> list[dict[str, Any]]:
-    """Runners of this repository still alive, read from results/run/*.pid (gateway pid files are services and are
+    """Runners of this repository still alive, read from <results>/run/*.pid (gateway pid files are services and are
     left out). A pid file whose process is gone, or whose pid now belongs to an unrelated program (no "scripts/"
     in its command line), does not count."""
     d = Path(pid_dir) if pid_dir is not None else Path(config.RESULTS_DIR) / RUNNER_PID_DIR
@@ -1150,6 +1384,105 @@ def _get_json(url: str, timeout: float = 5.0) -> Any:
         return json.loads(resp.read().decode("utf-8"))
 
 
+GATEWAY_RECORD = "gateway8100.json"    # <results>/run/: written by scripts/gateway_experiment.sh for a study after v1
+
+
+def _listener_pids(port: int) -> list[int] | None:
+    """The pids of the processes listening on TCP `port` ([] when none), or None when lsof does not run."""
+    exe = shutil.which("lsof") or ("/usr/sbin/lsof" if Path("/usr/sbin/lsof").is_file() else None)
+    if exe is None:
+        return None
+    try:
+        out = subprocess.run([exe, "-nP", "-t", f"-iTCP:{port}", "-sTCP:LISTEN"], capture_output=True, text=True,
+                             timeout=30)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    if out.returncode not in (0, 1):            # 1: no such listener
+        return None
+    return sorted({int(w) for w in out.stdout.split() if w.isdigit()})
+
+
+def _parent_pid(pid: int) -> int | None:
+    """The parent pid of a live process, or None when ps does not name one."""
+    try:
+        out = subprocess.run(["ps", "-o", "ppid=", "-p", str(pid)], capture_output=True, text=True, timeout=10)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    text = out.stdout.strip()
+    return int(text) if out.returncode == 0 and text.isdigit() else None
+
+
+def gateway_log_problems(gateway: str, *, run_dir: Path | None = None) -> list[str]:
+    """Why the experiment gateway may not write this study's call log (empty when nothing says so), read before any
+    call of a study after v1 (v2). scripts/gateway_experiment.sh started with CR_STUDY=v2 writes its start record,
+    <results>/run/gateway8100.json (results/v2/run/ for v2): its pid (the gateway keeps it, since the script execs
+    it), the study, the port and the call log it exported. The record must read, name this study, the port of
+    `gateway` and config.CALL_LOG, and its pid must still be a running gateway whose command line ps can read.
+    The process listening on the port (lsof) must be that pid or a child of it: the script execs `uv run`, whose
+    python child serves the port, so a record whose pid was taken by another process after its gateway stopped
+    is refused. A gateway started without CR_STUDY=v2 writes v1's log and no v2 record, so it is refused here,
+    before the smoke's calls would have gone to v1's log. Reads files, the process table and the listening
+    sockets only."""
+    d = Path(run_dir) if run_dir is not None else Path(config.RESULTS_DIR) / RUNNER_PID_DIR
+    path = d / GATEWAY_RECORD
+    shown = f"{config.RESULTS_PLACE}/{RUNNER_PID_DIR}/{GATEWAY_RECORD}"
+    start = (f"start it with CR_STUDY={config.STUDY} sh scripts/gateway_experiment.sh (docs/V2-RUNBOOK.md, "
+             "step 4)")
+    if not path.is_file():
+        return [f"no start record of the experiment gateway ({shown}): {start}"]
+    rec = _read_json(path)
+    if not isinstance(rec, dict):
+        return [f"{shown} does not read: {start}"]
+    problems = []
+    if rec.get("study") != config.STUDY:
+        problems.append(f"{shown} names study {rec.get('study')!r}, not {config.STUDY}")
+    try:
+        logged = Path(str(rec.get("call_log") or "")).resolve()
+    except (OSError, RuntimeError):
+        logged = None
+    if not rec.get("call_log") or logged != Path(config.CALL_LOG).resolve():
+        problems.append(f"the experiment gateway writes {rec.get('call_log')!r}, not this study's call log "
+                        f"{config.CALL_LOG}: stop it and {start}")
+    u = urllib.parse.urlparse(gateway)
+    port = u.port or (443 if u.scheme == "https" else 80)
+    if rec.get("port") != port:
+        problems.append(f"{shown} is for port {rec.get('port')!r}, and the night's gateway is {gateway}")
+    pid = rec.get("pid")
+    cmd = _pid_command(pid) if isinstance(pid, int) and not isinstance(pid, bool) and pid > 0 else None
+    if cmd is None or (cmd and "gateway" not in cmd):
+        problems.append(f"the gateway {shown} names (pid {pid!r}) is not running: whatever answers on port {port} "
+                        f"was started otherwise; {start}")
+    elif not cmd:
+        problems.append(f"ps does not give the command line of pid {pid}, so the gateway {shown} names cannot be "
+                        "checked")
+    else:
+        listeners = _listener_pids(port)
+        if listeners is None:
+            problems.append(f"lsof does not run, so the process listening on port {port} cannot be checked against "
+                            f"the gateway {shown} names (pid {pid})")
+        elif not any(p == pid or _parent_pid(p) == pid for p in listeners):
+            who = f"pid {', '.join(map(str, listeners))}" if listeners else "nothing"
+            problems.append(f"{who} listens on port {port}, not the gateway {shown} names (pid {pid}) or a child of "
+                            f"it: the record is stale; stop whatever listens there and {start}")
+    return problems
+
+
+ANALYSIS_RECORD = "analysis.json"      # <results>/frozen/: the analysis record (scripts/make_figdata.py --record)
+
+
+def analysis_record_problem() -> str | None:
+    """Why a night of a study after v1 (v2) may not start for want of the analysis record (None when it is there).
+    v2's record comes after its three freezes and before any run, and scripts/make_figdata.py --record refuses it
+    once a run of the study exists, so a night without it could never be analyzed as pre-registered. The record
+    passes when <results>/frozen/analysis.json reads as a JSON object that names this study and holds the copy of
+    each freeze (freeze_contents). Reads one file."""
+    rec = _read_json(Path(config.FROZEN_DIR) / ANALYSIS_RECORD)
+    if isinstance(rec, dict) and rec.get("study") == config.STUDY and isinstance(rec.get("freeze_contents"), dict):
+        return None
+    return (f"no analysis record ({config.RESULTS_PLACE}/frozen/{ANALYSIS_RECORD}): make it before any run "
+            "(docs/V2-RUNBOOK.md, step 3)")
+
+
 def live_log_path() -> Path:
     return Path(config.REPO_ROOT).parent / "gatewise" / "logs" / "calls.jsonl"
 
@@ -1163,13 +1496,18 @@ def preflight(night: Night, *, ollama_url: str = freeze.OLLAMA_URL, live_log: Pa
     busy = other_runners(pid_dir)
     checks.append(("no other runner", not busy,
                    "; ".join(f"{b['file']} names pid {b['pid']}, still running ({b['command'][:80]}); the night "
-                             f"waits for it" for b in busy) or "no live pid file in results/run"))
+                             f"waits for it" for b in busy) or f"no live pid file in {config.RESULTS_PLACE}/run"))
     exe = shutil.which("caffeinate")
     checks.append(("caffeinate -i", exe is not None,
                    "the night starts caffeinate -i -w <pid>" if exe else "caffeinate is not on PATH"))
     checks.append(("experiment gateway not live", not is_live(night.gateway) or night.allow_live,
                    night.gateway))
     checks.append(("experiment gateway healthy", healthy(night.gateway), night.gateway.rstrip("/") + "/healthz"))
+    if is_v2():
+        problems = gateway_log_problems(night.gateway, run_dir=pid_dir)
+        checks.append(("experiment gateway writes this study's call log", not problems,
+                       "; ".join(problems) or f"{config.RESULTS_PLACE}/{RUNNER_PID_DIR}/{GATEWAY_RECORD}: "
+                                               f"{config.CALL_LOG}"))
     live = Path(live_log) if live_log is not None else live_log_path()
     if live.exists():
         age = ((now or time.time()) - live.stat().st_mtime) / 60
@@ -1203,6 +1541,10 @@ def preflight(night: Night, *, ollama_url: str = freeze.OLLAMA_URL, live_log: Pa
             problems = [f"{type(e).__name__}: {e}"]
         checks.append((f"{layer} checks" + (" (with the environment: digests match F1)" if layer == "F1" else ""),
                        not problems, "; ".join(problems[:6]) + (" ..." if len(problems) > 6 else "")))
+    if is_v2():
+        problem = analysis_record_problem()
+        checks.append(("the analysis record exists", problem is None,
+                       problem or f"{config.RESULTS_PLACE}/frozen/{ANALYSIS_RECORD}"))
     target = free_path or Path(config.RESULTS_DIR)
     probe_dir = target if target.exists() else Path(config.REPO_ROOT)
     free = shutil.disk_usage(probe_dir).free
@@ -1249,10 +1591,13 @@ def main(argv: Sequence[str] | None = None, *, log: Callable[[str], None] | None
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--plan", action="store_true", help="print the queue with what is done; run nothing")
     ap.add_argument("--preflight", action="store_true", help="run the night's checks; run nothing")
-    ap.add_argument("--tiers", nargs="*", type=int, default=[1, 2, 3], choices=[1, 2, 3])
+    ap.add_argument("--tiers", nargs="*", type=int, default=None, choices=[1, 2, 3],
+                    help="default 1 2 3 (v1); study v2 plans tier 1 only")
     ap.add_argument("--tasks", nargs="*", default=list(TASKS))
     ap.add_argument("--d-tier2", action="store_true", help="block D opens tier 2 instead of ending the main tier")
     ap.add_argument("--only", nargs="*", default=None, help="run only these job ids (dependencies must be done)")
+    ap.add_argument("--blocks", nargs="*", default=None,
+                    help="run only the jobs of these blocks (v2: S A0 A1 H0 B C D H seal), with any --only ids")
     ap.add_argument("--max-jobs", type=int, default=None, help="stop after this many jobs ran")
     ap.add_argument("--stop-at", default=STOP_AT, help="local HH:MM after which no job starts, or none")
     ap.add_argument("--night", default="", help="the night's name (default: today's date)")
@@ -1262,19 +1607,38 @@ def main(argv: Sequence[str] | None = None, *, log: Callable[[str], None] | None
     ap.add_argument("--no-freeze-check", action="store_true", help="run without checking the freezes (recorded)")
     ap.add_argument("--no-caffeinate", action="store_true")
     ap.add_argument("--no-wait", action="store_true",
-                    help="refuse to start while a runner named in results/run/*.pid is alive (default: wait for it)")
+                    help="refuse to start while a runner named in <results>/run/*.pid is alive (default: wait for it)")
     ap.add_argument("--no-heldout-seal", action="store_true", help="leave the held-out seal for later")
     ap.add_argument("--call-log", type=Path, default=None, help=f"default {config.CALL_LOG}")
-    ap.add_argument("--conditions", type=Path, default=None, help="default tasks/conditions.json")
+    ap.add_argument("--conditions", type=Path, default=None,
+                    help="default the study's conditions file (tasks/conditions.json for v1, tasks/conditions_v2.json "
+                         "for v2)")
     ap.add_argument("--tasks-dir", type=Path, default=None)
     ap.add_argument("--data-dir", type=Path, default=None)
     args = ap.parse_args(argv)
     say = log or (lambda s: print(s, file=sys.stderr, flush=True))
+    if is_v2():
+        if args.d_tier2 or (args.tiers is not None and set(args.tiers) - set(V2_TIERS)):
+            say(f"refused: study {config.STUDY} plans tier 1 only (no --d-tier2, no --tiers 2 or 3)")
+            return 2
+        if args.call_log is not None:
+            say(f"refused: study {config.STUDY} reads its own call log, {config.CALL_LOG} (no --call-log): the "
+                "gateway's start record names it, and the seals, the smoke check and REFLECT's budget read it")
+            return 2
+        if args.only is not None and not args.only:
+            say("refused: --only names no job")
+            return 2
+    if args.blocks is not None and not args.blocks:
+        say("refused: --blocks names no block")
+        return 2
+    tiers = list(args.tiers) if args.tiers is not None else (list(V2_TIERS) if is_v2() else [1, 2, 3])
 
     conds = conditions.load_conditions(args.conditions)
     gateway = args.gateway or config.EXPERIMENT_GATEWAY_URL
-    natural = read_natural_arm()
-    if natural is None:
+    natural = None if is_v2() else read_natural_arm()     # v2 has no room gate: every natural arm is planned
+    if natural is None and "room" not in config.OPENINGS:
+        say(f"study {config.STUDY} has no room gate: every natural arm is planned")
+    elif natural is None:
         say("no room gate result yet: every natural arm is planned (F3 needs the result)")
     elif any(not v for v in natural.values()):
         say(f"room gate: natural arm closed for {', '.join(sorted(t for t, v in natural.items() if not v))}")
@@ -1283,7 +1647,14 @@ def main(argv: Sequence[str] | None = None, *, log: Callable[[str], None] | None
                   tasks_dir=args.tasks_dir, data_dir=args.data_dir, call_log=args.call_log,
                   allow_live=args.allow_live_gateway, log=say, expect_heldout=expected_heldout(prereg),
                   main_dev=main_tier_dev_runs(prereg))
-    jobs = plan(conds, tasks=args.tasks, tiers=args.tiers, d_tier2=args.d_tier2, natural_arm=natural)
+    jobs = plan(conds, tasks=args.tasks, tiers=tiers, d_tier2=args.d_tier2, natural_arm=natural)
+    if args.blocks is not None:
+        known = sorted({j.block for j in jobs})
+        unknown = [b for b in args.blocks if b not in known]
+        if unknown:
+            say(f"refused: no block {', '.join(unknown)} in this queue (blocks: {', '.join(known)})")
+            return 2
+        args.only = list(dict.fromkeys(list(args.only or []) + [j.id for j in jobs if j.block in args.blocks]))
 
     if args.preflight:
         checks = preflight(night)
@@ -1307,7 +1678,7 @@ def main(argv: Sequence[str] | None = None, *, log: Callable[[str], None] | None
     busy = other_runners()
     if busy and args.no_wait:
         say("refused: another runner is still running: "
-            + ", ".join(f"results/run/{b['file']} names pid {b['pid']}" for b in busy))
+            + ", ".join(f"{config.RESULTS_PLACE}/run/{b['file']} names pid {b['pid']}" for b in busy))
         return 2
     caffeinate = None
     if not args.no_caffeinate and shutil.which("caffeinate"):
@@ -1327,6 +1698,16 @@ def _run_night(args: argparse.Namespace, night: Night, jobs: list[Job], gateway:
     if not args.no_health_check and not healthy(gateway):
         say(f"refused: {gateway}/healthz does not answer")
         return 2
+    if is_v2() and not args.no_health_check:
+        problems = gateway_log_problems(gateway)
+        if problems:
+            say("refused: " + "; ".join(problems))
+            return 2
+    if is_v2():
+        problem = analysis_record_problem()
+        if problem:
+            say(f"refused: {problem}")
+            return 2
     needed = {NEEDS[j.kind] for j in jobs if j.kind in NEEDS and not j.skip and (not args.only or j.id in args.only)
               and not is_done(j, night)}
     if args.no_freeze_check:

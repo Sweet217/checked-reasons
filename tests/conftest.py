@@ -621,15 +621,16 @@ class StubServer:
 
 @pytest.fixture(autouse=True)
 def _isolated(tmp_path_factory: pytest.TempPathFactory, monkeypatch: pytest.MonkeyPatch) -> Path:
-    """No test reaches a real gateway or writes into the repository's results or reference folders."""
+    """No test reaches a real gateway or writes into the repository's results or reference folders. Every test runs
+    as study v1 (the default), whatever CR_STUDY the suite was started with, with v1's results folders under the
+    temporary root (root/results): a test of another study sets that study's settings itself (use_study in
+    tests/test_study_v2.py, under the same root), and the checks of a process's own defaults run in a child
+    process."""
     root = tmp_path_factory.mktemp("cr_isolated")
+    for name, value in config.study_settings("v1", root).items():
+        monkeypatch.setattr(config, name, value)
     monkeypatch.setattr(config, "GATEWAY_URL", "http://127.0.0.1:9")
-    monkeypatch.setattr(config, "RESULTS_DIR", root / "results")
-    monkeypatch.setattr(config, "RUNS_DIR", root / "results" / "runs")
-    monkeypatch.setattr(config, "FROZEN_DIR", root / "results" / "frozen")
-    monkeypatch.setattr(config, "CALLS_DIR", root / "results" / "calls")
-    monkeypatch.setattr(config, "CACHE_DIR", root / "results" / "cache")
-    monkeypatch.setattr(config, "CALL_LOG", root / "results" / "calls" / "test.jsonl")
+    monkeypatch.setattr(config, "CALL_LOG", Path(config.CALLS_DIR) / "test.jsonl")
     monkeypatch.setattr(config, "REFERENCE_DIR", root / "reference")
     return root
 

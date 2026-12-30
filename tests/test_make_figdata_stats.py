@@ -118,8 +118,8 @@ def dev_seal_of(jobs, *, without=()):
 
 def make_ctx(jobs, *, bad=None, natural=None, gold=True, registry=None, dev_seal=None):
     conds = {j.condition: {} for j in jobs if j.condition}
-    ctx = mf.Ctx(gold=gold, night_id=mf.NIGHT, deviation=None, conds=conds, jobs=list(jobs), d_tier2=True,
-                 queue={}, natural=natural, room=None, registry=registry,
+    ctx = mf.Ctx(gold=gold, night_id=mf.STUDIES["v1"]["night"], deviation=None, conds=conds, jobs=list(jobs),
+                 d_tier2=True, queue={}, natural=natural, room=None, registry=registry,
                  dev_seal=dev_seal_of(jobs) if dev_seal is None else dev_seal, heldout_seal=None)
     for j in jobs:
         ctx.status[j.id] = {"status": "done", "usable": True}

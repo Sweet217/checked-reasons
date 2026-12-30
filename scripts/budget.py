@@ -15,6 +15,10 @@ the runs named by --prefixes (task calls, critic calls on filled and on empty va
 A role the log holds no call for keeps its planning figure, and the output says which figures were measured.
 A prefix matches the start of a call's X-Experiment; the defaults name runs made with nothing else on the GPU.
 
+The model is study v1's plan (its fold and held-out sizes, fold 3, its ablations and tier 2). Under another study
+(CR_STUDY=v2) it refuses, since it would price v1's plan with that study's measured seconds; docs/V2-RUNBOOK.md
+gives v2's estimates from v1's measured rates.
+
 Nothing here calls a model; the call log is only read.
 """
 from __future__ import annotations
@@ -266,9 +270,13 @@ def main(argv=None) -> int:
     ap.add_argument("--tier2", action="store_true")
     ap.add_argument("--json", type=Path, default=None, help="also write the figures and block totals here")
     args = ap.parse_args(argv)
+    from checked_reasons import config
+    if config.STUDY != "v1":
+        print(f"refused: the budget model is study v1's plan (its split sizes, fold 3, its ablations and tier 2), "
+              f"not study {config.STUDY}'s; docs/V2-RUNBOOK.md gives v2's estimates", file=sys.stderr)
+        return 2
     measured = None
     if args.measured:
-        from checked_reasons import config
         measured = measure(args.call_log or Path(config.CALL_LOG), tuple(args.prefixes))
     time, long, used = seconds_table(args.fast, measured)
     if measured is not None:

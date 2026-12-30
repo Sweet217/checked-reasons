@@ -7,6 +7,8 @@
     uv run python -I scripts/make_figdata.py --deviation TEXT       # only if this script changed after the record
     add --dry-run to list what a mode would write (its checks run; nothing is written and no gold is read)
     add --root DIR to read another repository tree (default: this repository)
+    CR_STUDY=v2 uv run python -I scripts/make_figdata.py --record   # v2: results/v2/frozen/, before any v2 run
+    CR_STUDY=v2 uv run python -I scripts/make_figdata.py            # v2: after its held-out opening, results/v2/
 
 Inputs: the sealed run folders (results/runs/), the night queue (results/night/<night>/queue.json), the plan
 rebuilt with scripts/run_night.py, the two stage seals, the planted registry, the room gate result, the call log,
@@ -38,6 +40,33 @@ Modes:
 A run is used only when its queue status is done and its seal verifies; a held-out run must also be listed in
 the held-out stage seal with its seal's sha256, and its manifest must name the sha256 of its dev run's seal.json,
 whose own seal must verify. Every other run is left out and named with its problem; it is never repaired.
+
+Studies (config.STUDY, the environment variable CR_STUDY; what differs is one row of STUDIES, read at call time):
+
+* v1 (the default) is the finished study, read and written exactly as before: results/, reference/'s markers,
+  the night 2026-12-28 and notes/preregistration.md, with the record made after the dev opening and before the
+  held-out opening.
+* v2 reads and writes results/v2/ (its runs, seals, freezes, queue, call log, record and figdata/) and its
+  markers in reference/v2/, and fixes notes/v2-preregistration.md. Its queue runs over two nights or more; the
+  night read (the queue's order and stop time) is --night, or the night folder of results/v2/night/ whose queue
+  started last, and each job's status is merged over every night queue of the study (queue_jobs), so a later
+  night that ran only some jobs leaves the others as the earlier nights recorded them. R_NIGHT_HOURS is the sum of
+  the night queues' started to stopped times, as R_COST_* counts the calls of every night's jobs. It
+  has dev folds 1 and 2 only and no room gate, so it has no fold-3 rows. Its `--record` comes after its three
+  freezes and before any run of the study (no run folder, queue, stage seal or opening yet), and the default mode
+  checks that the record is older than every night queue of the study. The record also keeps a copy of what each
+  freeze holds (freeze_contents). Since a runner fix between nights would otherwise leave v2 without an analysis,
+  --deviation also lets through a freeze taken again after the record and a provenance script (recorded by a
+  freeze, which never compares it) that differs from the record's copy, and every output's header lists each one
+  under "deviations" with its old and new sha256, and each part of F1's environment that a retaken F1 holds
+  otherwise with its old and new value (freeze_changes). Without --deviation they refuse. A change to the method
+  being tested (a file or setting F1 to F3 compare, also through a freeze taken again) refuses even with
+  --deviation, and so does a record that does not exist or does not read, since a freeze taken again is checked
+  against its copy. A key that needs fold 3, the room gate or a condition the v2 plan does not run is left out of
+  values.json and listed with its reason under "absent" in values_meta.json. v2 adds two descriptive rows: CR
+  minus CR-floorK3 (the condition that attributes K3's binomial test) and, for e2e, CR minus BASE and CR minus
+  REFLECT without the v2 held-out items whose meaning representation is also one of v1's held-out items
+  (mr_sensitivity).
 """
 from __future__ import annotations
 
@@ -46,6 +75,7 @@ import contextlib
 import dataclasses
 import datetime as _dt
 import gzip
+import hashlib
 import importlib.util
 import json
 import os
@@ -53,6 +83,7 @@ import re
 import sys
 import tempfile
 from dataclasses import dataclass, field
+from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 from typing import Any, Callable, Iterable, Iterator, Mapping, Sequence
 
@@ -85,11 +116,31 @@ seal = _script("seal")
 night = _script("run_night")
 score_all = _script("score_all")
 
-NIGHT = "2026-12-28"
-CALL_LOG_NAME = "night1.jsonl"              # the night's call log under results/calls/ (config.CALL_LOG)
+# What differs between the studies' analyses, read at call time (study_row()) so that one process can read either
+# study: the night of the queue (None: --night, or the night folder of the study's results whose queue started
+# last), the pre-registration the record fixes, when the record is made ("heldout": after the dev opening and
+# before the held-out opening, as v1's was; "runs": after the three freezes and before any run of the study), the
+# plans its queue may have been made with (scripts/run_night.py's tiers and --d-tier2, in the order tried), the
+# earlier study whose held-out meaning representations the e2e sensitivity row leaves out, whether a key with
+# no input in the study's plan is left out of values.json (v2) or reads "not run" (v1, as its pre-registration
+# states), and whether --deviation also lets through a freeze taken again after the record and a changed
+# provenance script, each listed with its old and new sha256 (v2, whose record comes before any run:
+# freeze_changes; a missing record refuses even with --deviation), or refuses them as v1's default mode does.
+STUDIES: dict[str, dict[str, Any]] = {
+    "v1": {"night": "2026-12-28", "prereg": "notes/preregistration.md", "record_before": "heldout",
+           "plans": (((1, 2, 3), True), ((1, 2, 3), False)), "prior": None, "omit_unplanned": False,
+           "half_up": False, "freeze_deviations": False},
+    "v2": {"night": None, "prereg": "notes/v2-preregistration.md", "record_before": "runs",
+           "plans": (((1,), False),), "prior": "v1", "omit_unplanned": True, "half_up": True,
+           "freeze_deviations": True},
+}
+assert set(STUDIES) == set(config.studies())
+
+NIGHT = STUDIES[config.STUDY]["night"]      # the study's night at import (v1: 2026-12-28); read night_of() instead
+CALL_LOG_NAME = config.CALL_LOG_NAME        # the study's call log under <results>/calls/ (config.CALL_LOG)
 FIGDATA = "figdata"
 RECORD_FILE = "analysis.json"
-RECORD_SHOWN = "results/frozen/analysis.json"
+RECORD_SHOWN = f"{config.RESULTS_PLACE}/frozen/{RECORD_FILE}"   # at import; record_shown() at call time
 RECORD_FORMAT = "checked-reasons/analysis/1"
 FIGDATA_FORMAT = "checked-reasons/figdata/1"
 NOT_RUN = "not run"
@@ -98,7 +149,6 @@ VARIANTS = ("natural", "planted")
 VTOK = {"natural": "NAT", "planted": "PLA"}
 VSHORT = {"natural": "nat", "planted": "pla"}
 MAIN_FOLDS = ("1", "2")
-ALL_FOLDS = ("1", "2", "3")
 FIXED_CONDITIONS = ("BASE", "PLACEBO", "BASE-SELF8")
 CLUSTER_TASKS = ("squad2", "e2e")
 CLUSTER_COMPS = ("CR_BASE", "CR_REFLECT", "REFLECT_BASE")
@@ -115,7 +165,12 @@ MINSIG_NOTE = ("the difference at which the sign test first reaches the bar if t
                "difference")                # 14c.5 (decision u): its meaning wherever it is stated; values in points
 ABL_CR_BASE = "ABL_CR_BASE"                 # 14c.3: CR minus BASE on the ablations' held-out subsample, descriptive
 CR_ONLY_ROW = "CR+CR-only"                  # 14c.4: CR's own calls plus the shared first pass only CR reads
-PREREG_FILE = "notes/preregistration.md"    # 14.B item 5: the record fixes its sha256
+PREREG_FILE = STUDIES[config.STUDY]["prereg"]   # 14.B item 5: the record fixes its sha256 (prereg_file() at call time)
+FLOOR_K3 = "CR-floorK3"                     # v2: v2 with K3's v1 floor rule; CR minus CR-floorK3 is descriptive
+MR_TASK = "e2e"                             # v2: the sensitivity row without items whose MR is one of v1's held-out
+MR_COMPS = ("CR_BASE", "CR_REFLECT")        # the pooled rows it reads again
+MR_TOKEN = "NEWMR"                          # R_E2E_<V>_<COMP>_NEWMR_*: the items whose MR is new to the study
+PLAN_SCRIPTS = ("scripts/run_night.py", "scripts/seal.py", "scripts/score_all.py")   # v2's record: provenance
 MCNEMAR_NOTE = ("descriptive, not a test (decision n): CR names a cause when a kept rule carries one of the "
                 "cause's expected verdicts, written from CR's own closed verdict list, while REFLECT must name it "
                 "in words, so the comparison favors CR; restoration, one gold-based measure for both, is the "
@@ -198,6 +253,118 @@ def scores_dir() -> Path:
     return results_dir() / "scores"
 
 
+# --------------------------------------------------------------------------- the study (read at call time)
+
+def study_row() -> dict[str, Any]:
+    """The row of STUDIES of the current study (config.STUDY)."""
+    return STUDIES[config.STUDY]
+
+
+def prereg_file() -> str:
+    """The study's pre-registration, relative to the repository: notes/preregistration.md (v1) or
+    notes/v2-preregistration.md (v2)."""
+    return str(study_row()["prereg"])
+
+
+def record_shown() -> str:
+    """The record as messages and headers name it: results/frozen/analysis.json (v1), results/v2/... (v2)."""
+    return f"{config.RESULTS_PLACE}/frozen/{RECORD_FILE}"
+
+
+def all_folds() -> tuple[str, ...]:
+    """The study's dev folds as fold labels, from config.FOLD_SEEDS: "1", "2", "3" (v1) or "1", "2" (v2)."""
+    return tuple(str(n) for n in range(1, len(config.FOLD_SEEDS) + 1))
+
+
+def has_fold3() -> bool:
+    """Whether the study has fold 3, the replication fold with its own rows and the rows pooling folds 1 to 3."""
+    return "3" in all_folds()
+
+
+def night_queues() -> dict[str, dict[str, Any] | None]:
+    """{night: its queue.json as read (None when it does not read)} of every night folder of the study's results."""
+    base = results_dir() / "night"
+    found = sorted(base.glob("*/queue.json")) if base.is_dir() else []
+    return {q.parent.name: (lambda d: d if isinstance(d, dict) else None)(read_json(q)) for q in found}
+
+
+def night_of(given: str | None) -> str:
+    """The night of the queue: --night when given, else the study's night (v1: 2026-12-28), else (v2) the night
+    folder of the study's results whose queue started last. v2 runs its queue over two nights, and the second
+    holds every job's status (it finds the first night's jobs done)."""
+    if given:
+        return given
+    if study_row()["night"]:
+        return str(study_row()["night"])
+    queues = night_queues()
+    started = {n: parse_time((q or {}).get("started")) for n, q in queues.items()}
+    if not queues or any(t is None for t in started.values()):
+        bad = sorted(n for n, t in started.items() if t is None)
+        raise Refused(f"--night is needed: {config.RESULTS_PLACE}/night/ holds no night queue" if not queues else
+                      f"--night is needed: the queue of night {bad[0]} has no start time that reads")
+    last = max(started.values())
+    newest = sorted(n for n, t in started.items() if t == last)
+    if len(newest) != 1:
+        raise Refused(f"--night is needed: the queues of {', '.join(newest)} started at the same time")
+    return newest[0]
+
+
+def multi_night() -> bool:
+    """Whether the study's queue runs over several nights, each with a queue of its own (v2: its row names no
+    night), so the analysis reads every night queue of the study, not one."""
+    return not study_row()["night"]
+
+
+def ordered_queues(night_id: str, queue: Mapping[str, Any]) -> list[tuple[str, Mapping[str, Any]]]:
+    """(night, queue.json) of every night queue of the study, `queue` as the one of `night_id`, in the order they
+    started. Refused when one does not read or has no start time that reads."""
+    queues: dict[str, Any] = dict(night_queues())
+    queues[night_id] = queue
+    started: dict[str, _dt.datetime] = {}
+    for name, q in queues.items():
+        t = parse_time(q.get("started")) if isinstance(q, dict) and isinstance(q.get("jobs", {}), dict) else None
+        if t is None:
+            raise Refused(f"the queue of night {name} does not read or has no start time that reads: the analysis "
+                          f"reads every night queue of study {config.STUDY}")
+        started[name] = t
+    return [(n, queues[n]) for n in sorted(queues, key=lambda n: (started[n], n))]
+
+
+def queue_jobs(night_id: str, queue: Mapping[str, Any]) -> dict[str, dict[str, Any]]:
+    """The status of every job, as the analysis reads it. v1: the jobs of `queue`, the queue of the night read.
+    A study whose queue runs over several nights (v2) merges every night queue of the study, in the order they
+    started, so a later night that ran only some jobs (--only, --blocks) leaves the others as the earlier nights
+    recorded them: a job counts as done when any queue records it done, and keeps the record of the night that
+    ran it (a later "found done" or a later record that is not done does not replace it); any other job keeps the
+    record of the last queue that holds one. Each record names its night. Whether a done run is used is decided
+    by its seal, as for one queue."""
+    if not multi_night():
+        return dict(queue.get("jobs") or {})
+    out: dict[str, dict[str, Any]] = {}
+    for name, q in ordered_queues(night_id, queue):
+        for jid, st in (q.get("jobs") or {}).items():
+            if not isinstance(st, dict):
+                continue
+            prev = out.get(jid)
+            if prev is not None and prev.get("status") == "done" and (
+                    st.get("status") != "done" or st.get("note") == "found done"):
+                continue
+            out[jid] = {**st, "night": name}
+    return out
+
+
+def night_spans(night_id: str, queue: Mapping[str, Any]) -> list[dict[str, Any]]:
+    """v2: every night queue of the study in start order, with its started and stopped times and the seconds from
+    one to the other (None when either is missing). A queue resumed in its own night folder counts from its first
+    start to its last stop, as v1's one queue did."""
+    out = []
+    for name, q in ordered_queues(night_id, queue):
+        t0, t1 = parse_time(q.get("started")), parse_time(q.get("stopped"))
+        out.append({"night": name, "started": q.get("started"), "stopped": q.get("stopped"),
+                    "wall_s": (t1 - t0).total_seconds() if t0 and t1 else None})
+    return out
+
+
 _ROOT_GIVEN = False
 
 
@@ -224,12 +391,11 @@ def mean(xs: Sequence[float]) -> float | None:
 
 
 def root_settings(root: Path) -> dict[str, Path]:
-    """config's path settings for another repository tree."""
+    """config's path settings for another repository tree (the current study's layout in it)."""
     r = Path(root).resolve()
-    res = r / "results"
+    st = config.study_settings(config.STUDY, r)
     return {"TASKS_DIR": r / "tasks", "DATA_DIR": r / "data", "REFERENCE_DIR": r / "reference",
-            "RESULTS_DIR": res, "RUNS_DIR": res / "runs", "FROZEN_DIR": res / "frozen", "CALLS_DIR": res / "calls",
-            "CACHE_DIR": res / "cache", "CALL_LOG": res / "calls" / CALL_LOG_NAME}
+            **{k: st[k] for k in ("RESULTS_DIR", "RUNS_DIR", "FROZEN_DIR", "CALLS_DIR", "CACHE_DIR", "CALL_LOG")}}
 
 
 @contextlib.contextmanager
@@ -287,6 +453,19 @@ def group_tok(causes: Sequence[str]) -> str:
 
 # --------------------------------------------------------------------------- values.json (one display rule)
 
+SNAP_DECIMALS = 9                           # v2: a value is read to this many decimals before it is rounded
+
+
+def fmt_fixed(x: float, digits: int, commas: bool = False) -> str:
+    """x with `digits` decimals. v1 keeps format()'s rounding, so its values.json stays as written. v2 rounds a half
+    away from zero after reading x to SNAP_DECIMALS decimals, the paper's one rule (paper build fixed()): 100 * 0.0045
+    is 0.44999999999999996 as a float and stands for an exact half, so it shows as 0.5, and 22.75 shows as 22.8."""
+    if not STUDIES[config.STUDY]["half_up"]:
+        return f"{x:,.{digits}f}" if commas else f"{x:.{digits}f}"
+    d = Decimal(f"{float(x):.{SNAP_DECIMALS}f}").quantize(Decimal(1).scaleb(-digits), rounding=ROUND_HALF_UP)
+    return f"{d:,.{digits}f}" if commas else f"{d:.{digits}f}"
+
+
 def display(raw: Any, kind: str) -> str:
     """The display string of one value (section 1.7): score points and shares as percent with one decimal, counts
     with thousands commas, p values to three significant digits, restoration and lift with two decimals."""
@@ -300,15 +479,15 @@ def display(raw: Any, kind: str) -> str:
     if kind == "p":
         return "below 0.001" if x < 0.001 else f"{x:#.3g}"
     if kind in ("points", "pct"):
-        s = f"{100 * x:.1f}"
+        s = fmt_fixed(100 * x, 1)
     elif kind == "count":
-        s = f"{int(round(x)):,}" if x.is_integer() else f"{x:,.1f}"
+        s = f"{int(round(x)):,}" if x.is_integer() else fmt_fixed(x, 1, commas=True)
     elif kind == "ratio":
-        s = f"{x:.2f}"
+        s = fmt_fixed(x, 2)
     elif kind == "hours":
-        s = f"{x:.1f}"
+        s = fmt_fixed(x, 1)
     elif kind == "rate":
-        s = f"{x:,.1f}"
+        s = fmt_fixed(x, 1, commas=True)
     else:
         raise ValueError(f"unknown value kind {kind!r}")
     if s.startswith("-") and not s.strip("-0.,"):
@@ -323,6 +502,14 @@ class Values:
         self.raw: dict[str, Any] = {}
         self.kind: dict[str, str] = {}
         self.why: dict[str, str] = {}
+        self.absent: dict[str, str] = {}        # v2: keys left out of values.json, with the reason (omit_unplanned)
+
+    def omit(self, key: str, why: str) -> None:
+        """Leave a key out of values.json and list it, with its reason, under "absent" in values_meta.json."""
+        self.raw.pop(key, None)
+        self.kind.pop(key, None)
+        self.why.pop(key, None)
+        self.absent[key] = why
 
     def put(self, key: str, raw: Any, kind: str, why: str | None = None) -> None:
         if not KEY_OK.fullmatch(key) or key.endswith("_TEXT"):
@@ -370,6 +557,10 @@ class Ctx:
     dev_seal: dict[str, Any] | None
     heldout_seal: dict[str, Any] | None
     record_problems: list[str] = field(default_factory=list)
+    deviations: list[dict[str, Any]] = field(default_factory=list)   # v2: freeze_changes() --deviation let through
+    tiers: tuple[int, ...] = (1, 2, 3)          # the tiers the queue's plan was rebuilt with (rebuild_plan)
+    queue_jobs: dict[str, dict[str, Any]] | None = None   # every job's status (queue_jobs()); None: queue["jobs"]
+    nights: list[dict[str, Any]] | None = None  # v2: every night queue of the study, in start order (night_spans())
     by_id: dict[str, Any] = field(default_factory=dict)
     status: dict[str, dict[str, Any]] = field(default_factory=dict)
     problems: dict[str, str] = field(default_factory=dict)
@@ -433,30 +624,36 @@ class Ctx:
         return self._dev_gold[rid]
 
 
-def rebuild_plan(conds: Mapping[str, Any], queue: Mapping[str, Any]) -> tuple[list[Any], bool, dict | None]:
-    """The plan whose job ids, in order, equal queue.json's order: with --d-tier2 first, then without."""
+def rebuild_plan(conds: Mapping[str, Any], queue: Mapping[str, Any]
+                 ) -> tuple[list[Any], bool, dict | None, tuple[int, ...]]:
+    """The plan whose job ids, in order, equal queue.json's order: v1's with --d-tier2 first, then without; v2's
+    tier-1 queue (scripts/run_night.py refuses --tiers 2 or 3 and --d-tier2 under v2)."""
     order = list(queue.get("order") or [])
     try:
-        natural = night.read_natural_arm()
+        natural = None if night.is_v2() else night.read_natural_arm()   # v2 has no room gate, as its runner
     except Exception as e:  # a room gate file that does not read
         raise Refused(f"the room gate result does not read: {e}") from None
-    for d_tier2 in (True, False):
-        jobs = night.plan(conds, d_tier2=d_tier2, natural_arm=natural)
+    plans = tuple((tuple(t), bool(d)) for t, d in study_row()["plans"])
+    for tiers, d_tier2 in plans:
+        jobs = night.plan(conds, tiers=tiers, d_tier2=d_tier2, natural_arm=natural)
         if [j.id for j in jobs] == order:
-            return jobs, d_tier2, natural
-    raise Refused("queue.json's order matches neither the plan with --d-tier2 nor the plan without it")
+            return jobs, d_tier2, natural, tiers
+    if len(plans) == 2:
+        raise Refused("queue.json's order matches neither the plan with --d-tier2 nor the plan without it")
+    shown = "; ".join(f"tiers {', '.join(map(str, t))}{' with --d-tier2' if d else ''}" for t, d in plans)
+    raise Refused(f"queue.json's order does not match the plan of study {config.STUDY} ({shown})")
 
 
 def load_context(*, gold: bool, night_id: str, deviation: str | None = None,
-                 record_problems: Sequence[str] = ()) -> Ctx:
+                 record_problems: Sequence[str] = (), deviations: Sequence[Mapping[str, Any]] = ()) -> Ctx:
     q = read_json(queue_path(night_id))
     if not isinstance(q, dict) or not isinstance(q.get("jobs"), dict):
         raise Refused(f"{queue_path(night_id).name} of night {night_id} does not read")
     try:
         conds = conditions.load_conditions()
     except Exception as e:
-        raise Refused(f"tasks/conditions.json does not read: {e}") from None
-    jobs, d_tier2, natural = rebuild_plan(conds, q)
+        raise Refused(f"tasks/{config.CONDITIONS_FILE} does not read: {e}") from None
+    jobs, d_tier2, natural, tiers = rebuild_plan(conds, q)
     try:
         registry = planted.load_registry()
     except (OSError, ValueError, KeyError) as e:
@@ -466,7 +663,9 @@ def load_context(*, gold: bool, night_id: str, deviation: str | None = None,
     ctx = Ctx(gold=gold, night_id=night_id, deviation=deviation, conds=conds, jobs=jobs, d_tier2=d_tier2, queue=q,
               natural=natural, room=room if isinstance(room, dict) else None, registry=registry,
               dev_seal=read_json(seal.stage_path("dev")), heldout_seal=read_json(seal.stage_path("heldout")),
-              record_problems=list(record_problems))
+              record_problems=list(record_problems), deviations=[dict(d) for d in deviations], tiers=tiers,
+              queue_jobs=queue_jobs(night_id, q),
+              nights=night_spans(night_id, q) if multi_night() else None)
     coverage_status(ctx)
     return ctx
 
@@ -477,29 +676,36 @@ NOT_HASHED_HERE = ("reference/",)               # gold files: the openings check
 
 
 def repo_root() -> Path:
-    return Path(config.RESULTS_DIR).resolve().parent
+    return config.repo_of(Path(config.RESULTS_DIR).resolve())
 
 
-def frozen_files() -> list[tuple[str, str, str, bool]]:
+def freeze_doc(f: str) -> dict[str, Any]:
+    """The freeze F<n>.json of the study as it stands ({} when it is missing or does not read)."""
+    doc = read_json(Path(config.FROZEN_DIR) / f"{f}.json")
+    return doc if isinstance(doc, dict) else {}
+
+
+def frozen_files(groups: Sequence[str] = ("files", "provenance")) -> list[tuple[str, str, str, bool]]:
     """(freeze, path, sha256 at the freeze, amendable) of every code, task, data and settings file F1 to F3 hash
-    ("files" and "provenance"), not the reference files, which the openings check. The freeze and seal hashes in
-    the record are the bytes of F<n>.json only, so they do not show a frozen file that changed afterwards; this
-    list does."""
+    (in `groups`: "files", which a freeze compares, and "provenance", which it records), not the reference files,
+    which the openings check. The freeze and seal hashes in the record are the bytes of F<n>.json only, so they do
+    not show a frozen file that changed afterwards; this list does."""
     out = []
     for f in seal.FREEZES:
-        doc = read_json(Path(config.FROZEN_DIR) / f"{f}.json") or {}
+        doc = freeze_doc(f)
         amend = set(doc.get("amendable") or [])
-        for group in ("files", "provenance"):
+        for group in groups:
             for path, digest in sorted((doc.get(group) or {}).items()):
                 if not str(path).startswith(NOT_HASHED_HERE):
                     out.append((f, str(path), str(digest), path in amend))
     return out
 
 
-def frozen_problems() -> list[str]:
-    """Frozen files (not amendable) whose bytes differ from their freeze, and settings that differ from the
-    config hash F3 froze (the bootstrap resamples, the seed, the harm share and the restoration minimum)."""
-    probs = [f"{path} differs from its {f} hash" for f, path, digest, amend in frozen_files()
+def frozen_problems(groups: Sequence[str] = ("files", "provenance")) -> list[str]:
+    """Frozen files (not amendable, in `groups`) whose bytes differ from their freeze, and settings that differ
+    from the config hash F3 froze (the bootstrap resamples, the seed, the harm share and the restoration
+    minimum)."""
+    probs = [f"{path} differs from its {f} hash" for f, path, digest, amend in frozen_files(groups)
              if not amend and sha256_or_none(repo_root() / path) != digest]
     s3 = (read_json(Path(config.FROZEN_DIR) / "F3.json") or {}).get("settings") or {}
     if s3.get("config_sha256"):
@@ -510,7 +716,7 @@ def frozen_problems() -> list[str]:
 
 
 def prereg_path() -> Path:
-    return repo_root() / PREREG_FILE
+    return repo_root() / prereg_file()
 
 
 def amendable_hashes() -> dict[str, str | None]:
@@ -518,74 +724,298 @@ def amendable_hashes() -> dict[str, str | None]:
     return {path: sha256_or_none(repo_root() / path) for _, path, _, amend in frozen_files() if amend}
 
 
-def refuse_record(night_id: str) -> None:
+def json_sha256(doc: Any) -> str:
+    return hashlib.sha256(json.dumps(doc, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
+
+
+def freeze_shown(f: str) -> str:
+    return f"{config.RESULTS_PLACE}/frozen/{f}.json"
+
+
+def freeze_environment(doc: Mapping[str, Any]) -> dict[str, Any]:
+    """The parts of the environment a freeze recorded (F1's probe) that scripts/freeze.py's check compares with
+    --probe, by the name its problems give them: the Ollama version, the digest of each model, the gatewise code
+    hash, its pyproject.toml and uv.lock, and the Ollama service settings. {} for a freeze that recorded none (F2,
+    F3)."""
+    envr = doc.get("environment")
+    if not isinstance(envr, dict):
+        return {}
+    ollama = envr.get("ollama") or {}
+    gatewise = envr.get("gatewise") or {}
+    out: dict[str, Any] = {"Ollama version": ollama.get("version")}
+    for name, m in sorted((ollama.get("models") or {}).items()):
+        out[f"digest of {name}"] = m.get("digest") if isinstance(m, dict) else None
+    for k in ("code_sha256", "pyproject.toml", "uv.lock"):
+        out[f"gatewise {k}"] = gatewise.get(k)
+    out["Ollama service settings"] = (envr.get("ollama_service") or {}).get("env")
+    return out
+
+
+def freeze_contents() -> dict[str, dict[str, Any]]:
+    """v2's record: what each freeze holds as it stands. The method part, which a freeze compares: its files (the
+    reference hashes included) but the amendable ones, which the record fixes under "amendable", the list of
+    those, and the sha256 of its settings. Its provenance scripts, which it records and never compares. And the
+    environment it recorded, as its check with the probe compares it (freeze_environment; F1 only). A freeze
+    taken again after the record must hold the same method part (freeze_changes)."""
+    out: dict[str, dict[str, Any]] = {}
+    for f in seal.FREEZES:
+        doc = freeze_doc(f)
+        amend = sorted(str(p) for p in doc.get("amendable") or [])
+        out[f] = {"files": {str(p): str(d) for p, d in sorted((doc.get("files") or {}).items()) if p not in amend},
+                  "amendable": amend, "settings_sha256": json_sha256(doc.get("settings") or {}),
+                  "provenance": {str(p): str(d) for p, d in sorted((doc.get("provenance") or {}).items())},
+                  "environment": freeze_environment(doc)}
+    return out
+
+
+def freeze_changes(rec: Mapping[str, Any] | None) -> tuple[list[str], list[dict[str, Any]]]:
+    """v2 (the "freeze_deviations" row of STUDIES): (changes to the method being tested, changes outside it),
+    against the record `rec` (None: there is no record, which is a method problem for every freeze, since a
+    freeze taken again cannot be checked without the record's copy; refuse_default refuses it before).
+
+    The method: a file a freeze compares that no longer has its freeze hash, settings that differ from the config
+    hash F3 froze (frozen_problems of "files"), and a freeze taken again after the record whose method part
+    (freeze_contents: the loop, apply.py, the conditions, the scorers, the task files, the data, the templates and
+    the config hash, and the rest of what F1 to F3 compare) differs from the record's copy. --deviation never lets
+    these through.
+
+    Outside it, each as {"kind", "change", "freeze", "file", "old_sha256", "new_sha256"}: a freeze file whose sha256
+    differs from the record (taken again after it), a provenance script of a freeze (the fetch and build scripts,
+    scripts/make_splits.py, scripts/run_task_passes.py, scripts/freeze.py, pyproject.toml and uv.lock of F1,
+    scripts/run_judges.py of F2, and the runner, scoring, opening, seal, report and budget scripts of F3) whose
+    sha256 differs from the record's copy, and a file a freeze lets change (a parse fix) that differs from the
+    record. And, for a freeze taken again, each part of the environment it recorded (freeze_environment: the
+    Ollama version, a model's digest, the gatewise code hash, its pyproject.toml or uv.lock, the Ollama service
+    settings) that differs from the record's copy, as {"kind": "environment", "change", "freeze", "file" (its
+    F<n>.json), "key", "old", "new"} with the values as the freeze records them. --deviation lets these through,
+    and every output's header lists them."""
+    method = frozen_problems(("files",))
+    changes: list[dict[str, Any]] = []
+    now = freeze_contents()
+    copies = (rec or {}).get("freeze_contents")
+    copies = copies if isinstance(copies, dict) else {}
+    if rec is None:
+        method += [f"there is no record, so {f} taken again after the record cannot be checked against its copy"
+                   for f in seal.FREEZES]
+    else:
+        hashes = seal.freeze_hashes()
+        for f in seal.FREEZES:
+            old, new = (rec.get("freezes") or {}).get(f), hashes.get(f)
+            if old == new:
+                continue
+            changes.append({"kind": "freeze", "change": f"{f} taken again after the record", "freeze": f,
+                            "file": freeze_shown(f), "old_sha256": old, "new_sha256": new})
+            was = copies.get(f)
+            if not isinstance(was, dict):
+                method.append(f"the record holds no copy of what {f} compares, so {f} taken again after the record "
+                              f"cannot be checked")
+                continue
+            was_files, now_files = dict(was.get("files") or {}), now[f]["files"]
+            for p in sorted(set(was_files) | set(now_files)):
+                if was_files.get(p) != now_files.get(p):
+                    how = (f"with {p} added" if p not in was_files else f"without {p}" if p not in now_files
+                           else f"with another hash of {p}")
+                    method.append(f"{f} was taken again after the record {how}")
+            if sorted(was.get("amendable") or []) != now[f]["amendable"]:
+                method.append(f"{f} was taken again after the record with other files it lets change")
+            if was.get("settings_sha256") != now[f]["settings_sha256"]:
+                method.append(f"{f} was taken again after the record with other settings")
+            was_env = was.get("environment")
+            was_env, now_env = (dict(was_env) if isinstance(was_env, dict) else {}), now[f]["environment"]
+            for k in sorted(set(was_env) | set(now_env)):
+                if was_env.get(k) != now_env.get(k):
+                    changes.append({"kind": "environment", "change": f"{f} taken again after the record with {k} "
+                                    "changed", "freeze": f, "file": freeze_shown(f), "key": k,
+                                    "old": was_env.get(k), "new": now_env.get(k)})
+    for f in seal.FREEZES:
+        was = copies.get(f)
+        base = dict(was.get("provenance") or {}) if isinstance(was, dict) else dict(now[f]["provenance"])
+        for p in sorted(set(base) | set(now[f]["provenance"])):
+            old, new = base.get(p), sha256_or_none(repo_root() / p)
+            if old != new:
+                changes.append({"kind": "provenance", "change": f"a provenance file of {f}", "freeze": f, "file": p,
+                                "old_sha256": old, "new_sha256": new})
+    if rec is not None:
+        where = {path: f for f, path, _, amend in frozen_files(("files",)) if amend}
+        recorded = rec.get("amendable") or {}
+        for p, h in sorted(amendable_hashes().items()):
+            if recorded.get(p) != h:
+                changes.append({"kind": "amendable", "change": "a file a freeze lets change (a parse fix)",
+                                "freeze": where.get(p), "file": p, "old_sha256": recorded.get(p), "new_sha256": h})
+    return method, changes
+
+
+def record_before_runs() -> bool:
+    """Whether the study's record comes before any of its runs (v2), not after the dev opening (v1)."""
+    return study_row()["record_before"] == "runs"
+
+
+def refuse_record(night_id: str | None) -> None:
+    if record_before_runs():
+        refuse_record_before_runs()
+        return
+    place = config.RESULTS_PLACE
     if reference.opened("heldout"):
         raise Refused("the held-out gold is open: the record must come before the held-out opening")
     if record_path().exists():
-        raise Refused(f"{RECORD_SHOWN} exists: the analysis is recorded once")
+        raise Refused(f"{record_shown()} exists: the analysis is recorded once")
     if scores_dir().is_dir() and any(scores_dir().glob("audit.*.json")):
-        raise Refused("results/scores/ holds an audit file: the dev-gold analyses were seen before the record")
+        raise Refused(f"{place}/scores/ holds an audit file: the dev-gold analyses were seen before the record")
     if figdata_dir().exists():
-        raise Refused("results/figdata/ exists: the analysis ran before the record")
+        raise Refused(f"{place}/figdata/ exists: the analysis ran before the record")
     for stage in seal.STAGES:
         if not seal.stage_path(stage).is_file():
             raise Refused(f"the {stage} stage is not sealed: the record fixes both stage seals")
-    q = read_json(queue_path(night_id))
+    q = read_json(queue_path(str(night_id)))
     if not isinstance(q, dict) or not q.get("stopped"):
         raise Refused("the queue has not stopped: the record fixes its stop time")
     if not prereg_path().is_file():
-        raise Refused(f"{PREREG_FILE} does not exist: the record fixes the pre-registration's sha256")
+        raise Refused(f"{prereg_file()} does not exist: the record fixes the pre-registration's sha256")
     fp = frozen_problems()
     if fp:
         raise Refused(f"frozen files changed after their freeze: {'; '.join(fp[:3])}")
 
 
-def record_doc(night_id: str) -> dict[str, Any]:
-    q = read_json(queue_path(night_id)) or {}
+def refuse_record_before_runs() -> None:
+    """v2: the record comes after the study's three freezes and before any of its runs. Refused once any of the
+    study's gold is open, when the record exists, when an audit file or figure data exists, when a stage seal, a
+    night queue or a run folder of the study exists, before F1, F2 and F3 are all taken, when the
+    pre-registration does not exist, and when a frozen file no longer has its freeze hash."""
+    s, place = config.STUDY, config.RESULTS_PLACE
+    for kind in reference.kinds():
+        if reference.opened(kind):
+            raise Refused(f"the {kind} gold of study {s} is open: the record comes before any run of the study")
+    if record_path().exists():
+        raise Refused(f"{record_shown()} exists: the analysis is recorded once")
+    if scores_dir().is_dir() and any(scores_dir().glob("audit.*.json")):
+        raise Refused(f"{place}/scores/ holds an audit file: the record comes before any run of study {s}")
+    if figdata_dir().exists():
+        raise Refused(f"{place}/figdata/ exists: the analysis ran before the record")
+    for stage in seal.STAGES:
+        if seal.stage_path(stage).is_file():
+            raise Refused(f"the {stage} stage is sealed: the record comes before any run of study {s}")
+    queues = sorted((results_dir() / "night").glob("*/queue.json"))
+    if queues:
+        raise Refused(f"{place}/night/{queues[0].parent.name}/queue.json exists: the record comes before any run "
+                      f"of study {s}")
+    ran = sorted(p.name for p in runs_dir().iterdir() if p.is_dir()) if runs_dir().is_dir() else []
+    if ran:
+        raise Refused(f"{place}/runs/ holds {len(ran)} run folders (first: {ran[0]}): the record comes before any "
+                      f"run of study {s}")
+    missing = [f for f in seal.FREEZES if not (Path(config.FROZEN_DIR) / f"{f}.json").is_file()]
+    if missing:
+        raise Refused(f"{', '.join(missing)} not taken: the record fixes the three freezes, so it comes after them")
+    if not prereg_path().is_file():
+        raise Refused(f"{prereg_file()} does not exist: the record fixes the pre-registration's sha256")
+    fp = frozen_problems()
+    if fp:
+        raise Refused(f"frozen files changed after their freeze: {'; '.join(fp[:3])}")
+
+
+def call_log_state() -> dict[str, Any]:
+    """The study's call log as it stands (v2's record): its length and the sha256 of its bytes, so a reader can
+    check which calls came before the record (the log is append-only)."""
+    log = seal.resolve_log(Path(config.CALL_LOG))
+    if log is None:
+        return {"present": False, "log_bytes": 0, "log_sha256": None}
+    if log.name.endswith(".gz"):
+        with gzip.open(log, "rb") as f:
+            n = sum(len(chunk) for chunk in iter(lambda: f.read(1 << 20), b""))
+    else:
+        n = log.stat().st_size
+    return {"present": True, "log_bytes": n, "log_sha256": seal.prefix_sha256(log, n)}
+
+
+def record_doc(night_id: str | None) -> dict[str, Any]:
+    if record_before_runs():
+        return {"format": RECORD_FORMAT, "script": "scripts/make_figdata.py", "sha256": script_sha256(),
+                "recorded_at": now_utc(), "study": config.STUDY, "before": "every run of the study",
+                "freezes": seal.freeze_hashes(), "amendable": amendable_hashes(),
+                "preregistration": {"path": prereg_file(), "sha256": sha256_or_none(prereg_path())},
+                "provenance": {p: sha256_or_none(repo_root() / p) for p in PLAN_SCRIPTS},
+                "freeze_contents": freeze_contents(),
+                "call_log": call_log_state(),
+                "scores_present": bool(scores_dir().is_dir() and any(scores_dir().glob("audit.*.json"))),
+                "figdata_present": figdata_dir().exists()}
+    q = read_json(queue_path(str(night_id))) or {}
     return {"format": RECORD_FORMAT, "script": "scripts/make_figdata.py", "sha256": script_sha256(),
             "recorded_at": now_utc(), "freezes": seal.freeze_hashes(), "amendable": amendable_hashes(),
             "dev_seal": sha256_or_none(seal.stage_path("dev")),
             "heldout_seal": sha256_or_none(seal.stage_path("heldout")),
-            "preregistration": {"path": PREREG_FILE, "sha256": sha256_or_none(prereg_path())},
+            "preregistration": {"path": prereg_file(), "sha256": sha256_or_none(prereg_path())},
             "scores_present": bool(scores_dir().is_dir() and any(scores_dir().glob("audit.*.json"))),
             "figdata_present": figdata_dir().exists(), "queue_stopped": q.get("stopped")}
 
 
-def refuse_default(night_id: str, deviation: str | None) -> list[str]:
-    """The checks of the default mode, in order; returns the record problems --deviation let through."""
+def refuse_default(night_id: str, deviation: str | None) -> tuple[list[str], list[dict[str, Any]]]:
+    """The checks of the default mode, in order; returns the record problems --deviation let through and (v2) the
+    changes it let through, each with its old and new sha256 or value (freeze_changes). v1's record must be older
+    than the held-out opening and fixes both stage seals; v2's must be older than the start of every night queue of
+    the study (it comes before any run, so it fixes no stage seal). v1 refuses any freeze that differs from the
+    record and any frozen file without its freeze hash, and lets a missing record through with --deviation. v2
+    refuses a missing record and a change to the method being tested even with --deviation, and lets a freeze
+    taken again after the record and a changed provenance script through with it only: a record made before any
+    run would otherwise leave the study without an analysis after a runner fix between nights, and without the
+    record's copy of each freeze, a freeze taken again cannot be told from a method change."""
     if not (reference.opened("dev") and reference.opened("heldout")):
         raise Refused("held-out gold is not open")
     rec = read_json(record_path())
+    if study_row()["freeze_deviations"] and not isinstance(rec, dict):
+        raise Refused(f"{record_shown()} does not exist or does not read: {config.STUDY}'s record holds the copy of "
+                      "what each freeze compares, so a freeze taken again cannot be checked without it, and "
+                      "--deviation does not let it through")
     problems: list[str] = []
     if not isinstance(rec, dict):
-        problems.append(f"{RECORD_SHOWN} does not exist")
+        problems.append(f"{record_shown()} does not exist")
     else:
         if rec.get("sha256") != script_sha256():
             problems.append("this script's sha256 is not the recorded one (it changed after the record)")
-        marker = reference.read_marker("heldout") or {}
-        recorded, opened_at = parse_time(rec.get("recorded_at")), parse_time(marker.get("opened_at"))
-        if recorded is None or opened_at is None or not recorded < opened_at:
-            problems.append("the record was not made before the held-out opening")
+        recorded = parse_time(rec.get("recorded_at"))
+        if record_before_runs():
+            queues = night_queues()
+            queues.setdefault(night_id, read_json(queue_path(night_id)))
+            starts = [parse_time((q or {}).get("started")) for q in queues.values()]
+            first = min(starts) if starts and None not in starts else None
+            if recorded is None or first is None or not recorded < first:
+                problems.append("the record was not made before the study's first night queue started")
+        else:
+            opened_at = parse_time((reference.read_marker("heldout") or {}).get("opened_at"))
+            if recorded is None or opened_at is None or not recorded < opened_at:
+                problems.append("the record was not made before the held-out opening")
         changed = sorted(p for p, h in amendable_hashes().items() if (rec.get("amendable") or {}).get(p) != h)
         if changed:
             problems.append(f"files a freeze lets change differ from the record: {', '.join(changed[:3])}")
         pre = (rec.get("preregistration") or {}).get("sha256")
         if not pre:
-            problems.append(f"the record holds no sha256 of {PREREG_FILE}")
+            problems.append(f"the record holds no sha256 of {prereg_file()}")
         elif pre != sha256_or_none(prereg_path()):
-            problems.append(f"{PREREG_FILE} differs from the record (it changed after the record)")
+            problems.append(f"{prereg_file()} differs from the record (it changed after the record)")
     if problems and not deviation:
         raise Refused("; ".join(problems))
-    if isinstance(rec, dict):
-        now = {"freezes": seal.freeze_hashes(), "dev_seal": sha256_or_none(seal.stage_path("dev")),
-               "heldout_seal": sha256_or_none(seal.stage_path("heldout"))}
-        diff = [f"freeze {k}" for k, v in now["freezes"].items() if (rec.get("freezes") or {}).get(k) != v]
-        diff += [k for k in ("dev_seal", "heldout_seal") if rec.get(k) != now[k]]
-        if diff:
-            raise Refused(f"changed since the record: {', '.join(diff)}")
-    fp = frozen_problems()
-    if fp:
-        raise Refused(f"frozen files changed after their freeze: {'; '.join(fp[:3])}")
+    changes: list[dict[str, Any]] = []
+    if study_row()["freeze_deviations"]:
+        method, changes = freeze_changes(rec)
+        if method:
+            raise Refused(f"frozen files changed after their freeze: {'; '.join(method[:3])}. A file or setting F1 "
+                          "to F3 compare is part of the method being tested, so --deviation does not let it through")
+        outside = [c for c in changes if c["kind"] != "amendable"]     # an amendable file is a record problem above
+        if outside and not deviation:
+            shown = ", ".join(f"{c['file']} ({c['change']})" for c in outside)
+            raise Refused(f"changed since the record: {shown}. --deviation with its reason lets these through and "
+                          "lists each one, with its old and new sha256 or value, in every output's header")
+        problems += [f"{c['file']} differs from the record ({c['change']})" for c in outside]
+    else:
+        if isinstance(rec, dict):
+            now = {"freezes": seal.freeze_hashes(), "dev_seal": sha256_or_none(seal.stage_path("dev")),
+                   "heldout_seal": sha256_or_none(seal.stage_path("heldout"))}
+            diff = [f"freeze {k}" for k, v in now["freezes"].items() if (rec.get("freezes") or {}).get(k) != v]
+            diff += [k for k in (() if record_before_runs() else ("dev_seal", "heldout_seal"))
+                     if rec.get(k) != now[k]]
+            if diff:
+                raise Refused(f"changed since the record: {', '.join(diff)}")
+        fp = frozen_problems()
+        if fp:
+            raise Refused(f"frozen files changed after their freeze: {'; '.join(fp[:3])}")
     for stage in seal.STAGES:
         p = seal.verify_stage(stage, call_log=seal_log())
         if p:
@@ -594,8 +1024,8 @@ def refuse_default(night_id: str, deviation: str | None) -> list[str]:
     if not isinstance(q, dict) or not q.get("stopped"):
         raise Refused("the queue is still going (queue.json has no stopped time)")
     if figdata_dir().exists() and not deviation:
-        raise Refused("results/figdata/ exists: the analysis writes it once")
-    return problems
+        raise Refused(f"{config.RESULTS_PLACE}/figdata/ exists: the analysis writes it once")
+    return problems, changes
 
 
 # --------------------------------------------------------------------------- section 2: coverage
@@ -626,7 +1056,7 @@ def _run_problem(ctx: Ctx, job: Any, hs_runs: Mapping[str, str]) -> str | None:
 def coverage_status(ctx: Ctx) -> None:
     """Per planned job: its queue status and reason, and whether the analysis may use it (section 2.2)."""
     hs_runs = (ctx.heldout_seal or {}).get("runs") or {}
-    qjobs = ctx.queue.get("jobs") or {}
+    qjobs = ctx.queue_jobs if ctx.queue_jobs is not None else (ctx.queue.get("jobs") or {})
     for j in ctx.jobs:
         st = qjobs.get(j.id)
         if st is None:
@@ -649,6 +1079,8 @@ def coverage_status(ctx: Ctx) -> None:
                             "fold": j.fold or None, "variant": j.variant or None, "condition": j.condition or None,
                             "status": status, "reason": reason, "seconds": (st or {}).get("seconds"),
                             "usable": usable, "in_heldout_seal": j.id in hs_runs, "problem": problem}
+        if ctx.nights is not None:
+            ctx.status[j.id]["night"] = (st or {}).get("night")    # v2: the night whose queue holds the record
 
 
 def coverage_doc(ctx: Ctx, vals: Values) -> dict[str, Any]:
@@ -679,6 +1111,8 @@ def coverage_doc(ctx: Ctx, vals: Values) -> dict[str, Any]:
              "text", "queue.json has no stopped time")
     summary = {"night": ctx.night_id, "started": ctx.queue.get("started"), "stopped": stopped,
                "resumed": ctx.queue.get("resumed"), "by_tier": by_tier}
+    if ctx.nights is not None:
+        summary["nights"] = [{k: n[k] for k in ("night", "started", "stopped")} for n in ctx.nights]
     return {"rows": rows, "left_out": left, "summary": summary}
 
 
@@ -753,7 +1187,7 @@ class Comp:
 
     @property
     def labels(self) -> tuple[str, ...]:
-        return {"folds": ALL_FOLDS, "fold1": ("1",), "free": ("pooled",)}[self.shape]
+        return {"folds": all_folds(), "fold1": ("1",), "free": ("pooled",)}[self.shape]
 
     @property
     def key_label(self) -> str:
@@ -768,12 +1202,28 @@ def comparisons(ctx: Ctx) -> list[Comp]:
            Comp("PLACEBO_BASE", "PLACEBO", "BASE", "free", VARIANTS),
            Comp("ORACLE_BASE", "ORACLE", "BASE", "fold1", VARIANTS)]
     out += [Comp("CR_" + abl_tok(x), "CR", x, "fold1", VARIANTS) for x in night.ABLATIONS]
+    if FLOOR_K3 in ctx.conds:                   # v2 only: v1's conditions file has no CR-floorK3
+        out.append(floor_comp(ctx))
     for c in TIER2_FOLD1:
         out.append(Comp(cond_tok(c) + "_BASE", c, "BASE", "fold1", ("planted",)))
         out.append(Comp(cond_tok(c) + "_CR", c, "CR", "fold1", ("planted",), keys=False))
     out.append(Comp("SELF8_BASE", "SELF8", "BASE-SELF8", "fold1", ("planted",)))
     out.append(Comp("BASE_PLA_NAT", "BASE", "BASE", "free", ("planted",), b_variant="natural"))
     return [c for c in out if c.a in ctx.conds or c.a in FIXED_CONDITIONS]
+
+
+def floor_planned(ctx: Ctx) -> bool:
+    """Whether the plan runs CR-floorK3 (v2's plan; v1's conditions file has no such condition)."""
+    return FLOOR_K3 in ctx.conds and any(j.condition == FLOOR_K3 for j in ctx.jobs)
+
+
+def floor_comp(ctx: Ctx) -> Comp:
+    """v2, descriptive: CR minus CR-floorK3, which runs v2 with K3's v1 floor rule, so a positive difference is
+    held-out score that the binomial K3 test bought. Pooled over folds 1 and 2, as CR minus REFLECT is, when the
+    plan runs CR-floorK3's held-out runs on both folds, else on fold 1. In no Holm family and with no claim."""
+    folds = {j.fold for j in ctx.jobs if j.condition == FLOOR_K3 and j.kind == "heldout"}
+    shape = "folds" if {fold_name(f) for f in MAIN_FOLDS} <= folds else "fold1"
+    return Comp("CR_" + abl_tok(FLOOR_K3), "CR", FLOOR_K3, shape, VARIANTS)
 
 
 def abl_base_comp(cond: str) -> Comp:
@@ -835,6 +1285,13 @@ def abl_cr_base(ctx: Ctx, H: Heldout, task: str, variant: str) -> dict[str, Any]
                 reason = "CR and BASE share no item of the subsample"
     row["reason"] = reason
     return {"rows": {"1": row}, "closed": variant == "natural" and not ctx.natural_open(task)}
+
+
+def pooled_rows() -> tuple[tuple[str, tuple[str, ...]], ...]:
+    """The pooled rows of a fold comparison and the folds each pools: folds 1 and 2, and with a fold 3 (v1) the
+    sensitivity row pooling folds 1 to 3."""
+    out: tuple[tuple[str, tuple[str, ...]], ...] = (("pooled", MAIN_FOLDS),)
+    return out + ((("pooled_1_3", all_folds()),) if has_fold3() else ())
 
 
 def comp_planned(ctx: Ctx, comp: Comp, task: str, variant: str) -> dict[str, tuple[str, str]]:
@@ -917,7 +1374,7 @@ def task_comparison(ctx: Ctx, H: Heldout, comp: Comp, task: str, variant: str) -
                 row["reason"] = "the two runs share no item"
         rows[f] = row
     if comp.shape == "folds":
-        for label, folds in (("pooled", MAIN_FOLDS), ("pooled_1_3", ALL_FOLDS)):
+        for label, folds in pooled_rows():
             row = empty_row(task, variant, label, comp, subsample=sub,
                             runs=[x for f in folds if f in planned for x in planned[f]])
             have = [f for f in folds if f in diffs]
@@ -952,8 +1409,10 @@ def task_comparison(ctx: Ctx, H: Heldout, comp: Comp, task: str, variant: str) -
 
 def all_comparison(ctx: Ctx, comp: Comp, variant: str, per: Mapping[str, Mapping[str, Any]]) -> dict[str, Any]:
     """Across tasks, equal weight, task-stratified (4.3): fold "pooled", "pooled_1_3" and "3" of the fold
-    comparisons, fold "1" of the fold-1 comparisons, "pooled" of the fold-free ones."""
-    labels = {"folds": ("pooled", "pooled_1_3", "3"), "fold1": ("1",), "free": ("pooled",)}[comp.shape]
+    comparisons ("pooled" alone in a study without fold 3), fold "1" of the fold-1 comparisons, "pooled" of the
+    fold-free ones."""
+    folds = ("pooled", "pooled_1_3", "3") if has_fold3() else ("pooled",)
+    labels = {"folds": folds, "fold1": ("1",), "free": ("pooled",)}[comp.shape]
     open_tasks = [t for t in tasks() if t in per and not per[t]["closed"]]
     closed = [t for t in tasks() if t in per and per[t]["closed"]]
     rows: dict[str, dict[str, Any]] = {}
@@ -1067,7 +1526,12 @@ def cluster_map(ctx: Ctx, task: str, ids: Iterable[str]) -> dict[str, str]:
                     out[r["id"]] = str(c) if c is not None else "item:" + r["id"]
         return {i: out.get(i, "item:" + i) for i in ids}
     gold = reference.load_reference(task, ids, kind="heldout")
-    return {i: json.dumps(gold[i], sort_keys=True, ensure_ascii=False) for i in ids}
+    return {i: mr_key(gold[i]) for i in ids}
+
+
+def mr_key(gold: Any) -> str:
+    """An e2e item's meaning representation: the canonical JSON of its held-out gold record."""
+    return json.dumps(gold, sort_keys=True, ensure_ascii=False)
 
 
 def cluster_check(ctx: Ctx, data: dict[tuple[str, str, str], dict[str, Any]],
@@ -1102,6 +1566,94 @@ def cluster_check(ctx: Ctx, data: dict[tuple[str, str, str], dict[str, Any]],
                 row["cluster_claim_changed"] = (stats.claim_helps(row["lo"], row["fold_means"])
                                                 != stats.claim_helps(clo, row["fold_means"]))
     return counts
+
+
+class OnlyItems:
+    """Held-out item scores of some items only (the e2e sensitivity row): Heldout.items restricted to `keep`."""
+
+    def __init__(self, H: Any, keep: Iterable[str]) -> None:
+        self.H, self.keep = H, set(keep)
+
+    def items(self, rid: str) -> dict[str, float] | None:
+        got = self.H.items(rid)
+        return None if got is None else {i: x for i, x in got.items() if i in self.keep}
+
+
+def prior_mrs(task: str, prior: str) -> set[str]:
+    """The meaning representations of an earlier study's held-out items (v1's, for v2): the ids its own splits
+    file gives its held-out split, and their gold read through cr_eval.reference under that study's settings, so
+    only after that study's own held-out opening and only for the ids it released."""
+    st = config.study_settings(prior)
+    with config.override({k: st[k] for k in ("STUDY", "SPLITS_FILE", "MARKER_SUBDIR", "OPENINGS")}):
+        ids = reference.opening_ids(task, "heldout")
+        gold = reference.load_reference(task, ids, kind="heldout")
+    return {mr_key(g) for g in gold.values()}
+
+
+def mr_sensitivity(ctx: Ctx, H: Any, vals: Values, data: Mapping) -> dict[str, Any]:
+    """v2, descriptive: the pooled e2e rows of CR minus BASE and CR minus REFLECT (both variants) again, without
+    the v2 held-out items whose meaning representation (mr_key) is also the meaning representation of one of the
+    earlier study's held-out items. v2's held-out texts differ from every v1 text, but a meaning representation
+    can come back with another text. Gold is read only here, after v2's held-out opening, through cr_eval.reference:
+    v2's for the items the rows compare (cluster_map) and v1's under v1's settings (prior_mrs). The rows are
+    task_comparison's on the remaining items, so each has its own claim reading; a row has no family, and its
+    "claim_changed" says whether the full row's claim (helps and does no harm, or beats REFLECT) reads differently
+    without those items. Keys: R_E2E_<V>_<COMP>_NEWMR_DIFF, _LO, _HI, _N, _HELPED, _HURT and the claims (_HELPS and
+    _NOHARM, or _BEATS); R_E2E_MR_SHARED_K of _N (items left out of the items compared) and R_MR_CLAIMS_CHANGED."""
+    task, prior = MR_TASK, str(study_row()["prior"])
+    keys = [(c, task, v) for c in MR_COMPS for v in VARIANTS if (c, task, v) in data]
+    ids = sorted({i for k in keys for f in MAIN_FOLDS for i in (data[k]["diffs"].get(f) or {})})
+    doc: dict[str, Any] = {"task": task, "prior_study": prior, "role": "descriptive", "items": len(ids),
+                           "shared": None, "shared_mrs": None, "prior_mrs": None, "rows": [], "reason": None}
+    keep: set[str] | None = None
+    if not keys:
+        doc["reason"] = f"neither CR minus BASE nor CR minus REFLECT on {task} is planned"
+    elif not ids:
+        doc["reason"] = f"no fold row of CR minus BASE or CR minus REFLECT on {task} has items"
+    else:
+        try:
+            mine, theirs = cluster_map(ctx, task, ids), prior_mrs(task, prior)
+        except (reference.NotOpened, OSError, KeyError, ValueError) as e:
+            doc["reason"] = f"the meaning representations do not read: {type(e).__name__}: {e}"
+        else:
+            shared = {i for i in ids if mine[i] in theirs}
+            keep = set(ids) - shared
+            doc.update(shared=len(shared), shared_mrs=len({mine[i] for i in shared}), prior_mrs=len(theirs))
+    vals.k_of_n(f"R_{task_tok(task)}_MR_SHARED", doc["shared"], len(ids) if keep is not None else None,
+                doc["reason"])
+    changed: list[bool] = []
+    comps = {c.token: c for c in comparisons(ctx)}
+    for comp_tok, v in [(c, v) for c, _, v in keys]:
+        comp = comps[comp_tok]
+        full = data[(comp_tok, task, v)]["rows"]["pooled"]
+        row = empty_row(task, v, "pooled", comp, reason=doc["reason"], runs=full["runs"])
+        row["folds"] = {}
+        if keep is not None:
+            d = task_comparison(ctx, OnlyItems(H, keep), comp, task, v)
+            if d is not None:
+                row = dict(d["rows"]["pooled"])
+                row["folds"] = {f: {k: (d["rows"].get(f) or {}).get(k) for k in ("n", "helped", "hurt", "reason")}
+                                for f in MAIN_FOLDS}
+        claims = ("helps", "no_harm") if comp_tok == "CR_BASE" else ("beats",)
+        have = complete_test(row) and complete_test(full)
+        row.update(family="descriptive", items_left_out=doc["shared"],
+                   claim_full={c: full.get(c) for c in claims},
+                   claim_changed=any(bool(row.get(c)) != bool(full.get(c)) for c in claims) if have else None)
+        if row["claim_changed"] is not None:
+            changed.append(row["claim_changed"])
+        doc["rows"].append(row)
+        why = row.get("reason") or "no item without a meaning representation of the earlier study"
+        base = f"R_{task_tok(task)}_{VTOK[v]}_{comp_tok}_{MR_TOKEN}"
+        ok = complete_test(row)
+        for suf, k in (("DIFF", "mean_diff"), ("LO", "lo"), ("HI", "hi")):
+            vals.put(f"{base}_{suf}", row[k] if ok else None, "points", why)
+        for suf, k in (("N", "n"), ("HELPED", "helped"), ("HURT", "hurt")):
+            vals.put(f"{base}_{suf}", row[k] if ok else None, "count", why)
+        for c in claims:
+            vals.put(f"{base}_{tok(c).replace('_', '')}", row.get(c) if ok else None, "claim", why)
+    vals.put("R_MR_CLAIMS_CHANGED", sum(changed) if changed else None, "count",
+             doc["reason"] or "no complete row to compare")
+    return doc
 
 
 def compute_pairs(ctx: Ctx, H: Heldout, vals: Values) -> tuple[dict[str, Any], dict]:
@@ -1141,7 +1693,10 @@ def compute_pairs(ctx: Ctx, H: Heldout, vals: Values) -> tuple[dict[str, Any], d
             d = abl_cr_base(ctx, H, t, v)
             if d is not None:
                 data[(ABL_CR_BASE, t, v)] = d
-    return {"rows": out_rows, "left_out": left, "families": families}, data
+    doc = {"rows": out_rows, "left_out": left, "families": families}
+    if study_row()["prior"] and ctx.gold:                       # v2, descriptive, after every family and key
+        doc["mr_sensitivity"] = mr_sensitivity(ctx, H, vals, data)
+    return doc, data
 
 
 def pair_key_combos(ctx: Ctx, comp: Comp) -> list[tuple[str, str]]:
@@ -1219,6 +1774,14 @@ def pair_values(ctx: Ctx, vals: Values, comps: Sequence[Comp], data: Mapping, cl
 
 # --------------------------------------------------------------------------- section 5.2: scores.json
 
+SCORE_KEY_CONDITIONS = ("BASE", "PLACEBO", "CR", "REFLECT", "ORACLE", FLOOR_K3)   # R_<T>_<V>_<C>_SCORE
+
+
+def pooled_conditions(ctx: Ctx) -> tuple[str, ...]:
+    """The conditions whose scores are pooled over folds 1 and 2: CR and REFLECT, and in v2 CR-floorK3."""
+    return ("CR", "REFLECT") + ((FLOOR_K3,) if FLOOR_K3 in ctx.conds else ())
+
+
 def compute_scores(ctx: Ctx, H: Heldout, vals: Values) -> dict[str, Any]:
     rows: list[dict[str, Any]] = []
     keyrows: dict[tuple[str, str, str], dict[str, Any]] = {}
@@ -1281,13 +1844,17 @@ def compute_scores(ctx: Ctx, H: Heldout, vals: Values) -> dict[str, Any]:
                     main = score_set(task, variant, f, j.condition, {f: j.id}, False)
                     if j.condition == "ORACLE" and f == "1":
                         keyrows[(task, variant, "ORACLE")] = main
-            for cond in ("CR", "REFLECT"):
+                    elif j.condition == FLOOR_K3 and f == "1" and floor_comp(ctx).shape == "fold1":
+                        keyrows[(task, variant, FLOOR_K3)] = main
+            for cond in pooled_conditions(ctx):
                 runs = {f: run_id_of(cond, task, variant, f) for f in MAIN_FOLDS}
                 runs = {f: r for f, r in runs.items() if ctx.planned(r)}
+                if cond == FLOOR_K3 and len(runs) < len(MAIN_FOLDS):
+                    continue                # a fold-1 condition: its fold row above is its score
                 if runs:
                     keyrows[(task, variant, cond)] = score_set(task, variant, "pooled", cond, runs, False)
     for (task, variant, cond), r in keyrows.items():
-        if cond in ("BASE", "PLACEBO", "CR", "REFLECT", "ORACLE"):
+        if cond in SCORE_KEY_CONDITIONS:
             vals.put(f"R_{task_tok(task)}_{VTOK[variant]}_{cond_tok(cond)}_SCORE",
                      r["score"] if r["complete"] else None, "points", r["reason"] or "no item")
     left = [{"what": f"scores {r['task']} {r['variant']} fold {r['fold']} {r['condition']}", "job": None,
@@ -1305,7 +1872,7 @@ def planted_judgments(ctx: Ctx) -> tuple[dict[tuple[str, str, str], Any], list[d
     judgments: dict[tuple[str, str, str], Any] = {}
     left: list[dict[str, Any]] = []
     for c in list(reg["by_cause"].values()) if reg is not None else []:
-        plan_ = [("CR", f) for f in ALL_FOLDS] + [("REFLECT", f) for f in ALL_FOLDS] + [("ORACLE", "1")]
+        plan_ = [("CR", f) for f in all_folds()] + [("REFLECT", f) for f in all_folds()] + [("ORACLE", "1")]
         if not c.get("cr_may_act", True):
             plan_.append(("CR-nosplit", "1"))
         for cond, f in plan_:
@@ -1419,8 +1986,8 @@ def compute_planted(ctx: Ctx, H: Heldout, vals: Values) -> dict[str, Any]:
         p_id, c_id = night.fixed_run_id(task, "planted", "BASE"), night.fixed_run_id(task, "natural", "BASE")
         planted_s, clean_s = H.field(p_id, fld), H.field(c_id, fld)
         base_why = _join(ctx.why(p_id), ctx.why(c_id))
-        runs_plan = [("CR", "pooled", MAIN_FOLDS)] + [("CR", f, (f,)) for f in ALL_FOLDS]
-        runs_plan += [("REFLECT", "pooled", MAIN_FOLDS)] + [("REFLECT", f, (f,)) for f in ALL_FOLDS]
+        runs_plan = [("CR", "pooled", MAIN_FOLDS)] + [("CR", f, (f,)) for f in all_folds()]
+        runs_plan += [("REFLECT", "pooled", MAIN_FOLDS)] + [("REFLECT", f, (f,)) for f in all_folds()]
         runs_plan += [("ORACLE", "1", ("1",))]
         if len(may) < len(ids):
             runs_plan += [("CR-nosplit", "1", ("1",))]
@@ -2129,6 +2696,12 @@ def compute_runs(ctx: Ctx, H: Heldout, vals: Values, slim: Path) -> tuple[dict[s
     vals.put("R_CR_KEPT_PLA", sum(c["variant"] == "planted" for c in kept_main) if cr else None, "count", why_cr)
     vals.put("R_CR_RUNS_WITH_KEPT_K", sum(r["kept"] > 0 for r in cr) if cr else None, "count", why_cr)
     vals.put("R_CR_RUNS_WITH_KEPT_N", len(cr) if cr else None, "count", why_cr)
+    if floor_planned(ctx):                  # v2: CR-floorK3's kept corrections on folds 1 and 2, beside CR's
+        fk = [r for r in run_rows if r["condition"] == FLOOR_K3 and r["fold"] in ("fold1", "fold2")]
+        w = f"no {FLOOR_K3} dev run of folds 1 and 2 was usable"
+        vals.put("R_CRFLOORK3_KEPT_N", sum(r["kept"] for r in fk) if fk else None, "count", w)
+        vals.put("R_CRFLOORK3_RUNS_WITH_KEPT_K", sum(r["kept"] > 0 for r in fk) if fk else None, "count", w)
+        vals.put("R_CRFLOORK3_RUNS_WITH_KEPT_N", len(fk) if fk else None, "count", w)
     dev_why = _join(*dict.fromkeys(c["dev_reason"] for c in kept_main if c["dev_reason"]))
     for x in ("won", "lost", "neutral", "unchanged"):
         got = [c[x] for c in kept_main]
@@ -2405,10 +2978,19 @@ def compute_cost(ctx: Ctx, vals: Values, tmp: Path) -> tuple[dict[str, Any], Pat
     vals.put("R_COST_PROMPT_TOKENS", sum(r["prompt_tokens"] for r in nrows) if have else None, "count", why)
     vals.put("R_COST_COMPLETION_TOKENS", sum(r["completion_tokens"] for r in nrows) if have else None, "count", why)
     vals.put("R_COST_WALL_HOURS", sum(r["wall_s"] for r in nrows) / 3600 if have else None, "hours", why)
+    left = [] if have else [{"what": "the call log", "job": None, "status": "left out", "reason": why}]
+    if ctx.nights is not None:
+        # v2: every night queue of the study, as R_COST_* counts the calls of every night's jobs
+        spans = [n["wall_s"] for n in ctx.nights]
+        wall = sum(spans) if spans and None not in spans else None
+        vals.put("R_NIGHT_HOURS", wall / 3600 if wall is not None else None, "hours",
+                 "a night queue of the study has no started or stopped time")
+        return {"rows": rows, "left_out": left, "night_wall_s": wall, "nights": [dict(n) for n in ctx.nights],
+                "note": "gateway calls only: the client's full-request cache logs no hits; night_wall_s is the sum "
+                        "over the study's night queues of each one's started to stopped time"}, slim
     t0, t1 = parse_time(ctx.queue.get("started")), parse_time(ctx.queue.get("stopped"))
     vals.put("R_NIGHT_HOURS", (t1 - t0).total_seconds() / 3600 if t0 and t1 else None, "hours",
              "queue.json has no started or stopped time")
-    left = [] if have else [{"what": "the call log", "job": None, "status": "left out", "reason": why}]
     return {"rows": rows, "left_out": left, "night_wall_s": (t1 - t0).total_seconds() if t0 and t1 else None,
             "note": "gateway calls only: the client's full-request cache logs no hits"}, slim
 
@@ -2985,7 +3567,7 @@ def declare_skeleton(ctx: Ctx, vals: Values, why: str) -> None:
                     vals.declare(f"{base}_F3_{suf}", "points", why)
     for t in tasks():
         for v in VARIANTS:
-            for cond in ("BASE", "PLACEBO", "CR", "REFLECT", "ORACLE"):
+            for cond in SCORE_KEY_CONDITIONS:
                 if any(j.task == t and j.variant == v and j.condition == cond and j.kind in ("fixed", "heldout")
                        for j in ctx.jobs):
                     vals.declare(f"R_{task_tok(t)}_{VTOK[v]}_{cond_tok(cond)}_SCORE", "points", why)
@@ -3124,13 +3706,88 @@ def declare_skeleton(ctx: Ctx, vals: Values, why: str) -> None:
             for suf, _ in MINSIG_SHARES:
                 vals.declare(f"{prefix}_{suf}", "points", why)
                 vals.declare(f"{prefix}_{suf}_H", "points", why)                      # 14c.5
+    if floor_planned(ctx):                                                          # v2: CR-floorK3
+        for k in ("R_CRFLOORK3_KEPT_N", "R_CRFLOORK3_RUNS_WITH_KEPT_K", "R_CRFLOORK3_RUNS_WITH_KEPT_N"):
+            vals.declare(k, "count", why)
+    if study_row()["prior"] and MR_TASK in tasks():                                 # v2: the e2e MR row
+        planned = False
+        comps = {c.token: c for c in comparisons(ctx)}
+        for c in MR_COMPS:
+            comp = comps.get(c)
+            for v in (VARIANTS if comp is not None else ()):
+                if not comp_planned(ctx, comp, MR_TASK, v):
+                    continue
+                planned = True
+                base = f"R_{task_tok(MR_TASK)}_{VTOK[v]}_{c}_{MR_TOKEN}"
+                for suf, kind in (("DIFF", "points"), ("LO", "points"), ("HI", "points"), ("N", "count"),
+                                  ("HELPED", "count"), ("HURT", "count")):
+                    vals.declare(f"{base}_{suf}", kind, why)
+                for claim in (("HELPS", "NOHARM") if c == "CR_BASE" else ("BEATS",)):
+                    vals.declare(f"{base}_{claim}", "claim", why)
+        if planned:
+            base = f"R_{task_tok(MR_TASK)}_MR_SHARED"
+            for suf, kind in (("K", "count"), ("N", "count"), ("PCT", "pct")):
+                vals.declare(f"{base}_{suf}", kind, why)
+            vals.declare("R_MR_CLAIMS_CHANGED", "count", why)
+
+
+def unplanned_keys(ctx: Ctx) -> list[tuple[re.Pattern[str], str]]:
+    """v2 (study_row()["omit_unplanned"]): the key families the study's plan gives no input, each with the reason
+    that values_meta.json gives under "absent": the keys that need fold 3 when the study has none, the room gate's
+    keys when it has no room opening, and the keys of each condition of the conditions file that no planned job
+    runs (ORACLE, CR-nosplit's restoration of the split test, each of the six ablations, the keys the ablations
+    share, the tier 2 and 3 conditions). Those keys are left out of values.json (omit_unplanned). v1 has none: its
+    keys without inputs read "not run", as its pre-registration states."""
+    if not study_row()["omit_unplanned"]:
+        return []
+    s = config.STUDY
+    out: list[tuple[re.Pattern[str], str]] = []
+    if not has_fold3():
+        f3 = r"^R_(ALL_(NAT|PLA)_CR_BASE_F3_(DIFF|LO|HI)|F3_SAME_SIGN_[KN]|PLANTED_CR_NAMED_F3_[KN])$"
+        out.append((re.compile(f3), f"study {s} has no fold 3 (config.FOLD_SEEDS holds folds 1 and 2)"))
+    if "room" not in config.OPENINGS:
+        out.append((re.compile(r"^R_ROOM_"), f"study {s} has no room opening and no room gate: every natural arm "
+                                             f"is open"))
+    ran = {j.condition for j in ctx.jobs if j.condition}
+
+    def gone(cid: str) -> bool:
+        return cid in ctx.conds and cid not in ran
+
+    def why(cid: str) -> str:
+        return f"{cid} is not in the plan of study {s}"
+
+    if gone("ORACLE"):
+        out.append((re.compile(r"^R_(PLANTED_ORACLE_|REST_[A-Z0-9_]+_ORACLE(_LO|_HI)?$)"), why("ORACLE")))
+    if gone("CR-nosplit"):
+        out.append((re.compile(r"^R_REST_[A-Z0-9_]+_NOSPLIT(_LO|_HI)?$"), why("CR-nosplit")))
+    for x in night.ABLATIONS:
+        if gone(x):
+            at = abl_tok(x)
+            out.append((re.compile(rf"^R_(ABL_{at}_|[A-Z0-9]+_ABL_{at}_BASE_)"), why(x)))
+    if all(gone(x) for x in night.ABLATIONS):
+        out.append((re.compile(r"^R_(ABL_CR_KEPT$|ABL_TESTS_(N|BELOW05)$|MINSIG_ABL_|[A-Z0-9]+_ABL_CR_BASE_)"),
+                    f"no ablation of {', '.join(night.ABLATIONS)} is in the plan of study {s}"))
+    for c in ctx.conds.values():
+        cid, tier = getattr(c, "id", None), getattr(c, "tier", None)
+        if cid and tier in (2, 3) and gone(cid):
+            out.append((re.compile(rf"^R_{cond_tok(cid)}_(KEPT|TASKS_K)$"), why(cid)))
+    return out
+
+
+def omit_unplanned(ctx: Ctx, vals: Values) -> None:
+    """Leave out of values.json every key of unplanned_keys(), with its reason (nothing in v1)."""
+    fams = unplanned_keys(ctx)
+    for key in sorted(vals.raw):
+        why = next((w for pat, w in fams if pat.search(key)), None)
+        if why is not None:
+            vals.omit(key, why)
 
 
 # --------------------------------------------------------------------------- running a mode
 
 def header(ctx: Ctx, name: str) -> dict[str, Any]:
     h = {"format": FIGDATA_FORMAT, "name": name, "made_at": now_utc(), "script_sha256": script_sha256(),
-         "record": RECORD_SHOWN, "deviation": ctx.deviation, "mode": "default" if ctx.gold else "check",
+         "record": record_shown(), "deviation": ctx.deviation, "mode": "default" if ctx.gold else "check",
          "plan": {"d_tier2": ctx.d_tier2, "jobs": len(ctx.jobs)},
          "inputs": {"heldout_seal": sha256_or_none(seal.stage_path("heldout")),
                     "dev_seal": sha256_or_none(seal.stage_path("dev")),
@@ -3138,6 +3795,11 @@ def header(ctx: Ctx, name: str) -> dict[str, Any]:
                     "registry": sha256_or_none(planted.registry_path()), "call_log_prefix": ctx.log_prefix}}
     if ctx.deviation:
         h["record_problems"] = list(ctx.record_problems)
+        if study_row()["freeze_deviations"]:    # v2: each change --deviation let through, old and new sha256
+            h["deviations"] = [dict(c) for c in ctx.deviations]
+    if config.STUDY != "v1":                    # v1's outputs keep exactly the header they had
+        h["study"] = config.STUDY
+        h["plan"]["tiers"] = list(ctx.tiers)
     return h
 
 
@@ -3171,6 +3833,7 @@ def analyse(ctx: Ctx) -> dict[str, dict[str, Any]]:
     minsig = compute_minsig(ctx, vals, data)
     docs["coverage"] = coverage_doc(ctx, vals)
     docs["coverage"]["minsig"] = minsig
+    omit_unplanned(ctx, vals)
     out: dict[str, dict[str, Any]] = {}
     for name in [n for n in OUTPUTS if n in docs]:
         d = dict(docs[name])
@@ -3182,6 +3845,8 @@ def analyse(ctx: Ctx) -> dict[str, dict[str, Any]]:
     meta = header(ctx, "values_meta")
     meta["left_out"] = {k: vals.why[k] for k in sorted(vals.why)}
     meta["kinds"] = {k: vals.kind[k] for k in sorted(vals.kind)}
+    if study_row()["omit_unplanned"]:
+        meta["absent"] = {k: vals.absent[k] for k in sorted(vals.absent)}
     out["values"] = vals.shown()
     out["values_raw"] = vals.raw_map()
     out["values_meta"] = meta
@@ -3274,8 +3939,9 @@ def run(args: argparse.Namespace) -> int:
     if args.check:
         if args.out is None:
             raise Refused("--check needs --out DIR")
-        if _inside(args.out, results_dir()):
+        if _inside(args.out, results_dir()) or _inside(args.out, repo_root() / "results"):
             raise Refused(f"--check writes nothing under results/ (not {args.out})")
+        args.night = night_of(args.night)
         with no_gold():
             ctx = load_context(gold=False, night_id=args.night)
             files = [Path(args.out) / f"{n}.json" for n in output_names(False)]
@@ -3290,6 +3956,8 @@ def run(args: argparse.Namespace) -> int:
             print(f"wrote {p}")
         return 0
     if args.record:
+        if not record_before_runs():
+            args.night = night_of(args.night)       # v1's record fixes the queue's stop time
         with no_gold():
             refuse_record(args.night)
             doc = record_doc(args.night)
@@ -3302,14 +3970,20 @@ def run(args: argparse.Namespace) -> int:
         os.replace(tmp, record_path())
         print(f"wrote {record_path()} (script sha256 {doc['sha256'][:12]})")
         return 0
-    problems = refuse_default(args.night, args.deviation)
+    args.night = night_of(args.night)
+    problems, changes = refuse_default(args.night, args.deviation)
     if args.dry_run:
         with no_gold():
-            ctx = load_context(gold=True, night_id=args.night, deviation=args.deviation, record_problems=problems)
+            ctx = load_context(gold=True, night_id=args.night, deviation=args.deviation, record_problems=problems,
+                               deviations=changes)
             return _list([figdata_dir() / f"{n}.json" for n in output_names(True)], ctx)
-    ctx = load_context(gold=True, night_id=args.night, deviation=args.deviation, record_problems=problems)
+    ctx = load_context(gold=True, night_id=args.night, deviation=args.deviation, record_problems=problems,
+                       deviations=changes)
     if ctx.deviation:
         print(f"deviation: {ctx.deviation}", file=sys.stderr)
+        for c in ctx.deviations:
+            old, new = (c["old"], c["new"]) if c["kind"] == "environment" else (c["old_sha256"], c["new_sha256"])
+            print(f"  {c['file']} ({c['change']}): {old} -> {new}", file=sys.stderr)
     out = analyse(ctx)
     for p in write_outputs(out, figdata_dir(), replace=True):
         print(f"wrote {p}")
@@ -3319,6 +3993,7 @@ def run(args: argparse.Namespace) -> int:
 def _list(files: Sequence[Path], ctx: Ctx) -> int:
     vals = Values()
     declare_skeleton(ctx, vals, "dry run")
+    omit_unplanned(ctx, vals)
     for p in files:
         print(f"would write {p}")
     print(f"values.json: at least {len(vals.raw)} keys")
@@ -3331,12 +4006,16 @@ def main(argv: Sequence[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     mode = ap.add_mutually_exclusive_group()
     mode.add_argument("--check", action="store_true", help="gold-free outputs only, written to --out")
-    mode.add_argument("--record", action="store_true", help=f"write {RECORD_SHOWN} once, before the opening")
+    mode.add_argument("--record", action="store_true",
+                      help=f"write {RECORD_SHOWN} once: v1 before the held-out opening, v2 before any run")
     ap.add_argument("--out", type=Path, default=None, help="--check: the folder to write (never under results/)")
-    ap.add_argument("--deviation", default=None, help="the default mode after the script changed: why")
+    ap.add_argument("--deviation", default=None,
+                    help="the default mode after a record problem (v2: also after a freeze was taken again or a "
+                         "provenance script changed): why")
     ap.add_argument("--dry-run", action="store_true", help="list what the mode would write; write nothing")
     ap.add_argument("--root", type=Path, default=None, help="the repository tree to read (default: this one)")
-    ap.add_argument("--night", default=NIGHT, help=f"the night of the queue (default {NIGHT})")
+    ap.add_argument("--night", default=None,
+                    help="the night of the queue (default: v1's 2026-12-28; v2's one night folder with a queue)")
     args = ap.parse_args(argv)
     if args.deviation is not None and (args.check or args.record):
         ap.error("--deviation belongs to the default mode")

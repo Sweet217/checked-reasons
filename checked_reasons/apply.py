@@ -11,11 +11,14 @@ For a candidate rule r on field f and the latest committed version b, the staged
    the second read agree) is recorded beside them, since it may overlap any class. Protected = ACC or AGREE, on
    every field of the fold, counted once.
 3. **K1 and K2** need no call: the cluster had at least config.MIN_SUPPORT checked members at round start and f
-   still has one; f has at least config.MIN_SUPPORT ACC outputs.
+   still has at least config.K1_FIELD_MIN of them (1 in v1, MIN_SUPPORT in v2); f has at least config.MIN_SUPPORT
+   ACC outputs.
 4. **K3, the discriminative sample** (config.DISC_TEST): up to config.DISC_TARGETS FLAG targets and up to
    config.DISC_CONTROLS secure controls of f (ACC and AGREE, then ACC), drawn with the fold seed, are re-run under
    b'. It passes when at least config.HIT_RATE of the targets changed and the breaks among the controls are no
-   more than the allowance for that many controls. A failing sample stops the staging (early exit).
+   more than the allowance for that many controls (config.K3_TEST: "floor", floor(p0 * n), in v1; "binomial", a
+   one-sided exact binomial test at config.K3_ALPHA against the placebo break rate p0, in v2; see k3_allowed).
+   A failing sample stops the staging (early exit).
 5. **The whole fold** is re-run under b' (the sample's answers are reused, and every request is cached by its full
    request), so the staged outputs are exactly the outputs of b'. In the joint layout every field of every item
    is re-run and counted; in the per-field layout only f's calls change, so only f is re-run.
@@ -53,9 +56,9 @@ a parsed one (`parsed_filled`): a BadFormat value (a missing key, unreadable tex
 
 The keep checks (types.KEEP_CHECKS):
 
-| K1 recurrence | rule.cluster_size >= MIN_SUPPORT and f still has a member after the refresh |
+| K1 recurrence | rule.cluster_size >= MIN_SUPPORT and f still has K1_FIELD_MIN members after the refresh |
 | K2 non_vacuous | ACC outputs of f >= MIN_SUPPORT |
-| K3 disc_test | sample_changed / sample_targets >= HIT_RATE and sample_control_breaks <= allowance for the controls |
+| K3 disc_test | sample_changed / sample_targets >= HIT_RATE and sample_control_breaks <= allowance for the controls (K3_TEST) |
 | K4 fixes | fixed / flag >= HIT_RATE |
 | K5 breaks | broke + side_broke + vetoed <= allowance.breaks_allowed(protected at b) |
 | K6 kind | a support-kind rule with ACT_ON_SUPPORT off empties no FLAG output, and empties other filled outputs no more than allowance.emptied_allowed(filled_before) |
@@ -82,11 +85,14 @@ as the new one and new_status "not_run", so it is never read as a re-run that fa
 from __future__ import annotations
 
 import dataclasses
+import math
 import random
 from dataclasses import dataclass, field
+from fractions import Fraction
 from typing import Iterable, Mapping, Sequence
 
 from . import config, critic, evidence, llm, prompts, verdicts, verify
+from .conditions import K3_TESTS
 from .types import (
     KEEP_CHECKS,
     Allowance,
@@ -447,6 +453,61 @@ def tally(effect: Effect, outcomes: Iterable[Outcome], field: str, kind: str | N
 
 # --------------------------------------------------------------------------- the keep rule
 
+def k3_allowed(allowance: Allowance, controls: int, *, test: str | None = None, alpha: float | None = None) -> int:
+    """Control breaks K3 allows among the `controls` secure controls of the discriminative sample, by K3's test
+    (`test`, default config.K3_TEST) at its level (`alpha`, default config.K3_ALPHA), both read at call time.
+
+    "floor" is allowance.breaks_allowed(controls): floor(p0 * n), with p0 = breaks_v0 / protected_v0 (v1; it is 0
+    for any p0 under 1/n, so one broken control refuses). "binomial" is a one-sided exact binomial test of "the
+    staging breaks controls more often than the placebo did": the largest b with P(X >= b) >= alpha for
+    X ~ Binomial(controls, p0), so a count of breaks that the placebo's own rate makes likely enough is allowed
+    (v2). The tail is summed in exact fractions. Both allow 0 in "zero" mode, when p0 is 0 and with no control.
+    """
+    test = config.K3_TEST if test is None else test
+    alpha = config.K3_ALPHA if alpha is None else alpha
+    if test not in K3_TESTS:
+        raise ValueError(f"K3's test is one of {', '.join(K3_TESTS)}, not {test!r}")
+    if test == "floor":
+        return allowance.breaks_allowed(controls)
+    if allowance.mode == "zero" or allowance.protected_v0 <= 0 or allowance.breaks_v0 <= 0 or controls <= 0:
+        return 0
+    p0 = Fraction(min(allowance.breaks_v0, allowance.protected_v0), allowance.protected_v0)
+    return binomial_allowance(controls, p0, alpha)
+
+
+def _fraction(x: object) -> Fraction:
+    """An exact fraction of a number; a float is read as its shortest decimal (0.05 is 1/20)."""
+    if isinstance(x, bool):
+        raise TypeError(f"not a number: {x!r}")
+    return Fraction(x) if isinstance(x, (int, Fraction)) else Fraction(str(x))
+
+
+def binomial_tail(n: int, p: object, b: int) -> Fraction:
+    """P(X >= b) for X ~ Binomial(n, p), exact (p a fraction, an integer ratio or a float read as a decimal)."""
+    q = _fraction(p)
+    if not 0 <= q <= 1:
+        raise ValueError(f"a probability is between 0 and 1, not {p!r}")
+    return sum((math.comb(n, k) * q ** k * (1 - q) ** (n - k) for k in range(max(b, 0), n + 1)), Fraction(0))
+
+
+def binomial_allowance(n: int, p: object, alpha: object) -> int:
+    """The largest b in 0..n with P(X >= b) >= alpha for X ~ Binomial(n, p); 0 when n or p is 0. Since
+    P(X >= 0) = 1, some b always qualifies."""
+    q, a = _fraction(p), _fraction(alpha)
+    if not 0 < a < 1:
+        raise ValueError(f"the test's level is between 0 and 1, not {alpha!r}")
+    if not 0 <= q <= 1:
+        raise ValueError(f"a probability is between 0 and 1, not {p!r}")
+    if n <= 0 or q == 0:
+        return 0
+    tail = Fraction(0)
+    for b in range(n, -1, -1):
+        tail += math.comb(n, b) * q ** b * (1 - q) ** (n - b)
+        if tail >= a:
+            return b
+    return 0
+
+
 def checks(effect: Effect, rule: Rule, field: str, allowance: Allowance, *, kind: str | None,
            emptied_since_v0: int, filled_in_v0: int, transfer: bool = False, person: bool = False
            ) -> dict[str, bool]:
@@ -456,17 +517,20 @@ def checks(effect: Effect, rule: Rule, field: str, allowance: Allowance, *, kind
     `transfer` marks a field staged with no member of its own (archetype scope, or a person's rule): there the
     fix rate is undefined, so recurrence asks only for the cluster size and the fix-dependent checks (K3's target
     part, K4, K8) do not apply. `person` marks a rule a person wrote: it has no cluster, so recurrence holds by
-    provenance (pass transfer=True with it).
+    provenance (pass transfer=True with it). Otherwise recurrence also asks that `field` still hold at least
+    config.K1_FIELD_MIN members after the refresh; a field with fewer is refused there, finally on that block, as
+    by any keep check (only a field with none is deferred, in stage()). K3's controls are read by k3_allowed
+    (config.K3_TEST at config.K3_ALPHA).
     """
     cluster = rule.cluster_size or len(rule.members)
     members = len(_members_in(rule, field))
     out: dict[str, bool] = {}
-    out["recurrence"] = person or (cluster >= config.MIN_SUPPORT and (transfer or members >= 1))
+    out["recurrence"] = person or (cluster >= config.MIN_SUPPORT and (transfer or members >= config.K1_FIELD_MIN))
     out["non_vacuous"] = effect.accepted >= config.MIN_SUPPORT
     if config.DISC_TEST:
         hit = transfer or (effect.sample_targets > 0
                            and effect.sample_changed / effect.sample_targets >= config.HIT_RATE)
-        out["disc_test"] = hit and effect.sample_control_breaks <= allowance.breaks_allowed(effect.sample_controls)
+        out["disc_test"] = hit and effect.sample_control_breaks <= k3_allowed(allowance, effect.sample_controls)
     else:
         out["disc_test"] = True
     out["fixes"] = transfer or (effect.flag > 0 and effect.fixed / effect.flag >= config.HIT_RATE)
@@ -941,8 +1005,8 @@ def work_items(result: StageResult, round: int) -> list[WorkItem]:
 
 
 __all__ = [
-    "Outcome", "StageResult", "checks", "classify", "commit", "flag_keys", "is_protected", "keep",
-    "measure_allowance", "next_outputs", "parsed_filled", "pre_classes", "refresh_stale", "run_version",
-    "sample_keys", "stage",
+    "Outcome", "StageResult", "binomial_allowance", "binomial_tail", "checks", "classify", "commit", "flag_keys",
+    "is_protected", "k3_allowed", "keep", "measure_allowance", "next_outputs", "parsed_filled", "pre_classes",
+    "refresh_stale", "run_version", "sample_keys", "stage",
     "strict_effect", "tally", "work_items", "zero_allowance",
 ]

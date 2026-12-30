@@ -31,6 +31,15 @@ night_mod = _script("run_night")
 seal_mod = _script("seal")
 
 
+@pytest.fixture(autouse=True)
+def _study_v1(monkeypatch):
+    """These are v1's queue tests: they run as study v1 whatever CR_STUDY says (v2's queue is tested in
+    tests/test_run_night_v2.py)."""
+    for name, value in config.study_settings("v1", Path(config.REFERENCE_DIR).parent).items():
+        monkeypatch.setattr(config, name, value)
+    monkeypatch.setattr(config, "CALL_LOG", Path(config.CALLS_DIR) / "test.jsonl")
+
+
 @pytest.fixture
 def conds():
     return conditions.load_conditions()

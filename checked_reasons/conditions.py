@@ -1,6 +1,7 @@
 """Conditions as data.
 
-`tasks/conditions.json` (frozen at F3) holds every condition as overrides of the config defaults, with its tier,
+The study's conditions file (config.CONDITIONS_FILE: `tasks/conditions.json` for v1, `tasks/conditions_v2.json`
+for v2, each frozen at its study's F3) holds every condition as overrides of the config defaults, with its tier,
 its kind of loop and the question it answers. The CR condition is the defaults themselves (no override). Applying a
 condition is `config.override(condition.overrides)`, so a condition can only change settings config.py declares,
 and each value must have the type of the default it replaces (a misspelled name or a string where a switch is
@@ -28,10 +29,17 @@ TIERS: tuple[int, ...] = (1, 2, 3)
 VERSIONS: tuple[str, ...] = ("v0", "placebo")
 AFTER: tuple[str, ...] = ("", "dev_opening")
 FLAG_FILTERS: tuple[str, ...] = ("", "dev_gold")
-# Settings that describe where things are or who runs, never what the method does: no condition may change them.
+# How K3 reads its secure controls (config.K3_TEST; the rules are apply.k3_allowed): "floor" allows floor(p0 * n)
+# breaks among n controls (v1); "binomial" allows the largest b with P(X >= b) >= config.K3_ALPHA for
+# X ~ Binomial(n, p0) (v2). p0 is the placebo's break rate.
+K3_TESTS: tuple[str, ...] = ("floor", "binomial")
+# Settings that describe where things are, who runs or which study and its data, never what the method does: no
+# condition may change them.
 NOT_OVERRIDABLE: frozenset[str] = frozenset({
     "REPO_ROOT", "TASKS_DIR", "DATA_DIR", "REFERENCE_DIR", "RESULTS_DIR", "RUNS_DIR", "FROZEN_DIR", "CALLS_DIR",
     "CACHE_DIR", "CALL_LOG", "RUN_ID", "GATEWAY_URL", "EXPERIMENT_GATEWAY_URL", "EXPERIMENT_GATEWAY_ENV",
+    "STUDY", "RESULTS_PLACE", "CALL_LOG_NAME", "SPLITS_FILE", "CONDITIONS_FILE", "MARKER_SUBDIR", "OPENINGS",
+    "SPLIT_SEED",
 })
 # Left out of a run's config hash, as F3 and the seals leave them out: the run id, and the gateway address
 # (which instance answered says nothing about what the method did).
@@ -107,6 +115,12 @@ def check_overrides(cid: str, overrides: Mapping[str, Any]) -> dict[str, Any]:
             raise ConditionError(f"{cid}: {name} must be like {default!r}, not {value!r}")
         if name == "BREAK_ALLOWANCE" and value not in ("placebo", "zero"):
             raise ConditionError(f"{cid}: BREAK_ALLOWANCE is 'placebo' or 'zero', not {value!r}")
+        if name == "K3_TEST" and value not in K3_TESTS:
+            raise ConditionError(f"{cid}: K3_TEST is one of {', '.join(K3_TESTS)}, not {value!r}")
+        if name == "K3_ALPHA" and not 0 < value < 1:
+            raise ConditionError(f"{cid}: K3_ALPHA is a level between 0 and 1, not {value!r}")
+        if name == "K1_FIELD_MIN" and value < 1:
+            raise ConditionError(f"{cid}: K1_FIELD_MIN is at least 1, not {value!r}")
         out[name] = _value(default, value)
     return out
 
@@ -154,7 +168,7 @@ def condition_from_dict(data: Mapping[str, Any]) -> Condition:
 
 
 def parse_conditions(data: Mapping[str, Any]) -> dict[str, Condition]:
-    """Conditions by id, in file order, from the JSON form of tasks/conditions.json."""
+    """Conditions by id, in file order, from the JSON form of a conditions file."""
     if data.get("format") != FORMAT:
         raise ConditionError(f"not a conditions file: format {data.get('format')!r}, expected {FORMAT!r}")
     out: dict[str, Condition] = {}
@@ -171,8 +185,9 @@ def parse_conditions(data: Mapping[str, Any]) -> dict[str, Condition]:
 
 
 def load_conditions(path: Path | None = None) -> dict[str, Condition]:
-    """Read tasks/conditions.json (default config.TASKS_DIR / "conditions.json")."""
-    path = Path(path) if path is not None else Path(config.TASKS_DIR) / "conditions.json"
+    """Read the study's conditions file (default config.conditions_path(): config.TASKS_DIR / config.CONDITIONS_FILE,
+    read at call time)."""
+    path = Path(path) if path is not None else config.conditions_path()
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
     except json.JSONDecodeError as e:
@@ -192,7 +207,8 @@ def by_tier(conditions: Mapping[str, Condition], tier: int) -> list[Condition]:
 
 
 __all__ = [
-    "AFTER", "CONFIG_HASH_EXCLUDE", "FLAG_FILTERS", "FORMAT", "LOOPS", "NOT_OVERRIDABLE", "TIERS", "VERSIONS",
+    "AFTER", "CONFIG_HASH_EXCLUDE", "FLAG_FILTERS", "FORMAT", "K3_TESTS", "LOOPS", "NOT_OVERRIDABLE", "TIERS",
+    "VERSIONS",
     "Condition", "ConditionError", "applied", "by_tier", "check_overrides", "condition_from_dict", "config_sha256",
     "load_conditions", "parse_conditions",
 ]

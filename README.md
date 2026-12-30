@@ -53,15 +53,19 @@ licenses: [ATTRIBUTION.md](ATTRIBUTION.md).
 
 - `checked_reasons/`: the method (standard library only). It never imports `cr_eval` and never opens `reference/`.
 - `cr_eval/`: scoring, statistics and audits; the only code that reads gold, and only through its three openings.
-- `tasks/`: task specs, parse profiles, prompts, the conditions and the planted causes, frozen hashes.
+- `tasks/`: task specs, parse profiles, prompts, the conditions (`conditions.json`, and v2's
+  `conditions_v2.json`) and the planted causes, frozen hashes.
 - `scripts/`: downloads, builds, freezes, runs, scoring.
-- `data/`: the split ids (`splits.json`), the download log and the sha256 of every download.
+- `data/`: the split ids (`splits.json`, and v2's `splits_v2.json`), the download log and the sha256 of every
+  download.
 - `reference/`: the opening markers only; the gold stays local.
 - `results/`: the run records (`runs/`), the freezes, seals and analysis record (`frozen/`), the compressed gateway
   call log (`calls/`), the night's queue (`night/`), the run logs (`run/`), the measured budget (`budget/`), the
   room gate result (`room_gate.json`), the runs and freezes set aside at the restart (`superseded/`,
   `frozen/superseded/`) and the held-out analysis output (`figdata/`).
-- `notes/`: the engineering log, the decisions and the pre-registration, dated.
+- `notes/`: the engineering log, the decisions and the pre-registrations (v1's `preregistration.md`, v2's
+  `v2-preregistration.md`), dated.
+- `docs/`: v2's run book (`V2-RUNBOOK.md`).
 - `tests/`: the test suite (a stub model server, no real model).
 
 ## Status
@@ -143,10 +147,28 @@ has pyarrow. The fetch scripts record their own fetch times in `data/downloads.j
 (`git checkout data/downloads.json`) before checking, and check the downloads with
 `shasum -a 256 -c data/RAW.sha256`. Then `scripts/make_splits.py --check` recomputes the splits, and
 `scripts/freeze.py check F1 F2 F3` compares every frozen file with its hash (the scripts recorded under
-`provenance` are hashed but not compared). On a clean rebuild all three freezes check.
+`provenance` are hashed but not compared). On a clean rebuild of tag `v1` all three freezes check.
+
+v1 as it ran is tag `v1`: check it out to rebuild or check v1. The main branch also holds study v2 (below), which
+changed six files that v1's freezes hash, so on main v1's F1 reports `checked_reasons/task.py` and
+`scripts/gateway_experiment.sh` as changed and v1's F3 reports `checked_reasons/apply.py`,
+`checked_reasons/conditions.py`, `cr_eval/__init__.py` and `cr_eval/reference.py`. v1's settings and paths are
+unchanged on main (with `CR_STUDY` unset), and v1's config hash is the one its F3 recorded.
 
 `scripts/seal.py status` checks every run seal and both stage seals against the records and the call log (it reads
 the `.gz`). It prints FAILED lines but always exits 0; `scripts/seal.py verify <run_id>` gives an exit code.
+
+## Study v2
+
+A second study, pre-registered in `notes/v2-preregistration.md` before any of its runs, repeats the comparison on
+fresh items with three changes, chosen after v1's held-out results were open, from v1's dev records (read without
+gold) rather than its held-out items (`notes/v2-preregistration.md`, section 3): larger dev folds with a fresh
+held-out split, K3's control test as a one-sided exact binomial test, and K1 at field level. Every other prompt,
+template, model and threshold is v1's. One switch selects the study: `CR_STUDY=v2` (unset means v1) gives v2's
+settings (the "v2" row of `_STUDIES` in `checked_reasons/config.py`), its splits (`data/splits_v2.json`: dev and
+held-out splits with no v1 item or input; the smoke split is v1's), its conditions (`tasks/conditions_v2.json`), and
+its own folders for every record (`results/v2/`, `reference/v2/`), so it never reads or writes v1's.
+`docs/V2-RUNBOOK.md` gives every command, in order, with time estimates. v2 has not run yet.
 
 ## License
 

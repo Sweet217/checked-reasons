@@ -36,6 +36,10 @@ mf = load_script("make_figdata")
 night = load_script("run_night")
 seal = load_script("seal")
 
+# v1's names (the tests here are v1's, and the script's own module constants are the study of the process)
+V1_NIGHT = mf.STUDIES["v1"]["night"]
+V1_CALL_LOG_NAME = config.study_settings("v1")["CALL_LOG_NAME"]
+V1_PREREG = mf.STUDIES["v1"]["prereg"]
 TASKS = ("squad2", "e2e", "banking77", "cord")
 CLOSED_TASK = "cord"                          # the room gate closes its natural arm in the synthetic tree
 STARTED = "2026-12-28T19:00:00-0700"
@@ -152,11 +156,11 @@ class Tree:
         self.results = root / "results"
         self.frozen = self.results / "frozen"
         self.runs = self.results / "runs"
-        self.queue_path = self.results / "night" / mf.NIGHT / "queue.json"
-        self.log = self.results / "calls" / mf.CALL_LOG_NAME
+        self.queue_path = self.results / "night" / V1_NIGHT / "queue.json"
+        self.log = self.results / "calls" / V1_CALL_LOG_NAME
         self.record = self.frozen / mf.RECORD_FILE
         self.figdata = self.results / mf.FIGDATA
-        self.prereg = root / mf.PREREG_FILE
+        self.prereg = root / V1_PREREG
         self.jobs: list[Any] = []
         self.queue: dict[str, Any] = {}
 
@@ -174,7 +178,7 @@ class Tree:
         n = self.log.stat().st_size
         doc = {"stage": stage, "sealed_at": "2026-12-29T14:00:00Z", "runs": runs, "expected": [],
                "freezes": seal.freeze_hashes(self.frozen),
-               "call_log": {"path": "results/calls/" + mf.CALL_LOG_NAME, "present": True, "log_bytes": n,
+               "call_log": {"path": "results/calls/" + V1_CALL_LOG_NAME, "present": True, "log_bytes": n,
                             "log_sha256": seal.prefix_sha256(self.log, n)}}
         seal.stage_path(stage, self.frozen).write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
 
@@ -230,7 +234,7 @@ def tree(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Tree:
     (t.results / "room_gate.json").write_text(json.dumps(room, indent=1), encoding="utf-8")
     conds = conditions.load_conditions(t.tasks / "conditions.json")
     t.jobs = night.plan(conds, d_tier2=True, natural_arm=arm)
-    t.queue = {"format": night.NIGHT_FORMAT, "night": mf.NIGHT, "started": STARTED, "resumed": STARTED,
+    t.queue = {"format": night.NIGHT_FORMAT, "night": V1_NIGHT, "started": STARTED, "resumed": STARTED,
                "stopped": STOPPED, "order": [j.id for j in t.jobs], "jobs": _queue_entries(t.jobs)}
     t.write_queue()
     (t.runs / UNSEALED).mkdir()
@@ -552,7 +556,7 @@ def test_coverage_names_every_job_that_did_not_run(tree: Tree, monkeypatch: pyte
             assert jid in named, f"{jid} is not usable but not named in left_out"
             assert named[jid]["status"] == r["status"]
     summary = cov["summary"]
-    assert (summary["started"], summary["stopped"], summary["night"]) == (STARTED, STOPPED, mf.NIGHT)
+    assert (summary["started"], summary["stopped"], summary["night"]) == (STARTED, STOPPED, V1_NIGHT)
     for t in ("1", "2", "3"):
         c = summary["by_tier"][t]
         assert all(k in c for k in TIER_COUNTS)

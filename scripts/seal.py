@@ -1,6 +1,9 @@
 """Seals: proof that a run, and then a whole stage of the night, was finished before any gold was opened.
 
-A run seal (`results/runs/<run_id>/seal.json`, written once) records:
+Every path is the current study's (config.STUDY, the environment variable CR_STUDY, read at call time): v1 seals
+under results/ with the call log results/calls/night1.jsonl, v2 under results/v2/ with results/v2/calls/v2.jsonl.
+
+A run seal (`<results>/runs/<run_id>/seal.json`, written once) records:
 
 * the final prompt's sha256 (prompt_final.json, or prompt_v0.json for a run that corrects nothing);
 * the config hash the run used (manifest.json's `config_sha256` when the run wrote one, else the caller's, else
@@ -13,17 +16,19 @@ A run seal (`results/runs/<run_id>/seal.json`, written once) records:
   checks after more calls are made and after the log is compressed;
 * the hashes of the freezes that existed.
 
-A stage seal (`results/frozen/dev_seal.json` or `heldout_seal.json`, written once) lists the sealed runs of the
+A stage seal (`<results>/frozen/dev_seal.json` or `heldout_seal.json`, written once) lists the sealed runs of the
 stage by run id (a run folder given instead must sit in the runs folder) with the sha256 of each run's seal.json,
 after checking every one of them; with `--expect` it also refuses
 while any expected run (a pre-registered queue) is missing or unsealed. The openings (scripts/open_reference.py)
-call verify_stage() and freeze.check(..., prefixes=("reference/",)) before any gold is read.
+call verify_stage() and freeze.check(..., prefixes=("reference/", the study's splits file)) before any gold is
+read.
 
     uv run python scripts/seal.py run <run_id> [--experiment PREFIX] [--config-sha SHA]
     uv run python scripts/seal.py verify <run_id>
     uv run python scripts/seal.py dev <run_id> ... | --all [--expect runs.json]
     uv run python scripts/seal.py heldout <run_id> ... | --all [--expect runs.json]
     uv run python scripts/seal.py status
+    CR_STUDY=v2 uv run python scripts/seal.py status                 # v2's runs and stage seals
 """
 from __future__ import annotations
 
