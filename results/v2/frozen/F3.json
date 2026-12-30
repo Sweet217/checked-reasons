@@ -1,0 +1,101 @@
+{
+ "layer": "F3",
+ "title": "loop layer",
+ "before": "any staged re-run",
+ "created_at": "2026-12-30T14:41:00Z",
+ "code": {
+  "commit": "6e26a9df8b57bfc6d817e38a8f79d4c25a680131",
+  "dirty": false,
+  "note": "the file hashes below are what the freeze guarantees"
+ },
+ "requires": {
+  "F1": "a584d5785f593bbf9ebd1536611bb0e3584401bc026d8b04e8bfb99b8a41325e",
+  "F2": "124f1ec75661d7655c626c026baf631e7033401b0f92d42cfd97ba6b3ad65cc9"
+ },
+ "groups": {},
+ "amendable": [],
+ "files": {
+  "checked_reasons/apply.py": "37ecf7700e45ba9c2f65220d20b1b3444a3e3368f687952c32a3d8810a152ee2",
+  "checked_reasons/conditions.py": "4af5865f01e140c607109de23de3aa5badac8950cbd615dccf8bb40e4fd123a9",
+  "checked_reasons/critique_only.py": "636c3672ee90a69e939ab6cbba7e213f3f862beafbb13d8f4bf7a31303dea3d6",
+  "checked_reasons/induce.py": "ccb64c229b6892875182fc1a5c1cd2eba91d6313f09ebe73c7311551e5a15e75",
+  "checked_reasons/instruct.py": "ceb7665e6f20785f891148ddb628fd0eaba5acd3460fa97c703d49ec1deed5be",
+  "checked_reasons/loop.py": "627977b66f5d0cce6e44264cde34e230bdce0b11d9df10d4d60c8628bd005335",
+  "checked_reasons/prompts.py": "6026b2ab98fdb707822f63993c0d68082c78283688985d1445a6aacd5bb22c89",
+  "checked_reasons/records.py": "add2ee797617068c58723b2b01ab444fc90cbebcb1b5ab445642012b7a534317",
+  "checked_reasons/reflect.py": "f2d1c0eb1e5187a621108fcc52d52fb47b96c1117e770d84bbd8b0863b7008df",
+  "checked_reasons/verify.py": "1e61ef3c05e7b08a53879f5e7ffe2b26bb78f564956187bf73da6b2554c48d4b",
+  "cr_eval/__init__.py": "44a2241af1eb7d670797a1617ccb81116bb32f93e74a1259e50a82a7b6ee4aac",
+  "cr_eval/audit.py": "b70c140427bd9745c7c380f83f0be149f5e99a0721461207079a106dac0f89f0",
+  "cr_eval/oracle.py": "3afe87449eafd4922c83f8a6f638bc78ce5d6fd4c1be3e3a94ab43e604e90e13",
+  "cr_eval/planted.py": "db59450fa38ca29fcdb1a8abdd4c225b3b4e68aa785d365d171e390a5873b725",
+  "cr_eval/reference.py": "613e15154a8e90b25e54436a532f8197a6317895a7404385f5ea97449b3b9e2b",
+  "cr_eval/room_gate.py": "941ed9c9fa1a191c76acfc05069084dfb965f68e3db0c2f76f1630efee2e2107",
+  "cr_eval/score.py": "d7dae81015b8324e66c99fab707502248cdfd3677510ef1158aa0469090ada47",
+  "cr_eval/stats.py": "8629d9207c23e365e47d399d7b71f4900d193041b6575c64eefeee1c8eb99600",
+  "tasks/conditions_v2.json": "5422f9173a010ebe789286e068ceb56d16e9da21c815d463b2c2625df1345d11",
+  "tasks/planted_registry.json": "df11cd6c60c25cc1a9dd926cc20951aec7738bbab207355cbf625f72bdcc6d04"
+ },
+ "files_sha256": "c3d22a92a193005955ebc26118e77d09f67d288070842b843ec4b65ad47f04ca",
+ "provenance": {
+  "scripts/budget.py": "b8b390fb7ef31640952448a39e25aee61c36eef4d525cf1f1b5e86c4a88d45ee",
+  "scripts/open_reference.py": "1daff7a3729b8065ee63b845eb68aed8cf3954f6b2079439415778c54676decf",
+  "scripts/report_reasons.py": "c5b8848982b35ed69bc0a78be4eaab87982a296e07d647c6b7e9d684c385c384",
+  "scripts/run_night.py": "0139fe7d07fd0df65d1bd38352c8b21f0eca8981235218d65cbb5ea3f941a9ce",
+  "scripts/score_all.py": "33a314d4cb2106d5d13fa86e2916c5683429cec1dc9b3628f3056a7794a60d00",
+  "scripts/seal.py": "46b1275013791566846488dcf3bf1bc1d61fc2cad45cd5b081bd5199675132b3"
+ },
+ "settings": {
+  "config_sha256": "977ceed42cac63c38276390a85587acc8c5a66c4b7c68775e4a625e87f8e4f5e",
+  "config_sha256_excludes": [
+   "RUN_ID",
+   "GATEWAY_URL"
+  ],
+  "thresholds": {
+   "MIN_SUPPORT": 3,
+   "HIT_RATE": 0.6,
+   "MAX_FALSE_FIRE": 0.0,
+   "BREAK_ALLOWANCE": "placebo",
+   "MAX_COLUMN_REVOLT": 0.34,
+   "COVERAGE_FLOOR": 0.34,
+   "ACT_ON_SUPPORT": false,
+   "CONFIRM_CLEARS": true,
+   "CONFIRM_MIN_WORDS": 8,
+   "SECOND_ANSWER": true,
+   "SELF_CONSISTENCY": true,
+   "RESPECT_VENTURE": true,
+   "NO_RECOVERY": false,
+   "MENU_BY_TYPE": true,
+   "ARCHETYPE_SCOPE": false,
+   "WINDOW": 1800,
+   "PRESENCE_SHARE": 0.8,
+   "QUOTE_MAX_WORDS": 25,
+   "SAME_JACCARD": 0.6,
+   "PEERS": 8,
+   "PEER_CHARS": 40,
+   "INDUCER_REJECTED": 12,
+   "INDUCER_ACCEPTED": 12,
+   "INDUCER_VALUE_CHARS": 160,
+   "DISC_TARGETS": 12,
+   "DISC_CONTROLS": 12,
+   "ROUNDS": 3,
+   "SEED": 0,
+   "FOLD_SEEDS": [
+    1,
+    2
+   ],
+   "QUOTE_CHECK": true,
+   "DISC_TEST": true,
+   "REVERIFY": true,
+   "REVOLT_GUARD": true,
+   "LANES": 1,
+   "K1_FIELD_MIN": 3,
+   "K3_TEST": "binomial",
+   "K3_ALPHA": 0.05
+  },
+  "template_sha256": "b933cd7ac68102baaac9511e98b0258045bc0c48349e126a43cd57c030d8fd98",
+  "room_gate_file": ""
+ },
+ "settings_sha256": "326b8fbb78b93b43a9ac2971f7f53b05b738bc5b059b707cd9c7b7b638e0049e",
+ "environment": null
+}
