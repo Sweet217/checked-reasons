@@ -1,0 +1,1 @@
+{"moved": "2026-12-28T22:05", "reason": "Run before the stop at 21:10 under the loop code frozen at 19:34 (F3 superseded). The jobs run again under the fixed code and the new F3. See notes/decisions.md D23.", "runs": ["squad2.fold1.natural.CR", "squad2.fold1.natural.CR.heldout", "squad2.fold1.planted.CR"]}

@@ -1,0 +1,12 @@
+{
+ "F1.2026-12-28T17-23-17.json": {
+  "superseded": "2026-12-28T19:11:40-0600",
+  "by": "results/frozen/F1.json",
+  "why": "The smoke check of plan 4.4 found that both cord planted causes changed their field on fewer than 3 of the 10 smoke receipts (CORD-D2 on 1, CORD-D5 on 0). CORD-D5 was replaced by its listed spare CORD-D3 (tax changed on 7 of 10 smoke receipts), the cord spec's two expected-verdict notes were written with closed-list keys, and the cord parse profile gained the currency token 'Rp.' (read as 'Rp'). Only tasks/cord.json, tasks/prompts/cord.planted_prompt.txt, tasks/cord.parse.json and the two hash lists changed. Before F2 and before any critic call on dev or held-out. The A0 passes run under the earlier cord planted prompt were run again (run_night's A0 check compares every pass's prompt hash with the current version). Decision D11."
+ },
+ "F3.2026-12-28T19-34-00.json": {
+  "superseded": "2026-12-28T22:06-0600",
+  "by": "results/frozen/F3.json",
+  "why": "A read-only review during A1 confirmed bugs in the loop layer: REFLECT's budget reservation and fold-3 first pass (D18), keep-rule counts and records (D19), the induction shape test, the inducer's case note and the form case (D20), and three scorers (D21). They were fixed in a copy and copied in after the night was stopped at 21:10. Two B jobs had finished and one was interrupted under the old F3; their folders are in results/superseded/2026-12-28T21-10 and they run again (D23). The config hash (aa33904c) and the template hash (b933cd7a) did not change. No F1 or F2 file changed, so A0 and A1 stand."
+ }
+}

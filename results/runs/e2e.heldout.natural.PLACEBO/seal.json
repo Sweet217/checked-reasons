@@ -1,0 +1,32 @@
+{
+ "run_id": "e2e.heldout.natural.PLACEBO",
+ "sealed_at": "2026-12-29T01:49:33Z",
+ "final_prompt": {
+  "file": "prompt_final.json",
+  "sha256": "5064bb7bda812390b509f7914b9b105fd87be794acf187aa0c61664c69ffe317"
+ },
+ "config_sha256": "aa33904cdbcd15288f41caf05da8342bb988ac96928840110e203cc7789fe6b8",
+ "config_source": "manifest",
+ "files": {
+  "manifest.json": "fe630ac1766d357f5e513fd02e80c9342c52775e477862b184374b22af6cf53d",
+  "night.json": "0c84d1c671e086532e2c625bea1c634d39f23d3e6cb106f5e47e79640ecad9cc",
+  "outputs_heldout.jsonl": "6ca19fd3911e6644cb2c1c5ec46b14ef77b1961ff818a119382f8bb51e76b455",
+  "prompt_final.json": "5064bb7bda812390b509f7914b9b105fd87be794acf187aa0c61664c69ffe317"
+ },
+ "call_log": {
+  "path": "results/calls/night1.jsonl",
+  "present": true,
+  "experiment_prefix": "e2e.heldout.natural.PLACEBO",
+  "calls": 0,
+  "first": null,
+  "last": null,
+  "statuses": {},
+  "log_bytes": 18926448,
+  "log_sha256": "4be2a005f131e21847f2af2a614b6f8a71bfe4c14b1b2d199cc0538900dc35d3"
+ },
+ "freezes": {
+  "F1": "52a9d2a2c13967127920803fc2e07822e2c65d58c269cedc90a9804ca3a6e1ad",
+  "F2": "251cfeabf87af4f9b3603a964676caf3cb5abd0f78b819a472565f9d3ea59922",
+  "F3": "50b3280b72126b2e1928bc78ea7bd54f88f62b8daa2eb87e73d9c413075ef0cf"
+ }
+}

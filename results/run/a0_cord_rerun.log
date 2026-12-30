@@ -1,0 +1,12 @@
+cord.heldout.natural.v0: 200 items, 0 errors, 0 not JSON, 200 cached, 0.11 s
+cord.heldout.planted.v0: 200 items, 0 errors, 0 not JSON, 3 cached, 167.33 s
+cord.heldout.natural.placebo: 200 items, 0 errors, 0 not JSON, 200 cached, 0.04 s
+cord.fold1.natural.v0: 24 items, 0 errors, 0 not JSON, 24 cached, 0.01 s
+cord.fold1.natural.placebo: 24 items, 0 errors, 0 not JSON, 24 cached, 0.01 s
+cord.fold1.planted.v0: 24 items, 0 errors, 0 not JSON, 0 cached, 28.81 s
+cord.fold1.planted.placebo: 24 items, 0 errors, 0 not JSON, 0 cached, 28.1 s
+cord.fold2.natural.v0: 24 items, 0 errors, 0 not JSON, 24 cached, 0.0 s
+cord.fold2.natural.placebo: 24 items, 0 errors, 0 not JSON, 24 cached, 0.0 s
+cord.fold2.planted.v0: 24 items, 0 errors, 0 not JSON, 0 cached, 26.1 s
+cord.fold2.planted.placebo: 24 items, 0 errors, 0 not JSON, 0 cached, 23.45 s
+done: 11 passes in /Users/gvb/job-applications/checked-reasons/results/runs/A0

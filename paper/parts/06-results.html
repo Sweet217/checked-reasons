@@ -1,0 +1,59 @@
+<div class="sec-head">VI. Results</div>
+
+<div class="subsec-head">A. Does checked correction help?</div>
+<p class="no-indent">[[R_MAIN_TEXT]]</p>
+
+[[TABLE_MAIN]]
+
+[[FIG_CR_BASE]]
+
+<div class="subsec-head">B. Checked corrections and free-text reflection</div>
+<p class="no-indent">[[R_REFLECT_TEXT]]</p>
+
+[[FIG_HURT]]
+
+<p><i>REFLECT's budget.</i> [[R_REFLECT_BUDGET_TEXT]]</p>
+
+<div class="subsec-head">C. What the checks stopped</div>
+<p class="no-indent">Every round-1 flag of the CR dev runs is tagged with the first check that stopped it, or "kept", and dev gold says whether the flagged output was truly wrong. [[R_FLAGS_TEXT]] Table [[TN_FUNNEL]] gives every tag. Those with no flag behind them are left out of Fig. [[FIGN_FLAGS]]: [[FIGLEFT_FLAGS]].</p>
+
+[[TABLE_FUNNEL]]
+
+[[FIG_FLAGS]]
+
+<p><i>Protected outputs.</i> [[R_PROTECTED_TEXT]]</p>
+
+<div class="subsec-head">D. Planted causes</div>
+<p class="no-indent">Restoration comes first, since it is one gold-based measure for both methods, and BASE on the natural prompt is its ceiling. Naming comes second and is descriptive (Section [[SEC_SETUP]]-F). [[R_PLANTED_TEXT]] Causes left out of Fig. [[FIGN_PLANTED]]: [[FIGLEFT_PLANTED]].</p>
+
+[[TABLE_PLANTED]]
+
+[[FIG_PLANTED]]
+
+<div class="subsec-head">E. What each check buys</div>
+<p class="no-indent">[[R_ABLATIONS_TEXT]] [[FIGNOTE_ABLATIONS]]</p>
+
+[[FIG_ABLATIONS]]
+
+<div class="subsec-head">F. The corrections themselves</div>
+<p class="no-indent">Table [[TN_CORRECTIONS]] lists every kept correction with its reason and its effect on the fold. [[R_CORRECTIONS_TEXT]]</p>
+
+<p><i>Reach.</i> [[R_REACH_TEXT]]</p>
+
+<!-- The two columns end before this table and start again after it. build.py makes a table of few rows span both
+     columns, and weasyprint 70 fails when such a table has to break across a page, which one long instruction row
+     forces; in one column the instruction column is too narrow to read. At full width outside the columns the table
+     may break across pages. -->
+</div><div class="full-width">[[TABLE_CORRECTIONS]]</div><div class="two-col">
+
+<div class="subsec-head">G. The other conditions</div>
+<p class="no-indent">[[R_OTHER_TEXT]]</p>
+
+<div class="subsec-head">H. Cost</div>
+<p class="no-indent">[[R_COST_TEXT]]</p>
+
+[[TABLE_COST]]
+
+<p>Table [[TN_CALLS_HELPED]] divides each condition's dev-run calls by the held-out items its runs helped against BASE.</p>
+
+[[TABLE_CALLS_HELPED]]

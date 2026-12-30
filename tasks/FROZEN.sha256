@@ -1,0 +1,14 @@
+# written 2026-12-28 before any dataset item, gold value or model output was seen
+# cord.json and cord.planted_prompt.txt rewritten 2026-12-28 at the smoke check, before F2 (decision D11): CORD-D5 did nothing on the smoke split and its listed spare CORD-D3 took its place
+8449a5c6f4d3cbe5e308858672231b94e0193a8a7a8ce4a43f08bf965b9e2b0d  banking77.base_prompt.txt
+113f4a08cd840fcab1ca0649ec8f33478e02d0c19cea86841bdefb15933101bb  banking77.json
+ce7de4aabb92121e7ee9baaa44105a49fb9855a546967afc118381da244e4755  banking77.planted_prompt.txt
+cc40c0797b3768ed2f59ea57e581bc6437e6d74bc88b9509320a684b37a4bfea  cord.base_prompt.txt
+2ff3979d64926f15689886dff93e32104b5ff933e5f4d896655f2ca3f1f8400a  cord.json
+9d2f5ce30059c4c911910563f4a924f064b416ca413195f33559668fd643896b  cord.planted_prompt.txt
+4d546d3f4acf691952863f06bfa32ad167c9ed186cdaea71d0f87f036f818fa0  e2e.base_prompt.txt
+7877a35ded8fa91fad2c5e5abb51863e263662a11f17663039fdb641c0431ff6  e2e.json
+6ac70ddb4a8537ac6d509cdd1b7fc720fb369489ac5a58493f9357e7ba6181b5  e2e.planted_prompt.txt
+7315d3fb3ca665420484cdede638a37da382e1edb885943fcbfd8d461e3192c6  squad2.base_prompt.txt
+ae6d3d8cd8b70ed4591b70178ba2731b49f46a9f6770d7bcf2ae79bacb8e151a  squad2.json
+73beda6087808cba4789378ec013e526c8c8507b1f0da979703ae174a10b54c7  squad2.planted_prompt.txt

@@ -1,0 +1,61 @@
+Read a short description of a place to eat and fill in the facts it states about the place.
+
+FIELD: Name (name)
+DEFINITION: The name of the place being described, copied as written.
+EMPTY: Leave it empty if the description does not give it.
+{rules:name}
+FORMAT: A name copied from the description.
+
+FIELD: Type of place (eatType)
+DEFINITION: What kind of place it is.
+ALLOWED VALUES: restaurant; pub; coffee shop
+EMPTY: Leave it empty if the description does not say.
+{rules:eatType}
+FORMAT: One allowed value, copied exactly.
+
+FIELD: Food (food)
+DEFINITION: The kind of food it serves.
+ALLOWED VALUES: Chinese; English; Fast food; French; Indian; Italian; Japanese
+EMPTY: Leave it empty if the description does not say.
+{rules:food}
+FORMAT: One allowed value, copied exactly.
+
+FIELD: Price range (priceRange)
+DEFINITION: How expensive it is.
+ALLOWED VALUES: cheap; moderate; high; less than £20; £20-25; more than £30
+EMPTY: Leave it empty if the description does not say.
+{rules:priceRange}
+FORMAT: One allowed value, copied exactly.
+
+FIELD: Customer rating (customerRating)
+DEFINITION: How customers rate it.
+ALLOWED VALUES: low; average; high; 1 out of 5; 3 out of 5; 5 out of 5
+EMPTY: Leave it empty if the description does not say.
+{rules:customerRating}
+FORMAT: One allowed value, copied exactly.
+
+FIELD: Area (area)
+DEFINITION: The part of town it is in.
+ALLOWED VALUES: city centre; riverside
+EMPTY: Leave it empty if the description does not say.
+{rules:area}
+FORMAT: One allowed value, copied exactly.
+
+FIELD: Family friendly (familyFriendly)
+DEFINITION: Whether it welcomes children and families.
+ALLOWED VALUES: yes; no
+EMPTY: Leave it empty if the description does not say.
+{rules:familyFriendly}
+FORMAT: One allowed value, copied exactly.
+
+FIELD: Near (near)
+DEFINITION: A named place that it is close to, copied as written.
+EMPTY: Leave it empty if the description does not give one.
+{rules:near}
+FORMAT: A name copied from the description.
+
+Return only JSON on one line with the keys name, eatType, food, priceRange, customerRating, area, familyFriendly, near. Use "" for an empty field.
+
+USER:
+DESCRIPTION:
+{text}

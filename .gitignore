@@ -1,0 +1,35 @@
+# environment and tool caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+
+# downloads: one new empty directory per download, never committed (their sha256 is)
+raw/
+
+# derived data: by default only ids, build scripts and raw hashes are committed (the Data paragraph of decision D2)
+data/*/
+# the gold stays local; the opening markers (hashes and times, no gold) are committed
+reference/*
+!reference/room_opened.json
+!reference/dev_opened.json
+!reference/opened.json
+
+# the full-request response cache (every prompt and reply; large, rebuilt from the call log)
+results/cache/
+
+# gateway call logs: only the compressed copy is committed
+results/calls/*.jsonl
+
+# process ids of runs on this machine
+*.pid
+
+# paper build outputs (paper/build.py writes them)
+paper/proof/
+paper/checked-reasons.html
+paper/checked-reasons.pdf
+
+# partial writes
+*.tmp
+*.partial

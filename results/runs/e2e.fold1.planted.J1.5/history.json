@@ -1,0 +1,703 @@
+{
+ "format": "checked-reasons/prompt-history/1",
+ "task": "e2e",
+ "variant": "planted",
+ "template_sha256": "b933cd7ac68102baaac9511e98b0258045bc0c48349e126a43cd57c030d8fd98",
+ "versions": [
+  {
+   "id": "v0",
+   "parent": null,
+   "round": 0,
+   "rule_id": null,
+   "field": null,
+   "rules_by_field": {},
+   "instructions": {},
+   "prompt_sha8": "cb1a137b",
+   "variant": "planted",
+   "instruction": "",
+   "block_sha8_before": "",
+   "block_sha8_after": "",
+   "effect": null,
+   "members": [],
+   "checks": {}
+  }
+ ],
+ "rules": {},
+ "rule_keys": {
+  "not_in_vocabulary-label-01": [
+   "not_in_vocabulary",
+   ""
+  ],
+  "implausible_value-entity_name-01": [
+   "implausible_value",
+   ""
+  ]
+ },
+ "refusals": [
+  {
+   "rule": {
+    "id": "not_in_vocabulary-label-01",
+    "verdict": "not_in_vocabulary",
+    "archetype": "label",
+    "detail": "",
+    "instruction_kind": "vocabulary",
+    "instructions": {
+     "priceRange": "Answer with exactly one of these values, copied exactly: cheap; moderate; high; less than £20; £20-25; more than £30. If none applies or the input does not state it, answer with an empty value."
+    },
+    "pattern": "",
+    "fields": [
+     "priceRange"
+    ],
+    "members": [
+     {
+      "item_id": "devel-1730",
+      "field": "priceRange",
+      "value": "low",
+      "verdict": "not_in_vocabulary",
+      "status": "fault",
+      "quote": "",
+      "found_in_window": false,
+      "found_in_input": false,
+      "witness": "not one of the allowed values: \"low\"; allowed: cheap; moderate; high; less than £20; £20-25; more than £30",
+      "should_be": "",
+      "other_field": "",
+      "claim_checked": true,
+      "note": "",
+      "model": "",
+      "call_id": "",
+      "settled_by": "code",
+      "prompt_sha8": "",
+      "with_peers": true
+     },
+     {
+      "item_id": "devel-1774",
+      "field": "priceRange",
+      "value": "low",
+      "verdict": "not_in_vocabulary",
+      "status": "fault",
+      "quote": "",
+      "found_in_window": false,
+      "found_in_input": false,
+      "witness": "not one of the allowed values: \"low\"; allowed: cheap; moderate; high; less than £20; £20-25; more than £30",
+      "should_be": "",
+      "other_field": "",
+      "claim_checked": true,
+      "note": "",
+      "model": "",
+      "call_id": "",
+      "settled_by": "code",
+      "prompt_sha8": "",
+      "with_peers": true
+     },
+     {
+      "item_id": "devel-1793",
+      "field": "priceRange",
+      "value": "average",
+      "verdict": "not_in_vocabulary",
+      "status": "fault",
+      "quote": "",
+      "found_in_window": false,
+      "found_in_input": false,
+      "witness": "not one of the allowed values: \"average\"; allowed: cheap; moderate; high; less than £20; £20-25; more than £30",
+      "should_be": "",
+      "other_field": "",
+      "claim_checked": true,
+      "note": "",
+      "model": "",
+      "call_id": "",
+      "settled_by": "code",
+      "prompt_sha8": "",
+      "with_peers": true
+     },
+     {
+      "item_id": "devel-1861",
+      "field": "priceRange",
+      "value": "average",
+      "verdict": "not_in_vocabulary",
+      "status": "fault",
+      "quote": "",
+      "found_in_window": false,
+      "found_in_input": false,
+      "witness": "not one of the allowed values: \"average\"; allowed: cheap; moderate; high; less than £20; £20-25; more than £30",
+      "should_be": "",
+      "other_field": "",
+      "claim_checked": true,
+      "note": "",
+      "model": "",
+      "call_id": "",
+      "settled_by": "code",
+      "prompt_sha8": "",
+      "with_peers": true
+     },
+     {
+      "item_id": "devel-1874",
+      "field": "priceRange",
+      "value": "average",
+      "verdict": "not_in_vocabulary",
+      "status": "fault",
+      "quote": "",
+      "found_in_window": false,
+      "found_in_input": false,
+      "witness": "not one of the allowed values: \"average\"; allowed: cheap; moderate; high; less than £20; £20-25; more than £30",
+      "should_be": "",
+      "other_field": "",
+      "claim_checked": true,
+      "note": "",
+      "model": "",
+      "call_id": "",
+      "settled_by": "code",
+      "prompt_sha8": "",
+      "with_peers": true
+     },
+     {
+      "item_id": "devel-1921",
+      "field": "priceRange",
+      "value": "low",
+      "verdict": "not_in_vocabulary",
+      "status": "fault",
+      "quote": "",
+      "found_in_window": false,
+      "found_in_input": false,
+      "witness": "not one of the allowed values: \"low\"; allowed: cheap; moderate; high; less than £20; £20-25; more than £30",
+      "should_be": "",
+      "other_field": "",
+      "claim_checked": true,
+      "note": "",
+      "model": "",
+      "call_id": "",
+      "settled_by": "code",
+      "prompt_sha8": "",
+      "with_peers": true
+     },
+     {
+      "item_id": "devel-2200",
+      "field": "priceRange",
+      "value": "average",
+      "verdict": "not_in_vocabulary",
+      "status": "fault",
+      "quote": "",
+      "found_in_window": false,
+      "found_in_input": false,
+      "witness": "not one of the allowed values: \"average\"; allowed: cheap; moderate; high; less than £20; £20-25; more than £30",
+      "should_be": "",
+      "other_field": "",
+      "claim_checked": true,
+      "note": "",
+      "model": "",
+      "call_id": "",
+      "settled_by": "code",
+      "prompt_sha8": "",
+      "with_peers": true
+     },
+     {
+      "item_id": "devel-3416",
+      "field": "priceRange",
+      "value": "low",
+      "verdict": "not_in_vocabulary",
+      "status": "fault",
+      "quote": "",
+      "found_in_window": false,
+      "found_in_input": false,
+      "witness": "not one of the allowed values: \"low\"; allowed: cheap; moderate; high; less than £20; £20-25; more than £30",
+      "should_be": "",
+      "other_field": "",
+      "claim_checked": true,
+      "note": "",
+      "model": "",
+      "call_id": "",
+      "settled_by": "code",
+      "prompt_sha8": "",
+      "with_peers": true
+     }
+    ],
+    "status": "refused",
+    "outcome": {
+     "priceRange": {
+      "effect": {
+       "flag": 8,
+       "accepted": 1,
+       "protected": 146,
+       "fixed": 0,
+       "unfixed": 0,
+       "broke": 0,
+       "vetoed": 0,
+       "drift": 0,
+       "side_fixed": 0,
+       "side_broke": 0,
+       "emptied": 0,
+       "filled": 0,
+       "support_emptied": 0,
+       "flag_emptied": 0,
+       "other_emptied": 0,
+       "filled_before": 172,
+       "changed": 0,
+       "stale": 0,
+       "errors": 0,
+       "sample_targets": 0,
+       "sample_changed": 0,
+       "sample_controls": 0,
+       "sample_control_breaks": 0,
+       "strict_breaks": 0,
+       "strict_support_emptied": 0
+      },
+      "kept": false,
+      "decided_by": "non_vacuous",
+      "strict_kept": false,
+      "strict_decided_by": "non_vacuous",
+      "staged_version": "v1",
+      "base_version": "v0",
+      "round": 1,
+      "deferred": false,
+      "check": "non_vacuous",
+      "base": "v0",
+      "staged": "v1"
+     }
+    },
+    "source": "induced",
+    "round": 1,
+    "cluster_size": 8,
+    "induction": {
+     "clustered": 8,
+     "support": 8,
+     "members_by_field": {
+      "priceRange": 8
+     },
+     "pattern": {
+      "status": "not_applicable",
+      "reason": "not a type verdict settled by the critic on filled values"
+     },
+     "revolt": {
+      "applied": true,
+      "shares": {
+       "priceRange": {
+        "covered": 8,
+        "parsed": 22,
+        "share": 0.3636
+       }
+      },
+      "withheld": [],
+      "exempt": [
+       "priceRange"
+      ]
+     },
+     "confirm": {
+      "ran": false,
+      "reason": "instruction kind 'vocabulary' cannot empty an output"
+     },
+     "transferred": [],
+     "blocked": {}
+    }
+   },
+   "field": "priceRange",
+   "check": "non_vacuous",
+   "instruction": "Answer with exactly one of these values, copied exactly: cheap; moderate; high; less than £20; £20-25; more than £30. If none applies or the input does not state it, answer with an empty value.",
+   "base": "v0",
+   "staged": "v1",
+   "block_sha8": "6d6a5dff",
+   "round": 1
+  },
+  {
+   "rule": {
+    "id": "implausible_value-entity_name-01",
+    "verdict": "implausible_value",
+    "archetype": "entity_name",
+    "detail": "",
+    "instruction_kind": "redefine",
+    "instructions": {
+     "name": "Name must be the name of the place being described, copied as written. It must be a plausible value. If the input gives no such value, answer with an empty value.",
+     "near": "Near must be a named place that it is close to, copied as written. It must be a plausible value. If the input gives no such value, answer with an empty value."
+    },
+    "pattern": "",
+    "fields": [
+     "name",
+     "near"
+    ],
+    "members": [
+     {
+      "item_id": "devel-1730",
+      "field": "name",
+      "value": "Taste of Cambridge",
+      "verdict": "implausible_value",
+      "status": "fault",
+      "quote": "Taste of Cambridge is located near Crown Plaza Hotel in the riverside area and is a kid friendly coffee shop that serves English food.",
+      "found_in_window": true,
+      "found_in_input": true,
+      "witness": "",
+      "should_be": "",
+      "other_field": "",
+      "claim_checked": true,
+      "note": "The input states 'kid friendly', but the value 'Taste of Cambridge' does not fit this field.",
+      "model": "qwen2.5:1.5b",
+      "call_id": "870b11ca28cb4cb78b6b250c50f881bb",
+      "settled_by": "critic",
+      "prompt_sha8": "ab7f8d8f",
+      "with_peers": true
+     },
+     {
+      "item_id": "devel-1745",
+      "field": "name",
+      "value": "Taste of Cambridge",
+      "verdict": "implausible_value",
+      "status": "fault",
+      "quote": "Taste of Cambridge is a coffee shop located in Riverside near Crowne Plaza Hotel which serves English food and is known to be kid friendly.",
+      "found_in_window": true,
+      "found_in_input": true,
+      "witness": "",
+      "should_be": "",
+      "other_field": "",
+      "claim_checked": true,
+      "note": "The input states 'English food', but this field asks for the name of the place being described.",
+      "model": "qwen2.5:1.5b",
+      "call_id": "cdb68cee15d44afd95d164e4b418c535",
+      "settled_by": "critic",
+      "prompt_sha8": "ab7f8d8f",
+      "with_peers": true
+     },
+     {
+      "item_id": "devel-1177",
+      "field": "near",
+      "value": "city centre",
+      "verdict": "implausible_value",
+      "status": "fault",
+      "quote": "Fitzbillies is a Chinese food serving, cheap coffee shop in the city centre which is family friendly and rated 5 out of 5 by customers.",
+      "found_in_window": true,
+      "found_in_input": true,
+      "witness": "",
+      "should_be": "",
+      "other_field": "",
+      "claim_checked": true,
+      "note": "The input states 'city centre', but the value provided is 'city centre' itself, not part of it.",
+      "model": "qwen2.5:1.5b",
+      "call_id": "bdfd5c801a7f44c8bef3166ba449c99a",
+      "settled_by": "critic",
+      "prompt_sha8": "ab7f8d8f",
+      "with_peers": true
+     },
+     {
+      "item_id": "devel-1730",
+      "field": "near",
+      "value": "Crown Plaza Hotel",
+      "verdict": "implausible_value",
+      "status": "fault",
+      "quote": "Taste of Cambridge is located near Crown Plaza Hotel in the riverside area and is a kid friendly coffee shop that serves English food.",
+      "found_in_window": true,
+      "found_in_input": true,
+      "witness": "",
+      "should_be": "",
+      "other_field": "",
+      "claim_checked": true,
+      "note": "The value 'Crown Plaza Hotel' does not match the definition provided for the field 'Near'.",
+      "model": "qwen2.5:1.5b",
+      "call_id": "7ae6aa12a1b844d9a73f3c2001a9a46d",
+      "settled_by": "critic",
+      "prompt_sha8": "ab7f8d8f",
+      "with_peers": true
+     }
+    ],
+    "status": "refused",
+    "outcome": {
+     "name": {
+      "effect": {
+       "flag": 2,
+       "accepted": 0,
+       "protected": 146,
+       "fixed": 0,
+       "unfixed": 0,
+       "broke": 0,
+       "vetoed": 0,
+       "drift": 0,
+       "side_fixed": 0,
+       "side_broke": 0,
+       "emptied": 0,
+       "filled": 0,
+       "support_emptied": 0,
+       "flag_emptied": 0,
+       "other_emptied": 0,
+       "filled_before": 178,
+       "changed": 0,
+       "stale": 0,
+       "errors": 0,
+       "sample_targets": 0,
+       "sample_changed": 0,
+       "sample_controls": 0,
+       "sample_control_breaks": 0,
+       "strict_breaks": 0,
+       "strict_support_emptied": 0
+      },
+      "kept": false,
+      "decided_by": "non_vacuous",
+      "strict_kept": false,
+      "strict_decided_by": "non_vacuous",
+      "staged_version": "v2",
+      "base_version": "v0",
+      "round": 1,
+      "deferred": false,
+      "check": "non_vacuous",
+      "base": "v0",
+      "staged": "v2"
+     }
+    },
+    "source": "induced",
+    "round": 1,
+    "cluster_size": 4,
+    "induction": {
+     "clustered": 4,
+     "support": 4,
+     "members_by_field": {
+      "name": 2,
+      "near": 2
+     },
+     "pattern": {
+      "rejected": 3,
+      "seeds": 2,
+      "held_out": 1,
+      "accepted": 0,
+      "status": "skipped",
+      "reason": "0 distinct accepted values, fewer than 3"
+     },
+     "revolt": {
+      "applied": true,
+      "shares": {
+       "name": {
+        "covered": 2,
+        "parsed": 24,
+        "share": 0.0833
+       },
+       "near": {
+        "covered": 2,
+        "parsed": 23,
+        "share": 0.087
+       }
+      },
+      "withheld": [],
+      "exempt": []
+     },
+     "confirm": {
+      "ran": true,
+      "asked": 0,
+      "kept": 4,
+      "dropped": [],
+      "errors": []
+     },
+     "transferred": [],
+     "blocked": {}
+    }
+   },
+   "field": "name",
+   "check": "non_vacuous",
+   "instruction": "Name must be the name of the place being described, copied as written. It must be a plausible value. If the input gives no such value, answer with an empty value.",
+   "base": "v0",
+   "staged": "v2",
+   "block_sha8": "063e942c",
+   "round": 1
+  },
+  {
+   "rule": {
+    "id": "implausible_value-entity_name-01",
+    "verdict": "implausible_value",
+    "archetype": "entity_name",
+    "detail": "",
+    "instruction_kind": "redefine",
+    "instructions": {
+     "name": "Name must be the name of the place being described, copied as written. It must be a plausible value. If the input gives no such value, answer with an empty value.",
+     "near": "Near must be a named place that it is close to, copied as written. It must be a plausible value. If the input gives no such value, answer with an empty value."
+    },
+    "pattern": "",
+    "fields": [
+     "name",
+     "near"
+    ],
+    "members": [
+     {
+      "item_id": "devel-1730",
+      "field": "name",
+      "value": "Taste of Cambridge",
+      "verdict": "implausible_value",
+      "status": "fault",
+      "quote": "Taste of Cambridge is located near Crown Plaza Hotel in the riverside area and is a kid friendly coffee shop that serves English food.",
+      "found_in_window": true,
+      "found_in_input": true,
+      "witness": "",
+      "should_be": "",
+      "other_field": "",
+      "claim_checked": true,
+      "note": "The input states 'kid friendly', but the value 'Taste of Cambridge' does not fit this field.",
+      "model": "qwen2.5:1.5b",
+      "call_id": "870b11ca28cb4cb78b6b250c50f881bb",
+      "settled_by": "critic",
+      "prompt_sha8": "ab7f8d8f",
+      "with_peers": true
+     },
+     {
+      "item_id": "devel-1745",
+      "field": "name",
+      "value": "Taste of Cambridge",
+      "verdict": "implausible_value",
+      "status": "fault",
+      "quote": "Taste of Cambridge is a coffee shop located in Riverside near Crowne Plaza Hotel which serves English food and is known to be kid friendly.",
+      "found_in_window": true,
+      "found_in_input": true,
+      "witness": "",
+      "should_be": "",
+      "other_field": "",
+      "claim_checked": true,
+      "note": "The input states 'English food', but this field asks for the name of the place being described.",
+      "model": "qwen2.5:1.5b",
+      "call_id": "cdb68cee15d44afd95d164e4b418c535",
+      "settled_by": "critic",
+      "prompt_sha8": "ab7f8d8f",
+      "with_peers": true
+     },
+     {
+      "item_id": "devel-1177",
+      "field": "near",
+      "value": "city centre",
+      "verdict": "implausible_value",
+      "status": "fault",
+      "quote": "Fitzbillies is a Chinese food serving, cheap coffee shop in the city centre which is family friendly and rated 5 out of 5 by customers.",
+      "found_in_window": true,
+      "found_in_input": true,
+      "witness": "",
+      "should_be": "",
+      "other_field": "",
+      "claim_checked": true,
+      "note": "The input states 'city centre', but the value provided is 'city centre' itself, not part of it.",
+      "model": "qwen2.5:1.5b",
+      "call_id": "bdfd5c801a7f44c8bef3166ba449c99a",
+      "settled_by": "critic",
+      "prompt_sha8": "ab7f8d8f",
+      "with_peers": true
+     },
+     {
+      "item_id": "devel-1730",
+      "field": "near",
+      "value": "Crown Plaza Hotel",
+      "verdict": "implausible_value",
+      "status": "fault",
+      "quote": "Taste of Cambridge is located near Crown Plaza Hotel in the riverside area and is a kid friendly coffee shop that serves English food.",
+      "found_in_window": true,
+      "found_in_input": true,
+      "witness": "",
+      "should_be": "",
+      "other_field": "",
+      "claim_checked": true,
+      "note": "The value 'Crown Plaza Hotel' does not match the definition provided for the field 'Near'.",
+      "model": "qwen2.5:1.5b",
+      "call_id": "7ae6aa12a1b844d9a73f3c2001a9a46d",
+      "settled_by": "critic",
+      "prompt_sha8": "ab7f8d8f",
+      "with_peers": true
+     }
+    ],
+    "status": "refused",
+    "outcome": {
+     "near": {
+      "effect": {
+       "flag": 2,
+       "accepted": 0,
+       "protected": 146,
+       "fixed": 0,
+       "unfixed": 0,
+       "broke": 0,
+       "vetoed": 0,
+       "drift": 0,
+       "side_fixed": 0,
+       "side_broke": 0,
+       "emptied": 0,
+       "filled": 0,
+       "support_emptied": 0,
+       "flag_emptied": 0,
+       "other_emptied": 0,
+       "filled_before": 178,
+       "changed": 0,
+       "stale": 0,
+       "errors": 0,
+       "sample_targets": 0,
+       "sample_changed": 0,
+       "sample_controls": 0,
+       "sample_control_breaks": 0,
+       "strict_breaks": 0,
+       "strict_support_emptied": 0
+      },
+      "kept": false,
+      "decided_by": "non_vacuous",
+      "strict_kept": false,
+      "strict_decided_by": "non_vacuous",
+      "staged_version": "v3",
+      "base_version": "v0",
+      "round": 1,
+      "deferred": false,
+      "check": "non_vacuous",
+      "base": "v0",
+      "staged": "v3"
+     }
+    },
+    "source": "induced",
+    "round": 1,
+    "cluster_size": 4,
+    "induction": {
+     "clustered": 4,
+     "support": 4,
+     "members_by_field": {
+      "name": 2,
+      "near": 2
+     },
+     "pattern": {
+      "rejected": 3,
+      "seeds": 2,
+      "held_out": 1,
+      "accepted": 0,
+      "status": "skipped",
+      "reason": "0 distinct accepted values, fewer than 3"
+     },
+     "revolt": {
+      "applied": true,
+      "shares": {
+       "name": {
+        "covered": 2,
+        "parsed": 24,
+        "share": 0.0833
+       },
+       "near": {
+        "covered": 2,
+        "parsed": 23,
+        "share": 0.087
+       }
+      },
+      "withheld": [],
+      "exempt": []
+     },
+     "confirm": {
+      "ran": true,
+      "asked": 0,
+      "kept": 4,
+      "dropped": [],
+      "errors": []
+     },
+     "transferred": [],
+     "blocked": {}
+    }
+   },
+   "field": "near",
+   "check": "non_vacuous",
+   "instruction": "Near must be a named place that it is close to, copied as written. It must be a plausible value. If the input gives no such value, answer with an empty value.",
+   "base": "v0",
+   "staged": "v3",
+   "block_sha8": "8cd6ecbf",
+   "round": 1
+  }
+ ],
+ "next_version": 4,
+ "rule_counts": [
+  [
+   "implausible_value",
+   "entity_name",
+   1
+  ],
+  [
+   "not_in_vocabulary",
+   "label",
+   1
+  ]
+ ]
+}

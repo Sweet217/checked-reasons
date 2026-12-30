@@ -1,0 +1,22 @@
+{
+ "format": "checked-reasons/night/1",
+ "night": "2026-12-28",
+ "job": {
+  "id": "cord.fold1.planted.CR-norevolt.heldout",
+  "block": "T2",
+  "kind": "heldout",
+  "tier": 2,
+  "task": "cord",
+  "fold": "fold1",
+  "variant": "planted",
+  "condition": "CR-norevolt",
+  "source": "cord.fold1.planted.CR-norevolt",
+  "depends": [
+   "cord.fold1.planted.CR-norevolt"
+  ],
+  "subsample": 150
+ },
+ "gateway": "http://localhost:8100",
+ "after_dev_opening": true,
+ "labeled": "2026-12-29T01:06:05-0600"
+}

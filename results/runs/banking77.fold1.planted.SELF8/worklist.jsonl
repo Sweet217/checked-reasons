@@ -1,0 +1,3 @@
+{"kind": "unchecked", "field": "intent", "verdict": "contradicted", "item_id": "train-09886", "rule_id": "", "check": "claim", "round": 1, "detail": "the quote is found but a claim (should_be or other_field) fails its code check"}
+{"kind": "below_min_support", "field": "evidence", "verdict": "bad_format", "item_id": "train-03298", "rule_id": "", "check": "recurrence", "round": 1, "detail": "cluster bad_format/short_span/length has 1 checked members, fewer than 3"}
+{"kind": "refused", "field": "intent", "verdict": "not_in_vocabulary", "item_id": "", "rule_id": "not_in_vocabulary-label-01", "check": "disc_test", "round": 1, "detail": "fixed 0/51, breaks 0, vetoes 0, emptied 0, net 0"}

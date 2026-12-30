@@ -1,0 +1,44 @@
+{
+ "run_id": "cord.heldout.planted.BASE-SELF8",
+ "sealed_at": "2026-12-29T09:08:26Z",
+ "final_prompt": {
+  "file": "prompt_final.json",
+  "sha256": "e639a7257f020a8f4bc7ae13eeb777097838bb757c7bcbfd8786eb225b66cfa9"
+ },
+ "config_sha256": "7d59069ae443f820d3d66fe511f716808b3cc8662e8110211ac1067b61748339",
+ "config_source": "manifest",
+ "files": {
+  "manifest.json": "d06b149e266cf8edf8630153059668237adfd23952172eaa334555e03918016a",
+  "night.json": "78cbb78c73ef7db0139a179b77b42d9df092418742ceab250b634409d06773cc",
+  "outputs_heldout.jsonl": "2a8ad748af08e8ba2f81ea79f84d792fd6e51b38a51eda298bed669d969efd3e",
+  "prompt_final.json": "e639a7257f020a8f4bc7ae13eeb777097838bb757c7bcbfd8786eb225b66cfa9"
+ },
+ "call_log": {
+  "path": "results/calls/night1.jsonl",
+  "present": true,
+  "experiment_prefix": "cord.heldout.planted.BASE-SELF8",
+  "calls": 147,
+  "first": {
+   "line": 29636,
+   "offset": 100477436,
+   "ts": 1798534924.823624,
+   "call_id": "b9e57bc1bda947978cbb8fedfc79551a"
+  },
+  "last": {
+   "line": 29782,
+   "offset": 100859298,
+   "ts": 1798535303.3972878,
+   "call_id": "6d39cfab2e8e4b0d85088dc8786f4144"
+  },
+  "statuses": {
+   "200": 147
+  },
+  "log_bytes": 100861939,
+  "log_sha256": "13333a7e24ec95446197c4e8e32c132432a8788fc541deb4ce609bd6d66a4e7c"
+ },
+ "freezes": {
+  "F1": "52a9d2a2c13967127920803fc2e07822e2c65d58c269cedc90a9804ca3a6e1ad",
+  "F2": "251cfeabf87af4f9b3603a964676caf3cb5abd0f78b819a472565f9d3ea59922",
+  "F3": "90f7c31ec6082330d2680517abc5c5799667698c719860ec2a33b73852c19c70"
+ }
+}

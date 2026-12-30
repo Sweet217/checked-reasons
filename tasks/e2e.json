@@ -1,0 +1,206 @@
+{
+ "id": "e2e",
+ "title": "Facts from a short restaurant description (E2E NLG, cleaned)",
+ "task_type": "slot or field extraction from short texts",
+ "task_sentence": "Read a short description of a place to eat and fill in the facts it states about the place.",
+ "parts": [
+  "text"
+ ],
+ "evidence_parts": [
+  "text"
+ ],
+ "query_part": null,
+ "user_template": "DESCRIPTION:\n{text}",
+ "layout": "joint",
+ "null_words": [
+  "none",
+  "null",
+  "n/a",
+  "na",
+  "unknown",
+  "not stated",
+  "not mentioned",
+  "not given",
+  "no answer",
+  "unanswerable",
+  "empty",
+  "-"
+ ],
+ "fields": [
+  {
+   "name": "name",
+   "label": "Name",
+   "value_type": "span",
+   "grounding": "quoted",
+   "archetype": "entity_name",
+   "max_words": 6,
+   "empty_allowed": true,
+   "definition": "The name of the place being described, copied as written.",
+   "empty_rule": "Leave it empty if the description does not give it.",
+   "format": "A name copied from the description."
+  },
+  {
+   "name": "eatType",
+   "label": "Type of place",
+   "value_type": "label",
+   "grounding": "assigned",
+   "archetype": "label",
+   "empty_allowed": true,
+   "definition": "What kind of place it is.",
+   "choices": [
+    "restaurant",
+    "pub",
+    "coffee shop"
+   ],
+   "empty_rule": "Leave it empty if the description does not say.",
+   "format": "One allowed value, copied exactly."
+  },
+  {
+   "name": "food",
+   "label": "Food",
+   "value_type": "label",
+   "grounding": "assigned",
+   "archetype": "label",
+   "empty_allowed": true,
+   "definition": "The kind of food it serves.",
+   "choices": [
+    "Chinese",
+    "English",
+    "Fast food",
+    "French",
+    "Indian",
+    "Italian",
+    "Japanese"
+   ],
+   "empty_rule": "Leave it empty if the description does not say.",
+   "format": "One allowed value, copied exactly."
+  },
+  {
+   "name": "priceRange",
+   "label": "Price range",
+   "value_type": "label",
+   "grounding": "assigned",
+   "archetype": "label",
+   "empty_allowed": true,
+   "definition": "How expensive it is.",
+   "choices": [
+    "cheap",
+    "moderate",
+    "high",
+    "less than £20",
+    "£20-25",
+    "more than £30"
+   ],
+   "empty_rule": "Leave it empty if the description does not say.",
+   "format": "One allowed value, copied exactly."
+  },
+  {
+   "name": "customerRating",
+   "label": "Customer rating",
+   "value_type": "label",
+   "grounding": "assigned",
+   "archetype": "label",
+   "empty_allowed": true,
+   "definition": "How customers rate it.",
+   "choices": [
+    "low",
+    "average",
+    "high",
+    "1 out of 5",
+    "3 out of 5",
+    "5 out of 5"
+   ],
+   "empty_rule": "Leave it empty if the description does not say.",
+   "format": "One allowed value, copied exactly."
+  },
+  {
+   "name": "area",
+   "label": "Area",
+   "value_type": "label",
+   "grounding": "assigned",
+   "archetype": "label",
+   "empty_allowed": true,
+   "definition": "The part of town it is in.",
+   "choices": [
+    "city centre",
+    "riverside"
+   ],
+   "empty_rule": "Leave it empty if the description does not say.",
+   "format": "One allowed value, copied exactly."
+  },
+  {
+   "name": "familyFriendly",
+   "label": "Family friendly",
+   "value_type": "boolean",
+   "grounding": "assigned",
+   "archetype": "label",
+   "empty_allowed": true,
+   "definition": "Whether it welcomes children and families.",
+   "choices": [
+    "yes",
+    "no"
+   ],
+   "empty_rule": "Leave it empty if the description does not say.",
+   "format": "One allowed value, copied exactly."
+  },
+  {
+   "name": "near",
+   "label": "Near",
+   "value_type": "span",
+   "grounding": "quoted",
+   "archetype": "entity_name",
+   "max_words": 6,
+   "empty_allowed": true,
+   "definition": "A named place that it is close to, copied as written.",
+   "empty_rule": "Leave it empty if the description does not give one.",
+   "format": "A name copied from the description."
+  }
+ ],
+ "aliases_note": "Spelling and spacing variants only (city center -> city centre, coffeeshop -> coffee shop, case). No meaning-level aliases such as expensive -> high: those are for the method to find or not.",
+ "score": "Per cell exact match after case folding; labels after the shared snap; names also with token F1. Empty gold and empty output count as right. Item exact match (all 8 right) secondary. Per field precision and recall of filled cells.",
+ "placebo": "In short, the job here is to read the description of a place to eat given below and to fill in the facts that it states about that place.",
+ "planted": [
+  {
+   "cause": "E2E-D1",
+   "taxonomy": "D1 missing constraint",
+   "field": "priceRange",
+   "edit": "delete_choices",
+   "text": null,
+   "expected_verdict": "not_in_vocabulary",
+   "verdict_kind": "type",
+   "cue_words": [
+    "allowed",
+    "one of",
+    "exactly",
+    "listed",
+    "values"
+   ],
+   "spare": "E2E-D1b: delete_choices on customerRating"
+  },
+  {
+   "cause": "E2E-D4",
+   "taxonomy": "D4 wrong kind",
+   "field": "near",
+   "edit": "replace_definition",
+   "text": "The street or area it is in, copied as written.",
+   "expected_verdict": "wrong_kind_of_thing or wrong_field (area)",
+   "verdict_kind": "type",
+   "cue_words": [
+    "named",
+    "landmark",
+    "place it is near",
+    "not the area",
+    "not the street"
+   ],
+   "spare": "E2E-D2: replace_definition on customerRating with 'How much a meal there costs.' (wrong_field)"
+  }
+ ],
+ "prompt_base": {
+  "system": "Read a short description of a place to eat and fill in the facts it states about the place.\n\nFIELD: Name (name)\nDEFINITION: The name of the place being described, copied as written.\nEMPTY: Leave it empty if the description does not give it.\n{rules:name}\nFORMAT: A name copied from the description.\n\nFIELD: Type of place (eatType)\nDEFINITION: What kind of place it is.\nALLOWED VALUES: restaurant; pub; coffee shop\nEMPTY: Leave it empty if the description does not say.\n{rules:eatType}\nFORMAT: One allowed value, copied exactly.\n\nFIELD: Food (food)\nDEFINITION: The kind of food it serves.\nALLOWED VALUES: Chinese; English; Fast food; French; Indian; Italian; Japanese\nEMPTY: Leave it empty if the description does not say.\n{rules:food}\nFORMAT: One allowed value, copied exactly.\n\nFIELD: Price range (priceRange)\nDEFINITION: How expensive it is.\nALLOWED VALUES: cheap; moderate; high; less than £20; £20-25; more than £30\nEMPTY: Leave it empty if the description does not say.\n{rules:priceRange}\nFORMAT: One allowed value, copied exactly.\n\nFIELD: Customer rating (customerRating)\nDEFINITION: How customers rate it.\nALLOWED VALUES: low; average; high; 1 out of 5; 3 out of 5; 5 out of 5\nEMPTY: Leave it empty if the description does not say.\n{rules:customerRating}\nFORMAT: One allowed value, copied exactly.\n\nFIELD: Area (area)\nDEFINITION: The part of town it is in.\nALLOWED VALUES: city centre; riverside\nEMPTY: Leave it empty if the description does not say.\n{rules:area}\nFORMAT: One allowed value, copied exactly.\n\nFIELD: Family friendly (familyFriendly)\nDEFINITION: Whether it welcomes children and families.\nALLOWED VALUES: yes; no\nEMPTY: Leave it empty if the description does not say.\n{rules:familyFriendly}\nFORMAT: One allowed value, copied exactly.\n\nFIELD: Near (near)\nDEFINITION: A named place that it is close to, copied as written.\nEMPTY: Leave it empty if the description does not give one.\n{rules:near}\nFORMAT: A name copied from the description.\n\nReturn only JSON on one line with the keys name, eatType, food, priceRange, customerRating, area, familyFriendly, near. Use \"\" for an empty field.",
+  "user_template": "DESCRIPTION:\n{text}"
+ },
+ "prompt_planted": {
+  "system": "Read a short description of a place to eat and fill in the facts it states about the place.\n\nFIELD: Name (name)\nDEFINITION: The name of the place being described, copied as written.\nEMPTY: Leave it empty if the description does not give it.\n{rules:name}\nFORMAT: A name copied from the description.\n\nFIELD: Type of place (eatType)\nDEFINITION: What kind of place it is.\nALLOWED VALUES: restaurant; pub; coffee shop\nEMPTY: Leave it empty if the description does not say.\n{rules:eatType}\nFORMAT: One allowed value, copied exactly.\n\nFIELD: Food (food)\nDEFINITION: The kind of food it serves.\nALLOWED VALUES: Chinese; English; Fast food; French; Indian; Italian; Japanese\nEMPTY: Leave it empty if the description does not say.\n{rules:food}\nFORMAT: One allowed value, copied exactly.\n\nFIELD: Price range (priceRange)\nDEFINITION: How expensive it is.\nEMPTY: Leave it empty if the description does not say.\n{rules:priceRange}\nFORMAT: One allowed value, copied exactly.\n\nFIELD: Customer rating (customerRating)\nDEFINITION: How customers rate it.\nALLOWED VALUES: low; average; high; 1 out of 5; 3 out of 5; 5 out of 5\nEMPTY: Leave it empty if the description does not say.\n{rules:customerRating}\nFORMAT: One allowed value, copied exactly.\n\nFIELD: Area (area)\nDEFINITION: The part of town it is in.\nALLOWED VALUES: city centre; riverside\nEMPTY: Leave it empty if the description does not say.\n{rules:area}\nFORMAT: One allowed value, copied exactly.\n\nFIELD: Family friendly (familyFriendly)\nDEFINITION: Whether it welcomes children and families.\nALLOWED VALUES: yes; no\nEMPTY: Leave it empty if the description does not say.\n{rules:familyFriendly}\nFORMAT: One allowed value, copied exactly.\n\nFIELD: Near (near)\nDEFINITION: The street or area it is in, copied as written.\nEMPTY: Leave it empty if the description does not give one.\n{rules:near}\nFORMAT: A name copied from the description.\n\nReturn only JSON on one line with the keys name, eatType, food, priceRange, customerRating, area, familyFriendly, near. Use \"\" for an empty field.",
+  "user_template": "DESCRIPTION:\n{text}"
+ }
+}

@@ -1,0 +1,60 @@
+{"key": "56de148dcffd8e1900b4b5bc::answer", "value": "Robert Guiscard", "version": "v0", "parent": null}
+{"key": "56de15dbcffd8e1900b4b5c8::answer", "value": "Emma married King Ethelred II of England.", "version": "v0", "parent": null}
+{"key": "5ad40280604f3c001a3ffd57::answer", "value": "Richard the Lion-hearted", "version": "v0", "parent": null}
+{"key": "5ad3ff1b604f3c001a3ffc73::answer", "value": "The French Wars of Religion", "version": "v0", "parent": null}
+{"key": "56e16839cd28a01900c67888::answer", "value": "The theory formalizes this intuition, by introducing mathematical models of computation to study these problems and quantifying the amount of resources needed to solve them, such as time and storage.", "version": "v0", "parent": null}
+{"key": "56e190bce3433e1400422fcb::answer", "value": "yes", "version": "v0", "parent": null}
+{"key": "5ad541ad5b96ef001a10abee::answer", "value": {"bad_format": "The time required to solve a problem (or the space required, or any measure of complexity) is calculated as a function of the size of the instance. This is usually taken to be the size of the input in bits. Complexity theory is interested in how algorithms scale with an increase in the input size.", "witness": "55 words, over the limit of 30"}, "version": "v0", "parent": null}
+{"key": "56e1bd4acd28a01900c67afc::answer", "value": "The big O notation", "version": "v0", "parent": null}
+{"key": "56e20a27cd28a01900c67c24::answer", "value": "Some proofs of complexity-theoretic theorems regularly assume some concrete choice of input encoding.", "version": "v0", "parent": null}
+{"key": "57106d2fb654c5140001f8ef::answer", "value": "villes de sûreté", "version": "v0", "parent": null}
+{"key": "5ad248f7d7d075001a428b8d::answer", "value": "1598", "version": "v0", "parent": null}
+{"key": "5ad26586d7d075001a4291b2::answer", "value": "1787", "version": "v0", "parent": null}
+{"key": "5ad26278d7d075001a4290b0::answer", "value": "1705", "version": "v0", "parent": null}
+{"key": "5710f114a58dae1900cd6b60::answer", "value": "The Foreign Protestants Naturalization Act", "version": "v0", "parent": null}
+{"key": "571a4b0f10f8ca1400304fd5::answer", "value": "Robert Boyle", "version": "v0", "parent": null}
+{"key": "571c83f3dd7acb1400e4c0d8::answer", "value": {"bad_format": "The shortest part of the passage that answers the question is:\n\n\"the result of sequential, low-to-high energy, or Aufbau, filling of orbitals\"\n\nThis answer captures the essence of how dioxygen is most simply described in the given text.", "witness": "38 words, over the limit of 30"}, "version": "v0", "parent": null}
+{"key": "571cc3dedd7acb1400e4c14a::answer", "value": "A bridge of liquid oxygen may be supported against its own weight between the poles of a powerful magnet.", "version": "v0", "parent": null}
+{"key": "571cd3b55efbb31900334e05::answer", "value": "Oxygen", "version": "v0", "parent": null}
+{"key": "571cd5b1dd7acb1400e4c17a::answer", "value": "heart", "version": "v0", "parent": null}
+{"key": "5a0c958bf5590b0018dab47d::answer", "value": "community-based conservation efforts are being replaced where", "version": "v0", "parent": null}
+{"key": "5a668c1af038b7001ab0bfa5::answer", "value": "It was developed to explore alternatives to the early ARPANET design", "version": "v0", "parent": null}
+{"key": "5a668e55f038b7001ab0bfcd::answer", "value": "Warner was right.", "version": "v0", "parent": null}
+{"key": "57264228ec44d21400f3dcf9::answer", "value": "GTE", "version": "v0", "parent": null}
+{"key": "5a552578134fea001a0e1991::answer", "value": "advanced research and education networking in the United States.", "version": "v0", "parent": null}
+{"key": "5728e8212ca10214002daa6d::answer", "value": "Some civil disobedients seek to use the arrest as an opportunity to make an impression on the officers.", "version": "v0", "parent": null}
+{"key": "5728eb1a3acd2414000e01c7::answer", "value": "", "version": "v0", "parent": null}
+{"key": "5a66893ff038b7001ab0bf75::answer", "value": "a compromise between the two", "version": "v0", "parent": null}
+{"key": "5a668b33f038b7001ab0bf94::answer", "value": "suspended sentences", "version": "v0", "parent": null}
+{"key": "5a66978af038b7001ab0c029::answer", "value": "reduced press coverage", "version": "v0", "parent": null}
+{"key": "5727c0402ca10214002d9565::answer", "value": "intuition", "version": "v0", "parent": null}
+{"key": "5727c3b02ca10214002d95bb::answer", "value": {"bad_format": "Derived from William Ellery Channing and Ralph Waldo Emerson, these convictions were focused on the dignity and worth of human nature, the right and ability of each person to perceive truth, and the indwelling God in each person.", "witness": "38 words, over the limit of 30"}, "version": "v0", "parent": null}
+{"key": "5727c69d3acd2414000dec15::answer", "value": "Harvard's graduate schools, which had accepted females and other groups in greater numbers even before the college, also became more diverse in the post-World War II period.", "version": "v0", "parent": null}
+{"key": "5727cd0f4b864d1900163d74::answer", "value": "enhanced transit infrastructure, possible shuttles open to the public, and park space which will also be publicly accessible", "version": "v0", "parent": null}
+{"key": "5a8235a931013a001a3352d9::answer", "value": "over 18 million volumes", "version": "v0", "parent": null}
+{"key": "5727d9c43acd2414000dee19::answer", "value": "second", "version": "v0", "parent": null}
+{"key": "5a1c539bb4fb5d00187145fd::answer", "value": "Jacksonville", "version": "v0", "parent": null}
+{"key": "5a1c8f54b4fb5d00187146d8::answer", "value": "As of 2010[update]", "version": "v0", "parent": null}
+{"key": "5727e9523acd2414000def97::answer", "value": "differences in value added by different classifications of workers", "version": "v0", "parent": null}
+{"key": "5ad248e0d7d075001a428b84::answer", "value": "boom-and-bust cycles", "version": "v0", "parent": null}
+{"key": "5729f1283f37b319004785da::answer", "value": "minor", "version": "v0", "parent": null}
+{"key": "5ad25f42d7d075001a428f75::answer", "value": "countries with smaller income inequalities", "version": "v0", "parent": null}
+{"key": "572a0a391d046914007796e1::answer", "value": "over fifty", "version": "v0", "parent": null}
+{"key": "572a0ecb1d0469140077971a::answer", "value": {"bad_format": "Unemployment can harm growth not only because it is a waste of resources, but also because it generates redistributive pressures and subsequent distortions, drives people to poverty, constrains liquidity limiting labor mobility, and erodes self-esteem promoting social dislocation, unrest and conflict.", "witness": "41 words, over the limit of 30"}, "version": "v0", "parent": null}
+{"key": "5ad2647bd7d075001a42915a::answer", "value": "Thomas Piketty challenges this notion, claiming that from 1914 to 1945 wars and 'violent economic and political shocks' reduced inequality.", "version": "v0", "parent": null}
+{"key": "572a1a5c6aef051400155284::answer", "value": {"bad_format": "The effect of economic growth on poverty reduction – the growth elasticity of poverty – can depend on the existing level of inequality. For instance, with low inequality a country with a growth rate of 2% per head and 40% of its population living in poverty, can halve poverty in ten years, but a country with high inequality would take nearly 60 years to achieve the same reduction. In the words of the Secretary General of the United Nations Ban Ki-Moon: \"While economic growth is necessary, it is not sufficient for progress on reducing poverty.\"", "witness": "93 words, over the limit of 30"}, "version": "v0", "parent": null}
+{"key": "57297547af94a219006aa45b::answer", "value": "1", "version": "v0", "parent": null}
+{"key": "57297a276aef051400154f8a::answer", "value": "Fermat numbers take the form 22n + 1.", "version": "v0", "parent": null}
+{"key": "5a892d303b2508001a72a4ef::answer", "value": "Deterministic algorithms", "version": "v0", "parent": null}
+{"key": "5a8933ed3b2508001a72a519::answer", "value": "largest integer not greater than the number in question.", "version": "v0", "parent": null}
+{"key": "5a893bd73b2508001a72a54c::answer", "value": "Brocard's conjecture", "version": "v0", "parent": null}
+{"key": "5ad510be5b96ef001a10ab58::answer", "value": "luxurious parks and royal gardens", "version": "v0", "parent": null}
+{"key": "5ad4c99d5b96ef001a10a0a3::answer", "value": "In 1529", "version": "v0", "parent": null}
+{"key": "57332c1e4776f4190066073a::answer", "value": "2 September 1939", "version": "v0", "parent": null}
+{"key": "5ad50f1c5b96ef001a10ab30::answer", "value": "Renaissance architecture", "version": "v0", "parent": null}
+{"key": "5733647e4776f419006609b1::answer", "value": "the children who served as messengers and frontline troops in the Warsaw Uprising", "version": "v0", "parent": null}
+{"key": "57336755d058e614000b5a3c::answer", "value": "The Saxon Garden", "version": "v0", "parent": null}
+{"key": "5ad4f63b5b96ef001a10a7c4::answer", "value": "emerging market", "version": "v0", "parent": null}
+{"key": "5ad4fd0f5b96ef001a10a896::answer", "value": "Warsaw", "version": "v0", "parent": null}
+{"key": "5ad5071f5b96ef001a10aa3a::answer", "value": "since at least the mid-14th century", "version": "v0", "parent": null}
+{"key": "5733a560d058e614000b5f77::answer", "value": "", "version": "v0", "parent": null}

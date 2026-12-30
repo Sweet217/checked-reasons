@@ -1,0 +1,26 @@
+{"key": "devel-0593::eatType", "value": "coffee shop", "version": "v1", "parent": "v0"}
+{"key": "devel-0593::priceRange", "value": "£20-25", "version": "v1", "parent": "v0"}
+{"key": "devel-0593::customerRating", "value": "high", "version": "v1", "parent": "v0"}
+{"key": "devel-0593::familyFriendly", "value": "no", "version": "v1", "parent": "v0"}
+{"key": "devel-1689::priceRange", "value": "less than £20", "version": "v1", "parent": "v0"}
+{"key": "devel-1689::customerRating", "value": "5 out of 5", "version": "v1", "parent": "v0"}
+{"key": "devel-1730::priceRange", "value": "less than £20", "version": "v1", "parent": "v0"}
+{"key": "devel-1730::near", "value": {"bad_format": "", "witness": "the reply has no key for near"}, "version": "v1", "parent": "v0"}
+{"key": "devel-1745::priceRange", "value": "less than £20", "version": "v1", "parent": "v0"}
+{"key": "devel-1745::customerRating", "value": "5 out of 5", "version": "v1", "parent": "v0"}
+{"key": "devel-1745::near", "value": {"bad_format": "", "witness": "the reply has no key for near"}, "version": "v1", "parent": "v0"}
+{"key": "devel-1774::priceRange", "value": "less than £20", "version": "v1", "parent": "v0"}
+{"key": "devel-1774::customerRating", "value": "low", "version": "v1", "parent": "v0"}
+{"key": "devel-1793::priceRange", "value": "£20-25", "version": "v1", "parent": "v0"}
+{"key": "devel-1793::customerRating", "value": "average", "version": "v1", "parent": "v0"}
+{"key": "devel-1861::priceRange", "value": "moderate", "version": "v1", "parent": "v0"}
+{"key": "devel-1874::priceRange", "value": "moderate", "version": "v1", "parent": "v0"}
+{"key": "devel-1921::priceRange", "value": "less than £20", "version": "v1", "parent": "v0"}
+{"key": "devel-1921::customerRating", "value": "low", "version": "v1", "parent": "v0"}
+{"key": "devel-2132::customerRating", "value": "5 out of 5", "version": "v1", "parent": "v0"}
+{"key": "devel-2165::priceRange", "value": "more than £30", "version": "v1", "parent": "v0"}
+{"key": "devel-3416::priceRange", "value": "less than £20", "version": "v1", "parent": "v0"}
+{"key": "devel-3823::priceRange", "value": "less than £20", "version": "v1", "parent": "v0"}
+{"key": "devel-3823::near", "value": "Riverside", "version": "v1", "parent": "v0"}
+{"key": "devel-3909::eatType", "value": "restaurant", "version": "v1", "parent": "v0"}
+{"key": "devel-3909::near", "value": "Raja Indian Cuisine", "version": "v1", "parent": "v0"}

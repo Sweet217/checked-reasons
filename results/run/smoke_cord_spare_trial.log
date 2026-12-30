@@ -1,0 +1,5 @@
+cord.smoke.natural.v0: 10 items, 0 errors, 0 not JSON, 10 cached, 0.01 s
+cord.smoke.planted.v0: 10 items, 0 errors, 0 not JSON, 0 cached, 10.31 s
+cord.smoke.natural.placebo: 10 items, 0 errors, 0 not JSON, 10 cached, 0.0 s
+cord: smoke items whose value changed, planted vs natural prompt: {'subtotal': 1, 'service': 1, 'tax': 6, 'total': 2, 'cash': 0, 'change': 2, 'items': 1}
+done: 3 passes in /Users/gvb/job-applications/checked-reasons/results/runs/smoke-cord-spare-trial

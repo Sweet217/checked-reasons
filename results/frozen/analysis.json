@@ -1,0 +1,25 @@
+{
+ "format": "checked-reasons/analysis/1",
+ "script": "scripts/make_figdata.py",
+ "sha256": "8180449b3a14fef68326756309025fba5a8f1dffffa8ed8c3a787f7286b04246",
+ "recorded_at": "2026-12-29T23:22:25Z",
+ "freezes": {
+  "F1": "52a9d2a2c13967127920803fc2e07822e2c65d58c269cedc90a9804ca3a6e1ad",
+  "F2": "251cfeabf87af4f9b3603a964676caf3cb5abd0f78b819a472565f9d3ea59922",
+  "F3": "90f7c31ec6082330d2680517abc5c5799667698c719860ec2a33b73852c19c70"
+ },
+ "amendable": {
+  "checked_reasons/evidence.py": "d0b72c43a5c59691f0cb58108b185c4006627e142aa377ff17656efd7ed3f97c",
+  "checked_reasons/task.py": "d1c1eb69a2bb049c24fa663e24f94edc503507823a52ba95bf88754edb19638f",
+  "checked_reasons/types.py": "4fc7075c0e12f8eaa3b2e2ee9abdc0543a5a592d11d9bcc0767ecd3e113931a8"
+ },
+ "dev_seal": "f5cbb87b021af90c049e0a679be858eaa3b6df8b8e326f0ffefff7cb4dec5228",
+ "heldout_seal": "f3ad6221c47c9c9784cdd0f9cab4e56f367f58ab7e5e9dcb302dea1cf0aff48d",
+ "preregistration": {
+  "path": "notes/preregistration.md",
+  "sha256": "42166478204b1d326e48781bf55c63d541c8780110a20f41f5cf44763c0702f2"
+ },
+ "scores_present": false,
+ "figdata_present": false,
+ "queue_stopped": "2026-12-29T11:00:53-0600"
+}

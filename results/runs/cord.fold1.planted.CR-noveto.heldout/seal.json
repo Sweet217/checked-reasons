@@ -1,0 +1,32 @@
+{
+ "run_id": "cord.fold1.planted.CR-noveto.heldout",
+ "sealed_at": "2026-12-29T08:15:17Z",
+ "final_prompt": {
+  "file": "prompt_final.json",
+  "sha256": "e639a7257f020a8f4bc7ae13eeb777097838bb757c7bcbfd8786eb225b66cfa9"
+ },
+ "config_sha256": "995b5db623af6ee349a27d2f2a0891a46753ea8545e0d1089c6e6da1f68947b5",
+ "config_source": "manifest",
+ "files": {
+  "manifest.json": "a3e94fec826787f2980a69fb7e95cea9d1ee9f361a2b658425d75247648436bd",
+  "night.json": "f8b1a62233fd8407cc2a3cc5180e680d7a8377f41fb4aacfcece04c6bd776a36",
+  "outputs_heldout.jsonl": "a04d55c254761c71f703ee24d9a074bbc4862bfc77080c023a363d2a199964bf",
+  "prompt_final.json": "e639a7257f020a8f4bc7ae13eeb777097838bb757c7bcbfd8786eb225b66cfa9"
+ },
+ "call_log": {
+  "path": "results/calls/night1.jsonl",
+  "present": true,
+  "experiment_prefix": "cord.fold1.planted.CR-noveto.heldout",
+  "calls": 0,
+  "first": null,
+  "last": null,
+  "statuses": {},
+  "log_bytes": 94235240,
+  "log_sha256": "d52a86883331187cece1f8229bf9f944fbb39ca0d5fdbaa6f2583854434ef9e9"
+ },
+ "freezes": {
+  "F1": "52a9d2a2c13967127920803fc2e07822e2c65d58c269cedc90a9804ca3a6e1ad",
+  "F2": "251cfeabf87af4f9b3603a964676caf3cb5abd0f78b819a472565f9d3ea59922",
+  "F3": "90f7c31ec6082330d2680517abc5c5799667698c719860ec2a33b73852c19c70"
+ }
+}

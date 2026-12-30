@@ -1,0 +1,192 @@
+{"key": "devel-0363::name", "value": "Browns", "version": "v0", "parent": null}
+{"key": "devel-0363::eatType", "value": "coffee shop", "version": "v0", "parent": null}
+{"key": "devel-0363::food", "value": "Chinese", "version": "v0", "parent": null}
+{"key": "devel-0363::priceRange", "value": "", "version": "v0", "parent": null}
+{"key": "devel-0363::customerRating", "value": "5 out of 5", "version": "v0", "parent": null}
+{"key": "devel-0363::area", "value": "riverside", "version": "v0", "parent": null}
+{"key": "devel-0363::familyFriendly", "value": "no", "version": "v0", "parent": null}
+{"key": "devel-0363::near", "value": "Crowne Plaza Hotel", "version": "v0", "parent": null}
+{"key": "devel-0364::name", "value": "Browns Cambridge", "version": "v0", "parent": null}
+{"key": "devel-0364::eatType", "value": "coffee shop", "version": "v0", "parent": null}
+{"key": "devel-0364::food", "value": "Chinese", "version": "v0", "parent": null}
+{"key": "devel-0364::priceRange", "value": "", "version": "v0", "parent": null}
+{"key": "devel-0364::customerRating", "value": "5 out of 5", "version": "v0", "parent": null}
+{"key": "devel-0364::area", "value": "riverside", "version": "v0", "parent": null}
+{"key": "devel-0364::familyFriendly", "value": "no", "version": "v0", "parent": null}
+{"key": "devel-0364::near", "value": "Crowne Plaza Hotel", "version": "v0", "parent": null}
+{"key": "devel-0396::name", "value": "Browns", "version": "v0", "parent": null}
+{"key": "devel-0396::eatType", "value": "coffee shop", "version": "v0", "parent": null}
+{"key": "devel-0396::food", "value": "Chinese", "version": "v0", "parent": null}
+{"key": "devel-0396::priceRange", "value": "", "version": "v0", "parent": null}
+{"key": "devel-0396::customerRating", "value": "average", "version": "v0", "parent": null}
+{"key": "devel-0396::area", "value": "riverside", "version": "v0", "parent": null}
+{"key": "devel-0396::familyFriendly", "value": "yes", "version": "v0", "parent": null}
+{"key": "devel-0396::near", "value": "Crowne Plaza Hotel", "version": "v0", "parent": null}
+{"key": "devel-0622::name", "value": "Clowns", "version": "v0", "parent": null}
+{"key": "devel-0622::eatType", "value": "coffee shop", "version": "v0", "parent": null}
+{"key": "devel-0622::food", "value": "English", "version": "v0", "parent": null}
+{"key": "devel-0622::priceRange", "value": "high", "version": "v0", "parent": null}
+{"key": "devel-0622::customerRating", "value": "5 out of 5", "version": "v0", "parent": null}
+{"key": "devel-0622::area", "value": "city centre", "version": "v0", "parent": null}
+{"key": "devel-0622::familyFriendly", "value": "no", "version": "v0", "parent": null}
+{"key": "devel-0622::near", "value": "Clare Hall", "version": "v0", "parent": null}
+{"key": "devel-0775::name", "value": "Cocum", "version": "v0", "parent": null}
+{"key": "devel-0775::eatType", "value": "coffee shop", "version": "v0", "parent": null}
+{"key": "devel-0775::food", "value": "Chinese", "version": "v0", "parent": null}
+{"key": "devel-0775::priceRange", "value": "moderate", "version": "v0", "parent": null}
+{"key": "devel-0775::customerRating", "value": "3 out of 5", "version": "v0", "parent": null}
+{"key": "devel-0775::area", "value": "city centre", "version": "v0", "parent": null}
+{"key": "devel-0775::familyFriendly", "value": "yes", "version": "v0", "parent": null}
+{"key": "devel-0775::near", "value": "Riverside", "version": "v0", "parent": null}
+{"key": "devel-1178::name", "value": "Fitzbillies", "version": "v0", "parent": null}
+{"key": "devel-1178::eatType", "value": "coffee shop", "version": "v0", "parent": null}
+{"key": "devel-1178::food", "value": "Chinese", "version": "v0", "parent": null}
+{"key": "devel-1178::priceRange", "value": "affordable", "version": "v0", "parent": null}
+{"key": "devel-1178::customerRating", "value": "average", "version": "v0", "parent": null}
+{"key": "devel-1178::area", "value": "city centre", "version": "v0", "parent": null}
+{"key": "devel-1178::familyFriendly", "value": "yes", "version": "v0", "parent": null}
+{"key": "devel-1178::near", "value": "city centre", "version": "v0", "parent": null}
+{"key": "devel-1279::name", "value": "Fitzbillies", "version": "v0", "parent": null}
+{"key": "devel-1279::eatType", "value": "coffee shop", "version": "v0", "parent": null}
+{"key": "devel-1279::food", "value": "Chinese", "version": "v0", "parent": null}
+{"key": "devel-1279::priceRange", "value": "less than £20", "version": "v0", "parent": null}
+{"key": "devel-1279::customerRating", "value": "low", "version": "v0", "parent": null}
+{"key": "devel-1279::area", "value": "city centre", "version": "v0", "parent": null}
+{"key": "devel-1279::familyFriendly", "value": "yes", "version": "v0", "parent": null}
+{"key": "devel-1279::near", "value": "city centre", "version": "v0", "parent": null}
+{"key": "devel-1281::name", "value": "Fitzbillies", "version": "v0", "parent": null}
+{"key": "devel-1281::eatType", "value": "coffee shop", "version": "v0", "parent": null}
+{"key": "devel-1281::food", "value": "Chinese", "version": "v0", "parent": null}
+{"key": "devel-1281::priceRange", "value": "<£20", "version": "v0", "parent": null}
+{"key": "devel-1281::customerRating", "value": "low", "version": "v0", "parent": null}
+{"key": "devel-1281::area", "value": "city centre", "version": "v0", "parent": null}
+{"key": "devel-1281::familyFriendly", "value": "no", "version": "v0", "parent": null}
+{"key": "devel-1281::near", "value": "", "version": "v0", "parent": null}
+{"key": "devel-1335::name", "value": "Fitzbillies", "version": "v0", "parent": null}
+{"key": "devel-1335::eatType", "value": "coffee shop", "version": "v0", "parent": null}
+{"key": "devel-1335::food", "value": "Chinese", "version": "v0", "parent": null}
+{"key": "devel-1335::priceRange", "value": "moderate", "version": "v0", "parent": null}
+{"key": "devel-1335::customerRating", "value": "average", "version": "v0", "parent": null}
+{"key": "devel-1335::area", "value": "riverside", "version": "v0", "parent": null}
+{"key": "devel-1335::familyFriendly", "value": "no", "version": "v0", "parent": null}
+{"key": "devel-1335::near", "value": "riverside", "version": "v0", "parent": null}
+{"key": "devel-1400::name", "value": "Fitzbillies", "version": "v0", "parent": null}
+{"key": "devel-1400::eatType", "value": "coffee shop", "version": "v0", "parent": null}
+{"key": "devel-1400::food", "value": "English", "version": "v0", "parent": null}
+{"key": "devel-1400::priceRange", "value": "cheap", "version": "v0", "parent": null}
+{"key": "devel-1400::customerRating", "value": "5 out of 5", "version": "v0", "parent": null}
+{"key": "devel-1400::area", "value": "city centre", "version": "v0", "parent": null}
+{"key": "devel-1400::familyFriendly", "value": "no", "version": "v0", "parent": null}
+{"key": "devel-1400::near", "value": "city centre", "version": "v0", "parent": null}
+{"key": "devel-1535::name", "value": "Fitzbillies", "version": "v0", "parent": null}
+{"key": "devel-1535::eatType", "value": "coffee shop", "version": "v0", "parent": null}
+{"key": "devel-1535::food", "value": "English", "version": "v0", "parent": null}
+{"key": "devel-1535::priceRange", "value": "cheap", "version": "v0", "parent": null}
+{"key": "devel-1535::customerRating", "value": "low", "version": "v0", "parent": null}
+{"key": "devel-1535::area", "value": "city centre", "version": "v0", "parent": null}
+{"key": "devel-1535::familyFriendly", "value": "yes", "version": "v0", "parent": null}
+{"key": "devel-1535::near", "value": "city centre", "version": "v0", "parent": null}
+{"key": "devel-1585::name", "value": "Fitzbillies", "version": "v0", "parent": null}
+{"key": "devel-1585::eatType", "value": "coffee shop", "version": "v0", "parent": null}
+{"key": "devel-1585::food", "value": "", "version": "v0", "parent": null}
+{"key": "devel-1585::priceRange", "value": "three star", "version": "v0", "parent": null}
+{"key": "devel-1585::customerRating", "value": "average", "version": "v0", "parent": null}
+{"key": "devel-1585::area", "value": "city centre", "version": "v0", "parent": null}
+{"key": "devel-1585::familyFriendly", "value": "yes", "version": "v0", "parent": null}
+{"key": "devel-1585::near", "value": "", "version": "v0", "parent": null}
+{"key": "devel-1810::name", "value": "The Cambridge Blue", "version": "v0", "parent": null}
+{"key": "devel-1810::eatType", "value": "coffee shop", "version": "v0", "parent": null}
+{"key": "devel-1810::food", "value": "", "version": "v0", "parent": null}
+{"key": "devel-1810::priceRange", "value": "average", "version": "v0", "parent": null}
+{"key": "devel-1810::customerRating", "value": "3 out of 5", "version": "v0", "parent": null}
+{"key": "devel-1810::area", "value": "riverside", "version": "v0", "parent": null}
+{"key": "devel-1810::familyFriendly", "value": "yes", "version": "v0", "parent": null}
+{"key": "devel-1810::near", "value": "Burger King", "version": "v0", "parent": null}
+{"key": "devel-1828::name", "value": "The Cambridge Blue", "version": "v0", "parent": null}
+{"key": "devel-1828::eatType", "value": "coffee shop", "version": "v0", "parent": null}
+{"key": "devel-1828::food", "value": "", "version": "v0", "parent": null}
+{"key": "devel-1828::priceRange", "value": "average", "version": "v0", "parent": null}
+{"key": "devel-1828::customerRating", "value": "5 out of 5", "version": "v0", "parent": null}
+{"key": "devel-1828::area", "value": "riverside", "version": "v0", "parent": null}
+{"key": "devel-1828::familyFriendly", "value": "yes", "version": "v0", "parent": null}
+{"key": "devel-1828::near", "value": "Burger King in riverside", "version": "v0", "parent": null}
+{"key": "devel-2338::name", "value": "The Eagle", "version": "v0", "parent": null}
+{"key": "devel-2338::eatType", "value": "coffee shop", "version": "v0", "parent": null}
+{"key": "devel-2338::food", "value": "Chinese", "version": "v0", "parent": null}
+{"key": "devel-2338::priceRange", "value": "cheap", "version": "v0", "parent": null}
+{"key": "devel-2338::customerRating", "value": "average", "version": "v0", "parent": null}
+{"key": "devel-2338::area", "value": "riverside", "version": "v0", "parent": null}
+{"key": "devel-2338::familyFriendly", "value": "no", "version": "v0", "parent": null}
+{"key": "devel-2338::near", "value": "Burger King", "version": "v0", "parent": null}
+{"key": "devel-2579::name", "value": "The Eagle", "version": "v0", "parent": null}
+{"key": "devel-2579::eatType", "value": "coffee shop", "version": "v0", "parent": null}
+{"key": "devel-2579::food", "value": "English", "version": "v0", "parent": null}
+{"key": "devel-2579::priceRange", "value": "high", "version": "v0", "parent": null}
+{"key": "devel-2579::customerRating", "value": "average", "version": "v0", "parent": null}
+{"key": "devel-2579::area", "value": "city centre", "version": "v0", "parent": null}
+{"key": "devel-2579::familyFriendly", "value": "no", "version": "v0", "parent": null}
+{"key": "devel-2579::near", "value": "Burger King", "version": "v0", "parent": null}
+{"key": "devel-2899::name", "value": "The Golden Palace", "version": "v0", "parent": null}
+{"key": "devel-2899::eatType", "value": "coffee shop", "version": "v0", "parent": null}
+{"key": "devel-2899::food", "value": "", "version": "v0", "parent": null}
+{"key": "devel-2899::priceRange", "value": "low cost", "version": "v0", "parent": null}
+{"key": "devel-2899::customerRating", "value": "1 out of 5", "version": "v0", "parent": null}
+{"key": "devel-2899::area", "value": "riverside", "version": "v0", "parent": null}
+{"key": "devel-2899::familyFriendly", "value": "no", "version": "v0", "parent": null}
+{"key": "devel-2899::near", "value": "the river", "version": "v0", "parent": null}
+{"key": "devel-3004::name", "value": "The Mill", "version": "v0", "parent": null}
+{"key": "devel-3004::eatType", "value": "coffee shop", "version": "v0", "parent": null}
+{"key": "devel-3004::food", "value": "English", "version": "v0", "parent": null}
+{"key": "devel-3004::priceRange", "value": "£20-25", "version": "v0", "parent": null}
+{"key": "devel-3004::customerRating", "value": "average", "version": "v0", "parent": null}
+{"key": "devel-3004::area", "value": "riverside", "version": "v0", "parent": null}
+{"key": "devel-3004::familyFriendly", "value": "no", "version": "v0", "parent": null}
+{"key": "devel-3004::near", "value": "The Sorrento", "version": "v0", "parent": null}
+{"key": "devel-3105::name", "value": "The Phoenix", "version": "v0", "parent": null}
+{"key": "devel-3105::eatType", "value": "restaurant", "version": "v0", "parent": null}
+{"key": "devel-3105::food", "value": "English", "version": "v0", "parent": null}
+{"key": "devel-3105::priceRange", "value": "high", "version": "v0", "parent": null}
+{"key": "devel-3105::customerRating", "value": "5 out of 5", "version": "v0", "parent": null}
+{"key": "devel-3105::area", "value": "riverside", "version": "v0", "parent": null}
+{"key": "devel-3105::familyFriendly", "value": "no", "version": "v0", "parent": null}
+{"key": "devel-3105::near", "value": "", "version": "v0", "parent": null}
+{"key": "devel-3131::name", "value": "The Phoenix", "version": "v0", "parent": null}
+{"key": "devel-3131::eatType", "value": "restaurant", "version": "v0", "parent": null}
+{"key": "devel-3131::food", "value": "English", "version": "v0", "parent": null}
+{"key": "devel-3131::priceRange", "value": "average", "version": "v0", "parent": null}
+{"key": "devel-3131::customerRating", "value": "average", "version": "v0", "parent": null}
+{"key": "devel-3131::area", "value": "city centre", "version": "v0", "parent": null}
+{"key": "devel-3131::familyFriendly", "value": "no", "version": "v0", "parent": null}
+{"key": "devel-3131::near", "value": "city centre", "version": "v0", "parent": null}
+{"key": "devel-3329::name", "value": "The Punter", "version": "v0", "parent": null}
+{"key": "devel-3329::eatType", "value": "restaurant", "version": "v0", "parent": null}
+{"key": "devel-3329::food", "value": "English", "version": "v0", "parent": null}
+{"key": "devel-3329::priceRange", "value": "high", "version": "v0", "parent": null}
+{"key": "devel-3329::customerRating", "value": "5 out of 5", "version": "v0", "parent": null}
+{"key": "devel-3329::area", "value": "riverside", "version": "v0", "parent": null}
+{"key": "devel-3329::familyFriendly", "value": "yes", "version": "v0", "parent": null}
+{"key": "devel-3329::near", "value": "the riverside", "version": "v0", "parent": null}
+{"key": "devel-3765::name", "value": "The Wrestlers", "version": "v0", "parent": null}
+{"key": "devel-3765::eatType", "value": "restaurant", "version": "v0", "parent": null}
+{"key": "devel-3765::food", "value": "English", "version": "v0", "parent": null}
+{"key": "devel-3765::priceRange", "value": "average", "version": "v0", "parent": null}
+{"key": "devel-3765::customerRating", "value": "3 out of 5", "version": "v0", "parent": null}
+{"key": "devel-3765::area", "value": "city centre", "version": "v0", "parent": null}
+{"key": "devel-3765::familyFriendly", "value": "no", "version": "v0", "parent": null}
+{"key": "devel-3765::near", "value": {"bad_format": "", "witness": "the reply has no key for near"}, "version": "v0", "parent": null}
+{"key": "devel-4011::name", "value": "The Wrestlers", "version": "v0", "parent": null}
+{"key": "devel-4011::eatType", "value": "coffee shop", "version": "v0", "parent": null}
+{"key": "devel-4011::food", "value": "", "version": "v0", "parent": null}
+{"key": "devel-4011::priceRange", "value": "high", "version": "v0", "parent": null}
+{"key": "devel-4011::customerRating", "value": "average", "version": "v0", "parent": null}
+{"key": "devel-4011::area", "value": "city centre", "version": "v0", "parent": null}
+{"key": "devel-4011::familyFriendly", "value": "no", "version": "v0", "parent": null}
+{"key": "devel-4011::near", "value": "Raja Indian Cuisine", "version": "v0", "parent": null}
+{"key": "devel-4112::name", "value": "The Travellers Rest Beefeater", "version": "v0", "parent": null}
+{"key": "devel-4112::eatType", "value": "restaurant", "version": "v0", "parent": null}
+{"key": "devel-4112::food", "value": "Indian", "version": "v0", "parent": null}
+{"key": "devel-4112::priceRange", "value": "average", "version": "v0", "parent": null}
+{"key": "devel-4112::customerRating", "value": "3 out of 5", "version": "v0", "parent": null}
+{"key": "devel-4112::area", "value": "riverside", "version": "v0", "parent": null}
+{"key": "devel-4112::familyFriendly", "value": "no", "version": "v0", "parent": null}
+{"key": "devel-4112::near", "value": "Raja Indian Cuisine", "version": "v0", "parent": null}

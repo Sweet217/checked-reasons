@@ -1,0 +1,29 @@
+{
+ "format": "checked-reasons/night/1",
+ "night": "2026-12-28",
+ "job": {
+  "id": "e2e.fold1.natural.REFLECT",
+  "block": "C",
+  "kind": "reflect",
+  "tier": 1,
+  "task": "e2e",
+  "fold": "fold1",
+  "variant": "natural",
+  "condition": "REFLECT",
+  "source": "e2e.fold1.natural.CR",
+  "depends": [
+   "e2e.fold1.natural.CR"
+  ]
+ },
+ "gateway": "http://localhost:8100",
+ "after_dev_opening": false,
+ "labeled": "2026-12-28T22:32:54-0600",
+ "budget": {
+  "task_calls": 0,
+  "critic_calls": 0,
+  "total": 0,
+  "source": "manifest",
+  "log_lines": 0
+ },
+ "budget_from": "e2e.fold1.natural.CR"
+}

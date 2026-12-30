@@ -1,0 +1,500 @@
+{"key": "test-0002::intent", "value": "card delivery estimate"}
+{"key": "test-0002::evidence", "value": "I ordered a card but it has not arrived. Help please!"}
+{"key": "test-0006::intent", "value": "card delivery estimate"}
+{"key": "test-0006::evidence", "value": "Do you know if there is a tracking number for the new card you sent me?"}
+{"key": "test-0019::intent", "value": "card arrival"}
+{"key": "test-0019::evidence", "value": "My card still hasn't arrived after 2 weeks."}
+{"key": "test-0026::intent", "value": "card delivery estimate"}
+{"key": "test-0026::evidence", "value": "I think something went wrong with my card delivery as I haven't received it yet."}
+{"key": "test-0046::intent", "value": "card linking"}
+{"key": "test-0046::evidence", "value": "How do I re-add a card to the app?"}
+{"key": "test-0050::intent", "value": "card linking"}
+{"key": "test-0050::evidence", "value": "How do I link a new card?"}
+{"key": "test-0067::intent", "value": "card linking"}
+{"key": "test-0067::evidence", "value": "how do I link a card I already have?"}
+{"key": "test-0086::intent", "value": "exchange rate"}
+{"key": "test-0086::evidence", "value": "How often do your exchange rates change"}
+{"key": "test-0094::intent", "value": "exchange rate"}
+{"key": "test-0094::evidence", "value": "What is the exchange rate like on this app?"}
+{"key": "test-0110::intent", "value": "exchange rate"}
+{"key": "test-0110::evidence", "value": "Where did your guys exchange rates come from?"}
+{"key": "test-0119::intent", "value": "exchange rate"}
+{"key": "test-0119::evidence", "value": "What is the current exchange rate for me?"}
+{"key": "test-0134::intent", "value": "exchange rate"}
+{"key": "test-0134::evidence", "value": "exchange rate was not correct"}
+{"key": "test-0147::intent", "value": "exchange rate"}
+{"key": "test-0147::evidence", "value": "I don't think your exchange rate is right. I need you to check the official interbank exchange please."}
+{"key": "test-0153::intent", "value": "wrong exchange rate for cash withdrawal"}
+{"key": "test-0153::evidence", "value": "The incorrect rate was used in my foreign purchase"}
+{"key": "test-0170::intent", "value": "extra_charge_on_statement"}
+{"key": "test-0170::evidence", "value": "I can see an extra 1£ charge on my app. Why did you charge me extra?"}
+{"key": "test-0202::intent", "value": "pending cash withdrawal"}
+{"key": "test-0202::evidence", "value": "My transaction is still showing that is pending from my cash withdrawal"}
+{"key": "test-0212::intent", "value": "pending cash withdrawal"}
+{"key": "test-0212::evidence", "value": "My cash in the ATM is still pending"}
+{"key": "test-0223::intent", "value": "pending cash withdrawal"}
+{"key": "test-0223::evidence", "value": "Is my cash withdrawal pending?"}
+{"key": "test-0263::intent", "value": "supported_cards_and_currencies"}
+{"key": "test-0263::evidence", "value": "Can you tell me what currency I can have?"}
+{"key": "test-0284::intent", "value": "card delivery estimate"}
+{"key": "test-0284::evidence", "value": "when my card will get here"}
+{"key": "test-0302::intent", "value": "card delivery estimate"}
+{"key": "test-0302::evidence", "value": "How long should I expect for the card to arrive?"}
+{"key": "test-0319::intent", "value": "card delivery estimate"}
+{"key": "test-0319::evidence", "value": "Can I have it be delivered at a certain time?"}
+{"key": "test-0330::intent", "value": "automatic_top_up"}
+{"key": "test-0330::evidence", "value": "Where can I find the \"auto-top\" feature?"}
+{"key": "test-0337::intent", "value": "top up limits"}
+{"key": "test-0337::evidence", "value": "Why are there limits on auto top-up?"}
+{"key": "test-0352::intent", "value": "automatic_top_up"}
+{"key": "test-0352::evidence", "value": "Will it automatically top-up if there isn't much money left?"}
+{"key": "test-0358::intent", "value": "automatic_top_up"}
+{"key": "test-0358::evidence", "value": "What is the highest limit for Auto Top?"}
+{"key": "test-0384::intent", "value": "card not working"}
+{"key": "test-0384::evidence", "value": "My card is broke, what do I do?"}
+{"key": "test-0405::intent", "value": "exchange via app"}
+{"key": "test-0405::evidence", "value": "How do I convert currencies with the app?"}
+{"key": "test-0415::intent", "value": "exchange rate"}
+{"key": "test-0415::evidence", "value": "How do I exchange my GBP to AUD?"}
+{"key": "test-0420::intent", "value": "exchange rate"}
+{"key": "test-0420::evidence", "value": "What is the best way to exchange currency?"}
+{"key": "test-0435::intent", "value": "exchange rate"}
+{"key": "test-0435::evidence", "value": "I think I want AUD and not GBP, can you help?"}
+{"key": "test-0449::intent", "value": "lost or stolen card"}
+{"key": "test-0449::evidence", "value": "I have a stolen card!"}
+{"key": "test-0453::intent", "value": ""}
+{"key": "test-0453::evidence", "value": "Is a copy of the police report necessary for completing the report process?"}
+{"key": "test-0473::intent", "value": "lost or stolen card"}
+{"key": "test-0473::evidence", "value": "I believe my credit card was stolen"}
+{"key": "test-0494::intent", "value": "age limit"}
+{"key": "test-0494::evidence", "value": "What is the age to open an account?"}
+{"key": "test-0496::intent", "value": "get physical card"}
+{"key": "test-0496::evidence", "value": "Can I open a bank account for my newborn baby?"}
+{"key": "test-0502::intent", "value": "age limit"}
+{"key": "test-0502::evidence", "value": "What's the minimum age for opening an account?"}
+{"key": "test-0514::intent", "value": "age limit"}
+{"key": "test-0514::evidence", "value": "What age do my kids need to be to use your service?"}
+{"key": "test-0541::intent", "value": "pin blocked"}
+{"key": "test-0541::evidence", "value": "I forgot my PIN and have been locked out of using my card"}
+{"key": "test-0551::intent", "value": "change_pin"}
+{"key": "test-0551::evidence", "value": "Can I reactivate my PIN?"}
+{"key": "test-0566::intent", "value": "contactless_not_working"}
+{"key": "test-0566::evidence", "value": "I've been unable to pay contactless with my card for over a week now."}
+{"key": "test-0569::intent", "value": "card not working"}
+{"key": "test-0569::evidence", "value": "my card if it didn't work when I tried to pay contactless at the shop today"}
+{"key": "test-0572::intent", "value": "contactless_not_working"}
+{"key": "test-0572::evidence", "value": "Contactless isn't working for me"}
+{"key": "test-0574::intent", "value": "contactless_not_working"}
+{"key": "test-0574::evidence", "value": "How do I check my security settings to allow contactless pay?"}
+{"key": "test-0584::intent", "value": "contactless_not_working"}
+{"key": "test-0584::evidence", "value": "I wanted to use my card contactless but it doesn't seem to be working"}
+{"key": "test-0600::intent", "value": "transfer fee charged"}
+{"key": "test-0600::evidence", "value": "how much do you charge to accept transfers"}
+{"key": "test-0602::intent", "value": "transfer fee charged"}
+{"key": "test-0602::evidence", "value": "I need to make a transfer, what will the fee be?"}
+{"key": "test-0614::intent", "value": "transfer fee charged"}
+{"key": "test-0614::evidence", "value": "Will a transfer incur a fee?"}
+{"key": "test-0618::intent", "value": "top up by card charge"}
+{"key": "test-0618::evidence", "value": "What are the fees for top-ups?"}
+{"key": "test-0625::intent", "value": "top up by bank transfer charge"}
+{"key": "test-0625::evidence", "value": "Is there a charge for topping up by transfer?"}
+{"key": "test-0660::intent", "value": "top up failed"}
+{"key": "test-0660::evidence", "value": "Why hasn't my top-up been completed?"}
+{"key": "test-0670::intent", "value": "pending top up"}
+{"key": "test-0670::evidence", "value": "My top up hasn't worked, it's been stuck in pending for the last couple hours"}
+{"key": "test-0693::intent", "value": "cancel_transfer"}
+{"key": "test-0693::evidence", "value": "Help me cancel my transaction"}
+{"key": "test-0704::intent", "value": "transaction charged twice"}
+{"key": "test-0704::evidence", "value": "I made a mistake with a transaction!"}
+{"key": "test-0732::intent", "value": "top up limits"}
+{"key": "test-0732::evidence", "value": "Is there a limit to top-up amounts?"}
+{"key": "test-0738::intent", "value": "top up limits"}
+{"key": "test-0738::evidence", "value": "Is there a limit to top-ups?"}
+{"key": "test-0751::intent", "value": "top up limits"}
+{"key": "test-0751::evidence", "value": "what is the most i can top up?"}
+{"key": "test-0756::intent", "value": "top up limits"}
+{"key": "test-0756::evidence", "value": "How can I tell if there is a top-up limit?"}
+{"key": "test-0768::intent", "value": "wrong amount of cash received"}
+{"key": "test-0768::evidence", "value": "The amount of cash I received was different than what I requested."}
+{"key": "test-0821::intent", "value": "exchange charge"}
+{"key": "test-0821::evidence", "value": "Can I check somewhere if there will be a fee on my payment or not?"}
+{"key": "test-0827::intent", "value": "card payment fee charged"}
+{"key": "test-0827::evidence", "value": "I have been charged with a fee for paying with my card."}
+{"key": "test-0828::intent", "value": "extra_charge_on_statement"}
+{"key": "test-0828::evidence", "value": "For the first time I got a fee on my account. How do I know when you charge these fees?"}
+{"key": "test-0849::intent", "value": "transfer timing"}
+{"key": "test-0849::evidence", "value": "how long do money transfers take?"}
+{"key": "test-0862::intent", "value": "transfer timing"}
+{"key": "test-0862::evidence", "value": "How long do transfers need to go through?"}
+{"key": "test-0865::intent", "value": "transfer not received by recipient"}
+{"key": "test-0865::evidence", "value": "My friend still hasn't gotten a transaction I made."}
+{"key": "test-0866::intent", "value": "transfer timing"}
+{"key": "test-0866::evidence", "value": "Im waiting for my transaction to go through."}
+{"key": "test-0869::intent", "value": "transfer timing"}
+{"key": "test-0869::evidence", "value": "How long will it take for my transaction to be completed?"}
+{"key": "test-0889::intent", "value": "supported_cards_and_currencies"}
+{"key": "test-0889::evidence", "value": "can you tell me what cards and currencies you take?"}
+{"key": "test-0901::intent", "value": "supported_cards_and_currencies"}
+{"key": "test-0901::evidence", "value": "Which forms of currency are accepted?"}
+{"key": "test-0919::intent", "value": "supported_cards_and_currencies"}
+{"key": "test-0919::evidence", "value": "Which cards and currencies do you support?"}
+{"key": "test-0921::intent", "value": "get virtual card"}
+{"key": "test-0921::evidence", "value": "How do you get a virtual card?"}
+{"key": "test-0927::intent", "value": "getting virtual card"}
+{"key": "test-0927::evidence", "value": "Where is the virtual card?"}
+{"key": "test-0935::intent", "value": "get virtual card"}
+{"key": "test-0935::evidence", "value": "Is this where I order a virtual card?"}
+{"key": "test-0938::intent", "value": "getting virtual card"}
+{"key": "test-0938::evidence", "value": "Where is the virtual card located?"}
+{"key": "test-0944::intent", "value": "get virtual card"}
+{"key": "test-0944::evidence", "value": "Can you help me sign up for a virtual card?"}
+{"key": "test-0956::intent", "value": "get virtual card"}
+{"key": "test-0956::evidence", "value": "I need to reorder my virtual card!"}
+{"key": "test-0983::intent", "value": "card acceptance"}
+{"key": "test-0983::evidence", "value": "Is my card usable anywhere?"}
+{"key": "test-0985::intent", "value": "card acceptance"}
+{"key": "test-0985::evidence", "value": "Can I use my card everywhere?"}
+{"key": "test-0992::intent", "value": "card acceptance"}
+{"key": "test-0992::evidence", "value": "Does every place of business accept this card?"}
+{"key": "test-0993::intent", "value": "card acceptance"}
+{"key": "test-0993::evidence", "value": "What places will accept my card?"}
+{"key": "test-0994::intent", "value": "card acceptance"}
+{"key": "test-0994::evidence", "value": "Can I use my card anywere?"}
+{"key": "test-1000::intent", "value": "Refund_not_showing_up"}
+{"key": "test-1000::evidence", "value": "My top-up was cancelled; will I receive a refund?"}
+{"key": "test-1005::intent", "value": "top up reverted"}
+{"key": "test-1005::evidence", "value": "It seems my top up is reverted?"}
+{"key": "test-1015::intent", "value": "top up reverted"}
+{"key": "test-1015::evidence", "value": "The application reverted my top-up."}
+{"key": "test-1021::intent", "value": "top up reverted"}
+{"key": "test-1021::evidence", "value": "Can you tell me why my top up was reverted?"}
+{"key": "test-1025::intent", "value": "top up failed"}
+{"key": "test-1025::evidence", "value": "I tryed to make a top-up with cryptocurrency but the payment was referted"}
+{"key": "test-1028::intent", "value": "top up reverted"}
+{"key": "test-1028::evidence", "value": "Was my top up reversed?"}
+{"key": "test-1040::intent", "value": "balance not updated after cheque or cash deposit"}
+{"key": "test-1040::evidence", "value": "I tried making an update to my balance using cheque just yesterday but it doesn't appear to have worked"}
+{"key": "test-1043::intent", "value": "transfer not received by recipient"}
+{"key": "test-1043::evidence", "value": "deposit I made a week ago still hasn't showed up"}
+{"key": "test-1048::intent", "value": "balance not updated after cash deposit"}
+{"key": "test-1048::evidence", "value": "cash from this morning has not deposited"}
+{"key": "test-1060::intent", "value": "transfer not received by recipient"}
+{"key": "test-1060::evidence", "value": "Where is my deposit?"}
+{"key": "test-1081::intent", "value": "transaction charged twice"}
+{"key": "test-1081::evidence", "value": "There is a charge on my card that I did not make"}
+{"key": "test-1085::intent", "value": "compromised_card"}
+{"key": "test-1085::evidence", "value": "I did not make this card payment."}
+{"key": "test-1089::intent", "value": "transaction charged twice"}
+{"key": "test-1089::evidence", "value": "I don't recall making that payment"}
+{"key": "test-1097::intent", "value": "card payment not recognised"}
+{"key": "test-1097::evidence", "value": "There is a card payment I do not recognise."}
+{"key": "test-1104::intent", "value": "transaction charged twice"}
+{"key": "test-1104::evidence", "value": "I have a payment listed in error."}
+{"key": "test-1109::intent", "value": "transfer"}
+{"key": "test-1109::evidence", "value": "I don't know where this transaction came from"}
+{"key": "test-1111::intent", "value": "transaction charged twice"}
+{"key": "test-1111::evidence", "value": "I know I didn't make this payment showing up on my card"}
+{"key": "test-1116::intent", "value": "transaction charged twice"}
+{"key": "test-1116::evidence", "value": "I think there has been a purchase made that wasn't by me."}
+{"key": "test-1117::intent", "value": "transaction charged twice"}
+{"key": "test-1117::evidence", "value": "There is a fraudulent charge on my statement."}
+{"key": "test-1124::intent", "value": "edit personal details"}
+{"key": "test-1124::evidence", "value": "need to change account name"}
+{"key": "test-1142::intent", "value": "edit personal details"}
+{"key": "test-1142::evidence", "value": "Where can I go to update my personal profile?"}
+{"key": "test-1145::intent", "value": "edit personal details"}
+{"key": "test-1145::evidence", "value": "I need help changing my last name on my account."}
+{"key": "test-1153::intent", "value": "edit personal details"}
+{"key": "test-1153::evidence", "value": "Where can I update my details?"}
+{"key": "test-1159::intent", "value": "edit personal details"}
+{"key": "test-1159::evidence", "value": "change the address on my account"}
+{"key": "test-1160::intent", "value": "verify my identity"}
+{"key": "test-1160::evidence", "value": "Why do you require so many details about my identity?"}
+{"key": "test-1172::intent", "value": "verify my identity"}
+{"key": "test-1172::evidence", "value": "Why do you require all my identity details?"}
+{"key": "test-1173::intent", "value": "verify my identity"}
+{"key": "test-1173::evidence", "value": "Why do you need so much information to verify my identity?"}
+{"key": "test-1195::intent", "value": "verify my identity"}
+{"key": "test-1195::evidence", "value": "Can I use my account if the identity verification is not complete?"}
+{"key": "test-1200::intent", "value": "verify my identity"}
+{"key": "test-1200::evidence", "value": "I cannot verify my identity"}
+{"key": "test-1205::intent", "value": "verify my identity"}
+{"key": "test-1205::evidence", "value": "It is impossible to verify my identity"}
+{"key": "test-1248::intent", "value": "change_pin"}
+{"key": "test-1248::evidence", "value": "I don't know where to look to find my PIN."}
+{"key": "test-1284::intent", "value": "supported_cards_and_currencies"}
+{"key": "test-1284::evidence", "value": "Are both Visa and Mastercard accepted?"}
+{"key": "test-1289::intent", "value": "get physical card"}
+{"key": "test-1289::evidence", "value": "Can I get a mastercard?"}
+{"key": "test-1314::intent", "value": "supported_cards_and_currencies"}
+{"key": "test-1314::evidence", "value": "Is it possible to receive a Visa and a MasterCard?"}
+{"key": "test-1317::intent", "value": "supported_cards_and_currencies"}
+{"key": "test-1317::evidence", "value": "Can you let me know if Visa is among the card scheme assignments?"}
+{"key": "test-1367::intent", "value": "top up limits"}
+{"key": "test-1367::evidence", "value": "Do these virtual cards have any caps on using them?"}
+{"key": "test-1386::intent", "value": "get disposable virtual card"}
+{"key": "test-1386::evidence", "value": "Can you explain the virtual cards limit?"}
+{"key": "test-1388::intent", "value": "get disposable virtual card"}
+{"key": "test-1388::evidence", "value": "I need to create several disposable cards per day."}
+{"key": "test-1408::intent", "value": "freeze account"}
+{"key": "test-1408::evidence", "value": "Someone is using my account to do online shopping! Please freeze it asap"}
+{"key": "test-1409::intent", "value": "compromised_card"}
+{"key": "test-1409::evidence", "value": "Someone else may be using my card. There are transactions I don't recognize."}
+{"key": "test-1431::intent", "value": "lost or stolen card"}
+{"key": "test-1431::evidence", "value": "If I feel someone has my card information, can I get a new card?"}
+{"key": "test-1452::intent", "value": "atm support"}
+{"key": "test-1452::evidence", "value": "How can I find the nearest ATM?"}
+{"key": "test-1484::intent", "value": "extra_charge_on_statement"}
+{"key": "test-1484::evidence", "value": "what is this charge on my account"}
+{"key": "test-1490::intent", "value": "direct_debit_payment_not_recognised"}
+{"key": "test-1490::evidence", "value": "direct debit payment on my app that is not from me"}
+{"key": "test-1527::intent", "value": "passcode_forgotten"}
+{"key": "test-1527::evidence", "value": "Something is wrong with my passcode"}
+{"key": "test-1536::intent", "value": "passcode_forgotten"}
+{"key": "test-1536::evidence", "value": "I need to reset my passcode. How do I do it?"}
+{"key": "test-1553::intent", "value": "passcode_forgotten"}
+{"key": "test-1553::evidence", "value": "What should I do if I forgot my passcode?"}
+{"key": "test-1563::intent", "value": "cash withdrawal not recognised"}
+{"key": "test-1563::evidence", "value": "The ATM did not allow me to withdraw"}
+{"key": "test-1573::intent", "value": "cash withdrawal not recognised"}
+{"key": "test-1573::evidence", "value": "I can't get money out of the ATM"}
+{"key": "test-1602::intent", "value": "pending card payment"}
+{"key": "test-1602::evidence", "value": "My card payment is still pending."}
+{"key": "test-1620::intent", "value": "pending card payment"}
+{"key": "test-1620::evidence", "value": "payment showing up on my card as pending"}
+{"key": "test-1633::intent", "value": "pending card payment"}
+{"key": "test-1633::evidence", "value": "the payment shows that it is pending"}
+{"key": "test-1641::intent", "value": "lost or stolen phone"}
+{"key": "test-1641::evidence", "value": "My phone was stolen yesterday. What should I do?"}
+{"key": "test-1668::intent", "value": "lost or stolen phone"}
+{"key": "test-1668::evidence", "value": "I got mugged yesterday and lost access to the app."}
+{"key": "test-1687::intent", "value": ""}
+{"key": "test-1687::evidence", "value": "I want to return an item."}
+{"key": "test-1690::intent", "value": "request_refund"}
+{"key": "test-1690::evidence", "value": "I need to cancel an order I recently made and start processing a refund"}
+{"key": "test-1709::intent", "value": "request_refund"}
+{"key": "test-1709::evidence", "value": "I want this amount reversed out of my account"}
+{"key": "test-1713::intent", "value": "request_refund"}
+{"key": "test-1713::evidence", "value": "I bought this item and was charged the wrong amount can I get a refund?"}
+{"key": "test-1719::intent", "value": "cancel_transfer"}
+{"key": "test-1719::evidence", "value": "I need to cancel a purchase I made."}
+{"key": "test-1736::intent", "value": "transfer"}
+{"key": "test-1736::evidence", "value": "Why was I unable to do a transfer?"}
+{"key": "test-1765::intent", "value": "request_refund"}
+{"key": "test-1765::evidence", "value": "I asked for a refund from a merchant a while ago, but I have not gotten my money back."}
+{"key": "test-1797::intent", "value": "request_refund"}
+{"key": "test-1797::evidence", "value": "I would like some help getting a refund back from a seller."}
+{"key": "test-1802::intent", "value": "declined card payment"}
+{"key": "test-1802::evidence", "value": "Why was my card payment declined?"}
+{"key": "test-1810::intent", "value": "declined card payment"}
+{"key": "test-1810::evidence", "value": "Why was a transaction on my card declined?"}
+{"key": "test-1829::intent", "value": "declined card payment"}
+{"key": "test-1829::evidence", "value": "my card payment is declined"}
+{"key": "test-1837::intent", "value": "declined card payment"}
+{"key": "test-1837::evidence", "value": "I tried using my card and it kept getting declined"}
+{"key": "test-1840::intent", "value": "pending transfer"}
+{"key": "test-1840::evidence", "value": "I did transfer, why is it pending"}
+{"key": "test-1869::intent", "value": "transfer timing"}
+{"key": "test-1869::evidence", "value": "I made a transfer 12 hours ago. Why is it still listed as pending?"}
+{"key": "test-1875::intent", "value": "transfer fee charged"}
+{"key": "test-1875::evidence", "value": "Will I be charged a fee?"}
+{"key": "test-1877::intent", "value": "transfer not received by recipient"}
+{"key": "test-1877::evidence", "value": "My transfer hasn't gone through yet."}
+{"key": "test-1892::intent", "value": "terminate_account"}
+{"key": "test-1892::evidence", "value": "I would like to close my account."}
+{"key": "test-1919::intent", "value": "terminate_account"}
+{"key": "test-1919::evidence", "value": "Can you terminate my account?"}
+{"key": "test-1934::intent", "value": "atm support"}
+{"key": "test-1934::evidence", "value": "My ATM got stuck and I'm not sure what to do."}
+{"key": "test-1977::intent", "value": "transaction charged twice"}
+{"key": "test-1977::evidence", "value": "I see what looks like duplicate charges on account"}
+{"key": "test-1986::intent", "value": "transaction charged twice"}
+{"key": "test-1986::evidence", "value": "I've been charged more than once for the same transaction"}
+{"key": "test-2005::intent", "value": "verify source of funds"}
+{"key": "test-2005::evidence", "value": "What is the source of my funds"}
+{"key": "test-2016::intent", "value": "verify source of funds"}
+{"key": "test-2016::evidence", "value": "I need my funds verified."}
+{"key": "test-2030::intent", "value": "verify source of funds"}
+{"key": "test-2030::evidence", "value": "How can I see where my money comes from?"}
+{"key": "test-2058::intent", "value": "transfer timing"}
+{"key": "test-2058::evidence", "value": "How long is my Europe transfer wait?"}
+{"key": "test-2072::intent", "value": "transfer timing"}
+{"key": "test-2072::evidence", "value": "How long to I have to wait for a transfer to reach my account?"}
+{"key": "test-2085::intent", "value": "pending card payment"}
+{"key": "test-2085::evidence", "value": "I made a payment but the app reverted the payment."}
+{"key": "test-2086::intent", "value": "reverted_card_payment?"}
+{"key": "test-2086::evidence", "value": "My payment was reverted by the app"}
+{"key": "test-2101::intent", "value": "transfer not received by recipient"}
+{"key": "test-2101::evidence", "value": "if a merchant refuses the payment"}
+{"key": "test-2106::intent", "value": "Refund_not_showing_up"}
+{"key": "test-2106::evidence", "value": "I bought something and the money appeared back into my account? Why?"}
+{"key": "test-2123::intent", "value": "change_pin"}
+{"key": "test-2123::evidence", "value": "how do I change my pin"}
+{"key": "test-2124::intent", "value": "change_pin"}
+{"key": "test-2124::evidence", "value": "Can i change my PIN at the ATM?"}
+{"key": "test-2132::intent", "value": "change_pin"}
+{"key": "test-2132::evidence", "value": "In what ATM can I change my pin?"}
+{"key": "test-2133::intent", "value": "change_pin"}
+{"key": "test-2133::evidence", "value": "I'd like to make a new PIN selection."}
+{"key": "test-2151::intent", "value": "change_pin"}
+{"key": "test-2151::evidence", "value": "Where can I find instructions to change my PIN?"}
+{"key": "test-2160::intent", "value": "transfer not received by recipient"}
+{"key": "test-2160::evidence", "value": "Why isn't it going through?"}
+{"key": "test-2171::intent", "value": "transfer not received by recipient"}
+{"key": "test-2171::evidence", "value": "I am having problems transferring to a beneficiary."}
+{"key": "test-2173::intent", "value": "transfer not received by recipient"}
+{"key": "test-2173::evidence", "value": "Why isn't my transfer not going through? I keep getting an error message."}
+{"key": "test-2183::intent", "value": "transfer not received by recipient"}
+{"key": "test-2183::evidence", "value": "error message saying that my transfer was not possible"}
+{"key": "test-2199::intent", "value": "beneficiary_not_allowed"}
+{"key": "test-2199::evidence", "value": "transfer to an account not allowed"}
+{"key": "test-2200::intent", "value": "transfer fee charged"}
+{"key": "test-2200::evidence", "value": "When I made a transfer, there was a fee. Why?"}
+{"key": "test-2205::intent", "value": "transfer fee charged"}
+{"key": "test-2205::evidence", "value": "What is the transfer fee charge?"}
+{"key": "test-2237::intent", "value": "transfer fee charged"}
+{"key": "test-2237::evidence", "value": "Why am I seeing this fee now?"}
+{"key": "test-2239::intent", "value": "transfer fee charged"}
+{"key": "test-2239::evidence", "value": "Can you explain the transfer fee to me?"}
+{"key": "test-2242::intent", "value": "supported_cards_and_currencies"}
+{"key": "test-2242::evidence", "value": "Can I receive my salary in a currency other than what it is deposited in?"}
+{"key": "test-2251::intent", "value": "transfer into account"}
+{"key": "test-2251::evidence", "value": "How do people send me money?"}
+{"key": "test-2254::intent", "value": "transfer into account"}
+{"key": "test-2254::evidence", "value": "Salary in GBP has been received, does it need to be configured elsewhere?"}
+{"key": "test-2260::intent", "value": "transfer into account"}
+{"key": "test-2260::evidence", "value": "Can I directly transfer my salary onto here?"}
+{"key": "test-2288::intent", "value": "transfer not received by recipient"}
+{"key": "test-2288::evidence", "value": "Why did my transfer not go through?"}
+{"key": "test-2291::intent", "value": "transfer not received by recipient"}
+{"key": "test-2291::evidence", "value": "how come my transfer didn't work"}
+{"key": "test-2292::intent", "value": "transfer not received by recipient"}
+{"key": "test-2292::evidence", "value": "I transferred my funds, why did it not go through?"}
+{"key": "test-2293::intent", "value": "transfer failed"}
+{"key": "test-2293::evidence", "value": "Why has my transfer failed?"}
+{"key": "test-2306::intent", "value": "transfer not received by recipient"}
+{"key": "test-2306::evidence", "value": "Is there any way you can help me get this money transferred over."}
+{"key": "test-2312::intent", "value": "transfer timing"}
+{"key": "test-2312::evidence", "value": "trying to do a really standard transfer 5 times already"}
+{"key": "test-2314::intent", "value": "transfer not received by recipient"}
+{"key": "test-2314::evidence", "value": "Says my transfer can't be completed"}
+{"key": "test-2352::intent", "value": "top up by bank transfer charge"}
+{"key": "test-2352::evidence", "value": "I would like use the bank transfer, but I don't understand the process, can you please explain, topping up?"}
+{"key": "test-2372::intent", "value": "verify top up"}
+{"key": "test-2372::evidence", "value": "Is it possible to verify a top up?"}
+{"key": "test-2381::intent", "value": "verify top up"}
+{"key": "test-2381::evidence", "value": "Why do I have to verify the top-up?"}
+{"key": "test-2386::intent", "value": "verify top up"}
+{"key": "test-2386::evidence", "value": "How is the top-up card verified?"}
+{"key": "test-2408::intent", "value": "getting spare card"}
+{"key": "test-2408::evidence", "value": "How would I go about getting a second card?"}
+{"key": "test-2413::intent", "value": "order_physical_card"}
+{"key": "test-2413::evidence", "value": "I need to get some more physical cards."}
+{"key": "test-2414::intent", "value": "getting spare card"}
+{"key": "test-2414::evidence", "value": "Would I be able to get another card for my account"}
+{"key": "test-2450::intent", "value": "top up by cash or cheque"}
+{"key": "test-2450::evidence", "value": "Where do I locate topping up with cash"}
+{"key": "test-2453::intent", "value": "atm support"}
+{"key": "test-2453::evidence", "value": "What type of deposits do you accept into my account?"}
+{"key": "test-2472::intent", "value": "top up by cash or cheque"}
+{"key": "test-2472::evidence", "value": "Can I send a cheque to do my top ups?"}
+{"key": "test-2475::intent", "value": "top up by cash or cheque"}
+{"key": "test-2475::evidence", "value": "can I use it to top off my account?"}
+{"key": "test-2477::intent", "value": "top up by card"}
+{"key": "test-2477::evidence", "value": "How can I top-up my card?"}
+{"key": "test-2489::intent", "value": "top up by card charge"}
+{"key": "test-2489::evidence", "value": "Is there a charge for physical cards"}
+{"key": "test-2497::intent", "value": "order_physical_card"}
+{"key": "test-2497::evidence", "value": "Please tell me how to get a physical card."}
+{"key": "test-2508::intent", "value": "order_physical_card"}
+{"key": "test-2508::evidence", "value": "Where do I order my card?"}
+{"key": "test-2512::intent", "value": "get physical card"}
+{"key": "test-2512::evidence", "value": "How can I get a real-life card of my own?"}
+{"key": "test-2552::intent", "value": "card payment not recognised"}
+{"key": "test-2552::evidence", "value": "Payments from my disposable virtual card don't work"}
+{"key": "test-2568::intent", "value": "wrong exchange rate for cash withdrawal"}
+{"key": "test-2568::evidence", "value": "Why is the exchange rate wrong for my international withdrawal?"}
+{"key": "test-2572::intent", "value": "exchange rate"}
+{"key": "test-2572::evidence", "value": {"bad_format": "Why is the exchange rate so exorbitant? This should have been a much higher amount of cash for that to apply.", "witness": "21 words, over the limit of 20"}}
+{"key": "test-2577::intent", "value": "wrong exchange rate for cash withdrawal"}
+{"key": "test-2577::evidence", "value": "I checked the exchange rate when I withdrew cash. But the actual rate that you applied was different."}
+{"key": "test-2580::intent", "value": "exchange rate"}
+{"key": "test-2580::evidence", "value": "I took out a foreign currency and the exchange rate is wrong."}
+{"key": "test-2595::intent", "value": "wrong exchange rate for cash withdrawal"}
+{"key": "test-2595::evidence", "value": "I used an ATM in a foreign currency but the rate applied is wrong!"}
+{"key": "test-2605::intent", "value": "get disposable virtual card"}
+{"key": "test-2605::evidence", "value": "What is a disposable virtual card?"}
+{"key": "test-2607::intent", "value": "get disposable virtual card"}
+{"key": "test-2607::evidence", "value": "How do the disposable cards work?"}
+{"key": "test-2609::intent", "value": "get disposable virtual card"}
+{"key": "test-2609::evidence", "value": "Where's the best place to get a disposable virtual card?"}
+{"key": "test-2634::intent", "value": "get disposable virtual card"}
+{"key": "test-2634::evidence", "value": "I need to order a disposable virtual card. Where can I do that at?"}
+{"key": "test-2647::intent", "value": "top up failed"}
+{"key": "test-2647::evidence", "value": "I attempted to top up but the app denied it"}
+{"key": "test-2676::intent", "value": "top up failed"}
+{"key": "test-2676::evidence", "value": "How do I know if my top up was unsuccessful?"}
+{"key": "test-2690::intent", "value": "transfer not received by recipient"}
+{"key": "test-2690::evidence", "value": "I transferred some money but I think it has gotten lost somewhere"}
+{"key": "test-2698::intent", "value": "transfer not received by recipient"}
+{"key": "test-2698::evidence", "value": "I can't see my latest bank transfer"}
+{"key": "test-2703::intent", "value": "transfer not received by recipient"}
+{"key": "test-2703::evidence", "value": "Why don't I have my transfer?"}
+{"key": "test-2711::intent", "value": "pending transfer"}
+{"key": "test-2711::evidence", "value": "My transfer is pending."}
+{"key": "test-2715::intent", "value": "transfer not received by recipient"}
+{"key": "test-2715::evidence", "value": "I transfered it and it isn't in my account."}
+{"key": "test-2731::intent", "value": "declined cash withdrawal"}
+{"key": "test-2731::evidence", "value": "I see a cash withdrawal that I did not perform"}
+{"key": "test-2738::intent", "value": "transfer not received by recipient"}
+{"key": "test-2738::evidence", "value": "I'm unsure of a withdrawl in my statement"}
+{"key": "test-2752::intent", "value": "cash withdrawal not recognised"}
+{"key": "test-2752::evidence", "value": "cash withdrawal transaction"}
+{"key": "test-2762::intent", "value": "exchange charge"}
+{"key": "test-2762::evidence", "value": "What are your currency exchange fees?"}
+{"key": "test-2787::intent", "value": "exchange rate"}
+{"key": "test-2787::evidence", "value": "When I travel, what will it cost to switch for my currency?"}
+{"key": "test-2795::intent", "value": "exchange charge"}
+{"key": "test-2795::evidence", "value": "Will it cost more money if my currency needs to be exchanged?"}
+{"key": "test-2813::intent", "value": "top up by bank transfer charge"}
+{"key": "test-2813::evidence", "value": "What are the top-up fees?"}
+{"key": "test-2822::intent", "value": "top up by card charge"}
+{"key": "test-2822::evidence", "value": "Is there a fee for topping up"}
+{"key": "test-2834::intent", "value": "top up by card charge"}
+{"key": "test-2834::evidence", "value": "Is their a fee for top ups?"}
+{"key": "test-2859::intent", "value": "activate_my_card"}
+{"key": "test-2859::evidence", "value": "how do I activate my card?"}
+{"key": "test-2866::intent", "value": "activate_my_card"}
+{"key": "test-2866::evidence", "value": "How can I activate my card"}
+{"key": "test-2870::intent", "value": "activate_my_card"}
+{"key": "test-2870::evidence", "value": "I would like to get help from someone with activating my card"}
+{"key": "test-2875::intent", "value": "activate_my_card"}
+{"key": "test-2875::evidence", "value": "I would like to activate my card to use now, can you help me?"}
+{"key": "test-2936::intent", "value": "getting physical card"}
+{"key": "test-2936::evidence", "value": "can I order a new one"}
+{"key": "test-2945::intent", "value": "getting physical card"}
+{"key": "test-2945::evidence", "value": "My card is very close to expiring. When can I order a new one and how do I do so?"}
+{"key": "test-2964::intent", "value": "top up by card"}
+{"key": "test-2964::evidence", "value": "Can I use my Apple Watch to to top up?"}
+{"key": "test-2966::intent", "value": "top up by card"}
+{"key": "test-2966::evidence", "value": "Top up on my Google Pay isn't working."}
+{"key": "test-2974::intent", "value": "top up by card charge"}
+{"key": "test-2974::evidence", "value": "Why can't I use my American Express with Apple Pay to top up my account?"}
+{"key": "test-2991::intent", "value": "top up failed"}
+{"key": "test-2991::evidence", "value": "My American Express is in my Apple Pay and the top up is failing"}
+{"key": "test-2994::intent", "value": "top up via apple watch"}
+{"key": "test-2994::evidence", "value": "How do I get the Top Up feature on my apple watch working?"}
+{"key": "test-3000::intent", "value": "verify my identity"}
+{"key": "test-3000::evidence", "value": "What can I use to verify my identify?"}
+{"key": "test-3001::intent", "value": "verify my identity"}
+{"key": "test-3001::evidence", "value": "What do you need to verify my identity?"}
+{"key": "test-3014::intent", "value": "verify my identity"}
+{"key": "test-3014::evidence", "value": "What's the process for ID verification?"}
+{"key": "test-3028::intent", "value": "verify my identity"}
+{"key": "test-3028::evidence", "value": "which kind of documentation do I need for identity check?"}
+{"key": "test-3038::intent", "value": "verify my identity"}
+{"key": "test-3038::evidence", "value": "What do I do for the identity check?"}
+{"key": "test-3064::intent", "value": ""}
+{"key": "test-3064::evidence", "value": "What locations are you in?"}
+{"key": "test-3067::intent", "value": "country_support"}
+{"key": "test-3067::evidence", "value": "What countries will my card be supported in?"}

@@ -1,0 +1,73 @@
+{"key": "train-00167::intent", "value": "card_linking", "version": "v1", "parent": "v0"}
+{"key": "train-00232::intent", "value": "activate_my_card", "version": "v1", "parent": "v0"}
+{"key": "train-00272::evidence", "value": "How do I make my card appear on the app?", "version": "v1", "parent": "v0"}
+{"key": "train-00515::evidence", "value": "The exchange rate for my payment last Saturday must be wrong because I was charged extra.", "version": "v1", "parent": "v0"}
+{"key": "train-00568::intent", "value": "transfer not received by recipient", "version": "v1", "parent": "v0"}
+{"key": "train-00575::intent", "value": "balance_not_updated_after_bank_transfer", "version": "v1", "parent": "v0"}
+{"key": "train-00609::intent", "value": "verify_source_of_funds", "version": "v1", "parent": "v0"}
+{"key": "train-01124::intent", "value": "transfer", "version": "v1", "parent": "v0"}
+{"key": "train-01142::intent", "value": "activate_my_card", "version": "v1", "parent": "v0"}
+{"key": "train-01657::intent", "value": "age_limit", "version": "v1", "parent": "v0"}
+{"key": "train-01681::intent", "value": "verify_source_of_funds", "version": "v1", "parent": "v0"}
+{"key": "train-01829::intent", "value": "transfer", "version": "v1", "parent": "v0"}
+{"key": "train-02254::intent", "value": "balance_not_updated_after_cheque_or_cash_deposit", "version": "v1", "parent": "v0"}
+{"key": "train-02254::evidence", "value": "balance not updated after cheque or cash deposit", "version": "v1", "parent": "v0"}
+{"key": "train-02277::intent", "value": "top_up_limits", "version": "v1", "parent": "v0"}
+{"key": "train-02277::evidence", "value": "what is the top-up limit for my card", "version": "v1", "parent": "v0"}
+{"key": "train-02546::intent", "value": "balance_not_updated_after_bank_transfer", "version": "v1", "parent": "v0"}
+{"key": "train-02588::intent", "value": "transfer_fee_charged", "version": "v1", "parent": "v0"}
+{"key": "train-02588::evidence", "value": "extra fee has been added to my card payment", "version": "v1", "parent": "v0"}
+{"key": "train-02712::intent", "value": "transfer_not_received_by_recipient", "version": "v1", "parent": "v0"}
+{"key": "train-02712::evidence", "value": "Is there a reason why a recipient might not see my money transaction", "version": "v1", "parent": "v0"}
+{"key": "train-02867::intent", "value": "pending_transfer", "version": "v1", "parent": "v0"}
+{"key": "train-02867::evidence", "value": "They still have yet to receive it", "version": "v1", "parent": "v0"}
+{"key": "train-02876::intent", "value": "supported_cards_and_currencies", "version": "v1", "parent": "v0"}
+{"key": "train-02876::evidence", "value": "With what currencies can I add money?", "version": "v1", "parent": "v0"}
+{"key": "train-02919::intent", "value": "supported_cards_and_currencies", "version": "v1", "parent": "v0"}
+{"key": "train-02919::evidence", "value": "Can I use any card and currency?", "version": "v1", "parent": "v0"}
+{"key": "train-03360::intent", "value": "balance_not_updated_after_cheque_or_cash_deposit", "version": "v1", "parent": "v0"}
+{"key": "train-03367::intent", "value": "balance_not_updated_after_cheque_or_cash_deposit", "version": "v1", "parent": "v0"}
+{"key": "train-03367::evidence", "value": "balance_not_updated_after_cheque_or_cash_deposit", "version": "v1", "parent": "v0"}
+{"key": "train-03544::intent", "value": "card_payment_not_recognised", "version": "v1", "parent": "v0"}
+{"key": "train-03726::intent", "value": "edit_personal_details", "version": "v1", "parent": "v0"}
+{"key": "train-03726::evidence", "value": "I've just been married", "version": "v1", "parent": "v0"}
+{"key": "train-03790::intent", "value": "verify_my_identity", "version": "v1", "parent": "v0"}
+{"key": "train-03790::evidence", "value": "why_verify_identity", "version": "v1", "parent": "v0"}
+{"key": "train-03917::evidence", "value": {"bad_format": "Hearing back from us regarding your important verification results may take 10 minutes to one hour time. If verification results do fail, double-check to make sure all of your images are clear -- make sure your photos have no glare or blurring. Note: These photos need to be readable as well. You also need to be 18 years of age or older. You must be a resident of Switzerland or the European Economic Area to open a new account.", "witness": "78 words, over the limit of 20"}, "version": "v1", "parent": "v0"}
+{"key": "train-04206::evidence", "value": "Can I get a Visa instead of a MasterCard?", "version": "v1", "parent": "v0"}
+{"key": "train-04324::intent", "value": "pending_top_up", "version": "v1", "parent": "v0"}
+{"key": "train-04505::intent", "value": "activate_my_card", "version": "v1", "parent": "v0"}
+{"key": "train-04767::intent", "value": "cancel_transfer", "version": "v1", "parent": "v0"}
+{"key": "train-04767::evidence", "value": "payment showing that I know I didn't make", "version": "v1", "parent": "v0"}
+{"key": "train-05069::intent", "value": "change_pin", "version": "v1", "parent": "v0"}
+{"key": "train-05078::intent", "value": "card payment wrong exchange rate", "version": "v1", "parent": "v0"}
+{"key": "train-05078::evidence", "value": "Withdrawal was working fine so far, but this morning suddenly got declined", "version": "v1", "parent": "v0"}
+{"key": "train-05830::evidence", "value": "When will a refund post to my account?", "version": "v1", "parent": "v0"}
+{"key": "train-05901::intent", "value": "transfer_fee_charged", "version": "v1", "parent": "v0"}
+{"key": "train-06063::evidence", "value": "pending_transfer", "version": "v1", "parent": "v0"}
+{"key": "train-06728::intent", "value": "cancel_transfer", "version": "v1", "parent": "v0"}
+{"key": "train-06799::intent", "value": "reverted_card_payment?", "version": "v1", "parent": "v0"}
+{"key": "train-06952::evidence", "value": "change pin", "version": "v1", "parent": "v0"}
+{"key": "train-07015::intent", "value": "transfer_fee_charged", "version": "v1", "parent": "v0"}
+{"key": "train-07299::intent", "value": "verify_source_of_funds", "version": "v1", "parent": "v0"}
+{"key": "train-07299::evidence", "value": "Is there going to be hidden transfer fees or currency conversion fees?", "version": "v1", "parent": "v0"}
+{"key": "train-07616::intent", "value": "transfer", "version": "v1", "parent": "v0"}
+{"key": "train-07616::evidence", "value": "What transfer methods do you accept?", "version": "v1", "parent": "v0"}
+{"key": "train-07978::intent", "value": "top_up_by_cheque", "version": "v1", "parent": "v0"}
+{"key": "train-07978::evidence", "value": "Will I be able to top up by cheque?", "version": "v1", "parent": "v0"}
+{"key": "train-08100::intent", "value": "get_physical_card", "version": "v1", "parent": "v0"}
+{"key": "train-08111::intent", "value": "activate_my_card", "version": "v1", "parent": "v0"}
+{"key": "train-08243::intent", "value": "wrong_exchange_rate_for_cash_withdrawal", "version": "v1", "parent": "v0"}
+{"key": "train-08260::evidence", "value": "Can i get money back in my home currency at ATM?", "version": "v1", "parent": "v0"}
+{"key": "train-08460::intent", "value": "get_disposable_virtual_card", "version": "v1", "parent": "v0"}
+{"key": "train-08535::intent", "value": "transfer not received by recipient", "version": "v1", "parent": "v0"}
+{"key": "train-08716::intent", "value": "balance_not_updated_after_bank_transfer", "version": "v1", "parent": "v0"}
+{"key": "train-08800::intent", "value": "cancel_transfer", "version": "v1", "parent": "v0"}
+{"key": "train-08800::evidence", "value": "Can you please cancel or freeze my card", "version": "v1", "parent": "v0"}
+{"key": "train-08966::intent", "value": "transfer_fee_charged", "version": "v1", "parent": "v0"}
+{"key": "train-09120::intent", "value": "top_up_by_card_charge", "version": "v1", "parent": "v0"}
+{"key": "train-09120::evidence", "value": "add money to my card", "version": "v1", "parent": "v0"}
+{"key": "train-09382::intent", "value": "declined_cash_withdrawal", "version": "v1", "parent": "v0"}
+{"key": "train-09382::evidence", "value": "I just got charged", "version": "v1", "parent": "v0"}
+{"key": "train-09561::intent", "value": "card_about_to_expire", "version": "v1", "parent": "v0"}
+{"key": "train-09991::intent", "value": "get_physical_card", "version": "v1", "parent": "v0"}

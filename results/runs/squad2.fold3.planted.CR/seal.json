@@ -1,0 +1,50 @@
+{
+ "run_id": "squad2.fold3.planted.CR",
+ "sealed_at": "2026-12-29T06:20:28Z",
+ "final_prompt": {
+  "file": "prompt_final.json",
+  "sha256": "4f865eb389631302a4a9fe39e4dab0105f8b0949c2ea82b1d45f94d7fd26da31"
+ },
+ "config_sha256": "aa33904cdbcd15288f41caf05da8342bb988ac96928840110e203cc7789fe6b8",
+ "config_source": "manifest",
+ "files": {
+  "candidates.jsonl": "f9cc3a0a13787db27895d0f882d64bab2447e0d93459dcfe412e128714fdc47d",
+  "critiques_round1.jsonl": "a6f14b76e08f8473222c334de98ee216096783a79536b5f06609bcb205d4e908",
+  "decisions_round1.jsonl": "e00f1d77d2f78b1bcbf3051e56dcf88d04b444cb9860c97ef5de614a1c01b874",
+  "history.json": "315e974971a0f28f3e99b8aa186780eab34ccacdb45be3c26fac841a30bb8c85",
+  "manifest.json": "6120a465a1fc5ea58eed9a6052c35a31b332e92f2c2d20c313c832bd9aa18ef2",
+  "night.json": "4d046e007dd73217311aa5fd2e581494de08249d1907a3b9beb951c14f0a87af",
+  "outputs_v0.jsonl": "a41ef49c47da6ea0ddc0a9fc331705a6bdf12440e9728c5595ef8ede2d37e1bf",
+  "prompt_final.json": "4f865eb389631302a4a9fe39e4dab0105f8b0949c2ea82b1d45f94d7fd26da31",
+  "prompt_v0.json": "4f865eb389631302a4a9fe39e4dab0105f8b0949c2ea82b1d45f94d7fd26da31",
+  "worklist.jsonl": "d1dfa5edd6e31542c54e2d4b7bd93a9f6c589986ca591662fededdbf96a6ac1e"
+ },
+ "call_log": {
+  "path": "results/calls/night1.jsonl",
+  "present": true,
+  "experiment_prefix": "squad2.fold3.planted.CR",
+  "calls": 72,
+  "first": {
+   "line": 17936,
+   "offset": 61054555,
+   "ts": 1798525170.0546749,
+   "call_id": "d192d5778ea64571b66a1d9a11f6e08a"
+  },
+  "last": {
+   "line": 18007,
+   "offset": 61256353,
+   "ts": 1798525226.152689,
+   "call_id": "858cc030d4f348ee9cf3e1243ad5b985"
+  },
+  "statuses": {
+   "200": 72
+  },
+  "log_bytes": 61261044,
+  "log_sha256": "088c2ed41caead3416fde394ae8e6d68a39d82a0566b8ae2073ce5acaba27963"
+ },
+ "freezes": {
+  "F1": "52a9d2a2c13967127920803fc2e07822e2c65d58c269cedc90a9804ca3a6e1ad",
+  "F2": "251cfeabf87af4f9b3603a964676caf3cb5abd0f78b819a472565f9d3ea59922",
+  "F3": "90f7c31ec6082330d2680517abc5c5799667698c719860ec2a33b73852c19c70"
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "run_id": "squad2.fold1.planted.CR-none",
+ "sealed_at": "2026-12-29T07:30:52Z",
+ "final_prompt": {
+  "file": "prompt_final.json",
+  "sha256": "4f97b38031679720acdf6f36a337dbd8b0c5b36af1906caa90bf9f15a3eea3d8"
+ },
+ "config_sha256": "3bd248631cc229fb5239aea0c823d26d238df059eee3685effd979ad05b1a777",
+ "config_source": "manifest",
+ "files": {
+  "candidates.jsonl": "e285f5749fe21eb5d681579e37ff9301770af7a54bbf74a034dec4c2d9728199",
+  "critiques_round1.jsonl": "d41c8903ea1d3c2c6e7de2b1fce59c40830481becb49f5c2bdef06115562628d",
+  "critiques_round2.jsonl": "ac1997ff5cab2a69a8e1a6521b60a7e735caaa8a9fd59c71ea30d3451c31729e",
+  "decisions_round1.jsonl": "a24c5e5b9fece1dc85c5e14b64ad09f20acb34ad050999756d3c73da698acb48",
+  "decisions_round2.jsonl": "ad2fb0ef916542ceba35d3a18f420fe1bec53a7322bc2887e0c9d3a8c753e7bc",
+  "history.json": "b2c9f05993c045347c581c29270715b0ac8764c29070db5ac49be8bee9076876",
+  "manifest.json": "eb5732216ea12254dbe37f7170d5aa087cd65d5587ea10af17dc48624507c815",
+  "night.json": "72c14c965a20823ae74c040519d161c07b11857481f432fe4e84f577b7d2014d",
+  "outputs_v0.jsonl": "97973eba40dcb9d3c385c039805829a2d24dd8252b2a07cafc7d3677db1f294b",
+  "outputs_v2.jsonl": "18f302c061da73a088b92b38a043ce789d3fa26f07298b6412aa4dc6d11add31",
+  "prompt_final.json": "4f97b38031679720acdf6f36a337dbd8b0c5b36af1906caa90bf9f15a3eea3d8",
+  "prompt_v0.json": "4f865eb389631302a4a9fe39e4dab0105f8b0949c2ea82b1d45f94d7fd26da31",
+  "worklist.jsonl": "fe77e5de552fd99f7255b8e13b7f31660303217139634f589fa757dca8c623bf"
+ },
+ "call_log": {
+  "path": "results/calls/night1.jsonl",
+  "present": true,
+  "experiment_prefix": "squad2.fold1.planted.CR-none",
+  "calls": 187,
+  "first": {
+   "line": 23724,
+   "offset": 80389977,
+   "ts": 1798529365.334738,
+   "call_id": "14fd775b2a5b4ab286d1814d29ae2e14"
+  },
+  "last": {
+   "line": 23910,
+   "offset": 80889897,
+   "ts": 1798529452.179033,
+   "call_id": "c387a36068dd487085a7c174796404f8"
+  },
+  "statuses": {
+   "200": 187
+  },
+  "log_bytes": 80892371,
+  "log_sha256": "083d0aa74dc75f2ad89934e573369dd97f21c60b0b009f43705573cd51041cd9"
+ },
+ "freezes": {
+  "F1": "52a9d2a2c13967127920803fc2e07822e2c65d58c269cedc90a9804ca3a6e1ad",
+  "F2": "251cfeabf87af4f9b3603a964676caf3cb5abd0f78b819a472565f9d3ea59922",
+  "F3": "90f7c31ec6082330d2680517abc5c5799667698c719860ec2a33b73852c19c70"
+ }
+}

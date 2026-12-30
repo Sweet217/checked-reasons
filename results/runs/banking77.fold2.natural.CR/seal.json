@@ -1,0 +1,52 @@
+{
+ "run_id": "banking77.fold2.natural.CR",
+ "sealed_at": "2026-12-29T04:14:05Z",
+ "final_prompt": {
+  "file": "prompt_final.json",
+  "sha256": "50ab71f6bc85b1f63b90a5ee8fa2f84ada84600fd63b8a310c766a4014507070"
+ },
+ "config_sha256": "aa33904cdbcd15288f41caf05da8342bb988ac96928840110e203cc7789fe6b8",
+ "config_source": "manifest",
+ "files": {
+  "candidates.jsonl": "25826d38988496538b2f4c4d24139893f1b101f6e4d64f9cba9801f2f49f7694",
+  "critiques_round1.jsonl": "b05c12e45af64c260a45eccd7d2f6ea08c5d03f36343394f3d0a4ebb4c076925",
+  "critiques_round2.jsonl": "f1a34a0c770a79d9a140045dc5d85eb55b759fd063a9274424b5a72ea8b03ead",
+  "decisions_round1.jsonl": "60306d3983cb6be2e92ca0ffebf6c9fa68f05239e4ce50d661f2b161a870a286",
+  "history.json": "c202d7be3ebef2c2986219498a863170acad9eec64e21ba96bf6993e8f5826a4",
+  "manifest.json": "86f84a7f258f7958802b15ca60d11949e2d7405f2f545d83dae79269f1ccd2fd",
+  "night.json": "a9ea9d6819bad6e56381232b19ada7a4ea6335830413846c4195f24edcadc328",
+  "outputs_v0.jsonl": "8392aa11013b93f88582dba3552d93376a372bcaafa1d97433d0f819b0a0cc64",
+  "outputs_v3.jsonl": "849e825ab303da7d458f80ac7dcd7cefc1eaf3bc5e548b81fdc89f55426f983f",
+  "prompt_final.json": "50ab71f6bc85b1f63b90a5ee8fa2f84ada84600fd63b8a310c766a4014507070",
+  "prompt_v0.json": "e283fabf85ac8c29708beb89d2830f3fd8de4d5860d50bd58c2829d839e1e261",
+  "worklist.jsonl": "2bcd520cfe54d65425d1522f6d369cea2c2984e855cfa954fdfd137617a4cc7d"
+ },
+ "call_log": {
+  "path": "results/calls/night1.jsonl",
+  "present": true,
+  "experiment_prefix": "banking77.fold2.natural.CR",
+  "calls": 277,
+  "first": {
+   "line": 9373,
+   "offset": 30978280,
+   "ts": 1798517440.015019,
+   "call_id": "75276899144b49de8254782cc8853f5b"
+  },
+  "last": {
+   "line": 9649,
+   "offset": 32147477,
+   "ts": 1798517643.553576,
+   "call_id": "ce8a54b7d65648eca3dbe24a1679e69b"
+  },
+  "statuses": {
+   "200": 277
+  },
+  "log_bytes": 32153206,
+  "log_sha256": "44b1ea1c1394231280ae08d6355001097074dc9eb42de8a1946b7c30e8f6be89"
+ },
+ "freezes": {
+  "F1": "52a9d2a2c13967127920803fc2e07822e2c65d58c269cedc90a9804ca3a6e1ad",
+  "F2": "251cfeabf87af4f9b3603a964676caf3cb5abd0f78b819a472565f9d3ea59922",
+  "F3": "90f7c31ec6082330d2680517abc5c5799667698c719860ec2a33b73852c19c70"
+ }
+}

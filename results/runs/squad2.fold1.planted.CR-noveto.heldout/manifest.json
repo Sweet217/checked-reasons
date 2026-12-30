@@ -1,0 +1,44 @@
+{
+ "format": "checked-reasons/heldout/1",
+ "run_id": "squad2.fold1.planted.CR-noveto.heldout",
+ "task": "squad2",
+ "condition": "CR-noveto",
+ "variant": "planted",
+ "split": "heldout",
+ "items": 250,
+ "items_sha256": "60d271752b9a65bf9a3773ca62799d33a4ea46a4a3c3e8f526126a1ad791f8ca",
+ "subsample": 250,
+ "source": {
+  "run": "squad2.fold1.planted.CR-noveto",
+  "seal_sha256": "935568c30c36ee61b4b5239d27edd97fee861f50b51baca1b8affc9da2a413b1",
+  "kind": "history",
+  "version": "v0"
+ },
+ "prompt_sha8": "78647e33",
+ "config_sha256": "995b5db623af6ee349a27d2f2a0891a46753ea8545e0d1089c6e6da1f68947b5",
+ "overrides": {
+  "SECOND_ANSWER": false
+ },
+ "task_model": "qwen2.5:1.5b",
+ "outputs": {
+  "total": {
+   "filled": 246,
+   "empty": 4,
+   "errors": 0,
+   "bad_format": 9
+  },
+  "by_field": {
+   "answer": {
+    "filled": 246,
+    "empty": 4,
+    "errors": 0,
+    "bad_format": 9
+   }
+  }
+ },
+ "errors": 0,
+ "status": "finished",
+ "started": "2026-12-29T02:15:14-0600",
+ "finished": "2026-12-29T02:15:14-0600",
+ "experiment": "squad2.fold1.planted.CR-noveto.heldout/heldout"
+}

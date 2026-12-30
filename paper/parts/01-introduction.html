@@ -1,0 +1,32 @@
+<div class="sec-head">I. Introduction</div>
+
+<p class="no-indent">When a prompt gives wrong outputs, a person reads a few failures, guesses why they happened and writes an instruction that should stop them. Usually nothing checks that the failures share a cause, that the cause can be seen in the input the model was given, or that the instruction fixes them without breaking outputs that were right. Automatic prompt optimizers run the same step at scale [[REF:ape,protegi,opro,textgrad,dspy,mipro,gepa]]. A model writes the new instructions, in several of these methods from free-text feedback on failures that nothing checks against the input. A task metric, usually computed on labeled examples, decides which version to keep.</p>
+
+<p>This paper proposes Checked Reasons (CR in the experiments). It asks what changes when a correction may be written only from a reason that is <i>typed</i>, <i>checked against the input</i> and <i>recurring</i>, and no gold label says whether the correction worked. Typed means one verdict from a closed list of [[N_VERDICTS]], such as <code>wrong_field</code> (the value belongs to another field). Checked means that a verdict settled by code carries a <i>witness</i>, the check that failed and what it found. A verdict from the critic model carries a short quote that code finds whole in the input, and code checks every claim it makes. Recurring means the same checked verdict on at least [[CFG_MIN_SUPPORT]] outputs in fields of one archetype, such as a task's label fields. The critic judges each output against the task's spec (field definitions, allowed values, empty rules) and the input, never against the prompt under correction.</p>
+
+<p>What is corrected is the prompt, never an output. A recurring reason becomes a rule, whose instruction is assembled from frozen template sentences chosen by the verdict and filled from the spec and the checked rule data. The instruction is appended to one field's rules slot, and nothing already in the prompt is changed. The prompt is not rendered again from the spec, because a deployed prompt carries edits that nobody tracked against any spec, and rendering it again would discard them. So every output CR reports is the task model's own answer under some version of the prompt, and the final version runs unchanged on held-out items the loop never saw.</p>
+
+<p>Each run works on one <i>fold</i>, a disjoint set of dev items (Section [[SEC_TASKS]]). A staged rule is kept only after the fold is answered again under it, every changed output is judged again by the same checks, and all [[N_CHECKS]] keep checks, K1 to K9, pass (Section [[SEC_METHOD]]-F). Among them, it must fix at least [[CFG_HIT_RATE_PCT]] of the outputs it targets. It also may break no larger a share of <i>protected</i> outputs than a content-free <i>placebo</i> edit breaks. An output is protected when the critic judged it ok or it agrees with a second read of the item, made from the spec and the input alone.</p>
+
+<p>"Without gold labels" is meant strictly. A CR run reads the items' inputs, the task's spec and parse profile and the models' answers, and no gold label, labeled example or label prior; code enforces this (Section [[SEC_METHOD]]-A). Every threshold was fixed in the code, mostly in <code>checked_reasons/config.py</code>, before any data of this study was read, and none was tuned on these tasks. Gold is opened in stages, once each, after the runs it scores are sealed (Section [[SEC_SETUP]]-D). What a gold-free run can show is that each kept change rests on reasons a person can check and, by its own checks, fixed or filled more outputs than it broke. The gold scores then test those checks.</p>
+
+<p>The scope is narrow: tasks whose outputs are named, typed fields (span, text, label, number, list, yes or no) that can be checked against the input. Open generation, answers from world knowledge or multi-step reasoning, and multi-turn or tool-using agents are not covered (Section [[SEC_LIMITATIONS]]). "Any task" in this scope is a design goal. What is measured is [[N_TASKS]] task kinds with short inputs and, in the main conditions, one task model and one critic model. Section [[SEC_TASKS]] names the code paths these inputs never exercised.</p>
+
+<p>The experiments ask four questions, answered in Section [[SEC_RESULTS]]:</p>
+<ul>
+<li><i>RQ1.</i> Does a prompt corrected only from checked reasons score better on held-out items than the starting prompt (BASE) and the placebo (PLACEBO), and how many items does it hurt (Section [[SEC_RESULTS]]-A)?</li>
+<li><i>RQ2.</i> How do checked corrections compare with REFLECT, a gold-free baseline that writes free-text reasons and rewrites the whole system prompt, at a budget of CR's calls with a floor of one full round (Section [[SEC_RESULTS]]-B)?</li>
+<li><i>RQ3.</i> Do the reasons CR acts on point at real errors? By dev gold, how often is a round-1 flag right, among the flags each check stopped and among those behind kept corrections (Section [[SEC_RESULTS]]-C)? On the planted copies, how much of the damage of each known wrong instruction does a correction undo, and does CR name it (Section [[SEC_RESULTS]]-D)?</li>
+<li><i>RQ4.</i> What does each check buy, measured by a condition that turns it off (Section [[SEC_RESULTS]]-E)?</li>
+</ul>
+<p class="no-indent">Section [[SEC_SETUP]] states the directions expected. They are expectations, not tests.</p>
+
+<p>The contributions are:</p>
+<ul>
+<li>the method, and an open-source tool that takes a task as data (a spec, a parse profile and the items), with no code of its own for any task (Section [[SEC_METHOD]]);</li>
+<li>a keep rule that measures its break allowance on a placebo edit rather than setting it to zero, and records the strict reading beside every decision (Section [[SEC_METHOD]]-F);</li>
+<li>decision records, version histories and a worklist that trace each correction to its checked reasons and its calls, and record what the method saw and left alone (Section [[SEC_METHOD]]-G);</li>
+<li>a measurement on [[N_TASKS]] public tasks that answers RQ1 to RQ4 (Sections [[SEC_TASKS]] to [[SEC_RESULTS]]). It runs on planted copies of the starting prompts with known wrong instructions, and on the starting prompts themselves where the room gate admits them.</li>
+</ul>
+
+<p>Sections [[SEC_RELATED]] to [[SEC_SETUP]] cover related work, the method, the tasks and the setup, Section [[SEC_RESULTS]] the results, and Sections [[SEC_DISCUSSION]] and [[SEC_LIMITATIONS]] their meaning and limits.</p>

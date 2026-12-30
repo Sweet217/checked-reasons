@@ -1,0 +1,20 @@
+{"key": "train-00885::intent", "value": "change_pin", "version": "v0", "parent": null}
+{"key": "train-00885::evidence", "value": "Can I have money in more than one currency in my account?", "version": "v0", "parent": null}
+{"key": "train-02118::intent", "value": "cancel_transfer", "version": "v0", "parent": null}
+{"key": "train-02118::evidence", "value": "can I cancel a transfer", "version": "v0", "parent": null}
+{"key": "train-02248::intent", "value": "get physical card", "version": "v0", "parent": null}
+{"key": "train-02248::evidence", "value": "what is the greatest number of times that i can top up", "version": "v0", "parent": null}
+{"key": "train-02455::intent", "value": "balance not updated after bank transfer", "version": "v0", "parent": null}
+{"key": "train-02455::evidence", "value": "ATM didn't give me what I asked for but my balance says it did", "version": "v0", "parent": null}
+{"key": "train-03312::intent", "value": "balance not updated after cheque or cash deposit", "version": "v0", "parent": null}
+{"key": "train-03312::evidence", "value": "balance has not changed, despite depositing a cheque", "version": "v0", "parent": null}
+{"key": "train-03915::intent", "value": "verify source of funds", "version": "v0", "parent": null}
+{"key": "train-03915::evidence", "value": "I am not able to prove my identity", "version": "v0", "parent": null}
+{"key": "train-04739::intent", "value": "cancel_transfer", "version": "v0", "parent": null}
+{"key": "train-04739::evidence", "value": "dispute a direct debit", "version": "v0", "parent": null}
+{"key": "train-04888::intent", "value": "contactless_not_working", "version": "v0", "parent": null}
+{"key": "train-04888::evidence", "value": "can't access my account", "version": "v0", "parent": null}
+{"key": "train-06539::intent", "value": "verify my identity", "version": "v0", "parent": null}
+{"key": "train-06539::evidence", "value": "need to verify source of funds", "version": "v0", "parent": null}
+{"key": "train-08597::intent", "value": "cancel_transfer", "version": "v0", "parent": null}
+{"key": "train-08597::evidence", "value": "looks like my top-up has been cancelled", "version": "v0", "parent": null}

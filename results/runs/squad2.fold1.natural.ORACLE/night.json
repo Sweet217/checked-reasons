@@ -1,0 +1,30 @@
+{
+ "format": "checked-reasons/night/1",
+ "night": "2026-12-28",
+ "job": {
+  "id": "squad2.fold1.natural.ORACLE",
+  "block": "T2",
+  "kind": "oracle",
+  "tier": 2,
+  "task": "squad2",
+  "fold": "fold1",
+  "variant": "natural",
+  "condition": "ORACLE",
+  "source": "squad2.fold1.natural.CR",
+  "depends": [
+   "squad2.fold1.natural.CR"
+  ],
+  "after": "dev_opening"
+ },
+ "gateway": "http://localhost:8100",
+ "after_dev_opening": true,
+ "labeled": "2026-12-29T01:13:34-0600",
+ "budget": {
+  "task_calls": 0,
+  "critic_calls": 0,
+  "total": 0,
+  "source": "manifest",
+  "log_lines": 0
+ },
+ "budget_from": "squad2.fold1.natural.CR"
+}

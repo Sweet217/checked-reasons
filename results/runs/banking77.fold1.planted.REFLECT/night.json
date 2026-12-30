@@ -1,0 +1,29 @@
+{
+ "format": "checked-reasons/night/1",
+ "night": "2026-12-28",
+ "job": {
+  "id": "banking77.fold1.planted.REFLECT",
+  "block": "C",
+  "kind": "reflect",
+  "tier": 1,
+  "task": "banking77",
+  "fold": "fold1",
+  "variant": "planted",
+  "condition": "REFLECT",
+  "source": "banking77.fold1.planted.CR",
+  "depends": [
+   "banking77.fold1.planted.CR"
+  ]
+ },
+ "gateway": "http://localhost:8100",
+ "after_dev_opening": false,
+ "labeled": "2026-12-28T22:46:18-0600",
+ "budget": {
+  "task_calls": 63,
+  "critic_calls": 16,
+  "total": 79,
+  "source": "call_log",
+  "log_lines": 79
+ },
+ "budget_from": "banking77.fold1.planted.CR"
+}

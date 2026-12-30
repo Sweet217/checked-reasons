@@ -1,0 +1,29 @@
+{
+ "format": "checked-reasons/night/1",
+ "night": "2026-12-28",
+ "job": {
+  "id": "cord.fold3.planted.REFLECT",
+  "block": "T2",
+  "kind": "reflect",
+  "tier": 2,
+  "task": "cord",
+  "fold": "fold3",
+  "variant": "planted",
+  "condition": "REFLECT",
+  "source": "cord.fold3.planted.CR",
+  "depends": [
+   "cord.fold3.planted.CR"
+  ]
+ },
+ "gateway": "http://localhost:8100",
+ "after_dev_opening": true,
+ "labeled": "2026-12-29T00:59:39-0600",
+ "budget": {
+  "task_calls": 85,
+  "critic_calls": 30,
+  "total": 115,
+  "source": "call_log",
+  "log_lines": 115
+ },
+ "budget_from": "cord.fold3.planted.CR"
+}

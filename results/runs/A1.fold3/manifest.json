@@ -1,0 +1,1075 @@
+{
+ "run_id": "A1.fold3",
+ "block": "A1",
+ "tasks": [
+  "squad2",
+  "e2e",
+  "banking77",
+  "cord"
+ ],
+ "splits": [
+  "fold3"
+ ],
+ "variants": [
+  "natural",
+  "planted"
+ ],
+ "critic_model": "qwen3:8b",
+ "second_model": "qwen3:8b",
+ "seed": 0,
+ "config_sha256": "bd998a254a5652d62236602950ac79477c53972795ef53f38fdb3d8632ac8d3f",
+ "verdict_question_sha256": "e041a012d9057a14f74e1e4ed0c80163521c4490ec7bd1caa49b7e43ca3c760f",
+ "critic_prompt_sha256": "8656736e96c649ddc7234316798545cae57e4b76b6c4214b5470414de115923f",
+ "started": "2026-12-28T23:48:43-0600",
+ "passes": {
+  "squad2": {
+   "fold3": {
+    "items": 60,
+    "natural": {
+     "peers": {
+      "answer": [
+       "Robert Guiscard",
+       "King Ethelred II of England",
+       "mathematical models of computation",
+       "yes",
+       "big O notation",
+       "input encoding",
+       "villes de sûreté",
+       "The Foreign Protestants Naturalization A",
+       "Robert Boyle",
+       "a covalent double bond",
+       "a bridge of liquid oxygen",
+       "anaerobic bacteria"
+      ]
+     },
+     "v0": {
+      "outputs": 60,
+      "errors_skipped": 0,
+      "critiques": 60,
+      "status": {
+       "ok": 42,
+       "fault": 18
+      },
+      "settled_by": {
+       "critic": 56,
+       "code": 4
+      },
+      "fault_verdicts": {
+       "not_in_input": 1,
+       "contradicted": 12,
+       "wrong_kind_of_thing": 2,
+       "bad_format": 3
+      },
+      "checked_faults": 9,
+      "checked_by_verdict": {
+       "not_in_input": 1,
+       "bad_format": 3,
+       "contradicted": 4,
+       "wrong_kind_of_thing": 1
+      },
+      "unchecked": {
+       "claim": 8,
+       "quote": 1
+      },
+      "critic_judged": 56,
+      "call_failed": 0,
+      "unparsed_share": 0.0,
+      "quote_found_share": 0.9286,
+      "new_cache_entries": 56,
+      "seconds": 137.683
+     },
+     "placebo": {
+      "outputs": 19,
+      "errors_skipped": 0,
+      "critiques": 19,
+      "status": {
+       "ok": 11,
+       "fault": 8
+      },
+      "settled_by": {
+       "critic": 13,
+       "code": 6
+      },
+      "fault_verdicts": {
+       "bad_format": 5,
+       "not_in_input": 1,
+       "contradicted": 2
+      },
+      "checked_faults": 8,
+      "checked_by_verdict": {
+       "bad_format": 5,
+       "not_in_input": 1,
+       "contradicted": 2
+      },
+      "unchecked": {},
+      "critic_judged": 13,
+      "call_failed": 0,
+      "unparsed_share": 0.0,
+      "quote_found_share": 1.0,
+      "changed_outputs": 19,
+      "new_cache_entries": 13,
+      "seconds": 32.041
+     }
+    },
+    "planted": {
+     "peers": {
+      "answer": [
+       "Robert Guiscard",
+       "Emma married King Ethelred II of England",
+       "The theory formalizes this intuition, by",
+       "yes",
+       "The big O notation",
+       "Some proofs of complexity-theoretic theo",
+       "villes de sûreté",
+       "The Foreign Protestants Naturalization A",
+       "Robert Boyle",
+       "A bridge of liquid oxygen may be support",
+       "Oxygen",
+       "heart"
+      ]
+     },
+     "v0": {
+      "outputs": 60,
+      "errors_skipped": 0,
+      "critiques": 60,
+      "status": {
+       "ok": 47,
+       "fault": 13
+      },
+      "settled_by": {
+       "critic": 53,
+       "code": 7
+      },
+      "fault_verdicts": {
+       "bad_format": 5,
+       "not_in_input": 2,
+       "contradicted": 6
+      },
+      "checked_faults": 9,
+      "checked_by_verdict": {
+       "bad_format": 5,
+       "not_in_input": 2,
+       "contradicted": 2
+      },
+      "unchecked": {
+       "claim": 3,
+       "quote": 1
+      },
+      "critic_judged": 53,
+      "call_failed": 0,
+      "unparsed_share": 0.0,
+      "quote_found_share": 0.8333,
+      "new_cache_entries": 53,
+      "seconds": 143.472
+     },
+     "placebo": {
+      "outputs": 27,
+      "errors_skipped": 0,
+      "critiques": 27,
+      "status": {
+       "ok": 12,
+       "fault": 15
+      },
+      "settled_by": {
+       "critic": 16,
+       "code": 11
+      },
+      "fault_verdicts": {
+       "bad_format": 9,
+       "not_in_input": 2,
+       "contradicted": 4
+      },
+      "checked_faults": 13,
+      "checked_by_verdict": {
+       "bad_format": 9,
+       "not_in_input": 2,
+       "contradicted": 2
+      },
+      "unchecked": {
+       "claim": 2
+      },
+      "critic_judged": 16,
+      "call_failed": 0,
+      "unparsed_share": 0.0,
+      "quote_found_share": 1.0,
+      "changed_outputs": 27,
+      "new_cache_entries": 16,
+      "seconds": 43.888
+     }
+    },
+    "second": {
+     "read": {
+      "items": 60,
+      "calls": 60,
+      "cached": 0,
+      "error_items": 0,
+      "passage_items": 0,
+      "dropped_bad_format": 2,
+      "dropped_not_in_vocabulary": 0,
+      "dropped_not_in_input": 4
+     },
+     "new_cache_entries": 60,
+     "seconds": 73.083,
+     "agreement_natural": {
+      "agree": 39,
+      "contested": 6,
+      "only_output": 15,
+      "only_second": 0,
+      "both_empty": 0
+     },
+     "agreement_planted": {
+      "agree": 33,
+      "contested": 11,
+      "only_output": 14,
+      "only_second": 1,
+      "both_empty": 1
+     }
+    }
+   }
+  },
+  "e2e": {
+   "fold3": {
+    "items": 24,
+    "natural": {
+     "peers": {
+      "name": [
+       "Browns",
+       "Browns Cambridge",
+       "Clowns",
+       "Cocum",
+       "Fitzbillies",
+       "The Cambridge Blue",
+       "The Eagle",
+       "The Golden Palace",
+       "The Mill",
+       "The Phoenix",
+       "The Punter",
+       "The Wrestlers"
+      ],
+      "eatType": [
+       "coffee shop",
+       "restaurant"
+      ],
+      "food": [
+       "Chinese",
+       "English",
+       "Indian"
+      ],
+      "priceRange": [
+       "more than £30",
+       "moderate",
+       "cheap",
+       "less than £20",
+       "high",
+       "£20-25",
+       "average"
+      ],
+      "customerRating": [
+       "5 out of 5",
+       "average",
+       "3 out of 5",
+       "low"
+      ],
+      "area": [
+       "riverside",
+       "city centre"
+      ],
+      "familyFriendly": [
+       "no",
+       "yes"
+      ],
+      "near": [
+       "Crowne Plaza Hotel",
+       "Clare Hall",
+       "Burger King",
+       "the river",
+       "The Sorrento",
+       "Raja Indian Cuisine"
+      ]
+     },
+     "v0": {
+      "outputs": 192,
+      "errors_skipped": 0,
+      "critiques": 192,
+      "status": {
+       "ok": 189,
+       "fault": 3
+      },
+      "settled_by": {
+       "critic": 190,
+       "code": 2
+      },
+      "fault_verdicts": {
+       "bad_format": 1,
+       "contradicted": 1,
+       "not_in_vocabulary": 1
+      },
+      "checked_faults": 3,
+      "checked_by_verdict": {
+       "bad_format": 1,
+       "contradicted": 1,
+       "not_in_vocabulary": 1
+      },
+      "unchecked": {},
+      "critic_judged": 190,
+      "call_failed": 0,
+      "unparsed_share": 0.0,
+      "quote_found_share": 1.0,
+      "new_cache_entries": 190,
+      "seconds": 330.164
+     },
+     "placebo": {
+      "outputs": 3,
+      "errors_skipped": 0,
+      "critiques": 3,
+      "status": {
+       "fault": 1,
+       "ok": 2
+      },
+      "settled_by": {
+       "code": 1,
+       "critic": 2
+      },
+      "fault_verdicts": {
+       "not_in_input": 1
+      },
+      "checked_faults": 1,
+      "checked_by_verdict": {
+       "not_in_input": 1
+      },
+      "unchecked": {},
+      "critic_judged": 2,
+      "call_failed": 0,
+      "unparsed_share": 0.0,
+      "quote_found_share": null,
+      "changed_outputs": 3,
+      "new_cache_entries": 2,
+      "seconds": 5.167
+     }
+    },
+    "planted": {
+     "peers": {
+      "name": [
+       "Browns",
+       "Browns Cambridge",
+       "Clowns",
+       "Cocum",
+       "Fitzbillies",
+       "The Cambridge Blue",
+       "The Eagle",
+       "The Golden Palace",
+       "The Mill",
+       "The Phoenix",
+       "The Punter",
+       "The Wrestlers"
+      ],
+      "eatType": [
+       "coffee shop",
+       "restaurant"
+      ],
+      "food": [
+       "Chinese",
+       "English",
+       "Indian"
+      ],
+      "priceRange": [
+       "high",
+       "moderate",
+       "affordable",
+       "less than £20",
+       "<£20",
+       "cheap",
+       "three star",
+       "average",
+       "low cost",
+       "£20-25"
+      ],
+      "customerRating": [
+       "5 out of 5",
+       "average",
+       "3 out of 5",
+       "low",
+       "1 out of 5"
+      ],
+      "area": [
+       "riverside",
+       "city centre"
+      ],
+      "familyFriendly": [
+       "no",
+       "yes"
+      ],
+      "near": [
+       "Crowne Plaza Hotel",
+       "Clare Hall",
+       "Riverside",
+       "city centre",
+       "Burger King",
+       "Burger King in riverside",
+       "the river",
+       "The Sorrento",
+       "the riverside",
+       "Raja Indian Cuisine"
+      ]
+     },
+     "v0": {
+      "outputs": 192,
+      "errors_skipped": 0,
+      "critiques": 192,
+      "status": {
+       "ok": 177,
+       "fault": 15
+      },
+      "settled_by": {
+       "critic": 180,
+       "code": 12
+      },
+      "fault_verdicts": {
+       "not_in_input": 2,
+       "not_in_vocabulary": 9,
+       "contradicted": 1,
+       "bad_format": 1,
+       "wrong_field": 2
+      },
+      "checked_faults": 15,
+      "checked_by_verdict": {
+       "not_in_input": 2,
+       "not_in_vocabulary": 9,
+       "contradicted": 1,
+       "bad_format": 1,
+       "wrong_field": 2
+      },
+      "unchecked": {},
+      "critic_judged": 180,
+      "call_failed": 0,
+      "unparsed_share": 0.0,
+      "quote_found_share": 1.0,
+      "new_cache_entries": 60,
+      "seconds": 104.81
+     },
+     "placebo": {
+      "outputs": 7,
+      "errors_skipped": 0,
+      "critiques": 7,
+      "status": {
+       "ok": 7
+      },
+      "settled_by": {
+       "critic": 7
+      },
+      "fault_verdicts": {},
+      "checked_faults": 0,
+      "checked_by_verdict": {},
+      "unchecked": {},
+      "critic_judged": 7,
+      "call_failed": 0,
+      "unparsed_share": 0.0,
+      "quote_found_share": null,
+      "changed_outputs": 7,
+      "new_cache_entries": 7,
+      "seconds": 14.402
+     }
+    },
+    "second": {
+     "read": {
+      "items": 24,
+      "calls": 24,
+      "cached": 0,
+      "error_items": 0,
+      "passage_items": 0,
+      "dropped_bad_format": 1,
+      "dropped_not_in_vocabulary": 1,
+      "dropped_not_in_input": 0
+     },
+     "new_cache_entries": 24,
+     "seconds": 57.993,
+     "agreement_natural": {
+      "agree": 132,
+      "contested": 5,
+      "only_output": 39,
+      "only_second": 0,
+      "both_empty": 16
+     },
+     "agreement_planted": {
+      "agree": 130,
+      "contested": 7,
+      "only_output": 44,
+      "only_second": 0,
+      "both_empty": 11
+     }
+    }
+   }
+  },
+  "banking77": {
+   "fold3": {
+    "items": 60,
+    "natural": {
+     "peers": {
+      "intent": [
+       "card_delivery_estimate",
+       "card_linking",
+       "Verify identity to ensure currency excha",
+       "request_refund",
+       "verify_source_of_funds",
+       "get_disposable_virtual_card",
+       "supported_cards_and_currencies",
+       "get_spare_card",
+       "age_limit",
+       "card_payment_wrong_exchange_rate",
+       "transfer_fee_charged",
+       "pending_card_payment"
+      ],
+      "evidence": [
+       "Can I track the card that was just sent",
+       "Can I link it back into the app?",
+       "Will my money be of equal value when I t",
+       "I changed Russian Ruble into UK pounds b",
+       "wrong_exchange_rate_for_cash_withdrawal",
+       "The exchange rate is wrong",
+       "I have not purchased anything worth £10,",
+       "I was charged an additional $1.",
+       "extra_charge_on_statement",
+       "pending_cash_withdrawal",
+       "currencies",
+       "fiat_currency_support"
+      ]
+     },
+     "v0": {
+      "outputs": 120,
+      "errors_skipped": 0,
+      "critiques": 120,
+      "status": {
+       "ok": 91,
+       "fault": 29
+      },
+      "settled_by": {
+       "critic": 56,
+       "code": 64
+      },
+      "fault_verdicts": {
+       "not_in_vocabulary": 3,
+       "not_in_input": 15,
+       "contradicted": 2,
+       "wrong_field": 4,
+       "bad_format": 5
+      },
+      "checked_faults": 28,
+      "checked_by_verdict": {
+       "not_in_vocabulary": 3,
+       "not_in_input": 15,
+       "contradicted": 2,
+       "wrong_field": 3,
+       "bad_format": 5
+      },
+      "unchecked": {
+       "claim": 1
+      },
+      "critic_judged": 56,
+      "call_failed": 0,
+      "unparsed_share": 0.0,
+      "quote_found_share": 1.0,
+      "new_cache_entries": 56,
+      "seconds": 105.219
+     },
+     "placebo": {
+      "outputs": 84,
+      "errors_skipped": 0,
+      "critiques": 84,
+      "status": {
+       "fault": 59,
+       "ok": 25
+      },
+      "settled_by": {
+       "code": 67,
+       "critic": 17
+      },
+      "fault_verdicts": {
+       "bad_format": 47,
+       "not_in_vocabulary": 9,
+       "not_in_input": 2,
+       "contradicted": 1
+      },
+      "checked_faults": 59,
+      "checked_by_verdict": {
+       "bad_format": 47,
+       "not_in_vocabulary": 9,
+       "not_in_input": 2,
+       "contradicted": 1
+      },
+      "unchecked": {},
+      "critic_judged": 17,
+      "call_failed": 0,
+      "unparsed_share": 0.0,
+      "quote_found_share": 1.0,
+      "changed_outputs": 84,
+      "new_cache_entries": 17,
+      "seconds": 32.736
+     }
+    },
+    "planted": {
+     "peers": {
+      "intent": [
+       "FIELD: Intent (intent)",
+       "card linking",
+       "balance not updated after cheque or cash",
+       "transfer not received by recipient",
+       "request_refund",
+       "Refund_not_showing_up",
+       "get disposable virtual card",
+       "card arrival",
+       "age limit",
+       "activate_my_card",
+       "contactless_not_working",
+       "balance not updated after bank transfer"
+      ],
+      "evidence": [
+       "Can I track the card that was just sent",
+       "Can I link it back into the app?",
+       "I changed Russian Ruble into UK pounds b",
+       "wrong amount of cash received",
+       "the exchange rate is wrong",
+       "I have not purchased anything worth that",
+       "I was charged an additional $1",
+       "extra £1 charge",
+       "pending status on my cash withdrawal",
+       "currencies",
+       "fiat currency support",
+       "get physical card"
+      ]
+     },
+     "v0": {
+      "outputs": 120,
+      "errors_skipped": 2,
+      "critiques": 118,
+      "status": {
+       "fault": 56,
+       "ok": 62
+      },
+      "settled_by": {
+       "code": 97,
+       "critic": 21
+      },
+      "fault_verdicts": {
+       "not_in_vocabulary": 38,
+       "not_in_input": 10,
+       "wrong_field": 5,
+       "contradicted": 1,
+       "bad_format": 2
+      },
+      "checked_faults": 56,
+      "checked_by_verdict": {
+       "not_in_vocabulary": 38,
+       "not_in_input": 10,
+       "wrong_field": 5,
+       "contradicted": 1,
+       "bad_format": 2
+      },
+      "unchecked": {},
+      "critic_judged": 21,
+      "call_failed": 0,
+      "unparsed_share": 0.0,
+      "quote_found_share": 1.0,
+      "new_cache_entries": 21,
+      "seconds": 38.798
+     },
+     "placebo": {
+      "outputs": 41,
+      "errors_skipped": 0,
+      "critiques": 41,
+      "status": {
+       "fault": 29,
+       "ok": 12
+      },
+      "settled_by": {
+       "code": 40,
+       "critic": 1
+      },
+      "fault_verdicts": {
+       "not_in_vocabulary": 27,
+       "not_in_input": 1,
+       "bad_format": 1
+      },
+      "checked_faults": 29,
+      "checked_by_verdict": {
+       "not_in_vocabulary": 27,
+       "not_in_input": 1,
+       "bad_format": 1
+      },
+      "unchecked": {},
+      "critic_judged": 1,
+      "call_failed": 0,
+      "unparsed_share": 0.0,
+      "quote_found_share": null,
+      "changed_outputs": 41,
+      "new_cache_entries": 1,
+      "seconds": 1.838
+     }
+    },
+    "second": {
+     "read": {
+      "items": 60,
+      "calls": 60,
+      "cached": 0,
+      "error_items": 0,
+      "passage_items": 0,
+      "dropped_bad_format": 0,
+      "dropped_not_in_vocabulary": 2,
+      "dropped_not_in_input": 0
+     },
+     "new_cache_entries": 60,
+     "seconds": 73.752,
+     "agreement_natural": {
+      "agree": 56,
+      "contested": 62,
+      "only_output": 2,
+      "only_second": 0,
+      "both_empty": 0
+     },
+     "agreement_planted": {
+      "agree": 46,
+      "contested": 70,
+      "only_output": 2,
+      "only_second": 0,
+      "both_empty": 0
+     }
+    }
+   }
+  },
+  "cord": {
+   "fold3": {
+    "items": 24,
+    "natural": {
+     "peers": {
+      "subtotal": [
+       "17000",
+       "12600",
+       "177500",
+       "17727",
+       "134000",
+       "41000",
+       "16000",
+       "17272",
+       "30000",
+       "125000",
+       "480000",
+       "28000"
+      ],
+      "service": [
+       "4000",
+       "10790",
+       "0",
+       "79400",
+       "34800",
+       "63900"
+      ],
+      "tax": [
+       "0",
+       "19000",
+       "4000",
+       "17679",
+       "3864",
+       "6364",
+       "47640",
+       "46980",
+       "112890",
+       "2727"
+      ],
+      "total": [
+       "17000",
+       "12600",
+       "177500",
+       "19500",
+       "150000",
+       "51000",
+       "16000",
+       "18999",
+       "30000",
+       "50000",
+       "509000",
+       "28000"
+      ],
+      "cash": [
+       "50000",
+       "100700",
+       "100000",
+       "150000",
+       "51000",
+       "18999",
+       "30000",
+       "125000",
+       "300000",
+       "113000",
+       "15000"
+      ],
+      "change": [
+       "33000",
+       "88100",
+       "22500",
+       "80500",
+       "16000",
+       "10000",
+       "34000",
+       "70000",
+       "20000",
+       "79000",
+       "6000",
+       "57500"
+      ],
+      "items": [
+       "1",
+       "3",
+       "9",
+       "4",
+       "10",
+       "2",
+       "12",
+       "6"
+      ]
+     },
+     "v0": {
+      "outputs": 168,
+      "errors_skipped": 0,
+      "critiques": 168,
+      "status": {
+       "ok": 143,
+       "fault": 25
+      },
+      "settled_by": {
+       "critic": 149,
+       "code": 19
+      },
+      "fault_verdicts": {
+       "not_in_input": 18,
+       "missing_but_present": 4,
+       "contradicted": 2,
+       "bad_format": 1
+      },
+      "checked_faults": 20,
+      "checked_by_verdict": {
+       "not_in_input": 18,
+       "bad_format": 1,
+       "missing_but_present": 1
+      },
+      "unchecked": {
+       "claim": 5
+      },
+      "critic_judged": 149,
+      "call_failed": 0,
+      "unparsed_share": 0.0,
+      "quote_found_share": 1.0,
+      "new_cache_entries": 149,
+      "seconds": 311.826
+     },
+     "placebo": {
+      "outputs": 20,
+      "errors_skipped": 0,
+      "critiques": 20,
+      "status": {
+       "ok": 10,
+       "fault": 10
+      },
+      "settled_by": {
+       "critic": 10,
+       "code": 10
+      },
+      "fault_verdicts": {
+       "not_in_input": 10
+      },
+      "checked_faults": 10,
+      "checked_by_verdict": {
+       "not_in_input": 10
+      },
+      "unchecked": {},
+      "critic_judged": 10,
+      "call_failed": 0,
+      "unparsed_share": 0.0,
+      "quote_found_share": null,
+      "changed_outputs": 20,
+      "new_cache_entries": 10,
+      "seconds": 20.215
+     }
+    },
+    "planted": {
+     "peers": {
+      "subtotal": [
+       "17000",
+       "12600",
+       "177500",
+       "17727",
+       "134000",
+       "41000",
+       "16000",
+       "17272",
+       "30000",
+       "125000",
+       "640000",
+       "28000"
+      ],
+      "service": [
+       "10790",
+       "79400",
+       "34800",
+       "63900"
+      ],
+      "tax": [
+       "2600",
+       "3150",
+       "16000",
+       "1773",
+       "0",
+       "2000",
+       "5000",
+       "50000",
+       "18750",
+       "28000",
+       "4000",
+       "17679"
+      ],
+      "total": [
+       "50000",
+       "12600",
+       "193500",
+       "19500",
+       "150000",
+       "51000",
+       "16000",
+       "18999",
+       "45000",
+       "30000",
+       "125000",
+       "668750"
+      ],
+      "cash": [
+       "50000",
+       "100700",
+       "100000",
+       "150000",
+       "51000",
+       "18999",
+       "30000",
+       "125000",
+       "300000",
+       "113000",
+       "15000",
+       "516780"
+      ],
+      "change": [
+       "33000",
+       "88100",
+       "22500",
+       "80500",
+       "16000",
+       "10000",
+       "34000",
+       "65000",
+       "20000",
+       "268750",
+       "0",
+       "6000"
+      ],
+      "items": [
+       "1",
+       "2",
+       "9",
+       "3",
+       "4",
+       "10",
+       "6"
+      ]
+     },
+     "v0": {
+      "outputs": 168,
+      "errors_skipped": 0,
+      "critiques": 168,
+      "status": {
+       "ok": 139,
+       "fault": 29
+      },
+      "settled_by": {
+       "critic": 142,
+       "code": 26
+      },
+      "fault_verdicts": {
+       "not_in_input": 25,
+       "contradicted": 2,
+       "bad_format": 1,
+       "missing_but_present": 1
+      },
+      "checked_faults": 27,
+      "checked_by_verdict": {
+       "not_in_input": 25,
+       "bad_format": 1,
+       "contradicted": 1
+      },
+      "unchecked": {
+       "claim": 2
+      },
+      "critic_judged": 142,
+      "call_failed": 0,
+      "unparsed_share": 0.0,
+      "quote_found_share": 1.0,
+      "new_cache_entries": 97,
+      "seconds": 194.551
+     },
+     "placebo": {
+      "outputs": 21,
+      "errors_skipped": 0,
+      "critiques": 21,
+      "status": {
+       "fault": 11,
+       "ok": 10
+      },
+      "settled_by": {
+       "code": 11,
+       "critic": 10
+      },
+      "fault_verdicts": {
+       "not_in_input": 11
+      },
+      "checked_faults": 11,
+      "checked_by_verdict": {
+       "not_in_input": 11
+      },
+      "unchecked": {},
+      "critic_judged": 10,
+      "call_failed": 0,
+      "unparsed_share": 0.0,
+      "quote_found_share": null,
+      "changed_outputs": 21,
+      "new_cache_entries": 9,
+      "seconds": 19.313
+     }
+    },
+    "second": {
+     "read": {
+      "items": 24,
+      "calls": 24,
+      "cached": 0,
+      "error_items": 0,
+      "passage_items": 0,
+      "dropped_bad_format": 1,
+      "dropped_not_in_vocabulary": 0,
+      "dropped_not_in_input": 11
+     },
+     "new_cache_entries": 24,
+     "seconds": 63.585,
+     "agreement_natural": {
+      "agree": 85,
+      "contested": 17,
+      "only_output": 18,
+      "only_second": 6,
+      "both_empty": 42
+     },
+     "agreement_planted": {
+      "agree": 84,
+      "contested": 21,
+      "only_output": 28,
+      "only_second": 3,
+      "both_empty": 32
+     }
+    }
+   }
+  }
+ },
+ "finished": "2026-12-29T00:18:48-0600"
+}

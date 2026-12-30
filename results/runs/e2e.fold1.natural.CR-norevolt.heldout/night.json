@@ -1,0 +1,22 @@
+{
+ "format": "checked-reasons/night/1",
+ "night": "2026-12-28",
+ "job": {
+  "id": "e2e.fold1.natural.CR-norevolt.heldout",
+  "block": "T2",
+  "kind": "heldout",
+  "tier": 2,
+  "task": "e2e",
+  "fold": "fold1",
+  "variant": "natural",
+  "condition": "CR-norevolt",
+  "source": "e2e.fold1.natural.CR-norevolt",
+  "depends": [
+   "e2e.fold1.natural.CR-norevolt"
+  ],
+  "subsample": 150
+ },
+ "gateway": "http://localhost:8100",
+ "after_dev_opening": true,
+ "labeled": "2026-12-29T01:07:05-0600"
+}

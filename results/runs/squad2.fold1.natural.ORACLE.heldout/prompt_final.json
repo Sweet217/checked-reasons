@@ -1,0 +1,9 @@
+{
+ "task": "squad2",
+ "variant": "natural",
+ "version": "r1",
+ "condition": "ORACLE",
+ "prompt_sha8": "83537fc2",
+ "system": "Read the passage and answer the question by copying the shortest part of the passage that directly answers the question, word for word. Do not add, remove, or alter any words. If the passage does not answer the question, leave the field empty.\n\nFIELD: Answer (answer)\nDEFINITION: The shortest part of the passage that answers the question, copied exactly as it is written there.\nEMPTY: Leave it empty if the passage does not answer the question.\nLIMITS: at most 30 words\nFORM: A short span copied from the passage.\n\nReturn only JSON on one line with the key answer. Use \"\" for an empty field.",
+ "user_template": "PASSAGE:\n{context}\n\nQUESTION: {question}"
+}

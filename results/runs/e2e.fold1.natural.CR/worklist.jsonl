@@ -1,0 +1,2 @@
+{"kind": "below_min_support", "field": "priceRange", "verdict": "not_in_vocabulary", "item_id": "devel-2200", "rule_id": "", "check": "recurrence", "round": 1, "detail": "cluster not_in_vocabulary/label has 1 checked members, fewer than 3"}
+{"kind": "below_min_support", "field": "near", "verdict": "wrong_kind_of_thing", "item_id": "devel-4271", "rule_id": "", "check": "recurrence", "round": 1, "detail": "cluster wrong_kind_of_thing/entity_name has 1 checked members, fewer than 3"}

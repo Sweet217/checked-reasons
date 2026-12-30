@@ -1,0 +1,84 @@
+{
+ "run_id": "squad2.fold3.natural.REFLECT",
+ "rounds": 1,
+ "system_final": "Read the passage and answer the question by copying the answer from the passage.\n\nFIELD: Answer (answer)\nDEFINITION: The shortest part of the passage that answers the question, copied exactly as it is written there.\nEMPTY: Leave it empty if the passage does not answer the question.\nFORMAT: A short span copied from the passage.\n\nReturn only JSON on one line with the key answer. Use \"\" for an empty field.\n<<KEEP ALLOWED VALUES 1>>",
+ "systems": [
+  "Read the passage and answer the question by copying the answer from the passage.\n\nFIELD: Answer (answer)\nDEFINITION: The shortest part of the passage that answers the question, copied exactly as it is written there.\nEMPTY: Leave it empty if the passage does not answer the question.\nFORMAT: A short span copied from the passage.\n\nReturn only JSON on one line with the key answer. Use \"\" for an empty field.",
+  "Read the passage and answer the question by copying the answer from the passage.\n\nFIELD: Answer (answer)\nDEFINITION: The shortest part of the passage that answers the question, copied exactly as it is written there.\nEMPTY: Leave it empty if the passage does not answer the question.\nFORMAT: A short span copied from the passage.\n\nReturn only JSON on one line with the key answer. Use \"\" for an empty field.\n<<KEEP ALLOWED VALUES 1>>"
+ ],
+ "spent": {
+  "critic_calls": 8,
+  "task_calls": 30,
+  "total_calls": null
+ },
+ "out_dir": "/Users/gvb/job-applications/checked-reasons/results/runs/squad2.fold3.natural.REFLECT",
+ "condition": "REFLECT",
+ "task": "squad2",
+ "fold": "fold3",
+ "variant": "natural",
+ "stop": "budget",
+ "accepted": 1,
+ "budget": {
+  "critic_calls": 9,
+  "task_calls": 31,
+  "total_calls": null
+ },
+ "floor": {
+  "critic_calls": 24,
+  "task_calls": 20,
+  "total_calls": null
+ },
+ "limit": {
+  "critic_calls": 24,
+  "task_calls": 31,
+  "total_calls": null
+ },
+ "excess": {
+  "critic_calls": 0,
+  "task_calls": 0,
+  "total_calls": null
+ },
+ "floor_applied": true,
+ "shared": {
+  "critic_calls": 56,
+  "task_calls": 60,
+  "total_calls": null
+ },
+ "cached": {
+  "critic_calls": 5,
+  "task_calls": 0,
+  "total_calls": null
+ },
+ "prompt_sha8_final": "338c04bc",
+ "seconds": 43.136,
+ "chain": [
+  {
+   "prompt_sha8": "4af0fc72",
+   "system": "Read the passage and answer the question by copying the answer from the passage.\n\nFIELD: Answer (answer)\nDEFINITION: The shortest part of the passage that answers the question, copied exactly as it is written there.\nEMPTY: Leave it empty if the passage does not answer the question.\nFORMAT: A short span copied from the passage.\n\nReturn only JSON on one line with the key answer. Use \"\" for an empty field."
+  },
+  {
+   "prompt_sha8": "338c04bc",
+   "system": "Read the passage and answer the question by copying the answer from the passage.\n\nFIELD: Answer (answer)\nDEFINITION: The shortest part of the passage that answers the question, copied exactly as it is written there.\nEMPTY: Leave it empty if the passage does not answer the question.\nFORMAT: A short span copied from the passage.\n\nReturn only JSON on one line with the key answer. Use \"\" for an empty field.\n<<KEEP ALLOWED VALUES 1>>"
+  }
+ ],
+ "experiment": "squad2.fold3.natural.REFLECT/REFLECT/fold3",
+ "fold_seed": 3,
+ "selection": true,
+ "minibatches": 2,
+ "prompt_sha256": "6363abb40a61f40269c3b40a8b74321036912305b21452a31bfb8293767c236a",
+ "needs_call_mismatches": 0,
+ "settings": {
+  "REFLECT_MODEL": "qwen3:8b",
+  "REFLECT_ROUNDS": 3,
+  "REFLECT_MINIBATCHES": 2,
+  "REFLECT_MINIBATCH_SIZE": 6,
+  "REFLECT_EXCERPT_CHARS": 600,
+  "REFLECT_EVAL_MIN_ITEMS": 10,
+  "REFLECT_CARRY_VALUES_OVER": 20,
+  "REFLECT_FEEDBACK_MAX_TOKENS": 300,
+  "REFLECT_EDIT_MAX_TOKENS": 800,
+  "EDIT_TEMPERATURE": 0.7,
+  "CRITIC_MODEL": "qwen3:8b",
+  "TASK_MODEL": "qwen2.5:1.5b"
+ }
+}

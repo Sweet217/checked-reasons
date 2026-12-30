@@ -1,0 +1,22 @@
+{
+ "format": "checked-reasons/night/1",
+ "night": "2026-12-28",
+ "job": {
+  "id": "squad2.fold1.planted.ORACLE.heldout",
+  "block": "T2",
+  "kind": "heldout",
+  "tier": 2,
+  "task": "squad2",
+  "fold": "fold1",
+  "variant": "planted",
+  "condition": "ORACLE",
+  "source": "squad2.fold1.planted.ORACLE",
+  "depends": [
+   "squad2.fold1.planted.ORACLE"
+  ],
+  "after": "dev_opening"
+ },
+ "gateway": "http://localhost:8100",
+ "after_dev_opening": true,
+ "labeled": "2026-12-28T23:33:49-0600"
+}

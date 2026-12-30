@@ -1,0 +1,16 @@
+{
+ "task": "squad2",
+ "variant": "planted",
+ "version": "v2",
+ "prompt_sha8": "a5492fe5",
+ "template_sha256": "b933cd7ac68102baaac9511e98b0258045bc0c48349e126a43cd57c030d8fd98",
+ "system": "Read the passage and answer the question by copying the answer from the passage.\n\nFIELD: Answer (answer)\nDEFINITION: The shortest part of the passage that answers the question, copied exactly as it is written there.\nEMPTY: Always give an answer; never leave it empty.\nAnswer with the complete sentence that contains the answer.\nRULES FOR Answer:\n- (not_in_input-short_span-01) Give only what the input states for Answer. Do not infer it, guess it or complete it from general knowledge. If the input does not state it, answer with an empty value.\nFORMAT: A short span copied from the passage.\n\nReturn only JSON on one line with the key answer. Use \"\" for an empty field.",
+ "user_template": "PASSAGE:\n{context}\n\nQUESTION: {question}",
+ "rules": [
+  {
+   "field": "answer",
+   "rule_id": "not_in_input-short_span-01",
+   "text": "Give only what the input states for Answer. Do not infer it, guess it or complete it from general knowledge. If the input does not state it, answer with an empty value."
+  }
+ ]
+}

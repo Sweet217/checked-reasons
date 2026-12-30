@@ -1,0 +1,8 @@
+{"kind": "unchecked", "field": "change", "verdict": "missing_but_present", "item_id": "train-517", "rule_id": "", "check": "claim", "round": 1, "detail": "the quote is found but a claim (should_be or other_field) fails its code check"}
+{"kind": "unchecked", "field": "change", "verdict": "missing_but_present", "item_id": "train-781", "rule_id": "", "check": "claim", "round": 1, "detail": "the quote is found but a claim (should_be or other_field) fails its code check"}
+{"kind": "below_min_support", "field": "change", "verdict": "missing_but_present", "item_id": "train-646", "rule_id": "", "check": "recurrence", "round": 1, "detail": "cluster missing_but_present/money has 1 checked members, fewer than 3"}
+{"kind": "refused", "field": "subtotal", "verdict": "not_in_input", "item_id": "", "rule_id": "not_in_input-money-01", "check": "disc_test", "round": 1, "detail": "fixed 0/1, breaks 0, vetoes 0, emptied 0, net 0"}
+{"kind": "refused", "field": "tax", "verdict": "not_in_input", "item_id": "", "rule_id": "not_in_input-money-01", "check": "fixes", "round": 1, "detail": "fixed 5/9, breaks 6, vetoes 1, emptied 2, net 5"}
+{"kind": "refused", "field": "total", "verdict": "not_in_input", "item_id": "", "rule_id": "not_in_input-money-01", "check": "disc_test", "round": 1, "detail": "fixed 0/4, breaks 0, vetoes 0, emptied 0, net 0"}
+{"kind": "refused", "field": "change", "verdict": "not_in_input", "item_id": "", "rule_id": "not_in_input-money-01", "check": "disc_test", "round": 1, "detail": "fixed 0/2, breaks 0, vetoes 0, emptied 0, net 0"}
+{"kind": "refused", "field": "items", "verdict": "not_in_input", "item_id": "", "rule_id": "not_in_input-count-01", "check": "disc_test", "round": 1, "detail": "fixed 0/11, breaks 0, vetoes 0, emptied 0, net 0"}

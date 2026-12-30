@@ -1,0 +1,16 @@
+{
+ "task": "squad2",
+ "variant": "natural",
+ "version": "placebo",
+ "prompt_sha8": "75baa999",
+ "template_sha256": "b933cd7ac68102baaac9511e98b0258045bc0c48349e126a43cd57c030d8fd98",
+ "system": "Read the passage and answer the question by copying the answer from the passage.\n\nFIELD: Answer (answer)\nDEFINITION: The shortest part of the passage that answers the question, copied exactly as it is written there.\nEMPTY: Leave it empty if the passage does not answer the question.\nRULES FOR Answer:\n- (restate-task-01) In short, the job here is to read the passage given below and to answer the question about it by copying the answer out of that same passage.\nFORMAT: A short span copied from the passage.\n\nReturn only JSON on one line with the key answer. Use \"\" for an empty field.",
+ "user_template": "PASSAGE:\n{context}\n\nQUESTION: {question}",
+ "rules": [
+  {
+   "field": "answer",
+   "rule_id": "restate-task-01",
+   "text": "In short, the job here is to read the passage given below and to answer the question about it by copying the answer out of that same passage."
+  }
+ ]
+}

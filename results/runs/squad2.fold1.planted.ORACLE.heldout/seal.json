@@ -1,0 +1,44 @@
+{
+ "run_id": "squad2.fold1.planted.ORACLE.heldout",
+ "sealed_at": "2026-12-29T05:33:49Z",
+ "final_prompt": {
+  "file": "prompt_final.json",
+  "sha256": "5ec406b5d005cadecb9e7b104e5131361718afe9e9732c9925bea7e94eddc45c"
+ },
+ "config_sha256": "aa33904cdbcd15288f41caf05da8342bb988ac96928840110e203cc7789fe6b8",
+ "config_source": "manifest",
+ "files": {
+  "manifest.json": "357a041a60eb7a41dff1d7dbd96f6c759177c4f94dbdc0fb2692a250dd32c187",
+  "night.json": "ddd34193927a457690508785ab0b770cad36214f72956b206099144b85cf63e2",
+  "outputs_heldout.jsonl": "d314c6199283e83c2c8fb1ce296ff17f7088a3d9f931497faab6696b51d9d402",
+  "prompt_final.json": "5ec406b5d005cadecb9e7b104e5131361718afe9e9732c9925bea7e94eddc45c"
+ },
+ "call_log": {
+  "path": "results/calls/night1.jsonl",
+  "present": true,
+  "experiment_prefix": "squad2.fold1.planted.ORACLE.heldout",
+  "calls": 400,
+  "first": {
+   "line": 15404,
+   "offset": 52460285,
+   "ts": 1798522277.566462,
+   "call_id": "425db725e30b49c9bb8ceba1fd0711c6"
+  },
+  "last": {
+   "line": 15803,
+   "offset": 53380626,
+   "ts": 1798522429.1937978,
+   "call_id": "ea6f8c88ea034206b374b264d2fcb8d6"
+  },
+  "statuses": {
+   "200": 400
+  },
+  "log_bytes": 53382847,
+  "log_sha256": "9f9b5580bda276249118642056772a30f68c04ee6b9a9f2b6d415700032e9ba0"
+ },
+ "freezes": {
+  "F1": "52a9d2a2c13967127920803fc2e07822e2c65d58c269cedc90a9804ca3a6e1ad",
+  "F2": "251cfeabf87af4f9b3603a964676caf3cb5abd0f78b819a472565f9d3ea59922",
+  "F3": "90f7c31ec6082330d2680517abc5c5799667698c719860ec2a33b73852c19c70"
+ }
+}

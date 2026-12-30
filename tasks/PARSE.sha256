@@ -1,0 +1,5 @@
+# parse profiles, written 2026-12-28 from the frozen specs' notes before any dataset item, gold value or model output was seen
+766a8851b837f7d39630d790a5e74176e3d9e45f5fc92ab0596b83ced6afb301  banking77.parse.json
+63eb4255e6d25c25f2de8df5f1a15f9abf84b260f0f4933b54c054a83f89e588  cord.parse.json
+322105c1fe7774e580cad10e08a062d0745a58f87cf9c19d1ca6e7f9fd21ae44  e2e.parse.json
+d3de61eb6f7b9c68955cdf6cb5b666676b20f643ae445293b4d4232b656bca35  squad2.parse.json

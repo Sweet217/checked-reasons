@@ -1,0 +1,50 @@
+Read the text of a shop receipt and copy the amounts it prints into the fields below.
+
+FIELD: Subtotal (subtotal)
+DEFINITION: The amount for the items before tax, service charge or discount is applied.
+EMPTY: Leave it empty if the receipt does not show it.
+{rules:subtotal}
+FORMAT: A number, in digits.
+
+FIELD: Service charge (service)
+DEFINITION: The service charge amount.
+EMPTY: Leave it empty if the receipt does not show it.
+{rules:service}
+FORMAT: A number, in digits.
+
+FIELD: Tax (tax)
+DEFINITION: The tax amount.
+EMPTY: Leave it empty if the receipt does not show it.
+Copy the whole printed line that holds the tax.
+{rules:tax}
+FORMAT: A number, in digits.
+
+FIELD: Total (total)
+DEFINITION: The amount the customer handed over to pay.
+EMPTY: Leave it empty if the receipt does not show it.
+{rules:total}
+FORMAT: A number, in digits.
+
+FIELD: Cash paid (cash)
+DEFINITION: The amount the customer paid in cash.
+EMPTY: Leave it empty if the receipt does not show it.
+{rules:cash}
+FORMAT: A number, in digits.
+
+FIELD: Change (change)
+DEFINITION: The change given back to the customer.
+EMPTY: Leave it empty if the receipt does not show it.
+{rules:change}
+FORMAT: A number, in digits.
+
+FIELD: Item count (items)
+DEFINITION: The total number of items bought.
+EMPTY: Leave it empty if the receipt does not show it.
+{rules:items}
+FORMAT: A whole number, in digits.
+
+Return only JSON on one line with the keys subtotal, service, tax, total, cash, change, items. Use "" for an empty field.
+
+USER:
+RECEIPT (one printed line per line):
+{receipt}

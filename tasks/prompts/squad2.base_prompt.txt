@@ -1,0 +1,15 @@
+Read the passage and answer the question by copying the answer from the passage.
+
+FIELD: Answer (answer)
+DEFINITION: The shortest part of the passage that answers the question, copied exactly as it is written there.
+EMPTY: Leave it empty if the passage does not answer the question.
+{rules:answer}
+FORMAT: A short span copied from the passage.
+
+Return only JSON on one line with the key answer. Use "" for an empty field.
+
+USER:
+PASSAGE:
+{context}
+
+QUESTION: {question}

@@ -1,0 +1,32 @@
+{
+ "run_id": "e2e.fold1.planted.J1.5.heldout",
+ "sealed_at": "2026-12-29T08:19:17Z",
+ "final_prompt": {
+  "file": "prompt_final.json",
+  "sha256": "1c1773f9bd2b11d920de12f7625289710219e10c18da5781d18ff94f6af91658"
+ },
+ "config_sha256": "2049d89444d547dee2559eed02946888d4e2767e911feb047a733ab05ed48375",
+ "config_source": "manifest",
+ "files": {
+  "manifest.json": "8a2db3fc6e5ab2400489349a234e971a60d68e3987af2789cd28f7c47348554a",
+  "night.json": "810778f96a18a0d9fa36de5fe3ebae198f897a6075f79380a6144e44b2dc35d8",
+  "outputs_heldout.jsonl": "5cd6c248161d1cdcef47be14fbe4e3b0374f7c899b38260d47463e17c04e297a",
+  "prompt_final.json": "1c1773f9bd2b11d920de12f7625289710219e10c18da5781d18ff94f6af91658"
+ },
+ "call_log": {
+  "path": "results/calls/night1.jsonl",
+  "present": true,
+  "experiment_prefix": "e2e.fold1.planted.J1.5.heldout",
+  "calls": 0,
+  "first": null,
+  "last": null,
+  "statuses": {},
+  "log_bytes": 95561473,
+  "log_sha256": "bbe332feca7a24a59b091bf3c77567e86fafa76523dfedb432df8a5fce395a7b"
+ },
+ "freezes": {
+  "F1": "52a9d2a2c13967127920803fc2e07822e2c65d58c269cedc90a9804ca3a6e1ad",
+  "F2": "251cfeabf87af4f9b3603a964676caf3cb5abd0f78b819a472565f9d3ea59922",
+  "F3": "90f7c31ec6082330d2680517abc5c5799667698c719860ec2a33b73852c19c70"
+ }
+}

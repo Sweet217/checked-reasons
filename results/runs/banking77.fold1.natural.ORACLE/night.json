@@ -1,0 +1,30 @@
+{
+ "format": "checked-reasons/night/1",
+ "night": "2026-12-28",
+ "job": {
+  "id": "banking77.fold1.natural.ORACLE",
+  "block": "T2",
+  "kind": "oracle",
+  "tier": 2,
+  "task": "banking77",
+  "fold": "fold1",
+  "variant": "natural",
+  "condition": "ORACLE",
+  "source": "banking77.fold1.natural.CR",
+  "depends": [
+   "banking77.fold1.natural.CR"
+  ],
+  "after": "dev_opening"
+ },
+ "gateway": "http://localhost:8100",
+ "after_dev_opening": true,
+ "labeled": "2026-12-29T01:21:53-0600",
+ "budget": {
+  "task_calls": 58,
+  "critic_calls": 21,
+  "total": 79,
+  "source": "call_log",
+  "log_lines": 79
+ },
+ "budget_from": "banking77.fold1.natural.CR"
+}

@@ -1,0 +1,539 @@
+{
+ "format": "checked-reasons/run/1",
+ "run_id": "squad2.fold1.planted.CR-nofloor",
+ "task": "squad2",
+ "condition": "CR-nofloor",
+ "fold": "fold1",
+ "fold_seed": 1,
+ "variant": "planted",
+ "items": [
+  "5ad3a266604f3c001a3fea2a",
+  "56de1728cffd8e1900b4b5d7",
+  "56de49564396321400ee277a",
+  "56e1a564cd28a01900c67a4c",
+  "56e1aff7cd28a01900c67a69",
+  "5ad545545b96ef001a10ac07",
+  "5ad54d625b96ef001a10ac64",
+  "5ad5501f5b96ef001a10ac91",
+  "56e1c2eee3433e1400423138",
+  "56e1ce08e3433e14004231a4",
+  "56e1d9fee3433e14004231cc",
+  "5ad56bcd5b96ef001a10ae66",
+  "57107a3ea58dae1900cd69e0",
+  "57108198b654c5140001f93b",
+  "5ad268cbd7d075001a429296",
+  "5ad24319d7d075001a4289d0",
+  "5710968aa58dae1900cd6a89",
+  "571098f8a58dae1900cd6ab4",
+  "571099b2b654c5140001f9b6",
+  "5ad26f6ed7d075001a429423",
+  "5ad273b5d7d075001a4294b9",
+  "5ad275ccd7d075001a429512",
+  "5ad26235d7d075001a429080",
+  "5ad24b13d7d075001a428bcf",
+  "5ad23eefd7d075001a4288dc",
+  "5ad252e6d7d075001a428d0c",
+  "571cd11add7acb1400e4c172",
+  "571ce5055efbb31900334e2b",
+  "5726722bdd62a815002e852b",
+  "5729feaf6aef05140015518a",
+  "572a005f1d046914007796b8",
+  "572a020f6aef05140015519b",
+  "572a0bebaf94a219006aa770",
+  "5a5504e1134fea001a0e17fa",
+  "5a6695e8f038b7001ab0c017",
+  "5a551d87134fea001a0e1945",
+  "5728df634b864d1900164fe6",
+  "5a665870846392001a1e1af4",
+  "5728e5f43acd2414000e0174",
+  "5728f50baf94a219006a9e56",
+  "5727cc15ff5b5019007d9578",
+  "5727cebc2ca10214002d96f3",
+  "5727d88b4b864d1900163e5e",
+  "5a8257efe60761001a2eb1d0",
+  "5a1c836ab4fb5d0018714636",
+  "5a1c883cb4fb5d0018714670",
+  "5a1c8bb4b4fb5d00187146ac",
+  "5a1c8c34b4fb5d00187146b5",
+  "5729d36b1d04691400779609",
+  "572a0d21af94a219006aa784",
+  "5ad264e2d7d075001a42917e",
+  "57298ef11d04691400779530",
+  "5729a26d6aef05140015505a",
+  "57335c20d058e614000b58fb",
+  "5733638fd058e614000b59e8",
+  "57337ea24776f41900660bd1",
+  "57337f6ad058e614000b5bcb",
+  "57338255d058e614000b5c10",
+  "573399b54776f41900660e66",
+  "5ad4fe635b96ef001a10a8b9"
+ ],
+ "status": "finished",
+ "started": "2026-12-29T02:15:18-0600",
+ "experiment": "squad2.fold1.planted.CR-nofloor/CR-nofloor/fold1",
+ "overrides": {
+  "COVERAGE_FLOOR": 1.0
+ },
+ "config_sha256": "d6eb29d23ef62f6773a8f33095e2f82da0e1cba72d93aa147737e3d4bf563de2",
+ "config_sha256_excludes": [
+  "RUN_ID",
+  "GATEWAY_URL"
+ ],
+ "settings": {
+  "ACT_ON_SUPPORT": false,
+  "ARCHETYPE_SCOPE": false,
+  "BOOTSTRAP_RESAMPLES": 10000,
+  "BREAK_ALLOWANCE": "placebo",
+  "CHAT_PATH": "/v1/chat/completions",
+  "CHUNK_CHARS": 900,
+  "CHUNK_OVERLAP": 300,
+  "CLIENT_ID": "checked-reasons",
+  "CONFIRM_CLEARS": true,
+  "CONFIRM_MAX_TOKENS": 300,
+  "CONFIRM_MIN_WORDS": 8,
+  "CONFIRM_MODEL": "qwen3:8b",
+  "CONTRADICTION_MAX_TOKENS": 120,
+  "CONTRADICTION_MODEL": "qwen3:8b",
+  "COVERAGE_FLOOR": 1.0,
+  "CRITIC_MAX_TOKENS": 300,
+  "CRITIC_MODEL": "qwen3:8b",
+  "DISC_CONTROLS": 12,
+  "DISC_TARGETS": 12,
+  "DISC_TEST": true,
+  "EDIT_TEMPERATURE": 0.7,
+  "EXPERIMENT_GATEWAY_ENV": {
+   "GATEWISE_PORT": "8100",
+   "GATEWISE_KEY_PREFIX": "cr2",
+   "GATEWISE_SHARED_PREFIX": "gatewise",
+   "GATEWISE_CHAIN": "qwen3:8b",
+   "GATEWISE_DEFAULT_THINK": "false",
+   "GATEWISE_LOG_BODIES": "1",
+   "GATEWISE_DEFAULT_NUM_CTX": "8192",
+   "GATEWISE_NUM_CTX": "{\"qwen3:32b\": 4096}",
+   "GATEWISE_DEFAULT_TIMEOUT_S": "300",
+   "GATEWISE_TIMEOUTS": "{\"qwen3:32b\": 600}",
+   "GATEWISE_MODEL_BUCKETS": "{\"qwen3:8b\": [200000, 4000], \"qwen2.5:1.5b\": [200000, 4000], \"qwen3:32b\": [200000, 4000]}",
+   "GATEWISE_CLIENT_BUCKET": "600,10",
+   "GATEWISE_DEFAULT_MAX_INFLIGHT": "1",
+   "GATEWISE_EXCLUSIVE": "[[\"qwen3:32b\", \"qwen3:8b\"]]"
+  },
+  "EXPERIMENT_GATEWAY_URL": "http://localhost:8100",
+  "FOLD_SEEDS": [
+   1,
+   2,
+   3
+  ],
+  "GATEWAY_URL": "http://localhost:8100",
+  "HARM_MAX_SHARE": 0.05,
+  "HIT_RATE": 0.6,
+  "INDUCER_ACCEPTED": 12,
+  "INDUCER_MAX_TOKENS": 250,
+  "INDUCER_MODEL": "qwen3:8b",
+  "INDUCER_REJECTED": 12,
+  "INDUCER_VALUE_CHARS": 160,
+  "LANES": 1,
+  "LENGTH_RETRY_FACTOR": 2,
+  "MAX_COLUMN_REVOLT": 0.34,
+  "MAX_FALSE_FIRE": 0.0,
+  "MAX_TRIES": 5,
+  "MENU_BY_TYPE": true,
+  "MIN_SUPPORT": 3,
+  "MODEL_DIGESTS": {
+   "qwen3:8b": "500a1f067a9f",
+   "qwen2.5:1.5b": "65ec06548149",
+   "qwen3:32b": "030ee887880f"
+  },
+  "MODEL_TIMEOUT_DEFAULT_S": 300,
+  "MODEL_TIMEOUT_S": {
+   "qwen3:8b": 300,
+   "qwen2.5:1.5b": 300,
+   "qwen3:32b": 600
+  },
+  "NO_RECOVERY": false,
+  "NO_RETRY_STATUSES": [
+   400,
+   404
+  ],
+  "OLLAMA_VERSION": "0.32.1",
+  "PARSE_FAIL_MAX": 0.05,
+  "PASSAGE_WIDTH": 2400,
+  "PEERS": 8,
+  "PEER_CHARS": 40,
+  "PLACEBO_RULE_ID": "restate-task-01",
+  "PLANTED_EFFECT_MIN_CHANGED": 3,
+  "PRESENCE_MIN_TOKEN_CHARS": 3,
+  "PRESENCE_SHARE": 0.8,
+  "QUERY_PEERS": 12,
+  "QUERY_PEER_TOKENS": 6,
+  "QUOTE_CHECK": true,
+  "QUOTE_MAX_WORDS": 25,
+  "REFLECT_CARRY_VALUES_OVER": 20,
+  "REFLECT_EDIT_MAX_TOKENS": 800,
+  "REFLECT_EVAL_MIN_ITEMS": 10,
+  "REFLECT_EXCERPT_CHARS": 600,
+  "REFLECT_FEEDBACK_MAX_TOKENS": 300,
+  "REFLECT_MINIBATCHES": 2,
+  "REFLECT_MINIBATCH_SIZE": 6,
+  "REFLECT_MODEL": "qwen3:8b",
+  "REFLECT_ROUNDS": 3,
+  "RESPECT_VENTURE": true,
+  "RESTORATION_MIN_DAMAGE": 0.05,
+  "RETRIEVE_K": 2,
+  "RETRIEVE_MIN_GAP": 2,
+  "RETRY_STATUSES": [
+   429,
+   503
+  ],
+  "REVERIFY": true,
+  "REVOLT_GUARD": true,
+  "ROLES": [
+   "task",
+   "critic",
+   "confirm",
+   "inducer",
+   "second",
+   "contradiction",
+   "reflect_feedback",
+   "reflect_edit"
+  ],
+  "ROOM_GATE": {
+   "squad2": [
+    "items",
+    0.1
+   ],
+   "banking77": [
+    "items",
+    0.1
+   ],
+   "e2e": [
+    "cells",
+    0.03
+   ],
+   "cord": [
+    "cells",
+    0.035
+   ]
+  },
+  "ROOM_SAMPLE": 40,
+  "ROUNDS": 3,
+  "RUN_ID": "squad2.fold1.planted.CR-nofloor",
+  "SAME_JACCARD": 0.6,
+  "SECOND_ANSWER": true,
+  "SECOND_MAX_TOKENS": null,
+  "SECOND_MODEL": "qwen3:8b",
+  "SEED": 0,
+  "SELF_CONSISTENCY": true,
+  "SMOKE_ITEMS": 10,
+  "STRONG_CRITIC_MODEL": "qwen3:32b",
+  "TASK_MAX_TOKENS": {
+   "squad2": 128,
+   "banking77": 128,
+   "e2e": 256,
+   "cord": 256
+  },
+  "TASK_MAX_TOKENS_DEFAULT": 256,
+  "TASK_MODEL": "qwen2.5:1.5b",
+  "TEMPERATURE": 0.0,
+  "THINK": false,
+  "WHOLE_INPUT_MAX_CHARS": 2400,
+  "WINDOW": 1800,
+  "WINDOW_AFTER": 1800,
+  "WINDOW_BEFORE": 900
+ },
+ "layout": "joint",
+ "gateway_url": "http://localhost:8100",
+ "models": {
+  "task": "qwen2.5:1.5b",
+  "critic": "qwen3:8b",
+  "confirm": "qwen3:8b",
+  "inducer": "qwen3:8b",
+  "second": "qwen3:8b",
+  "contradiction": "qwen3:8b"
+ },
+ "hashes": {
+  "critic_prompt": "8656736e96c649ddc7234316798545cae57e4b76b6c4214b5470414de115923f",
+  "verdict_questions": "e041a012d9057a14f74e1e4ed0c80163521c4490ec7bd1caa49b7e43ca3c760f",
+  "templates": "b933cd7ac68102baaac9511e98b0258045bc0c48349e126a43cd57c030d8fd98",
+  "contradiction_prompt": "0cd19e2eea20a3953f93a8fb8cd3cb334130411e2462899af0e6c61f8ed0ad04"
+ },
+ "prompt_v0_sha8": "78647e33",
+ "flag_filter": false,
+ "moved_aside": null,
+ "rounds": [
+  {
+   "round": 1,
+   "head": "v0",
+   "outputs": {
+    "total": {
+     "filled": 60,
+     "empty": 0,
+     "errors": 0,
+     "bad_format": 5
+    },
+    "by_field": {
+     "answer": {
+      "filled": 60,
+      "empty": 0,
+      "errors": 0,
+      "bad_format": 5
+     }
+    }
+   },
+   "refreshed": 0,
+   "critiques": {
+    "judged": 60,
+    "status": {
+     "ok": 41,
+     "fault": 19
+    },
+    "settled_by": {
+     "critic": 50,
+     "code": 10
+    },
+    "faults": {
+     "bad_format": 5,
+     "contradicted": 7,
+     "not_in_input": 5,
+     "wrong_kind_of_thing": 2
+    },
+    "acting": {
+     "bad_format": 5,
+     "contradicted": 1,
+     "not_in_input": 5
+    },
+    "unchecked": {
+     "claim": 6,
+     "quote": 2
+    }
+   },
+   "agreement": {
+    "agree": 34,
+    "contested": 14,
+    "only_output": 12,
+    "only_second": 0,
+    "both_empty": 0
+   },
+   "candidates": [
+    {
+     "id": "not_in_input-short_span-01",
+     "verdict": "not_in_input",
+     "archetype": "short_span",
+     "detail": "",
+     "instruction_kind": "require_support",
+     "fields": [
+      "answer"
+     ],
+     "cluster_size": 5,
+     "pattern": "",
+     "source": "induced"
+    },
+    {
+     "id": "bad_format-short_span-01",
+     "verdict": "bad_format",
+     "archetype": "short_span",
+     "detail": "length",
+     "instruction_kind": "format",
+     "fields": [
+      "answer"
+     ],
+     "cluster_size": 4,
+     "pattern": "",
+     "source": "induced"
+    }
+   ],
+   "stagings": [
+    {
+     "rule": "not_in_input-short_span-01",
+     "field": "answer",
+     "kept": false,
+     "decided_by": "disc_test",
+     "strict_kept": false,
+     "strict_decided_by": "disc_test",
+     "deferred": false,
+     "stopped_at": "sample",
+     "base": "v0",
+     "staged": "v1",
+     "effect": {
+      "flag": 5,
+      "accepted": 41,
+      "protected": 45,
+      "fixed": 0,
+      "unfixed": 0,
+      "broke": 0,
+      "side_broke": 0,
+      "vetoed": 0,
+      "drift": 0,
+      "side_fixed": 0,
+      "filled": 0,
+      "emptied": 0,
+      "flag_emptied": 0,
+      "other_emptied": 0,
+      "changed": 0,
+      "stale": 0,
+      "errors": 0,
+      "sample_targets": 5,
+      "sample_changed": 3,
+      "sample_controls": 12,
+      "sample_control_breaks": 4,
+      "strict_breaks": 0,
+      "net": 0
+     },
+     "checks": {
+      "recurrence": true,
+      "non_vacuous": true,
+      "disc_test": false
+     },
+     "decisions": 10,
+     "calls": 23
+    },
+    {
+     "rule": "bad_format-short_span-01",
+     "field": "answer",
+     "kept": false,
+     "decided_by": "disc_test",
+     "strict_kept": false,
+     "strict_decided_by": "disc_test",
+     "deferred": false,
+     "stopped_at": "sample",
+     "base": "v0",
+     "staged": "v2",
+     "effect": {
+      "flag": 4,
+      "accepted": 41,
+      "protected": 45,
+      "fixed": 0,
+      "unfixed": 0,
+      "broke": 0,
+      "side_broke": 0,
+      "vetoed": 0,
+      "drift": 0,
+      "side_fixed": 0,
+      "filled": 0,
+      "emptied": 0,
+      "flag_emptied": 0,
+      "other_emptied": 0,
+      "changed": 0,
+      "stale": 0,
+      "errors": 0,
+      "sample_targets": 4,
+      "sample_changed": 3,
+      "sample_controls": 12,
+      "sample_control_breaks": 4,
+      "strict_breaks": 0,
+      "net": 0
+     },
+     "checks": {
+      "recurrence": true,
+      "non_vacuous": true,
+      "disc_test": false
+     },
+     "decisions": 9,
+     "calls": 23
+    }
+   ],
+   "committed": []
+  }
+ ],
+ "v0": {
+  "total": {
+   "filled": 60,
+   "empty": 0,
+   "errors": 0,
+   "bad_format": 5
+  },
+  "by_field": {
+   "answer": {
+    "filled": 60,
+    "empty": 0,
+    "errors": 0,
+    "bad_format": 5
+   }
+  }
+ },
+ "peers": {
+  "answer": [
+   "Modern English",
+   "Africa",
+   "polynomial time algorithm",
+   "A fixed set of rules",
+   "P",
+   "the type of reduction",
+   "1697",
+   "France",
+   "surnames indicating their French Hugueno",
+   "Dover",
+   "1806-07",
+   "a placebo effect"
+  ]
+ },
+ "second_read": {
+  "on": true,
+  "given": false,
+  "values": 60
+ },
+ "allowance": {
+  "task": "squad2",
+  "fold": "fold1",
+  "variant": "planted",
+  "protected_v0": 45,
+  "breaks_v0": 12,
+  "filled_v0": 55,
+  "emptied_v0": 1,
+  "mode": "placebo"
+ },
+ "finished": "2026-12-29T02:15:18-0600",
+ "seconds": 0.06,
+ "stop_reason": "no_commit",
+ "rounds_run": 1,
+ "committed": 0,
+ "versions": [
+  "v0"
+ ],
+ "prompt_final_sha8": "78647e33",
+ "final": {
+  "total": {
+   "filled": 60,
+   "empty": 0,
+   "errors": 0,
+   "bad_format": 5
+  },
+  "by_field": {
+   "answer": {
+    "filled": 60,
+    "empty": 0,
+    "errors": 0,
+    "bad_format": 5
+   }
+  }
+ },
+ "worklist": {
+  "needs_emptying": 1,
+  "persists_under_rule": 0,
+  "below_min_support": 2,
+  "unchecked": 8,
+  "refused": 2,
+  "withheld": 0
+ },
+ "refusals": [
+  {
+   "rule_id": "not_in_input-short_span-01",
+   "field": "answer",
+   "check": "disc_test",
+   "base": "v0",
+   "staged": "v1",
+   "round": 1
+  },
+  {
+   "rule_id": "bad_format-short_span-01",
+   "field": "answer",
+   "check": "disc_test",
+   "base": "v0",
+   "staged": "v2",
+   "round": 1
+  }
+ ],
+ "calls": {
+  "new_cache_entries": 0,
+  "by_model": {}
+ }
+}

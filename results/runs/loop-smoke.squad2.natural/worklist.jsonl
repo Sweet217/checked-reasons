@@ -1,0 +1,3 @@
+{"kind": "unchecked", "field": "answer", "verdict": "contradicted", "item_id": "5711119cb654c5140001fae3", "rule_id": "", "check": "claim", "round": 1, "detail": "the quote is found but a claim (should_be or other_field) fails its code check"}
+{"kind": "unchecked", "field": "answer", "verdict": "contradicted", "item_id": "5a82001531013a001a3350a3", "rule_id": "", "check": "quote", "round": 1, "detail": "no quote, or the quote is not found whole in the shown evidence"}
+{"kind": "below_min_support", "field": "answer", "verdict": "contradicted", "item_id": "5ad53e615b96ef001a10abde", "rule_id": "", "check": "recurrence", "round": 1, "detail": "cluster contradicted/short_span has 1 checked members, fewer than 3"}

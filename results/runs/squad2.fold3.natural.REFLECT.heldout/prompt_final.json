@@ -1,0 +1,9 @@
+{
+ "task": "squad2",
+ "variant": "natural",
+ "version": "r1",
+ "condition": "REFLECT",
+ "prompt_sha8": "338c04bc",
+ "system": "Read the passage and answer the question by copying the answer from the passage.\n\nFIELD: Answer (answer)\nDEFINITION: The shortest part of the passage that answers the question, copied exactly as it is written there.\nEMPTY: Leave it empty if the passage does not answer the question.\nFORMAT: A short span copied from the passage.\n\nReturn only JSON on one line with the key answer. Use \"\" for an empty field.\n<<KEEP ALLOWED VALUES 1>>",
+ "user_template": "PASSAGE:\n{context}\n\nQUESTION: {question}"
+}

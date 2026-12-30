@@ -1,0 +1,4 @@
+{"kind": "below_min_support", "field": "customerRating", "verdict": "contradicted", "item_id": "devel-2104", "rule_id": "", "check": "recurrence", "round": 1, "detail": "cluster contradicted/label has 2 checked members, fewer than 3"}
+{"kind": "below_min_support", "field": "customerRating", "verdict": "contradicted", "item_id": "devel-3084", "rule_id": "", "check": "recurrence", "round": 1, "detail": "cluster contradicted/label has 2 checked members, fewer than 3"}
+{"kind": "below_min_support", "field": "near", "verdict": "not_in_input", "item_id": "devel-3322", "rule_id": "", "check": "recurrence", "round": 1, "detail": "cluster not_in_input/entity_name has 1 checked members, fewer than 3"}
+{"kind": "below_min_support", "field": "food", "verdict": "not_in_vocabulary", "item_id": "devel-1064", "rule_id": "", "check": "recurrence", "round": 1, "detail": "cluster not_in_vocabulary/label has 1 checked members, fewer than 3"}

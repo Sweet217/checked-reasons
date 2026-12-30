@@ -1,0 +1,21 @@
+{
+ "format": "checked-reasons/night/1",
+ "night": "2026-12-28",
+ "job": {
+  "id": "cord.fold1.natural.REFLECT.heldout",
+  "block": "C",
+  "kind": "heldout",
+  "tier": 1,
+  "task": "cord",
+  "fold": "fold1",
+  "variant": "natural",
+  "condition": "REFLECT",
+  "source": "cord.fold1.natural.REFLECT",
+  "depends": [
+   "cord.fold1.natural.REFLECT"
+  ]
+ },
+ "gateway": "http://localhost:8100",
+ "after_dev_opening": false,
+ "labeled": "2026-12-28T22:52:16-0600"
+}

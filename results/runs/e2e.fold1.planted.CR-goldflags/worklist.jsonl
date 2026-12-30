@@ -1,0 +1,2 @@
+{"kind": "below_min_support", "field": "near", "verdict": "bad_format", "item_id": "devel-3909", "rule_id": "", "check": "recurrence", "round": 1, "detail": "cluster bad_format/entity_name/reply has 1 checked members, fewer than 3"}
+{"kind": "refused", "field": "priceRange", "verdict": "not_in_vocabulary", "item_id": "", "rule_id": "not_in_vocabulary-label-01", "check": "breaks", "round": 1, "detail": "fixed 7/8, breaks 3, vetoes 4, emptied 0, net 5"}

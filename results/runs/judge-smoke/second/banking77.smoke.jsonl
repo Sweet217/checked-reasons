@@ -1,0 +1,20 @@
+{"key": "train-00885::intent", "value": "fiat_currency_support"}
+{"key": "train-00885::evidence", "value": "Can I have money in more than one currency in my account?"}
+{"key": "train-02118::intent", "value": "cancel_transfer"}
+{"key": "train-02118::evidence", "value": "I don't think the transaction has gone through, so can I cancel a transfer?"}
+{"key": "train-02248::intent", "value": "top_up_limits"}
+{"key": "train-02248::evidence", "value": "What is the greatest number of times that I can top-up?"}
+{"key": "train-02455::intent", "value": ""}
+{"key": "train-02455::evidence", "value": "The ATM didn't give me what I asked for but my balance says it did"}
+{"key": "train-03312::intent", "value": "balance_not_updated_after_cheque_or_cash_deposit"}
+{"key": "train-03312::evidence", "value": "my balance has not changed, despite depositing a cheque"}
+{"key": "train-03915::intent", "value": "unable_to_verify_identity"}
+{"key": "train-03915::evidence", "value": "I am not able to prove my identity"}
+{"key": "train-04739::intent", "value": "direct_debit_payment_not_recognised"}
+{"key": "train-04739::evidence", "value": "I need to dispute a direct debit."}
+{"key": "train-04888::intent", "value": "verify_my_identity"}
+{"key": "train-04888::evidence", "value": "I can't access my account."}
+{"key": "train-06539::intent", "value": "verify_source_of_funds"}
+{"key": "train-06539::evidence", "value": "need to verify source of funds"}
+{"key": "train-08597::intent", "value": "cancel_transfer"}
+{"key": "train-08597::evidence", "value": "Looks like my top-up has been cancelled"}

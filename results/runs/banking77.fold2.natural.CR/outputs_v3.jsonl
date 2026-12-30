@@ -1,0 +1,58 @@
+{"key": "train-00272::intent", "value": "card_linking", "version": "v3", "parent": "v0"}
+{"key": "train-00272::evidence", "value": "make my card appear on the app", "version": "v3", "parent": "v0"}
+{"key": "train-00515::intent", "value": "declined_card_payment", "version": "v3", "parent": "v0"}
+{"key": "train-00568::intent", "value": "verify_source_of_funds", "version": "v3", "parent": "v0"}
+{"key": "train-00568::evidence", "value": "the problem seems to be the exchange rate", "version": "v3", "parent": "v0"}
+{"key": "train-00575::intent", "value": "transaction_charged_twice", "version": "v3", "parent": "v0"}
+{"key": "train-00575::evidence", "value": "charge of $1 on statement", "version": "v3", "parent": "v0"}
+{"key": "train-00609::intent", "value": "verify_source_of_funds", "version": "v3", "parent": "v0"}
+{"key": "train-00609::evidence", "value": "Could you provide some insight as to why this may have happened?", "version": "v3", "parent": "v0"}
+{"key": "train-01124::intent", "value": "transfer_into_account", "version": "v3", "parent": "v0"}
+{"key": "train-01142::intent", "value": "automatic_top_up", "version": "v3", "parent": "v0"}
+{"key": "train-01328::intent", "value": "verify_my_identity", "version": "v3", "parent": "v0"}
+{"key": "train-01328::evidence", "value": "My card was declined and payment wouldn't go through", "version": "v3", "parent": "v0"}
+{"key": "train-01681::intent", "value": "verify_my_identity", "version": "v3", "parent": "v0"}
+{"key": "train-01681::evidence", "value": "What do I have to do to get my PIN unblocked?", "version": "v3", "parent": "v0"}
+{"key": "train-02254::intent", "value": "top_up_limits", "version": "v3", "parent": "v0"}
+{"key": "train-02254::evidence", "value": "Is there a limit for the amount I can top up?", "version": "v3", "parent": "v0"}
+{"key": "train-02277::intent", "value": "top_up_limits", "version": "v3", "parent": "v0"}
+{"key": "train-02277::evidence", "value": "What is the top-up limit for my card?", "version": "v3", "parent": "v0"}
+{"key": "train-02546::intent", "value": "card_payment_fee_charged", "version": "v3", "parent": "v0"}
+{"key": "train-02546::evidence", "value": "Is there a fee for paying by card?", "version": "v3", "parent": "v0"}
+{"key": "train-02588::evidence", "value": "extra charge on statement", "version": "v3", "parent": "v0"}
+{"key": "train-02712::evidence", "value": "recipient might not see my money transaction", "version": "v3", "parent": "v0"}
+{"key": "train-02867::intent", "value": "pending_transfer", "version": "v3", "parent": "v0"}
+{"key": "train-02876::intent", "value": "supported_cards_and_currencies", "version": "v3", "parent": "v0"}
+{"key": "train-02876::evidence", "value": "Can you please tell me which currencies are accepted by your bank?", "version": "v3", "parent": "v0"}
+{"key": "train-03544::intent", "value": "declined_card_payment", "version": "v3", "parent": "v0"}
+{"key": "train-03726::intent", "value": "change_pin", "version": "v3", "parent": "v0"}
+{"key": "train-03726::evidence", "value": "I've just been married and need to update my name", "version": "v3", "parent": "v0"}
+{"key": "train-04013::intent", "value": "change_pin", "version": "v3", "parent": "v0"}
+{"key": "train-04041::intent", "value": "change_pin", "version": "v3", "parent": "v0"}
+{"key": "train-04041::evidence", "value": "How is the PIN delivered?", "version": "v3", "parent": "v0"}
+{"key": "train-04206::intent", "value": "supported_cards_and_currencies", "version": "v3", "parent": "v0"}
+{"key": "train-04324::intent", "value": "top_up_failed", "version": "v3", "parent": "v0"}
+{"key": "train-04505::intent", "value": "card_payment_fee_charged", "version": "v3", "parent": "v0"}
+{"key": "train-04767::intent", "value": "cancel_transfer", "version": "v3", "parent": "v0"}
+{"key": "train-04767::evidence", "value": "payment showing that I know I didn't make", "version": "v3", "parent": "v0"}
+{"key": "train-05069::intent", "value": "passcode_forgotten", "version": "v3", "parent": "v0"}
+{"key": "train-05078::intent", "value": "verify_my_identity", "version": "v3", "parent": "v0"}
+{"key": "train-05078::evidence", "value": "please check the problem", "version": "v3", "parent": "v0"}
+{"key": "train-05901::intent", "value": "declined_card_payment", "version": "v3", "parent": "v0"}
+{"key": "train-06063::intent", "value": "pending_transfer", "version": "v3", "parent": "v0"}
+{"key": "train-06063::evidence", "value": "transfer_timing", "version": "v3", "parent": "v0"}
+{"key": "train-06799::evidence", "value": "payment I made reverted back to my account", "version": "v3", "parent": "v0"}
+{"key": "train-06952::evidence", "value": "Change pin", "version": "v3", "parent": "v0"}
+{"key": "train-07015::intent", "value": "transfer_fee_charged", "version": "v3", "parent": "v0"}
+{"key": "train-07299::intent", "value": "supported_cards_and_currencies", "version": "v3", "parent": "v0"}
+{"key": "train-07616::evidence", "value": "accepts atm transfers", "version": "v3", "parent": "v0"}
+{"key": "train-07978::evidence", "value": "Will I be able to top up by cheque?", "version": "v3", "parent": "v0"}
+{"key": "train-08260::evidence", "value": {"bad_format": "I am on holiday and bit concerned because I do not have any cash with me. Is it possible to withdraw without any additional cost.", "witness": "25 words, over the limit of 20"}, "version": "v3", "parent": "v0"}
+{"key": "train-08535::intent", "value": "verify_source_of_funds", "version": "v3", "parent": "v0"}
+{"key": "train-08716::evidence", "value": "My balance is not updated after a bank transfer.", "version": "v3", "parent": "v0"}
+{"key": "train-08800::intent", "value": "lost_or_stolen_card", "version": "v3", "parent": "v0"}
+{"key": "train-08800::evidence", "value": "I just lost my wallet", "version": "v3", "parent": "v0"}
+{"key": "train-08966::intent", "value": "supported_cards_and_currencies", "version": "v3", "parent": "v0"}
+{"key": "train-08966::evidence", "value": "Is there a fee to exchange currency?", "version": "v3", "parent": "v0"}
+{"key": "train-09382::intent", "value": "declined_cash_withdrawal", "version": "v3", "parent": "v0"}
+{"key": "train-09991::evidence", "value": "Can I get one of your cards?", "version": "v3", "parent": "v0"}

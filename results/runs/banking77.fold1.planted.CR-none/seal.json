@@ -1,0 +1,53 @@
+{
+ "run_id": "banking77.fold1.planted.CR-none",
+ "sealed_at": "2026-12-29T07:40:19Z",
+ "final_prompt": {
+  "file": "prompt_final.json",
+  "sha256": "e8ad533c60f49203dadd81a62204577b333f9f0e98dad6562b67141a075da72d"
+ },
+ "config_sha256": "3bd248631cc229fb5239aea0c823d26d238df059eee3685effd979ad05b1a777",
+ "config_source": "manifest",
+ "files": {
+  "candidates.jsonl": "b383f5c88501e791bac9800ea1d2d421da4f4ef331cda9619efb5692879bf4e7",
+  "critiques_round1.jsonl": "92f055d01fa9a6e1f80dece3310737380e4c210bfd419305b5ddcc0b8ac6adb1",
+  "critiques_round2.jsonl": "c8fe6110cd2309faac86868fe4e955776c28aac7d93fb856175b3741d1cece07",
+  "decisions_round1.jsonl": "45e1749ae98dd4df690c9504f17048d17ab575dab09b565bfa9ffeeff04b24be",
+  "decisions_round2.jsonl": "53c7be69382a53137d9107b82ccf86fd22a65559a449ef8776265813e5379914",
+  "history.json": "cc5113aaea37fccaad580b1599792cd89af16c21e79735e9a4d5e88f2dbf2afb",
+  "manifest.json": "b66e59edd61d8fc267e093027b6448345d559cdbce32ade5269e5025fb78e254",
+  "night.json": "b149c7d60a93e4634ea2a77c257e1386f7c36c801444f7f68bad454f13a7cfb0",
+  "outputs_v0.jsonl": "066c05f8bb2f2063a564c2439dad6fd6faf8c3ed35f39a28b6cbe36297753d9d",
+  "outputs_v1.jsonl": "05327c7b749169de197f9e5ad0e991e54dfd75a9bf6e7d0c163a8576e3bcd5ed",
+  "prompt_final.json": "e8ad533c60f49203dadd81a62204577b333f9f0e98dad6562b67141a075da72d",
+  "prompt_v0.json": "5c12909ee0bd175ed49cd1ce0ad1c004a3acb38324dce183f50fe8f36d94cadd",
+  "worklist.jsonl": "74a22684740c6627a7d73d01f21f9110b050a670b9c007af3dd09e8519f0ec12"
+ },
+ "call_log": {
+  "path": "results/calls/night1.jsonl",
+  "present": true,
+  "experiment_prefix": "banking77.fold1.planted.CR-none",
+  "calls": 241,
+  "first": {
+   "line": 24638,
+   "offset": 83068017,
+   "ts": 1798529902.160751,
+   "call_id": "c511248dc9a54b33ac06f5539e479d3f"
+  },
+  "last": {
+   "line": 24878,
+   "offset": 84383388,
+   "ts": 1798530019.2348979,
+   "call_id": "f855e063f0ce4fa4a968ea982c34e7b9"
+  },
+  "statuses": {
+   "200": 241
+  },
+  "log_bytes": 84389268,
+  "log_sha256": "ab374b50796a160d2266b06310fac455f2bd920fb670323d835af006d19a1ed9"
+ },
+ "freezes": {
+  "F1": "52a9d2a2c13967127920803fc2e07822e2c65d58c269cedc90a9804ca3a6e1ad",
+  "F2": "251cfeabf87af4f9b3603a964676caf3cb5abd0f78b819a472565f9d3ea59922",
+  "F3": "90f7c31ec6082330d2680517abc5c5799667698c719860ec2a33b73852c19c70"
+ }
+}

@@ -1,0 +1,3 @@
+{"kind": "refused", "field": "priceRange", "verdict": "not_in_vocabulary", "item_id": "", "rule_id": "not_in_vocabulary-label-01", "check": "breaks", "round": 1, "detail": "fixed 7/8, breaks 3, vetoes 4, emptied 0, net 5"}
+{"kind": "refused", "field": "near", "verdict": "bad_format", "item_id": "", "rule_id": "bad_format-entity_name-01", "check": "disc_test", "round": 1, "detail": "fixed 0/1, breaks 0, vetoes 0, emptied 0, net 0"}
+{"kind": "refused", "field": "near", "verdict": "wrong_kind_of_thing", "item_id": "", "rule_id": "wrong_kind_of_thing-entity_name-01", "check": "disc_test", "round": 1, "detail": "fixed 0/1, breaks 0, vetoes 0, emptied 0, net 0"}

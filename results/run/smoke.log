@@ -1,0 +1,17 @@
+squad2.smoke.natural.v0: 10 items, 0 errors, 3 not JSON, 0 cached, 5.0 s PARSE FAILURES OVER LIMIT
+e2e.smoke.natural.v0: 10 items, 0 errors, 0 not JSON, 0 cached, 8.55 s
+banking77.smoke.natural.v0: 10 items, 0 errors, 0 not JSON, 0 cached, 4.55 s
+cord.smoke.natural.v0: 10 items, 0 errors, 0 not JSON, 0 cached, 8.11 s
+squad2.smoke.planted.v0: 10 items, 0 errors, 9 not JSON, 0 cached, 3.66 s PARSE FAILURES OVER LIMIT
+e2e.smoke.planted.v0: 10 items, 0 errors, 0 not JSON, 0 cached, 8.4 s
+banking77.smoke.planted.v0: 10 items, 0 errors, 0 not JSON, 0 cached, 4.47 s
+cord.smoke.planted.v0: 10 items, 0 errors, 0 not JSON, 0 cached, 8.19 s
+squad2.smoke.natural.placebo: 10 items, 0 errors, 7 not JSON, 0 cached, 3.22 s PARSE FAILURES OVER LIMIT
+e2e.smoke.natural.placebo: 10 items, 0 errors, 0 not JSON, 0 cached, 8.24 s
+banking77.smoke.natural.placebo: 10 items, 0 errors, 9 not JSON, 0 cached, 3.65 s PARSE FAILURES OVER LIMIT
+cord.smoke.natural.placebo: 10 items, 0 errors, 0 not JSON, 0 cached, 7.91 s
+squad2: smoke items whose value changed, planted vs natural prompt: {'answer': 10}
+e2e: smoke items whose value changed, planted vs natural prompt: {'name': 0, 'eatType': 0, 'food': 1, 'priceRange': 8, 'customerRating': 3, 'area': 1, 'familyFriendly': 0, 'near': 4}
+banking77: smoke items whose value changed, planted vs natural prompt: {'intent': 7, 'evidence': 2}
+cord: smoke items whose value changed, planted vs natural prompt: {'subtotal': 1, 'service': 0, 'tax': 2, 'total': 1, 'cash': 0, 'change': 1, 'items': 0}
+done: 12 passes in /Users/gvb/job-applications/checked-reasons/results/runs/smoke; parse failures over 5%: ['squad2.smoke.natural.v0', 'squad2.smoke.planted.v0', 'squad2.smoke.natural.placebo', 'banking77.smoke.natural.placebo']

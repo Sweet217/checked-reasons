@@ -1,0 +1,152 @@
+{
+ "run_id": "room",
+ "blocks": [
+  "room"
+ ],
+ "tasks": [
+  "squad2",
+  "e2e",
+  "banking77",
+  "cord"
+ ],
+ "folds": [
+  1,
+  2
+ ],
+ "gateway": "http://localhost:8100",
+ "task_model": {
+  "squad2": "qwen2.5:1.5b",
+  "e2e": "qwen2.5:1.5b",
+  "banking77": "qwen2.5:1.5b",
+  "cord": "qwen2.5:1.5b"
+ },
+ "max_tokens": {
+  "squad2": 128,
+  "e2e": 256,
+  "banking77": 128,
+  "cord": 256
+ },
+ "seed": 0,
+ "config_sha256": "cf742cbc466591739fdf3c6f56fb1278a5dcd33327c67c236fc258bd8d5b6f55",
+ "started": "2026-12-28T19:22:38-0600",
+ "planned_calls": 160,
+ "passes": [
+  {
+   "task": "squad2",
+   "split": "room",
+   "variant": "natural",
+   "version": "v0",
+   "block": "room",
+   "id": "squad2.room.natural.v0",
+   "condition": "BASE",
+   "items": 40,
+   "errors": 0,
+   "not_json": 0,
+   "parse_fail_share": 0.0,
+   "bad_format": {
+    "answer": 1
+   },
+   "cached": 0,
+   "seconds": 14.27,
+   "prompt_sha8": "4af0fc72",
+   "file": "/Users/gvb/job-applications/checked-reasons/results/runs/room/passes/squad2.room.natural.v0.jsonl"
+  },
+  {
+   "task": "e2e",
+   "split": "room",
+   "variant": "natural",
+   "version": "v0",
+   "block": "room",
+   "id": "e2e.room.natural.v0",
+   "condition": "BASE",
+   "items": 40,
+   "errors": 0,
+   "not_json": 0,
+   "parse_fail_share": 0.0,
+   "bad_format": {
+    "name": 0,
+    "eatType": 0,
+    "food": 0,
+    "priceRange": 0,
+    "customerRating": 0,
+    "area": 0,
+    "familyFriendly": 0,
+    "near": 0
+   },
+   "cached": 1,
+   "seconds": 32.54,
+   "prompt_sha8": "8a0ca709",
+   "file": "/Users/gvb/job-applications/checked-reasons/results/runs/room/passes/e2e.room.natural.v0.jsonl"
+  },
+  {
+   "task": "banking77",
+   "split": "room",
+   "variant": "natural",
+   "version": "v0",
+   "block": "room",
+   "id": "banking77.room.natural.v0",
+   "condition": "BASE",
+   "items": 40,
+   "errors": 0,
+   "not_json": 0,
+   "parse_fail_share": 0.0,
+   "bad_format": {
+    "intent": 0,
+    "evidence": 0
+   },
+   "cached": 0,
+   "seconds": 17.29,
+   "prompt_sha8": "d8c49656",
+   "file": "/Users/gvb/job-applications/checked-reasons/results/runs/room/passes/banking77.room.natural.v0.jsonl"
+  },
+  {
+   "task": "cord",
+   "split": "room",
+   "variant": "natural",
+   "version": "v0",
+   "block": "room",
+   "id": "cord.room.natural.v0",
+   "condition": "BASE",
+   "items": 40,
+   "errors": 0,
+   "not_json": 0,
+   "parse_fail_share": 0.0,
+   "bad_format": {
+    "subtotal": 0,
+    "service": 0,
+    "tax": 0,
+    "total": 0,
+    "cash": 0,
+    "change": 0,
+    "items": 0
+   },
+   "cached": 0,
+   "seconds": 31.06,
+   "prompt_sha8": "498b6a6f",
+   "file": "/Users/gvb/job-applications/checked-reasons/results/runs/room/passes/cord.room.natural.v0.jsonl"
+  }
+ ],
+ "invocations": [
+  {
+   "started": "2026-12-28T19:22:38-0600",
+   "blocks": [
+    "room"
+   ],
+   "tasks": [
+    "squad2",
+    "e2e",
+    "banking77",
+    "cord"
+   ],
+   "folds": [
+    1,
+    2
+   ],
+   "gateway": "http://localhost:8100",
+   "config_sha256": "cf742cbc466591739fdf3c6f56fb1278a5dcd33327c67c236fc258bd8d5b6f55",
+   "planned_calls": 160,
+   "finished": "2026-12-28T19:24:13-0600"
+  }
+ ],
+ "finished": "2026-12-28T19:24:13-0600"
+}

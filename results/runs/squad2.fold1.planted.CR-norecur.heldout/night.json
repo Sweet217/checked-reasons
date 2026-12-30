@@ -1,0 +1,22 @@
+{
+ "format": "checked-reasons/night/1",
+ "night": "2026-12-28",
+ "job": {
+  "id": "squad2.fold1.planted.CR-norecur.heldout",
+  "block": "T2",
+  "kind": "heldout",
+  "tier": 2,
+  "task": "squad2",
+  "fold": "fold1",
+  "variant": "planted",
+  "condition": "CR-norecur",
+  "source": "squad2.fold1.planted.CR-norecur",
+  "depends": [
+   "squad2.fold1.planted.CR-norecur"
+  ],
+  "subsample": 250
+ },
+ "gateway": "http://localhost:8100",
+ "after_dev_opening": true,
+ "labeled": "2026-12-29T01:03:50-0600"
+}

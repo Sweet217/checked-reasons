@@ -1,0 +1,2 @@
+{"kind": "below_min_support", "field": "evidence", "verdict": "not_in_input", "item_id": "train-04739", "rule_id": "", "check": "recurrence", "round": 1, "detail": "cluster not_in_input/short_span has 2 checked members, fewer than 3"}
+{"kind": "below_min_support", "field": "evidence", "verdict": "not_in_input", "item_id": "train-08597", "rule_id": "", "check": "recurrence", "round": 1, "detail": "cluster not_in_input/short_span has 2 checked members, fewer than 3"}

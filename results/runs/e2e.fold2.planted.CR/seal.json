@@ -1,0 +1,52 @@
+{
+ "run_id": "e2e.fold2.planted.CR",
+ "sealed_at": "2026-12-29T04:07:11Z",
+ "final_prompt": {
+  "file": "prompt_final.json",
+  "sha256": "8b7901e35ae4f773c9170ab02958e38f052afa465b4ebdd7cf42b4d994881c04"
+ },
+ "config_sha256": "aa33904cdbcd15288f41caf05da8342bb988ac96928840110e203cc7789fe6b8",
+ "config_source": "manifest",
+ "files": {
+  "candidates.jsonl": "d8dc2e66504d6803bdce1b3e9a23ba1f67ec53101f54f1df3d792336a0256c9c",
+  "critiques_round1.jsonl": "3eba6384e407a3f2d7b9ded967ade3550cbf1281819a0ccfe01cd7dc5f0faef7",
+  "critiques_round2.jsonl": "53fc989d3b2abe3ae8e1a52c5118d9942f094fb2aa28c88cc92164c245e6071a",
+  "decisions_round1.jsonl": "df29c776d615784948fabbaff9307065ac5773cb941e8473fd605480816ccb18",
+  "history.json": "a6365a18f9d03c04d73ff61a6d2a3653a5f65db5c0b2e2af662c3b9f6e5fe676",
+  "manifest.json": "73b78acd68a8fd25121a12dc1fbb099aa96ef3779c5d0c0dbb1f1bbedb28741f",
+  "night.json": "7d7556888273fc75ca87f8796d354edee1057fe2d68b1180893db37498684a1f",
+  "outputs_v0.jsonl": "c24a816fc745372f9aa952588a46f4de6247a274de92f7078e0e563bd8205bd6",
+  "outputs_v4.jsonl": "399654ddb2246b9a76444d18df3cb3a6526e5215e1a82201e8571fa419a0dad9",
+  "prompt_final.json": "8b7901e35ae4f773c9170ab02958e38f052afa465b4ebdd7cf42b4d994881c04",
+  "prompt_v0.json": "1c1773f9bd2b11d920de12f7625289710219e10c18da5781d18ff94f6af91658",
+  "worklist.jsonl": "4d4bc013017e2ed9f63287af9685b6b3380546ae943792ff33485db4b8d4004d"
+ },
+ "call_log": {
+  "path": "results/calls/night1.jsonl",
+  "present": true,
+  "experiment_prefix": "e2e.fold2.planted.CR",
+  "calls": 118,
+  "first": {
+   "line": 9005,
+   "offset": 29689497,
+   "ts": 1798517072.0045261,
+   "call_id": "f2459e04fa5b4f29a81cafece5221b3f"
+  },
+  "last": {
+   "line": 9122,
+   "offset": 30115913,
+   "ts": 1798517228.658978,
+   "call_id": "260f25fd06254c0d8e1cfa7cad7d7ded"
+  },
+  "statuses": {
+   "200": 118
+  },
+  "log_bytes": 30120451,
+  "log_sha256": "146aed935f4b66c05472f0cd8f40aad1a85ae47daf8aaf4d3a76f3a4ebb26a06"
+ },
+ "freezes": {
+  "F1": "52a9d2a2c13967127920803fc2e07822e2c65d58c269cedc90a9804ca3a6e1ad",
+  "F2": "251cfeabf87af4f9b3603a964676caf3cb5abd0f78b819a472565f9d3ea59922",
+  "F3": "90f7c31ec6082330d2680517abc5c5799667698c719860ec2a33b73852c19c70"
+ }
+}

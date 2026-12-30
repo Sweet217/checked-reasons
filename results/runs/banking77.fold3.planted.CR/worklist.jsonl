@@ -1,0 +1,6 @@
+{"kind": "below_min_support", "field": "evidence", "verdict": "bad_format", "item_id": "train-05970", "rule_id": "", "check": "recurrence", "round": 1, "detail": "cluster bad_format/short_span/length has 2 checked members, fewer than 3"}
+{"kind": "below_min_support", "field": "evidence", "verdict": "bad_format", "item_id": "train-07258", "rule_id": "", "check": "recurrence", "round": 1, "detail": "cluster bad_format/short_span/length has 2 checked members, fewer than 3"}
+{"kind": "below_min_support", "field": "intent", "verdict": "contradicted", "item_id": "train-02374", "rule_id": "", "check": "recurrence", "round": 1, "detail": "cluster contradicted/label has 1 checked members, fewer than 3"}
+{"kind": "refused", "field": "intent", "verdict": "not_in_vocabulary", "item_id": "", "rule_id": "not_in_vocabulary-label-01", "check": "disc_test", "round": 1, "detail": "fixed 0/38, breaks 0, vetoes 0, emptied 0, net 0"}
+{"kind": "refused", "field": "evidence", "verdict": "not_in_input", "item_id": "", "rule_id": "not_in_input-short_span-01", "check": "disc_test", "round": 1, "detail": "fixed 0/10, breaks 0, vetoes 0, emptied 0, net 0"}
+{"kind": "refused", "field": "intent", "verdict": "wrong_field", "item_id": "", "rule_id": "wrong_field-label-01", "check": "disc_test", "round": 1, "detail": "fixed 0/5, breaks 0, vetoes 0, emptied 0, net 0"}

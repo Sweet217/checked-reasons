@@ -1,0 +1,94 @@
+loop-smoke.squad2.natural: squad2 smoke natural CR, 10 items
+loop-smoke.squad2.natural: allowance 2/10 breaks, 2/10 emptied (placebo)
+loop-smoke.squad2.natural round 1: 10 judgments, 0 candidates
+loop-smoke.squad2.natural: stopped (no_candidates) after 1 rounds, 0 versions committed
+SUMMARY loop-smoke.squad2.natural {"rounds": 1, "committed": 0, "stop": "no_candidates", "seconds": 0.1}
+loop-smoke.squad2.planted: squad2 smoke planted CR, 10 items
+loop-smoke.squad2.planted: allowance 3/10 breaks, 0/10 emptied (placebo)
+loop-smoke.squad2.planted round 1: 10 judgments, 0 candidates
+loop-smoke.squad2.planted: stopped (no_candidates) after 1 rounds, 0 versions committed
+SUMMARY loop-smoke.squad2.planted {"rounds": 1, "committed": 0, "stop": "no_candidates", "seconds": 0.0}
+loop-smoke.e2e.natural: e2e smoke natural CR, 10 items
+loop-smoke.e2e.natural: allowance 1/76 breaks, 2/76 emptied (placebo)
+loop-smoke.e2e.natural round 1: 80 judgments, 0 candidates
+loop-smoke.e2e.natural: stopped (no_candidates) after 1 rounds, 0 versions committed
+SUMMARY loop-smoke.e2e.natural {"rounds": 1, "committed": 0, "stop": "no_candidates", "seconds": 0.0}
+loop-smoke.e2e.planted: e2e smoke planted CR, 10 items
+loop-smoke.e2e.planted: allowance 2/71 breaks, 0/79 emptied (placebo)
+loop-smoke.e2e.planted round 1: 80 judgments, 1 candidates
+loop-smoke.e2e.planted round 1: kept not_in_vocabulary-label-01 in area as v3
+loop-smoke.e2e.planted round 2: 80 judgments, 0 candidates
+loop-smoke.e2e.planted: stopped (no_candidates) after 2 rounds, 1 versions committed
+SUMMARY loop-smoke.e2e.planted {"rounds": 2, "committed": 1, "stop": "no_candidates", "seconds": 63.7}
+loop-smoke.banking77.natural: banking77 smoke natural CR, 10 items
+loop-smoke.banking77.natural: allowance 12/18 breaks, 0/20 emptied (placebo)
+loop-smoke.banking77.natural round 1: 20 judgments, 0 candidates
+loop-smoke.banking77.natural: stopped (no_candidates) after 1 rounds, 0 versions committed
+SUMMARY loop-smoke.banking77.natural {"rounds": 1, "committed": 0, "stop": "no_candidates", "seconds": 0.0}
+loop-smoke.banking77.planted: banking77 smoke planted CR, 10 items
+loop-smoke.banking77.planted: allowance 1/13 breaks, 0/20 emptied (placebo)
+loop-smoke.banking77.planted round 1: 20 judgments, 1 candidates
+loop-smoke.banking77.planted round 1: kept not_in_vocabulary-label-01 in intent as v1
+loop-smoke.banking77.planted round 2: 20 judgments, 0 candidates
+loop-smoke.banking77.planted: stopped (no_candidates) after 2 rounds, 1 versions committed
+SUMMARY loop-smoke.banking77.planted {"rounds": 2, "committed": 1, "stop": "no_candidates", "seconds": 16.8}
+loop-smoke.cord.natural: cord smoke natural CR, 10 items
+loop-smoke.cord.natural: allowance 0/66 breaks, 0/48 emptied (placebo)
+loop-smoke.cord.natural round 1: 70 judgments, 1 candidates
+loop-smoke.cord.natural: stopped (no_commit) after 1 rounds, 0 versions committed
+SUMMARY loop-smoke.cord.natural {"rounds": 1, "committed": 0, "stop": "no_commit", "seconds": 27.3}
+loop-smoke.cord.planted: cord smoke planted CR, 10 items
+loop-smoke.cord.planted: allowance 1/61 breaks, 0/54 emptied (placebo)
+loop-smoke.cord.planted round 1: 70 judgments, 2 candidates
+loop-smoke.cord.planted: stopped (no_commit) after 1 rounds, 0 versions committed
+SUMMARY loop-smoke.cord.planted {"rounds": 1, "committed": 0, "stop": "no_commit", "seconds": 26.1}
+{
+ "loop-smoke.squad2.natural": {
+  "rounds": 1,
+  "committed": 0,
+  "stop": "no_candidates",
+  "seconds": 0.1
+ },
+ "loop-smoke.squad2.planted": {
+  "rounds": 1,
+  "committed": 0,
+  "stop": "no_candidates",
+  "seconds": 0.0
+ },
+ "loop-smoke.e2e.natural": {
+  "rounds": 1,
+  "committed": 0,
+  "stop": "no_candidates",
+  "seconds": 0.0
+ },
+ "loop-smoke.e2e.planted": {
+  "rounds": 2,
+  "committed": 1,
+  "stop": "no_candidates",
+  "seconds": 63.7
+ },
+ "loop-smoke.banking77.natural": {
+  "rounds": 1,
+  "committed": 0,
+  "stop": "no_candidates",
+  "seconds": 0.0
+ },
+ "loop-smoke.banking77.planted": {
+  "rounds": 2,
+  "committed": 1,
+  "stop": "no_candidates",
+  "seconds": 16.8
+ },
+ "loop-smoke.cord.natural": {
+  "rounds": 1,
+  "committed": 0,
+  "stop": "no_commit",
+  "seconds": 27.3
+ },
+ "loop-smoke.cord.planted": {
+  "rounds": 1,
+  "committed": 0,
+  "stop": "no_commit",
+  "seconds": 26.1
+ }
+}

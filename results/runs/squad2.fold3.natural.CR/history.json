@@ -1,0 +1,402 @@
+{
+ "format": "checked-reasons/prompt-history/1",
+ "task": "squad2",
+ "variant": "natural",
+ "template_sha256": "b933cd7ac68102baaac9511e98b0258045bc0c48349e126a43cd57c030d8fd98",
+ "versions": [
+  {
+   "id": "v0",
+   "parent": null,
+   "round": 0,
+   "rule_id": null,
+   "field": null,
+   "rules_by_field": {},
+   "instructions": {},
+   "prompt_sha8": "4af0fc72",
+   "variant": "natural",
+   "instruction": "",
+   "block_sha8_before": "",
+   "block_sha8_after": "",
+   "effect": null,
+   "members": [],
+   "checks": {}
+  }
+ ],
+ "rules": {},
+ "rule_keys": {
+  "contradicted-short_span-01": [
+   "contradicted",
+   ""
+  ],
+  "bad_format-short_span-01": [
+   "bad_format",
+   "length"
+  ]
+ },
+ "refusals": [
+  {
+   "rule": {
+    "id": "contradicted-short_span-01",
+    "verdict": "contradicted",
+    "archetype": "short_span",
+    "detail": "",
+    "instruction_kind": "disambiguate",
+    "instructions": {
+     "answer": "Read the whole input before answering Answer; give the value the input states for Answer, not a nearby value of the same kind."
+    },
+    "pattern": "",
+    "fields": [
+     "answer"
+    ],
+    "members": [
+     {
+      "item_id": "5727c69d3acd2414000dec15",
+      "field": "answer",
+      "value": "Harvard's graduate schools, which had accepted females and other groups in greater numbers even before the college, also became more diverse in the post-World War II period.",
+      "verdict": "contradicted",
+      "status": "fault",
+      "quote": "Following the merger of Harvard and Radcliffe admissions in 1977, the proportion of female undergraduates steadily increased",
+      "found_in_window": true,
+      "found_in_input": true,
+      "witness": "",
+      "should_be": "the proportion of female undergraduates steadily increased",
+      "other_field": "",
+      "claim_checked": true,
+      "note": "Input states female undergrads increased",
+      "model": "qwen3:8b",
+      "call_id": "dd9b320e2d4b45dfa5b758f3de36c777",
+      "settled_by": "critic",
+      "prompt_sha8": "ab7f8d8f",
+      "with_peers": true
+     },
+     {
+      "item_id": "5728eb1a3acd2414000e01c7",
+      "field": "answer",
+      "value": "laws",
+      "verdict": "contradicted",
+      "status": "fault",
+      "quote": "the laws that a government meeting certain standards of legitimacy has established",
+      "found_in_window": true,
+      "found_in_input": true,
+      "witness": "",
+      "should_be": "the laws that a government meeting certain standards of legitimacy has established",
+      "other_field": "",
+      "claim_checked": true,
+      "note": "input provides specific law reference",
+      "model": "qwen3:8b",
+      "call_id": "49e32a6d0f3749d7bb35215a0755d7f6",
+      "settled_by": "critic",
+      "prompt_sha8": "ab7f8d8f",
+      "with_peers": true
+     },
+     {
+      "item_id": "5733a560d058e614000b5f77",
+      "field": "answer",
+      "value": "the best-known legend",
+      "verdict": "contradicted",
+      "status": "fault",
+      "quote": "The origin of the legendary figure is not fully known.",
+      "found_in_window": true,
+      "found_in_input": true,
+      "witness": "",
+      "should_be": "The origin of the legendary figure is not fully known.",
+      "other_field": "",
+      "claim_checked": true,
+      "note": "Input contradicts the answer field value",
+      "model": "qwen3:8b",
+      "call_id": "995348715fd94168903eedc9631350bd",
+      "settled_by": "critic",
+      "prompt_sha8": "ab7f8d8f",
+      "with_peers": true
+     },
+     {
+      "item_id": "5ad25f42d7d075001a428f75",
+      "field": "answer",
+      "value": "countries with smaller income inequalities",
+      "verdict": "contradicted",
+      "status": "fault",
+      "quote": "more common in countries with bigger income inequalities",
+      "found_in_window": true,
+      "found_in_input": true,
+      "witness": "",
+      "should_be": "more common in countries with bigger income inequalities",
+      "other_field": "",
+      "claim_checked": true,
+      "note": "input contradicts the value",
+      "model": "qwen3:8b",
+      "call_id": "b9f6c27a61f542cc8b2cfcf14112d79e",
+      "settled_by": "critic",
+      "prompt_sha8": "ab7f8d8f",
+      "with_peers": true
+     }
+    ],
+    "status": "refused",
+    "outcome": {
+     "answer": {
+      "effect": {
+       "flag": 4,
+       "accepted": 42,
+       "protected": 49,
+       "fixed": 0,
+       "unfixed": 0,
+       "broke": 0,
+       "vetoed": 0,
+       "drift": 0,
+       "side_fixed": 0,
+       "side_broke": 0,
+       "emptied": 0,
+       "filled": 0,
+       "support_emptied": 0,
+       "flag_emptied": 0,
+       "other_emptied": 0,
+       "filled_before": 53,
+       "changed": 0,
+       "stale": 0,
+       "errors": 0,
+       "sample_targets": 4,
+       "sample_changed": 3,
+       "sample_controls": 12,
+       "sample_control_breaks": 4,
+       "strict_breaks": 0,
+       "strict_support_emptied": 0
+      },
+      "kept": false,
+      "decided_by": "disc_test",
+      "strict_kept": false,
+      "strict_decided_by": "disc_test",
+      "staged_version": "v1",
+      "base_version": "v0",
+      "round": 1,
+      "deferred": false,
+      "check": "disc_test",
+      "base": "v0",
+      "staged": "v1"
+     }
+    },
+    "source": "induced",
+    "round": 1,
+    "cluster_size": 4,
+    "induction": {
+     "clustered": 4,
+     "support": 4,
+     "members_by_field": {
+      "answer": 4
+     },
+     "pattern": {
+      "status": "not_applicable",
+      "reason": "not a type verdict settled by the critic on filled values"
+     },
+     "revolt": {
+      "applied": true,
+      "shares": {
+       "answer": {
+        "covered": 12,
+        "parsed": 60,
+        "share": 0.2
+       }
+      },
+      "withheld": [],
+      "exempt": []
+     },
+     "confirm": {
+      "ran": false,
+      "reason": "instruction kind 'disambiguate' cannot empty an output"
+     },
+     "transferred": [],
+     "blocked": {}
+    }
+   },
+   "field": "answer",
+   "check": "disc_test",
+   "instruction": "Read the whole input before answering Answer; give the value the input states for Answer, not a nearby value of the same kind.",
+   "base": "v0",
+   "staged": "v1",
+   "block_sha8": "5908f378",
+   "round": 1
+  },
+  {
+   "rule": {
+    "id": "bad_format-short_span-01",
+    "verdict": "bad_format",
+    "archetype": "short_span",
+    "detail": "length",
+    "instruction_kind": "format",
+    "instructions": {
+     "answer": "Answer in at most 30 words."
+    },
+    "pattern": "",
+    "fields": [
+     "answer"
+    ],
+    "members": [
+     {
+      "item_id": "5727c3b02ca10214002d95bb",
+      "field": "answer",
+      "value": {
+       "bad_format": "Derived from William Ellery Channing and Ralph Waldo Emerson, these convictions were focused on the dignity and worth of human nature, the right and ability of each person to perceive truth, and the indwelling God in each person.",
+       "witness": "38 words, over the limit of 30"
+      },
+      "verdict": "bad_format",
+      "status": "fault",
+      "quote": "",
+      "found_in_window": false,
+      "found_in_input": false,
+      "witness": "38 words, over the limit of 30",
+      "should_be": "",
+      "other_field": "",
+      "claim_checked": true,
+      "note": "",
+      "model": "",
+      "call_id": "",
+      "settled_by": "code",
+      "prompt_sha8": "",
+      "with_peers": true
+     },
+     {
+      "item_id": "5728e8212ca10214002daa6d",
+      "field": "answer",
+      "value": {
+       "bad_format": "My civil neighbor, the tax-gatherer, is the very man I have to deal with--for it is, after all, with men and not with parchment that I quarrel--and he has voluntarily chosen to be an agent of the government. How shall he ever know well that he is and does as an officer of the government, or as a man, until he is obliged to consider whether he will treat me, his neighbor, for whom he has respect, as a neighbor and well-disposed man, or as a maniac and disturber of the peace, and see if he can get over this obstruction to his neighborliness without a ruder and more impetuous thought or speech corresponding with his action.",
+       "witness": "117 words, over the limit of 30"
+      },
+      "verdict": "bad_format",
+      "status": "fault",
+      "quote": "",
+      "found_in_window": false,
+      "found_in_input": false,
+      "witness": "117 words, over the limit of 30",
+      "should_be": "",
+      "other_field": "",
+      "claim_checked": true,
+      "note": "",
+      "model": "",
+      "call_id": "",
+      "settled_by": "code",
+      "prompt_sha8": "",
+      "with_peers": true
+     },
+     {
+      "item_id": "572a0ecb1d0469140077971a",
+      "field": "answer",
+      "value": {
+       "bad_format": "Unemployment can harm growth not only because it is a waste of resources, but also because it generates redistributive pressures and subsequent distortions, drives people to poverty, constrains liquidity limiting labor mobility, and erodes self-esteem promoting social dislocation, unrest and conflict.",
+       "witness": "41 words, over the limit of 30"
+      },
+      "verdict": "bad_format",
+      "status": "fault",
+      "quote": "",
+      "found_in_window": false,
+      "found_in_input": false,
+      "witness": "41 words, over the limit of 30",
+      "should_be": "",
+      "other_field": "",
+      "claim_checked": true,
+      "note": "",
+      "model": "",
+      "call_id": "",
+      "settled_by": "code",
+      "prompt_sha8": "",
+      "with_peers": true
+     }
+    ],
+    "status": "refused",
+    "outcome": {
+     "answer": {
+      "effect": {
+       "flag": 3,
+       "accepted": 42,
+       "protected": 49,
+       "fixed": 0,
+       "unfixed": 0,
+       "broke": 0,
+       "vetoed": 0,
+       "drift": 0,
+       "side_fixed": 0,
+       "side_broke": 0,
+       "emptied": 0,
+       "filled": 0,
+       "support_emptied": 0,
+       "flag_emptied": 0,
+       "other_emptied": 0,
+       "filled_before": 57,
+       "changed": 0,
+       "stale": 0,
+       "errors": 0,
+       "sample_targets": 3,
+       "sample_changed": 1,
+       "sample_controls": 12,
+       "sample_control_breaks": 3,
+       "strict_breaks": 0,
+       "strict_support_emptied": 0
+      },
+      "kept": false,
+      "decided_by": "disc_test",
+      "strict_kept": false,
+      "strict_decided_by": "disc_test",
+      "staged_version": "v2",
+      "base_version": "v0",
+      "round": 1,
+      "deferred": false,
+      "check": "disc_test",
+      "base": "v0",
+      "staged": "v2"
+     }
+    },
+    "source": "induced",
+    "round": 1,
+    "cluster_size": 3,
+    "induction": {
+     "clustered": 3,
+     "support": 3,
+     "members_by_field": {
+      "answer": 3
+     },
+     "pattern": {
+      "status": "not_applicable",
+      "reason": "not a type verdict settled by the critic on filled values"
+     },
+     "revolt": {
+      "applied": true,
+      "shares": {
+       "answer": {
+        "covered": 3,
+        "parsed": 60,
+        "share": 0.05
+       }
+      },
+      "withheld": [],
+      "exempt": [
+       "answer"
+      ]
+     },
+     "confirm": {
+      "ran": false,
+      "reason": "instruction kind 'format' cannot empty an output"
+     },
+     "transferred": [],
+     "blocked": {}
+    }
+   },
+   "field": "answer",
+   "check": "disc_test",
+   "instruction": "Answer in at most 30 words.",
+   "base": "v0",
+   "staged": "v2",
+   "block_sha8": "5908f378",
+   "round": 1
+  }
+ ],
+ "next_version": 3,
+ "rule_counts": [
+  [
+   "bad_format",
+   "short_span",
+   1
+  ],
+  [
+   "contradicted",
+   "short_span",
+   1
+  ]
+ ]
+}

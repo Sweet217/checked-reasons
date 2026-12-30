@@ -1,0 +1,344 @@
+{
+ "format": "checked-reasons/run/1",
+ "run_id": "loop-smoke.squad2.planted",
+ "task": "squad2",
+ "condition": "CR",
+ "fold": "smoke",
+ "fold_seed": 1,
+ "variant": "planted",
+ "items": [
+  "56de49a8cffd8e1900b4b7a8",
+  "5ad53e615b96ef001a10abde",
+  "5ad568175b96ef001a10ae13",
+  "57106185b654c5140001f8dc",
+  "5711119cb654c5140001fae3",
+  "5711163bb654c5140001fb15",
+  "571ce3745efbb31900334e24",
+  "5a82001531013a001a3350a3",
+  "573368044776f41900660a29",
+  "5733a6ac4776f41900660f59"
+ ],
+ "status": "finished",
+ "started": "2026-12-28T19:24:39-0600",
+ "experiment": "loop-smoke.squad2.planted/CR/smoke",
+ "overrides": {},
+ "config_sha256": "aa33904cdbcd15288f41caf05da8342bb988ac96928840110e203cc7789fe6b8",
+ "config_sha256_excludes": [
+  "RUN_ID",
+  "GATEWAY_URL"
+ ],
+ "settings": {
+  "ACT_ON_SUPPORT": false,
+  "ARCHETYPE_SCOPE": false,
+  "BOOTSTRAP_RESAMPLES": 10000,
+  "BREAK_ALLOWANCE": "placebo",
+  "CHAT_PATH": "/v1/chat/completions",
+  "CHUNK_CHARS": 900,
+  "CHUNK_OVERLAP": 300,
+  "CLIENT_ID": "checked-reasons",
+  "CONFIRM_CLEARS": true,
+  "CONFIRM_MAX_TOKENS": 300,
+  "CONFIRM_MIN_WORDS": 8,
+  "CONFIRM_MODEL": "qwen3:8b",
+  "CONTRADICTION_MAX_TOKENS": 120,
+  "CONTRADICTION_MODEL": "qwen3:8b",
+  "COVERAGE_FLOOR": 0.34,
+  "CRITIC_MAX_TOKENS": 300,
+  "CRITIC_MODEL": "qwen3:8b",
+  "DISC_CONTROLS": 12,
+  "DISC_TARGETS": 12,
+  "DISC_TEST": true,
+  "EDIT_TEMPERATURE": 0.7,
+  "EXPERIMENT_GATEWAY_ENV": {
+   "GATEWISE_PORT": "8100",
+   "GATEWISE_KEY_PREFIX": "cr2",
+   "GATEWISE_SHARED_PREFIX": "gatewise",
+   "GATEWISE_CHAIN": "qwen3:8b",
+   "GATEWISE_DEFAULT_THINK": "false",
+   "GATEWISE_LOG_BODIES": "1",
+   "GATEWISE_DEFAULT_NUM_CTX": "8192",
+   "GATEWISE_NUM_CTX": "{\"qwen3:32b\": 4096}",
+   "GATEWISE_DEFAULT_TIMEOUT_S": "300",
+   "GATEWISE_TIMEOUTS": "{\"qwen3:32b\": 600}",
+   "GATEWISE_MODEL_BUCKETS": "{\"qwen3:8b\": [200000, 4000], \"qwen2.5:1.5b\": [200000, 4000], \"qwen3:32b\": [200000, 4000]}",
+   "GATEWISE_CLIENT_BUCKET": "600,10",
+   "GATEWISE_DEFAULT_MAX_INFLIGHT": "1",
+   "GATEWISE_EXCLUSIVE": "[[\"qwen3:32b\", \"qwen3:8b\"]]"
+  },
+  "EXPERIMENT_GATEWAY_URL": "http://localhost:8100",
+  "FOLD_SEEDS": [
+   1,
+   2,
+   3
+  ],
+  "GATEWAY_URL": "http://localhost:8100",
+  "HARM_MAX_SHARE": 0.05,
+  "HIT_RATE": 0.6,
+  "INDUCER_ACCEPTED": 12,
+  "INDUCER_MAX_TOKENS": 250,
+  "INDUCER_MODEL": "qwen3:8b",
+  "INDUCER_REJECTED": 12,
+  "INDUCER_VALUE_CHARS": 160,
+  "LANES": 1,
+  "LENGTH_RETRY_FACTOR": 2,
+  "MAX_COLUMN_REVOLT": 0.34,
+  "MAX_FALSE_FIRE": 0.0,
+  "MAX_TRIES": 5,
+  "MENU_BY_TYPE": true,
+  "MIN_SUPPORT": 3,
+  "MODEL_DIGESTS": {
+   "qwen3:8b": "500a1f067a9f",
+   "qwen2.5:1.5b": "65ec06548149",
+   "qwen3:32b": "030ee887880f"
+  },
+  "MODEL_TIMEOUT_DEFAULT_S": 300,
+  "MODEL_TIMEOUT_S": {
+   "qwen3:8b": 300,
+   "qwen2.5:1.5b": 300,
+   "qwen3:32b": 600
+  },
+  "NO_RECOVERY": false,
+  "NO_RETRY_STATUSES": [
+   400,
+   404
+  ],
+  "OLLAMA_VERSION": "0.32.1",
+  "PARSE_FAIL_MAX": 0.05,
+  "PASSAGE_WIDTH": 2400,
+  "PEERS": 8,
+  "PEER_CHARS": 40,
+  "PLACEBO_RULE_ID": "restate-task-01",
+  "PLANTED_EFFECT_MIN_CHANGED": 3,
+  "PRESENCE_MIN_TOKEN_CHARS": 3,
+  "PRESENCE_SHARE": 0.8,
+  "QUERY_PEERS": 12,
+  "QUERY_PEER_TOKENS": 6,
+  "QUOTE_CHECK": true,
+  "QUOTE_MAX_WORDS": 25,
+  "REFLECT_CARRY_VALUES_OVER": 20,
+  "REFLECT_EDIT_MAX_TOKENS": 800,
+  "REFLECT_EVAL_MIN_ITEMS": 10,
+  "REFLECT_EXCERPT_CHARS": 600,
+  "REFLECT_FEEDBACK_MAX_TOKENS": 300,
+  "REFLECT_MINIBATCHES": 2,
+  "REFLECT_MINIBATCH_SIZE": 6,
+  "REFLECT_MODEL": "qwen3:8b",
+  "REFLECT_ROUNDS": 3,
+  "RESPECT_VENTURE": true,
+  "RESTORATION_MIN_DAMAGE": 0.05,
+  "RETRIEVE_K": 2,
+  "RETRIEVE_MIN_GAP": 2,
+  "RETRY_STATUSES": [
+   429,
+   503
+  ],
+  "REVERIFY": true,
+  "REVOLT_GUARD": true,
+  "ROLES": [
+   "task",
+   "critic",
+   "confirm",
+   "inducer",
+   "second",
+   "contradiction",
+   "reflect_feedback",
+   "reflect_edit"
+  ],
+  "ROOM_GATE": {
+   "squad2": [
+    "items",
+    0.1
+   ],
+   "banking77": [
+    "items",
+    0.1
+   ],
+   "e2e": [
+    "cells",
+    0.03
+   ],
+   "cord": [
+    "cells",
+    0.035
+   ]
+  },
+  "ROOM_SAMPLE": 40,
+  "ROUNDS": 3,
+  "RUN_ID": "loop-smoke.squad2.planted",
+  "SAME_JACCARD": 0.6,
+  "SECOND_ANSWER": true,
+  "SECOND_MAX_TOKENS": null,
+  "SECOND_MODEL": "qwen3:8b",
+  "SEED": 0,
+  "SELF_CONSISTENCY": true,
+  "SMOKE_ITEMS": 10,
+  "STRONG_CRITIC_MODEL": "qwen3:32b",
+  "TASK_MAX_TOKENS": {
+   "squad2": 128,
+   "banking77": 128,
+   "e2e": 256,
+   "cord": 256
+  },
+  "TASK_MAX_TOKENS_DEFAULT": 256,
+  "TASK_MODEL": "qwen2.5:1.5b",
+  "TEMPERATURE": 0.0,
+  "THINK": false,
+  "WHOLE_INPUT_MAX_CHARS": 2400,
+  "WINDOW": 1800,
+  "WINDOW_AFTER": 1800,
+  "WINDOW_BEFORE": 900
+ },
+ "layout": "joint",
+ "gateway_url": "http://localhost:8100",
+ "models": {
+  "task": "qwen2.5:1.5b",
+  "critic": "qwen3:8b",
+  "confirm": "qwen3:8b",
+  "inducer": "qwen3:8b",
+  "second": "qwen3:8b",
+  "contradiction": "qwen3:8b"
+ },
+ "hashes": {
+  "critic_prompt": "8656736e96c649ddc7234316798545cae57e4b76b6c4214b5470414de115923f",
+  "verdict_questions": "e041a012d9057a14f74e1e4ed0c80163521c4490ec7bd1caa49b7e43ca3c760f",
+  "templates": "b933cd7ac68102baaac9511e98b0258045bc0c48349e126a43cd57c030d8fd98",
+  "contradiction_prompt": "0cd19e2eea20a3953f93a8fb8cd3cb334130411e2462899af0e6c61f8ed0ad04"
+ },
+ "prompt_v0_sha8": "78647e33",
+ "flag_filter": false,
+ "moved_aside": null,
+ "rounds": [
+  {
+   "round": 1,
+   "head": "v0",
+   "outputs": {
+    "total": {
+     "filled": 10,
+     "empty": 0,
+     "errors": 0,
+     "bad_format": 0
+    },
+    "by_field": {
+     "answer": {
+      "filled": 10,
+      "empty": 0,
+      "errors": 0,
+      "bad_format": 0
+     }
+    }
+   },
+   "refreshed": 0,
+   "critiques": {
+    "judged": 10,
+    "status": {
+     "ok": 8,
+     "fault": 2
+    },
+    "settled_by": {
+     "critic": 10
+    },
+    "faults": {
+     "contradicted": 1,
+     "wrapped_value": 1
+    },
+    "acting": {},
+    "unchecked": {
+     "quote": 2
+    }
+   },
+   "agreement": {
+    "agree": 8,
+    "contested": 2,
+    "only_output": 0,
+    "only_second": 0,
+    "both_empty": 0
+   },
+   "candidates": [],
+   "stagings": [],
+   "committed": []
+  }
+ ],
+ "v0": {
+  "total": {
+   "filled": 10,
+   "empty": 0,
+   "errors": 0,
+   "bad_format": 0
+  },
+  "by_field": {
+   "answer": {
+    "filled": 10,
+    "empty": 0,
+    "errors": 0,
+    "bad_format": 0
+   }
+  }
+ },
+ "peers": {
+  "answer": [
+   "Enrique Pérez de Guzmán, 2nd Count de Ni",
+   "The term may be related to Besançon Hugu",
+   "Denmark, Sweden",
+   "John Pell, Lord of Pelham Manor",
+   "seizures",
+   "green spaces",
+   "1916",
+   "to advance learning and perpetuate it to",
+   "complex",
+   "the P versus NP problem"
+  ]
+ },
+ "second_read": {
+  "on": true,
+  "given": false,
+  "values": 10
+ },
+ "allowance": {
+  "task": "squad2",
+  "fold": "smoke",
+  "variant": "planted",
+  "protected_v0": 10,
+  "breaks_v0": 3,
+  "filled_v0": 10,
+  "emptied_v0": 0,
+  "mode": "placebo"
+ },
+ "finished": "2026-12-28T19:24:39-0600",
+ "seconds": 0.01,
+ "stop_reason": "no_candidates",
+ "rounds_run": 1,
+ "committed": 0,
+ "versions": [
+  "v0"
+ ],
+ "prompt_final_sha8": "78647e33",
+ "final": {
+  "total": {
+   "filled": 10,
+   "empty": 0,
+   "errors": 0,
+   "bad_format": 0
+  },
+  "by_field": {
+   "answer": {
+    "filled": 10,
+    "empty": 0,
+    "errors": 0,
+    "bad_format": 0
+   }
+  }
+ },
+ "worklist": {
+  "needs_emptying": 0,
+  "persists_under_rule": 0,
+  "below_min_support": 0,
+  "unchecked": 2,
+  "refused": 0,
+  "withheld": 0
+ },
+ "refusals": [],
+ "calls": {
+  "new_cache_entries": 0,
+  "by_model": {}
+ }
+}

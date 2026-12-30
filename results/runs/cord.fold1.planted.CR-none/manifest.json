@@ -1,0 +1,1348 @@
+{
+ "format": "checked-reasons/run/1",
+ "run_id": "cord.fold1.planted.CR-none",
+ "task": "cord",
+ "condition": "CR-none",
+ "fold": "fold1",
+ "fold_seed": 1,
+ "variant": "planted",
+ "items": [
+  "train-030",
+  "train-035",
+  "train-092",
+  "train-094",
+  "train-136",
+  "train-217",
+  "train-321",
+  "train-337",
+  "train-349",
+  "train-388",
+  "train-393",
+  "train-508",
+  "train-514",
+  "train-517",
+  "train-555",
+  "train-568",
+  "train-621",
+  "train-622",
+  "train-631",
+  "train-646",
+  "train-661",
+  "train-702",
+  "train-708",
+  "train-781"
+ ],
+ "status": "finished",
+ "started": "2026-12-29T01:40:20-0600",
+ "experiment": "cord.fold1.planted.CR-none/CR-none/fold1",
+ "overrides": {
+  "QUOTE_CHECK": false,
+  "MIN_SUPPORT": 1,
+  "DISC_TEST": false,
+  "REVERIFY": false,
+  "ACT_ON_SUPPORT": true,
+  "REVOLT_GUARD": false,
+  "SECOND_ANSWER": false,
+  "COVERAGE_FLOOR": 1.0
+ },
+ "config_sha256": "3bd248631cc229fb5239aea0c823d26d238df059eee3685effd979ad05b1a777",
+ "config_sha256_excludes": [
+  "RUN_ID",
+  "GATEWAY_URL"
+ ],
+ "settings": {
+  "ACT_ON_SUPPORT": true,
+  "ARCHETYPE_SCOPE": false,
+  "BOOTSTRAP_RESAMPLES": 10000,
+  "BREAK_ALLOWANCE": "placebo",
+  "CHAT_PATH": "/v1/chat/completions",
+  "CHUNK_CHARS": 900,
+  "CHUNK_OVERLAP": 300,
+  "CLIENT_ID": "checked-reasons",
+  "CONFIRM_CLEARS": true,
+  "CONFIRM_MAX_TOKENS": 300,
+  "CONFIRM_MIN_WORDS": 8,
+  "CONFIRM_MODEL": "qwen3:8b",
+  "CONTRADICTION_MAX_TOKENS": 120,
+  "CONTRADICTION_MODEL": "qwen3:8b",
+  "COVERAGE_FLOOR": 1.0,
+  "CRITIC_MAX_TOKENS": 300,
+  "CRITIC_MODEL": "qwen3:8b",
+  "DISC_CONTROLS": 12,
+  "DISC_TARGETS": 12,
+  "DISC_TEST": false,
+  "EDIT_TEMPERATURE": 0.7,
+  "EXPERIMENT_GATEWAY_ENV": {
+   "GATEWISE_PORT": "8100",
+   "GATEWISE_KEY_PREFIX": "cr2",
+   "GATEWISE_SHARED_PREFIX": "gatewise",
+   "GATEWISE_CHAIN": "qwen3:8b",
+   "GATEWISE_DEFAULT_THINK": "false",
+   "GATEWISE_LOG_BODIES": "1",
+   "GATEWISE_DEFAULT_NUM_CTX": "8192",
+   "GATEWISE_NUM_CTX": "{\"qwen3:32b\": 4096}",
+   "GATEWISE_DEFAULT_TIMEOUT_S": "300",
+   "GATEWISE_TIMEOUTS": "{\"qwen3:32b\": 600}",
+   "GATEWISE_MODEL_BUCKETS": "{\"qwen3:8b\": [200000, 4000], \"qwen2.5:1.5b\": [200000, 4000], \"qwen3:32b\": [200000, 4000]}",
+   "GATEWISE_CLIENT_BUCKET": "600,10",
+   "GATEWISE_DEFAULT_MAX_INFLIGHT": "1",
+   "GATEWISE_EXCLUSIVE": "[[\"qwen3:32b\", \"qwen3:8b\"]]"
+  },
+  "EXPERIMENT_GATEWAY_URL": "http://localhost:8100",
+  "FOLD_SEEDS": [
+   1,
+   2,
+   3
+  ],
+  "GATEWAY_URL": "http://localhost:8100",
+  "HARM_MAX_SHARE": 0.05,
+  "HIT_RATE": 0.6,
+  "INDUCER_ACCEPTED": 12,
+  "INDUCER_MAX_TOKENS": 250,
+  "INDUCER_MODEL": "qwen3:8b",
+  "INDUCER_REJECTED": 12,
+  "INDUCER_VALUE_CHARS": 160,
+  "LANES": 1,
+  "LENGTH_RETRY_FACTOR": 2,
+  "MAX_COLUMN_REVOLT": 0.34,
+  "MAX_FALSE_FIRE": 0.0,
+  "MAX_TRIES": 5,
+  "MENU_BY_TYPE": true,
+  "MIN_SUPPORT": 1,
+  "MODEL_DIGESTS": {
+   "qwen3:8b": "500a1f067a9f",
+   "qwen2.5:1.5b": "65ec06548149",
+   "qwen3:32b": "030ee887880f"
+  },
+  "MODEL_TIMEOUT_DEFAULT_S": 300,
+  "MODEL_TIMEOUT_S": {
+   "qwen3:8b": 300,
+   "qwen2.5:1.5b": 300,
+   "qwen3:32b": 600
+  },
+  "NO_RECOVERY": false,
+  "NO_RETRY_STATUSES": [
+   400,
+   404
+  ],
+  "OLLAMA_VERSION": "0.32.1",
+  "PARSE_FAIL_MAX": 0.05,
+  "PASSAGE_WIDTH": 2400,
+  "PEERS": 8,
+  "PEER_CHARS": 40,
+  "PLACEBO_RULE_ID": "restate-task-01",
+  "PLANTED_EFFECT_MIN_CHANGED": 3,
+  "PRESENCE_MIN_TOKEN_CHARS": 3,
+  "PRESENCE_SHARE": 0.8,
+  "QUERY_PEERS": 12,
+  "QUERY_PEER_TOKENS": 6,
+  "QUOTE_CHECK": false,
+  "QUOTE_MAX_WORDS": 25,
+  "REFLECT_CARRY_VALUES_OVER": 20,
+  "REFLECT_EDIT_MAX_TOKENS": 800,
+  "REFLECT_EVAL_MIN_ITEMS": 10,
+  "REFLECT_EXCERPT_CHARS": 600,
+  "REFLECT_FEEDBACK_MAX_TOKENS": 300,
+  "REFLECT_MINIBATCHES": 2,
+  "REFLECT_MINIBATCH_SIZE": 6,
+  "REFLECT_MODEL": "qwen3:8b",
+  "REFLECT_ROUNDS": 3,
+  "RESPECT_VENTURE": true,
+  "RESTORATION_MIN_DAMAGE": 0.05,
+  "RETRIEVE_K": 2,
+  "RETRIEVE_MIN_GAP": 2,
+  "RETRY_STATUSES": [
+   429,
+   503
+  ],
+  "REVERIFY": false,
+  "REVOLT_GUARD": false,
+  "ROLES": [
+   "task",
+   "critic",
+   "confirm",
+   "inducer",
+   "second",
+   "contradiction",
+   "reflect_feedback",
+   "reflect_edit"
+  ],
+  "ROOM_GATE": {
+   "squad2": [
+    "items",
+    0.1
+   ],
+   "banking77": [
+    "items",
+    0.1
+   ],
+   "e2e": [
+    "cells",
+    0.03
+   ],
+   "cord": [
+    "cells",
+    0.035
+   ]
+  },
+  "ROOM_SAMPLE": 40,
+  "ROUNDS": 3,
+  "RUN_ID": "cord.fold1.planted.CR-none",
+  "SAME_JACCARD": 0.6,
+  "SECOND_ANSWER": false,
+  "SECOND_MAX_TOKENS": null,
+  "SECOND_MODEL": "qwen3:8b",
+  "SEED": 0,
+  "SELF_CONSISTENCY": true,
+  "SMOKE_ITEMS": 10,
+  "STRONG_CRITIC_MODEL": "qwen3:32b",
+  "TASK_MAX_TOKENS": {
+   "squad2": 128,
+   "banking77": 128,
+   "e2e": 256,
+   "cord": 256
+  },
+  "TASK_MAX_TOKENS_DEFAULT": 256,
+  "TASK_MODEL": "qwen2.5:1.5b",
+  "TEMPERATURE": 0.0,
+  "THINK": false,
+  "WHOLE_INPUT_MAX_CHARS": 2400,
+  "WINDOW": 1800,
+  "WINDOW_AFTER": 1800,
+  "WINDOW_BEFORE": 900
+ },
+ "layout": "joint",
+ "gateway_url": "http://localhost:8100",
+ "models": {
+  "task": "qwen2.5:1.5b",
+  "critic": "qwen3:8b",
+  "confirm": "qwen3:8b",
+  "inducer": "qwen3:8b",
+  "second": "qwen3:8b",
+  "contradiction": "qwen3:8b"
+ },
+ "hashes": {
+  "critic_prompt": "8656736e96c649ddc7234316798545cae57e4b76b6c4214b5470414de115923f",
+  "verdict_questions": "e041a012d9057a14f74e1e4ed0c80163521c4490ec7bd1caa49b7e43ca3c760f",
+  "templates": "b933cd7ac68102baaac9511e98b0258045bc0c48349e126a43cd57c030d8fd98",
+  "contradiction_prompt": "0cd19e2eea20a3953f93a8fb8cd3cb334130411e2462899af0e6c61f8ed0ad04"
+ },
+ "prompt_v0_sha8": "b0a2865e",
+ "flag_filter": false,
+ "moved_aside": null,
+ "rounds": [
+  {
+   "round": 1,
+   "head": "v0",
+   "outputs": {
+    "total": {
+     "filled": 130,
+     "empty": 38,
+     "errors": 0,
+     "bad_format": 0
+    },
+    "by_field": {
+     "subtotal": {
+      "filled": 24,
+      "empty": 0,
+      "errors": 0,
+      "bad_format": 0
+     },
+     "service": {
+      "filled": 3,
+      "empty": 21,
+      "errors": 0,
+      "bad_format": 0
+     },
+     "tax": {
+      "filled": 24,
+      "empty": 0,
+      "errors": 0,
+      "bad_format": 0
+     },
+     "total": {
+      "filled": 24,
+      "empty": 0,
+      "errors": 0,
+      "bad_format": 0
+     },
+     "cash": {
+      "filled": 17,
+      "empty": 7,
+      "errors": 0,
+      "bad_format": 0
+     },
+     "change": {
+      "filled": 14,
+      "empty": 10,
+      "errors": 0,
+      "bad_format": 0
+     },
+     "items": {
+      "filled": 24,
+      "empty": 0,
+      "errors": 0,
+      "bad_format": 0
+     }
+    }
+   },
+   "refreshed": 0,
+   "critiques": {
+    "judged": 168,
+    "status": {
+     "ok": 138,
+     "fault": 30
+    },
+    "settled_by": {
+     "critic": 141,
+     "code": 27
+    },
+    "faults": {
+     "not_in_input": 27,
+     "missing_but_present": 3
+    },
+    "acting": {
+     "not_in_input": 27,
+     "missing_but_present": 3
+    },
+    "unchecked": {}
+   },
+   "agreement": {},
+   "candidates": [
+    {
+     "id": "not_in_input-money-01",
+     "verdict": "not_in_input",
+     "archetype": "money",
+     "detail": "",
+     "instruction_kind": "require_support",
+     "fields": [
+      "subtotal",
+      "tax",
+      "total",
+      "change"
+     ],
+     "cluster_size": 16,
+     "pattern": "",
+     "source": "induced"
+    },
+    {
+     "id": "not_in_input-count-01",
+     "verdict": "not_in_input",
+     "archetype": "count",
+     "detail": "",
+     "instruction_kind": "require_support",
+     "fields": [
+      "items"
+     ],
+     "cluster_size": 11,
+     "pattern": "",
+     "source": "induced"
+    },
+    {
+     "id": "missing_but_present-money-01",
+     "verdict": "missing_but_present",
+     "archetype": "money",
+     "detail": "",
+     "instruction_kind": "recover",
+     "fields": [
+      "change"
+     ],
+     "cluster_size": 3,
+     "pattern": "",
+     "source": "induced"
+    }
+   ],
+   "stagings": [
+    {
+     "rule": "not_in_input-money-01",
+     "field": "subtotal",
+     "kept": true,
+     "decided_by": "kept",
+     "strict_kept": false,
+     "strict_decided_by": "breaks",
+     "deferred": false,
+     "stopped_at": "",
+     "base": "v0",
+     "staged": "v1",
+     "effect": {
+      "flag": 1,
+      "accepted": 23,
+      "protected": 138,
+      "fixed": 1,
+      "unfixed": 0,
+      "broke": 0,
+      "side_broke": 0,
+      "vetoed": 0,
+      "drift": 12,
+      "side_fixed": 17,
+      "filled": 1,
+      "emptied": 5,
+      "flag_emptied": 0,
+      "other_emptied": 10,
+      "changed": 37,
+      "stale": 0,
+      "errors": 0,
+      "sample_targets": 0,
+      "sample_changed": 0,
+      "sample_controls": 0,
+      "sample_control_breaks": 0,
+      "strict_breaks": 19,
+      "net": 19
+     },
+     "checks": {
+      "recurrence": true,
+      "non_vacuous": true,
+      "disc_test": true,
+      "fixes": true,
+      "breaks": true,
+      "kind": true,
+      "floor": true,
+      "net": true,
+      "errors": true
+     },
+     "decisions": 37,
+     "calls": 24
+    },
+    {
+     "rule": "not_in_input-money-01",
+     "field": "tax",
+     "kept": true,
+     "decided_by": "kept",
+     "strict_kept": false,
+     "strict_decided_by": "breaks",
+     "deferred": false,
+     "stopped_at": "",
+     "base": "v1",
+     "staged": "v2",
+     "effect": {
+      "flag": 1,
+      "accepted": 14,
+      "protected": 119,
+      "fixed": 1,
+      "unfixed": 0,
+      "broke": 0,
+      "side_broke": 0,
+      "vetoed": 0,
+      "drift": 4,
+      "side_fixed": 2,
+      "filled": 5,
+      "emptied": 1,
+      "flag_emptied": 1,
+      "other_emptied": 7,
+      "changed": 36,
+      "stale": 8,
+      "errors": 0,
+      "sample_targets": 0,
+      "sample_changed": 0,
+      "sample_controls": 0,
+      "sample_control_breaks": 0,
+      "strict_breaks": 7,
+      "net": 8
+     },
+     "checks": {
+      "recurrence": true,
+      "non_vacuous": true,
+      "disc_test": true,
+      "fixes": true,
+      "breaks": true,
+      "kind": true,
+      "floor": true,
+      "net": true,
+      "errors": true
+     },
+     "decisions": 36,
+     "calls": 24
+    },
+    {
+     "rule": "not_in_input-money-01",
+     "field": "total",
+     "kept": false,
+     "decided_by": "recurrence",
+     "strict_kept": false,
+     "strict_decided_by": "recurrence",
+     "deferred": true,
+     "stopped_at": "pre_checks",
+     "base": "v2",
+     "staged": null,
+     "effect": {
+      "flag": 0,
+      "accepted": 17,
+      "protected": 121,
+      "fixed": 0,
+      "unfixed": 0,
+      "broke": 0,
+      "side_broke": 0,
+      "vetoed": 0,
+      "drift": 0,
+      "side_fixed": 0,
+      "filled": 0,
+      "emptied": 0,
+      "flag_emptied": 0,
+      "other_emptied": 0,
+      "changed": 0,
+      "stale": 4,
+      "errors": 0,
+      "sample_targets": 0,
+      "sample_changed": 0,
+      "sample_controls": 0,
+      "sample_control_breaks": 0,
+      "strict_breaks": 0,
+      "net": 0
+     },
+     "checks": {
+      "recurrence": false
+     },
+     "decisions": 0,
+     "calls": 0
+    },
+    {
+     "rule": "not_in_input-money-01",
+     "field": "change",
+     "kept": false,
+     "decided_by": "recurrence",
+     "strict_kept": false,
+     "strict_decided_by": "recurrence",
+     "deferred": true,
+     "stopped_at": "pre_checks",
+     "base": "v2",
+     "staged": null,
+     "effect": {
+      "flag": 0,
+      "accepted": 16,
+      "protected": 121,
+      "fixed": 0,
+      "unfixed": 0,
+      "broke": 0,
+      "side_broke": 0,
+      "vetoed": 0,
+      "drift": 0,
+      "side_fixed": 0,
+      "filled": 0,
+      "emptied": 0,
+      "flag_emptied": 0,
+      "other_emptied": 0,
+      "changed": 0,
+      "stale": 2,
+      "errors": 0,
+      "sample_targets": 0,
+      "sample_changed": 0,
+      "sample_controls": 0,
+      "sample_control_breaks": 0,
+      "strict_breaks": 0,
+      "net": 0
+     },
+     "checks": {
+      "recurrence": false
+     },
+     "decisions": 0,
+     "calls": 0
+    },
+    {
+     "rule": "not_in_input-count-01",
+     "field": "items",
+     "kept": false,
+     "decided_by": "fixes",
+     "strict_kept": false,
+     "strict_decided_by": "fixes",
+     "deferred": false,
+     "stopped_at": "",
+     "base": "v2",
+     "staged": "v3",
+     "effect": {
+      "flag": 8,
+      "accepted": 11,
+      "protected": 121,
+      "fixed": 2,
+      "unfixed": 6,
+      "broke": 0,
+      "side_broke": 0,
+      "vetoed": 0,
+      "drift": 6,
+      "side_fixed": 1,
+      "filled": 1,
+      "emptied": 10,
+      "flag_emptied": 2,
+      "other_emptied": 13,
+      "changed": 40,
+      "stale": 3,
+      "errors": 0,
+      "sample_targets": 0,
+      "sample_changed": 0,
+      "sample_controls": 0,
+      "sample_control_breaks": 0,
+      "strict_breaks": 16,
+      "net": 4
+     },
+     "checks": {
+      "recurrence": true,
+      "non_vacuous": true,
+      "disc_test": true,
+      "fixes": false,
+      "breaks": true,
+      "kind": true,
+      "floor": true,
+      "net": true,
+      "errors": true
+     },
+     "decisions": 46,
+     "calls": 24
+    },
+    {
+     "rule": "missing_but_present-money-01",
+     "field": "change",
+     "kept": true,
+     "decided_by": "kept",
+     "strict_kept": false,
+     "strict_decided_by": "breaks",
+     "deferred": false,
+     "stopped_at": "",
+     "base": "v2",
+     "staged": "v4",
+     "effect": {
+      "flag": 3,
+      "accepted": 16,
+      "protected": 121,
+      "fixed": 2,
+      "unfixed": 1,
+      "broke": 0,
+      "side_broke": 0,
+      "vetoed": 0,
+      "drift": 6,
+      "side_fixed": 2,
+      "filled": 7,
+      "emptied": 0,
+      "flag_emptied": 0,
+      "other_emptied": 1,
+      "changed": 29,
+      "stale": 0,
+      "errors": 0,
+      "sample_targets": 0,
+      "sample_changed": 0,
+      "sample_controls": 0,
+      "sample_control_breaks": 0,
+      "strict_breaks": 8,
+      "net": 11
+     },
+     "checks": {
+      "recurrence": true,
+      "non_vacuous": true,
+      "disc_test": true,
+      "fixes": true,
+      "breaks": true,
+      "kind": true,
+      "floor": true,
+      "net": true,
+      "errors": true
+     },
+     "decisions": 30,
+     "calls": 24
+    }
+   ],
+   "committed": [
+    "v1",
+    "v2",
+    "v4"
+   ]
+  },
+  {
+   "round": 2,
+   "head": "v4",
+   "outputs": {
+    "total": {
+     "filled": 127,
+     "empty": 41,
+     "errors": 0,
+     "bad_format": 0
+    },
+    "by_field": {
+     "subtotal": {
+      "filled": 20,
+      "empty": 4,
+      "errors": 0,
+      "bad_format": 0
+     },
+     "service": {
+      "filled": 3,
+      "empty": 21,
+      "errors": 0,
+      "bad_format": 0
+     },
+     "tax": {
+      "filled": 22,
+      "empty": 2,
+      "errors": 0,
+      "bad_format": 0
+     },
+     "total": {
+      "filled": 24,
+      "empty": 0,
+      "errors": 0,
+      "bad_format": 0
+     },
+     "cash": {
+      "filled": 16,
+      "empty": 8,
+      "errors": 0,
+      "bad_format": 0
+     },
+     "change": {
+      "filled": 18,
+      "empty": 6,
+      "errors": 0,
+      "bad_format": 0
+     },
+     "items": {
+      "filled": 24,
+      "empty": 0,
+      "errors": 0,
+      "bad_format": 0
+     }
+    }
+   },
+   "refreshed": 0,
+   "critiques": {
+    "judged": 168,
+    "status": {
+     "ok": 133,
+     "fault": 35
+    },
+    "settled_by": {
+     "critic": 139,
+     "code": 29
+    },
+    "faults": {
+     "not_in_input": 29,
+     "missing_but_present": 6
+    },
+    "acting": {
+     "not_in_input": 29,
+     "missing_but_present": 6
+    },
+    "unchecked": {}
+   },
+   "agreement": {},
+   "candidates": [
+    {
+     "id": "not_in_input-money-02",
+     "verdict": "not_in_input",
+     "archetype": "money",
+     "detail": "",
+     "instruction_kind": "require_support",
+     "fields": [
+      "total",
+      "cash",
+      "change"
+     ],
+     "cluster_size": 11,
+     "pattern": "",
+     "source": "induced"
+    },
+    {
+     "id": "missing_but_present-money-02",
+     "verdict": "missing_but_present",
+     "archetype": "money",
+     "detail": "",
+     "instruction_kind": "recover",
+     "fields": [
+      "subtotal",
+      "cash"
+     ],
+     "cluster_size": 5,
+     "pattern": "",
+     "source": "induced"
+    }
+   ],
+   "stagings": [
+    {
+     "rule": "not_in_input-money-02",
+     "field": "total",
+     "kept": true,
+     "decided_by": "kept",
+     "strict_kept": false,
+     "strict_decided_by": "breaks",
+     "deferred": false,
+     "stopped_at": "",
+     "base": "v4",
+     "staged": "v5",
+     "effect": {
+      "flag": 4,
+      "accepted": 20,
+      "protected": 133,
+      "fixed": 3,
+      "unfixed": 1,
+      "broke": 0,
+      "side_broke": 0,
+      "vetoed": 0,
+      "drift": 7,
+      "side_fixed": 14,
+      "filled": 1,
+      "emptied": 0,
+      "flag_emptied": 0,
+      "other_emptied": 6,
+      "changed": 28,
+      "stale": 0,
+      "errors": 0,
+      "sample_targets": 0,
+      "sample_changed": 0,
+      "sample_controls": 0,
+      "sample_control_breaks": 0,
+      "strict_breaks": 11,
+      "net": 18
+     },
+     "checks": {
+      "recurrence": true,
+      "non_vacuous": true,
+      "disc_test": true,
+      "fixes": true,
+      "breaks": true,
+      "kind": true,
+      "floor": true,
+      "net": true,
+      "errors": true
+     },
+     "decisions": 29,
+     "calls": 24
+    },
+    {
+     "rule": "not_in_input-money-02",
+     "field": "cash",
+     "kept": false,
+     "decided_by": "recurrence",
+     "strict_kept": false,
+     "strict_decided_by": "recurrence",
+     "deferred": true,
+     "stopped_at": "pre_checks",
+     "base": "v5",
+     "staged": null,
+     "effect": {
+      "flag": 0,
+      "accepted": 19,
+      "protected": 122,
+      "fixed": 0,
+      "unfixed": 0,
+      "broke": 0,
+      "side_broke": 0,
+      "vetoed": 0,
+      "drift": 0,
+      "side_fixed": 0,
+      "filled": 0,
+      "emptied": 0,
+      "flag_emptied": 0,
+      "other_emptied": 0,
+      "changed": 0,
+      "stale": 2,
+      "errors": 0,
+      "sample_targets": 0,
+      "sample_changed": 0,
+      "sample_controls": 0,
+      "sample_control_breaks": 0,
+      "strict_breaks": 0,
+      "net": 0
+     },
+     "checks": {
+      "recurrence": false
+     },
+     "decisions": 0,
+     "calls": 0
+    },
+    {
+     "rule": "not_in_input-money-02",
+     "field": "change",
+     "kept": false,
+     "decided_by": "fixes",
+     "strict_kept": false,
+     "strict_decided_by": "fixes",
+     "deferred": false,
+     "stopped_at": "",
+     "base": "v5",
+     "staged": "v6",
+     "effect": {
+      "flag": 1,
+      "accepted": 16,
+      "protected": 122,
+      "fixed": 0,
+      "unfixed": 1,
+      "broke": 0,
+      "side_broke": 0,
+      "vetoed": 0,
+      "drift": 6,
+      "side_fixed": 0,
+      "filled": 1,
+      "emptied": 0,
+      "flag_emptied": 0,
+      "other_emptied": 1,
+      "changed": 20,
+      "stale": 4,
+      "errors": 0,
+      "sample_targets": 0,
+      "sample_changed": 0,
+      "sample_controls": 0,
+      "sample_control_breaks": 0,
+      "strict_breaks": 7,
+      "net": 1
+     },
+     "checks": {
+      "recurrence": true,
+      "non_vacuous": true,
+      "disc_test": true,
+      "fixes": false,
+      "breaks": true,
+      "kind": true,
+      "floor": true,
+      "net": true,
+      "errors": true
+     },
+     "decisions": 21,
+     "calls": 24
+    },
+    {
+     "rule": "missing_but_present-money-02",
+     "field": "subtotal",
+     "kept": false,
+     "decided_by": "fixes",
+     "strict_kept": false,
+     "strict_decided_by": "fixes",
+     "deferred": false,
+     "stopped_at": "",
+     "base": "v5",
+     "staged": "v7",
+     "effect": {
+      "flag": 4,
+      "accepted": 17,
+      "protected": 122,
+      "fixed": 0,
+      "unfixed": 4,
+      "broke": 0,
+      "side_broke": 0,
+      "vetoed": 0,
+      "drift": 5,
+      "side_fixed": 3,
+      "filled": 3,
+      "emptied": 0,
+      "flag_emptied": 0,
+      "other_emptied": 4,
+      "changed": 23,
+      "stale": 0,
+      "errors": 0,
+      "sample_targets": 0,
+      "sample_changed": 0,
+      "sample_controls": 0,
+      "sample_control_breaks": 0,
+      "strict_breaks": 6,
+      "net": 6
+     },
+     "checks": {
+      "recurrence": true,
+      "non_vacuous": true,
+      "disc_test": true,
+      "fixes": false,
+      "breaks": true,
+      "kind": true,
+      "floor": true,
+      "net": true,
+      "errors": true
+     },
+     "decisions": 27,
+     "calls": 24
+    },
+    {
+     "rule": "missing_but_present-money-02",
+     "field": "cash",
+     "kept": false,
+     "decided_by": "fixes",
+     "strict_kept": false,
+     "strict_decided_by": "fixes",
+     "deferred": false,
+     "stopped_at": "",
+     "base": "v5",
+     "staged": "v8",
+     "effect": {
+      "flag": 1,
+      "accepted": 19,
+      "protected": 122,
+      "fixed": 0,
+      "unfixed": 1,
+      "broke": 0,
+      "side_broke": 0,
+      "vetoed": 0,
+      "drift": 2,
+      "side_fixed": 3,
+      "filled": 2,
+      "emptied": 0,
+      "flag_emptied": 0,
+      "other_emptied": 3,
+      "changed": 25,
+      "stale": 0,
+      "errors": 0,
+      "sample_targets": 0,
+      "sample_changed": 0,
+      "sample_controls": 0,
+      "sample_control_breaks": 0,
+      "strict_breaks": 6,
+      "net": 5
+     },
+     "checks": {
+      "recurrence": true,
+      "non_vacuous": true,
+      "disc_test": true,
+      "fixes": false,
+      "breaks": true,
+      "kind": true,
+      "floor": true,
+      "net": true,
+      "errors": true
+     },
+     "decisions": 26,
+     "calls": 24
+    }
+   ],
+   "committed": [
+    "v5"
+   ]
+  },
+  {
+   "round": 3,
+   "head": "v5",
+   "outputs": {
+    "total": {
+     "filled": 122,
+     "empty": 46,
+     "errors": 0,
+     "bad_format": 0
+    },
+    "by_field": {
+     "subtotal": {
+      "filled": 19,
+      "empty": 5,
+      "errors": 0,
+      "bad_format": 0
+     },
+     "service": {
+      "filled": 3,
+      "empty": 21,
+      "errors": 0,
+      "bad_format": 0
+     },
+     "tax": {
+      "filled": 22,
+      "empty": 2,
+      "errors": 0,
+      "bad_format": 0
+     },
+     "total": {
+      "filled": 24,
+      "empty": 0,
+      "errors": 0,
+      "bad_format": 0
+     },
+     "cash": {
+      "filled": 16,
+      "empty": 8,
+      "errors": 0,
+      "bad_format": 0
+     },
+     "change": {
+      "filled": 16,
+      "empty": 8,
+      "errors": 0,
+      "bad_format": 0
+     },
+     "items": {
+      "filled": 22,
+      "empty": 2,
+      "errors": 0,
+      "bad_format": 0
+     }
+    }
+   },
+   "refreshed": 0,
+   "critiques": {
+    "judged": 168,
+    "status": {
+     "ok": 142,
+     "fault": 26
+    },
+    "settled_by": {
+     "critic": 151,
+     "code": 17
+    },
+    "faults": {
+     "not_in_input": 17,
+     "missing_but_present": 9
+    },
+    "acting": {
+     "not_in_input": 17,
+     "missing_but_present": 9
+    },
+    "unchecked": {}
+   },
+   "agreement": {},
+   "candidates": [],
+   "stagings": [],
+   "committed": []
+  }
+ ],
+ "v0": {
+  "total": {
+   "filled": 130,
+   "empty": 38,
+   "errors": 0,
+   "bad_format": 0
+  },
+  "by_field": {
+   "subtotal": {
+    "filled": 24,
+    "empty": 0,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "service": {
+    "filled": 3,
+    "empty": 21,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "tax": {
+    "filled": 24,
+    "empty": 0,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "total": {
+    "filled": 24,
+    "empty": 0,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "cash": {
+    "filled": 17,
+    "empty": 7,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "change": {
+    "filled": 14,
+    "empty": 10,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "items": {
+    "filled": 24,
+    "empty": 0,
+    "errors": 0,
+    "bad_format": 0
+   }
+  }
+ },
+ "peers": {
+  "subtotal": [
+   "818",
+   "289000",
+   "49000",
+   "38000",
+   "60000",
+   "22000",
+   "1490000",
+   "66000",
+   "510000",
+   "481000",
+   "25000",
+   "21000"
+  ],
+  "service": [
+   "149000",
+   "35700",
+   "24050"
+  ],
+  "tax": [
+   "10.0002",
+   "5460",
+   "7000",
+   "0",
+   "6000",
+   "163900",
+   "6600",
+   "54255",
+   "48100",
+   "3750",
+   "8000",
+   "5400"
+  ],
+  "total": [
+   "9000",
+   "304460",
+   "56000",
+   "50000",
+   "66000",
+   "1802900",
+   "72600",
+   "599955",
+   "553200",
+   "78750",
+   "35000",
+   "87000"
+  ],
+  "cash": [
+   "100000",
+   "300000",
+   "25000",
+   "50000",
+   "72600",
+   "87000",
+   "30000"
+  ],
+  "change": [
+   "91000",
+   "11000",
+   "3000",
+   "12000",
+   "34000",
+   "28000",
+   "21250",
+   "29000",
+   "65000",
+   "4000",
+   "20000",
+   "4500"
+  ],
+  "items": [
+   "2",
+   "3",
+   "1",
+   "15",
+   "8",
+   "9",
+   "4",
+   "6"
+  ]
+ },
+ "second_read": {
+  "on": false,
+  "given": false,
+  "values": 0
+ },
+ "allowance": {
+  "task": "cord",
+  "fold": "fold1",
+  "variant": "planted",
+  "protected_v0": 138,
+  "breaks_v0": 0,
+  "filled_v0": 130,
+  "emptied_v0": 2,
+  "mode": "placebo"
+ },
+ "finished": "2026-12-29T01:43:42-0600",
+ "seconds": 201.5,
+ "stop_reason": "no_candidates",
+ "rounds_run": 3,
+ "committed": 4,
+ "versions": [
+  "v0",
+  "v1",
+  "v2",
+  "v4",
+  "v5"
+ ],
+ "prompt_final_sha8": "2202d0e4",
+ "final": {
+  "total": {
+   "filled": 122,
+   "empty": 46,
+   "errors": 0,
+   "bad_format": 0
+  },
+  "by_field": {
+   "subtotal": {
+    "filled": 19,
+    "empty": 5,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "service": {
+    "filled": 3,
+    "empty": 21,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "tax": {
+    "filled": 22,
+    "empty": 2,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "total": {
+    "filled": 24,
+    "empty": 0,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "cash": {
+    "filled": 16,
+    "empty": 8,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "change": {
+    "filled": 16,
+    "empty": 8,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "items": {
+    "filled": 22,
+    "empty": 2,
+    "errors": 0,
+    "bad_format": 0
+   }
+  }
+ },
+ "worklist": {
+  "needs_emptying": 0,
+  "persists_under_rule": 20,
+  "below_min_support": 0,
+  "unchecked": 0,
+  "refused": 31,
+  "withheld": 0
+ },
+ "refusals": [
+  {
+   "rule_id": "not_in_input-count-01",
+   "field": "items",
+   "check": "fixes",
+   "base": "v2",
+   "staged": "v3",
+   "round": 1
+  },
+  {
+   "rule_id": "not_in_input-money-02",
+   "field": "change",
+   "check": "fixes",
+   "base": "v5",
+   "staged": "v6",
+   "round": 2
+  },
+  {
+   "rule_id": "missing_but_present-money-02",
+   "field": "subtotal",
+   "check": "fixes",
+   "base": "v5",
+   "staged": "v7",
+   "round": 2
+  },
+  {
+   "rule_id": "missing_but_present-money-02",
+   "field": "cash",
+   "check": "fixes",
+   "base": "v5",
+   "staged": "v8",
+   "round": 2
+  }
+ ],
+ "calls": {
+  "new_cache_entries": 179,
+  "by_model": {
+   "qwen2.5:1.5b": 168,
+   "qwen3:8b": 11
+  }
+ }
+}

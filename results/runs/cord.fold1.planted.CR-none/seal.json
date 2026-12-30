@@ -1,0 +1,57 @@
+{
+ "run_id": "cord.fold1.planted.CR-none",
+ "sealed_at": "2026-12-29T07:43:42Z",
+ "final_prompt": {
+  "file": "prompt_final.json",
+  "sha256": "a8d5d441a1cee9e358ab1379b27c9dca7c8dab96102320ef04f5c2d2df4355f0"
+ },
+ "config_sha256": "3bd248631cc229fb5239aea0c823d26d238df059eee3685effd979ad05b1a777",
+ "config_source": "manifest",
+ "files": {
+  "candidates.jsonl": "80fbbf610c8a514979bfcc19b8577cd4939932795edd3074331e240795d455ff",
+  "critiques_round1.jsonl": "87a0ba99711042d4dfffe969d0c7643b939619946ddd518280504165424ff395",
+  "critiques_round2.jsonl": "2bb5144faa6306b007ebeff1dbaec01c32bf2a2a1b20789dfd561e2ce7a2dcf3",
+  "critiques_round3.jsonl": "f3ac971654910926fbf6e71796afffc2aeb672db58f962586a39ca8dbaae660e",
+  "decisions_round1.jsonl": "258909da1480f5ccaea38bc8e8ad3a7ceb9f9853158217bb3ef4470338e6108c",
+  "decisions_round2.jsonl": "aae827970d69e197b248f7720389c3e44ff3bb6c03648e2fd354a71fe39dacda",
+  "history.json": "7986ef57aa1a49d8b118264c0c1102e6deb60b137ddf602004f551320e264793",
+  "manifest.json": "32ace75007a7bcdad9caf9f6a5c08dd7db815b8dca28bc592c0a2758b07419ca",
+  "night.json": "eab870c9865a11e9a4d59e6f56d596f91f76e7fcd110440ccf0c04a16f5da8b9",
+  "outputs_v0.jsonl": "f8dfd5d898eb804703d78fe7f72b23a487f3700fe2906ab992545430b343e665",
+  "outputs_v1.jsonl": "fa432b9a009bb3dad1ceb75c2ffbbb54d3f2aa1eee5b35a0fef5126de616526b",
+  "outputs_v2.jsonl": "a0913470901df96287fb2de643b8bbafd34932ef30147f70ede61b84b8a64715",
+  "outputs_v4.jsonl": "3e503a982434ca2dabbc6fd1ac65a448db67c2d9aa91b81cd1f7878907eb1627",
+  "outputs_v5.jsonl": "80eba814044690bb0f188c7fc2881cc272a9a3535f18822e915db41f2d74b7d6",
+  "prompt_final.json": "a8d5d441a1cee9e358ab1379b27c9dca7c8dab96102320ef04f5c2d2df4355f0",
+  "prompt_v0.json": "e639a7257f020a8f4bc7ae13eeb777097838bb757c7bcbfd8786eb225b66cfa9",
+  "worklist.jsonl": "61ff5ee46bac7984b422b6109baa0c5265d52c4dec05545a61a82e8e490600db"
+ },
+ "call_log": {
+  "path": "results/calls/night1.jsonl",
+  "present": true,
+  "experiment_prefix": "cord.fold1.planted.CR-none",
+  "calls": 179,
+  "first": {
+   "line": 24879,
+   "offset": 84389268,
+   "ts": 1798530020.6371121,
+   "call_id": "0d4fd3ba748645cfbe4fea87ed6c36c2"
+  },
+  "last": {
+   "line": 25057,
+   "offset": 85055680,
+   "ts": 1798530219.65093,
+   "call_id": "5c0e099d22bd49cf8802e1f743dca79e"
+  },
+  "statuses": {
+   "200": 179
+  },
+  "log_bytes": 85059023,
+  "log_sha256": "f5338cdbe141950cd3339e36a7397e00868e1e341f3b0301c1afbeba5fb80166"
+ },
+ "freezes": {
+  "F1": "52a9d2a2c13967127920803fc2e07822e2c65d58c269cedc90a9804ca3a6e1ad",
+  "F2": "251cfeabf87af4f9b3603a964676caf3cb5abd0f78b819a472565f9d3ea59922",
+  "F3": "90f7c31ec6082330d2680517abc5c5799667698c719860ec2a33b73852c19c70"
+ }
+}

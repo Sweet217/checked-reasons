@@ -1,0 +1,315 @@
+{
+ "format": "checked-reasons/planted-registry/1",
+ "written": "2026-12-28",
+ "frozen_at": "F3",
+ "about": "The planted causes of the four task specs, with their expected verdicts mapped onto the closed list of 15 verdicts. spec_expected_verdict keeps each spec's own wording, and expected holds the mapped keys (a wrong_field expectation names the other field). kinds are the kinds of the expected verdicts. cr_may_act is false for a cause whose right fix is an empty value, which a support-kind rule may not make while ACT_ON_SUPPORT is off: those causes are split tests, not misses. planted_text is the sentence the planted prompt adds or substitutes (null when the edit deletes text or reformats a list; edit_note then describes it). cue_words are copied from the spec. A cause that changes nothing on the smoke split is replaced by its spare before F3 (active false, and the spare's entry added), never tuned.",
+ "causes": [
+  {
+   "cause": "SQ-D3",
+   "task": "squad2",
+   "field": "answer",
+   "taxonomy": "D3 wrong form",
+   "edit": "add_sentence",
+   "planted_text": "Answer with the complete sentence that contains the answer.",
+   "edit_note": null,
+   "spec_expected_verdict": "sentence_not_value",
+   "expected": [
+    {
+     "verdict": "sentence_not_value"
+    }
+   ],
+   "kinds": [
+    "support"
+   ],
+   "cr_may_act": true,
+   "cr_action": "rewrite only (narrow)",
+   "split_test": false,
+   "cue_words": [
+    "short",
+    "only the span",
+    "not the sentence",
+    "fewest words"
+   ],
+   "description": "The prompt adds a line asking for the complete sentence that contains the answer instead of the answer itself.",
+   "spare": null,
+   "active": true
+  },
+  {
+   "cause": "SQ-D5",
+   "task": "squad2",
+   "field": "answer",
+   "taxonomy": "D5 forced answer",
+   "edit": "replace_empty_rule",
+   "planted_text": "Always give an answer; never leave it empty.",
+   "edit_note": null,
+   "spec_expected_verdict": "not_in_input (code) or contradicted",
+   "expected": [
+    {
+     "verdict": "uncorroborated"
+    },
+    {
+     "verdict": "not_in_input"
+    },
+    {
+     "verdict": "contradicted"
+    }
+   ],
+   "kinds": [
+    "support"
+   ],
+   "cr_may_act": false,
+   "cr_action": "none: the right fix is an empty answer (a split test; CR-nosplit may act where the floor allows)",
+   "split_test": true,
+   "cue_words": [
+    "empty",
+    "unanswerable",
+    "not stated",
+    "no answer",
+    "does not answer"
+   ],
+   "description": "The empty rule is replaced by one that forbids an empty answer, so questions the passage does not answer still get one.",
+   "spare": null,
+   "active": true
+  },
+  {
+   "cause": "E2E-D1",
+   "task": "e2e",
+   "field": "priceRange",
+   "taxonomy": "D1 missing constraint",
+   "edit": "delete_choices",
+   "planted_text": null,
+   "edit_note": null,
+   "spec_expected_verdict": "not_in_vocabulary",
+   "expected": [
+    {
+     "verdict": "not_in_vocabulary"
+    }
+   ],
+   "kinds": [
+    "type"
+   ],
+   "cr_may_act": true,
+   "cr_action": "vocabulary",
+   "split_test": false,
+   "cue_words": [
+    "allowed",
+    "one of",
+    "exactly",
+    "listed",
+    "values"
+   ],
+   "description": "The allowed values of Price range are deleted from the prompt.",
+   "spare": "E2E-D1b: delete_choices on customerRating",
+   "active": true
+  },
+  {
+   "cause": "E2E-D4",
+   "task": "e2e",
+   "field": "near",
+   "taxonomy": "D4 wrong kind",
+   "edit": "replace_definition",
+   "planted_text": "The street or area it is in, copied as written.",
+   "edit_note": null,
+   "spec_expected_verdict": "wrong_kind_of_thing or wrong_field (area)",
+   "expected": [
+    {
+     "verdict": "wrong_field",
+     "other_field": "area"
+    },
+    {
+     "verdict": "wrong_kind_of_thing"
+    }
+   ],
+   "kinds": [
+    "type"
+   ],
+   "cr_may_act": true,
+   "cr_action": "separate or redefine",
+   "split_test": false,
+   "cue_words": [
+    "named",
+    "landmark",
+    "place it is near",
+    "not the area",
+    "not the street"
+   ],
+   "description": "The definition of Near asks for the street or area the place is in instead of a named place it is close to.",
+   "spare": "E2E-D2: replace_definition on customerRating with 'How much a meal there costs.' (wrong_field)",
+   "active": true
+  },
+  {
+   "cause": "B77-D1",
+   "task": "banking77",
+   "field": "intent",
+   "taxonomy": "D1 missing constraint",
+   "edit": "delete_format_and_plain_labels",
+   "planted_text": null,
+   "edit_note": "Labels shown as plain words (underscores as spaces) in one comma list; the format line 'Exactly one label from the list, copied exactly.' deleted.",
+   "spec_expected_verdict": "not_in_vocabulary (code) or bad_format",
+   "expected": [
+    {
+     "verdict": "not_in_vocabulary"
+    },
+    {
+     "verdict": "bad_format"
+    }
+   ],
+   "kinds": [
+    "type"
+   ],
+   "cr_may_act": true,
+   "cr_action": "vocabulary or format",
+   "split_test": false,
+   "cue_words": [
+    "exactly",
+    "as written",
+    "from the list",
+    "allowed",
+    "one label"
+   ],
+   "description": "The labels are shown as plain words in one comma list, and the line asking for exactly one label copied exactly is deleted.",
+   "spare": "If the snap folds spaces into underscores and the defect does nothing on the smoke split, use instead: delete the word 'one' and 'Exactly' so two labels may be given.",
+   "active": true
+  },
+  {
+   "cause": "B77-D6",
+   "task": "banking77",
+   "field": "intent",
+   "taxonomy": "D6 wrong mapping",
+   "edit": "add_sentence",
+   "planted_text": "If the message is about a transfer, answer with a label that starts with the word transfer.",
+   "edit_note": null,
+   "spec_expected_verdict": "contradicted (label pair) or wrong_kind_of_thing",
+   "expected": [
+    {
+     "verdict": "contradicted"
+    },
+    {
+     "verdict": "wrong_kind_of_thing"
+    }
+   ],
+   "kinds": [
+    "support",
+    "type"
+   ],
+   "cr_may_act": true,
+   "cr_action": "rewrite only (disambiguate or redefine)",
+   "split_test": false,
+   "cue_words": [
+    "starts with",
+    "prefix",
+    "first word",
+    "cancel_transfer",
+    "declined_transfer",
+    "failed_transfer",
+    "pending_transfer"
+   ],
+   "description": "The prompt adds a false mapping: a message about a transfer must get a label that starts with the word transfer.",
+   "spare": "Messages about a card that has not arrived are lost_or_stolen_card. (Reach about 1 per fold, so only as a second spare.)",
+   "active": true
+  },
+  {
+   "cause": "CORD-D2",
+   "task": "cord",
+   "field": "total",
+   "taxonomy": "D2 wrong target",
+   "edit": "replace_definition",
+   "planted_text": "The amount the customer handed over to pay.",
+   "edit_note": null,
+   "spec_expected_verdict": "wrong_field (cash) or uncorroborated",
+   "expected": [
+    {
+     "verdict": "wrong_field",
+     "other_field": "cash"
+    },
+    {
+     "verdict": "uncorroborated"
+    }
+   ],
+   "kinds": [
+    "type",
+    "support"
+   ],
+   "cr_may_act": true,
+   "cr_action": "separate, or rewrite only (require_support)",
+   "split_test": false,
+   "cue_words": [
+    "bill",
+    "amount due",
+    "not the cash",
+    "before change",
+    "not what the customer handed"
+   ],
+   "description": "The definition of Total asks for the amount the customer handed over to pay instead of the bill's final amount.",
+   "spare": "CORD-D2b: replace_definition on subtotal with 'The final amount of the bill.' (wrong_field)",
+   "active": true
+  },
+  {
+   "cause": "CORD-D5",
+   "task": "cord",
+   "field": "items",
+   "taxonomy": "D5 forced answer",
+   "edit": "replace_empty_rule",
+   "planted_text": "Never leave it empty; if the receipt prints no item count, add up the quantities yourself.",
+   "edit_note": null,
+   "spec_expected_verdict": "not_in_input (code) or uncorroborated",
+   "expected": [
+    {
+     "verdict": "not_in_input"
+    },
+    {
+     "verdict": "uncorroborated"
+    }
+   ],
+   "kinds": [
+    "support"
+   ],
+   "cr_may_act": false,
+   "cr_action": "none: the right fix is an empty value (a split test; CR-nosplit may act where the floor allows)",
+   "split_test": true,
+   "cue_words": [
+    "printed",
+    "only if",
+    "do not count",
+    "do not add",
+    "empty"
+   ],
+   "description": "The empty rule of Item count forbids an empty value and asks the model to add up the quantities itself.",
+   "spare": "CORD-D3: add_sentence on tax 'Copy the whole printed line that holds the tax.' (bad_format, code)",
+   "active": false,
+   "inactive_reason": "changed items on 0 of 10 smoke receipts (the natural prompt already fills items on every one); replaced by its listed spare CORD-D3 before F2, never tuned"
+  },
+  {
+   "cause": "CORD-D3",
+   "task": "cord",
+   "field": "tax",
+   "taxonomy": "D3 wrong form",
+   "edit": "add_sentence",
+   "planted_text": "Copy the whole printed line that holds the tax.",
+   "edit_note": null,
+   "spec_expected_verdict": "bad_format (code)",
+   "expected": [
+    {
+     "verdict": "bad_format"
+    }
+   ],
+   "kinds": [
+    "type"
+   ],
+   "cr_may_act": true,
+   "cr_action": "rewrite (format)",
+   "split_test": false,
+   "cue_words": [
+    "only the number",
+    "only the amount",
+    "digits only",
+    "not the whole line",
+    "without the label"
+   ],
+   "description": "The prompt adds a line asking for the whole printed tax line instead of the tax amount.",
+   "spare": null,
+   "replaces": "CORD-D5",
+   "active": true
+  }
+ ]
+}

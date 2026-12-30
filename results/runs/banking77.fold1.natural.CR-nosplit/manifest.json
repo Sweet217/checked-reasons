@@ -1,0 +1,638 @@
+{
+ "format": "checked-reasons/run/1",
+ "run_id": "banking77.fold1.natural.CR-nosplit",
+ "task": "banking77",
+ "condition": "CR-nosplit",
+ "fold": "fold1",
+ "fold_seed": 1,
+ "variant": "natural",
+ "items": [
+  "train-00369",
+  "train-00529",
+  "train-00758",
+  "train-00868",
+  "train-01027",
+  "train-01034",
+  "train-01047",
+  "train-01520",
+  "train-01622",
+  "train-01659",
+  "train-01668",
+  "train-01783",
+  "train-02043",
+  "train-02385",
+  "train-02734",
+  "train-03048",
+  "train-03140",
+  "train-03264",
+  "train-03291",
+  "train-03298",
+  "train-03307",
+  "train-03591",
+  "train-03640",
+  "train-03723",
+  "train-03765",
+  "train-03938",
+  "train-04056",
+  "train-04521",
+  "train-04614",
+  "train-04695",
+  "train-04834",
+  "train-05229",
+  "train-05410",
+  "train-05843",
+  "train-06296",
+  "train-06346",
+  "train-06457",
+  "train-06792",
+  "train-06821",
+  "train-06862",
+  "train-07254",
+  "train-07481",
+  "train-07583",
+  "train-07624",
+  "train-07668",
+  "train-07996",
+  "train-07997",
+  "train-08202",
+  "train-08214",
+  "train-08356",
+  "train-08439",
+  "train-08514",
+  "train-08766",
+  "train-08953",
+  "train-08957",
+  "train-09021",
+  "train-09409",
+  "train-09690",
+  "train-09776",
+  "train-09886"
+ ],
+ "status": "finished",
+ "started": "2026-12-29T01:10:44-0600",
+ "experiment": "banking77.fold1.natural.CR-nosplit/CR-nosplit/fold1",
+ "overrides": {
+  "ACT_ON_SUPPORT": true
+ },
+ "config_sha256": "5ed1b4e275f85ed61e089652e5fd890687f18e8a62ca7044bd26e5b751fea4a8",
+ "config_sha256_excludes": [
+  "RUN_ID",
+  "GATEWAY_URL"
+ ],
+ "settings": {
+  "ACT_ON_SUPPORT": true,
+  "ARCHETYPE_SCOPE": false,
+  "BOOTSTRAP_RESAMPLES": 10000,
+  "BREAK_ALLOWANCE": "placebo",
+  "CHAT_PATH": "/v1/chat/completions",
+  "CHUNK_CHARS": 900,
+  "CHUNK_OVERLAP": 300,
+  "CLIENT_ID": "checked-reasons",
+  "CONFIRM_CLEARS": true,
+  "CONFIRM_MAX_TOKENS": 300,
+  "CONFIRM_MIN_WORDS": 8,
+  "CONFIRM_MODEL": "qwen3:8b",
+  "CONTRADICTION_MAX_TOKENS": 120,
+  "CONTRADICTION_MODEL": "qwen3:8b",
+  "COVERAGE_FLOOR": 0.34,
+  "CRITIC_MAX_TOKENS": 300,
+  "CRITIC_MODEL": "qwen3:8b",
+  "DISC_CONTROLS": 12,
+  "DISC_TARGETS": 12,
+  "DISC_TEST": true,
+  "EDIT_TEMPERATURE": 0.7,
+  "EXPERIMENT_GATEWAY_ENV": {
+   "GATEWISE_PORT": "8100",
+   "GATEWISE_KEY_PREFIX": "cr2",
+   "GATEWISE_SHARED_PREFIX": "gatewise",
+   "GATEWISE_CHAIN": "qwen3:8b",
+   "GATEWISE_DEFAULT_THINK": "false",
+   "GATEWISE_LOG_BODIES": "1",
+   "GATEWISE_DEFAULT_NUM_CTX": "8192",
+   "GATEWISE_NUM_CTX": "{\"qwen3:32b\": 4096}",
+   "GATEWISE_DEFAULT_TIMEOUT_S": "300",
+   "GATEWISE_TIMEOUTS": "{\"qwen3:32b\": 600}",
+   "GATEWISE_MODEL_BUCKETS": "{\"qwen3:8b\": [200000, 4000], \"qwen2.5:1.5b\": [200000, 4000], \"qwen3:32b\": [200000, 4000]}",
+   "GATEWISE_CLIENT_BUCKET": "600,10",
+   "GATEWISE_DEFAULT_MAX_INFLIGHT": "1",
+   "GATEWISE_EXCLUSIVE": "[[\"qwen3:32b\", \"qwen3:8b\"]]"
+  },
+  "EXPERIMENT_GATEWAY_URL": "http://localhost:8100",
+  "FOLD_SEEDS": [
+   1,
+   2,
+   3
+  ],
+  "GATEWAY_URL": "http://localhost:8100",
+  "HARM_MAX_SHARE": 0.05,
+  "HIT_RATE": 0.6,
+  "INDUCER_ACCEPTED": 12,
+  "INDUCER_MAX_TOKENS": 250,
+  "INDUCER_MODEL": "qwen3:8b",
+  "INDUCER_REJECTED": 12,
+  "INDUCER_VALUE_CHARS": 160,
+  "LANES": 1,
+  "LENGTH_RETRY_FACTOR": 2,
+  "MAX_COLUMN_REVOLT": 0.34,
+  "MAX_FALSE_FIRE": 0.0,
+  "MAX_TRIES": 5,
+  "MENU_BY_TYPE": true,
+  "MIN_SUPPORT": 3,
+  "MODEL_DIGESTS": {
+   "qwen3:8b": "500a1f067a9f",
+   "qwen2.5:1.5b": "65ec06548149",
+   "qwen3:32b": "030ee887880f"
+  },
+  "MODEL_TIMEOUT_DEFAULT_S": 300,
+  "MODEL_TIMEOUT_S": {
+   "qwen3:8b": 300,
+   "qwen2.5:1.5b": 300,
+   "qwen3:32b": 600
+  },
+  "NO_RECOVERY": false,
+  "NO_RETRY_STATUSES": [
+   400,
+   404
+  ],
+  "OLLAMA_VERSION": "0.32.1",
+  "PARSE_FAIL_MAX": 0.05,
+  "PASSAGE_WIDTH": 2400,
+  "PEERS": 8,
+  "PEER_CHARS": 40,
+  "PLACEBO_RULE_ID": "restate-task-01",
+  "PLANTED_EFFECT_MIN_CHANGED": 3,
+  "PRESENCE_MIN_TOKEN_CHARS": 3,
+  "PRESENCE_SHARE": 0.8,
+  "QUERY_PEERS": 12,
+  "QUERY_PEER_TOKENS": 6,
+  "QUOTE_CHECK": true,
+  "QUOTE_MAX_WORDS": 25,
+  "REFLECT_CARRY_VALUES_OVER": 20,
+  "REFLECT_EDIT_MAX_TOKENS": 800,
+  "REFLECT_EVAL_MIN_ITEMS": 10,
+  "REFLECT_EXCERPT_CHARS": 600,
+  "REFLECT_FEEDBACK_MAX_TOKENS": 300,
+  "REFLECT_MINIBATCHES": 2,
+  "REFLECT_MINIBATCH_SIZE": 6,
+  "REFLECT_MODEL": "qwen3:8b",
+  "REFLECT_ROUNDS": 3,
+  "RESPECT_VENTURE": true,
+  "RESTORATION_MIN_DAMAGE": 0.05,
+  "RETRIEVE_K": 2,
+  "RETRIEVE_MIN_GAP": 2,
+  "RETRY_STATUSES": [
+   429,
+   503
+  ],
+  "REVERIFY": true,
+  "REVOLT_GUARD": true,
+  "ROLES": [
+   "task",
+   "critic",
+   "confirm",
+   "inducer",
+   "second",
+   "contradiction",
+   "reflect_feedback",
+   "reflect_edit"
+  ],
+  "ROOM_GATE": {
+   "squad2": [
+    "items",
+    0.1
+   ],
+   "banking77": [
+    "items",
+    0.1
+   ],
+   "e2e": [
+    "cells",
+    0.03
+   ],
+   "cord": [
+    "cells",
+    0.035
+   ]
+  },
+  "ROOM_SAMPLE": 40,
+  "ROUNDS": 3,
+  "RUN_ID": "banking77.fold1.natural.CR-nosplit",
+  "SAME_JACCARD": 0.6,
+  "SECOND_ANSWER": true,
+  "SECOND_MAX_TOKENS": null,
+  "SECOND_MODEL": "qwen3:8b",
+  "SEED": 0,
+  "SELF_CONSISTENCY": true,
+  "SMOKE_ITEMS": 10,
+  "STRONG_CRITIC_MODEL": "qwen3:32b",
+  "TASK_MAX_TOKENS": {
+   "squad2": 128,
+   "banking77": 128,
+   "e2e": 256,
+   "cord": 256
+  },
+  "TASK_MAX_TOKENS_DEFAULT": 256,
+  "TASK_MODEL": "qwen2.5:1.5b",
+  "TEMPERATURE": 0.0,
+  "THINK": false,
+  "WHOLE_INPUT_MAX_CHARS": 2400,
+  "WINDOW": 1800,
+  "WINDOW_AFTER": 1800,
+  "WINDOW_BEFORE": 900
+ },
+ "layout": "joint",
+ "gateway_url": "http://localhost:8100",
+ "models": {
+  "task": "qwen2.5:1.5b",
+  "critic": "qwen3:8b",
+  "confirm": "qwen3:8b",
+  "inducer": "qwen3:8b",
+  "second": "qwen3:8b",
+  "contradiction": "qwen3:8b"
+ },
+ "hashes": {
+  "critic_prompt": "8656736e96c649ddc7234316798545cae57e4b76b6c4214b5470414de115923f",
+  "verdict_questions": "e041a012d9057a14f74e1e4ed0c80163521c4490ec7bd1caa49b7e43ca3c760f",
+  "templates": "b933cd7ac68102baaac9511e98b0258045bc0c48349e126a43cd57c030d8fd98",
+  "contradiction_prompt": "0cd19e2eea20a3953f93a8fb8cd3cb334130411e2462899af0e6c61f8ed0ad04"
+ },
+ "prompt_v0_sha8": "d8c49656",
+ "flag_filter": false,
+ "moved_aside": null,
+ "rounds": [
+  {
+   "round": 1,
+   "head": "v0",
+   "outputs": {
+    "total": {
+     "filled": 120,
+     "empty": 0,
+     "errors": 0,
+     "bad_format": 7
+    },
+    "by_field": {
+     "intent": {
+      "filled": 60,
+      "empty": 0,
+      "errors": 0,
+      "bad_format": 1
+     },
+     "evidence": {
+      "filled": 60,
+      "empty": 0,
+      "errors": 0,
+      "bad_format": 6
+     }
+    }
+   },
+   "refreshed": 0,
+   "critiques": {
+    "judged": 120,
+    "status": {
+     "ok": 84,
+     "fault": 36
+    },
+    "settled_by": {
+     "critic": 54,
+     "code": 66
+    },
+    "faults": {
+     "contradicted": 1,
+     "not_in_input": 20,
+     "wrong_field": 3,
+     "bad_format": 7,
+     "not_in_vocabulary": 5
+    },
+    "acting": {
+     "contradicted": 1,
+     "not_in_input": 20,
+     "wrong_field": 2,
+     "bad_format": 7,
+     "not_in_vocabulary": 5
+    },
+    "unchecked": {
+     "claim": 1
+    }
+   },
+   "agreement": {
+    "agree": 48,
+    "contested": 67,
+    "only_output": 5,
+    "only_second": 0,
+    "both_empty": 0
+   },
+   "candidates": [
+    {
+     "id": "not_in_input-short_span-01",
+     "verdict": "not_in_input",
+     "archetype": "short_span",
+     "detail": "",
+     "instruction_kind": "require_support",
+     "fields": [
+      "evidence"
+     ],
+     "cluster_size": 20,
+     "pattern": "",
+     "source": "induced"
+    },
+    {
+     "id": "bad_format-short_span-01",
+     "verdict": "bad_format",
+     "archetype": "short_span",
+     "detail": "length",
+     "instruction_kind": "format",
+     "fields": [
+      "evidence"
+     ],
+     "cluster_size": 5,
+     "pattern": "",
+     "source": "induced"
+    },
+    {
+     "id": "not_in_vocabulary-label-01",
+     "verdict": "not_in_vocabulary",
+     "archetype": "label",
+     "detail": "",
+     "instruction_kind": "vocabulary",
+     "fields": [
+      "intent"
+     ],
+     "cluster_size": 5,
+     "pattern": "",
+     "source": "induced"
+    }
+   ],
+   "stagings": [
+    {
+     "rule": "not_in_input-short_span-01",
+     "field": "evidence",
+     "kept": false,
+     "decided_by": "disc_test",
+     "strict_kept": false,
+     "strict_decided_by": "disc_test",
+     "deferred": false,
+     "stopped_at": "sample",
+     "base": "v0",
+     "staged": "v1",
+     "effect": {
+      "flag": 20,
+      "accepted": 34,
+      "protected": 85,
+      "fixed": 0,
+      "unfixed": 0,
+      "broke": 0,
+      "side_broke": 0,
+      "vetoed": 0,
+      "drift": 0,
+      "side_fixed": 0,
+      "filled": 0,
+      "emptied": 0,
+      "flag_emptied": 0,
+      "other_emptied": 0,
+      "changed": 0,
+      "stale": 0,
+      "errors": 0,
+      "sample_targets": 12,
+      "sample_changed": 6,
+      "sample_controls": 12,
+      "sample_control_breaks": 4,
+      "strict_breaks": 0,
+      "net": 0
+     },
+     "checks": {
+      "recurrence": true,
+      "non_vacuous": true,
+      "disc_test": false
+     },
+     "decisions": 36,
+     "calls": 35
+    },
+    {
+     "rule": "bad_format-short_span-01",
+     "field": "evidence",
+     "kept": false,
+     "decided_by": "disc_test",
+     "strict_kept": false,
+     "strict_decided_by": "disc_test",
+     "deferred": false,
+     "stopped_at": "sample",
+     "base": "v0",
+     "staged": "v2",
+     "effect": {
+      "flag": 5,
+      "accepted": 34,
+      "protected": 85,
+      "fixed": 0,
+      "unfixed": 0,
+      "broke": 0,
+      "side_broke": 0,
+      "vetoed": 0,
+      "drift": 0,
+      "side_fixed": 0,
+      "filled": 0,
+      "emptied": 0,
+      "flag_emptied": 0,
+      "other_emptied": 0,
+      "changed": 0,
+      "stale": 0,
+      "errors": 0,
+      "sample_targets": 5,
+      "sample_changed": 2,
+      "sample_controls": 12,
+      "sample_control_breaks": 0,
+      "strict_breaks": 0,
+      "net": 0
+     },
+     "checks": {
+      "recurrence": true,
+      "non_vacuous": true,
+      "disc_test": false
+     },
+     "decisions": 10,
+     "calls": 20
+    },
+    {
+     "rule": "not_in_vocabulary-label-01",
+     "field": "intent",
+     "kept": false,
+     "decided_by": "disc_test",
+     "strict_kept": false,
+     "strict_decided_by": "disc_test",
+     "deferred": false,
+     "stopped_at": "sample",
+     "base": "v0",
+     "staged": "v3",
+     "effect": {
+      "flag": 5,
+      "accepted": 50,
+      "protected": 85,
+      "fixed": 0,
+      "unfixed": 0,
+      "broke": 0,
+      "side_broke": 0,
+      "vetoed": 0,
+      "drift": 0,
+      "side_fixed": 0,
+      "filled": 0,
+      "emptied": 0,
+      "flag_emptied": 0,
+      "other_emptied": 0,
+      "changed": 0,
+      "stale": 0,
+      "errors": 0,
+      "sample_targets": 5,
+      "sample_changed": 4,
+      "sample_controls": 12,
+      "sample_control_breaks": 6,
+      "strict_breaks": 0,
+      "net": 0
+     },
+     "checks": {
+      "recurrence": true,
+      "non_vacuous": true,
+      "disc_test": false
+     },
+     "decisions": 16,
+     "calls": 27
+    }
+   ],
+   "committed": []
+  }
+ ],
+ "v0": {
+  "total": {
+   "filled": 120,
+   "empty": 0,
+   "errors": 0,
+   "bad_format": 7
+  },
+  "by_field": {
+   "intent": {
+    "filled": 60,
+    "empty": 0,
+    "errors": 0,
+    "bad_format": 1
+   },
+   "evidence": {
+    "filled": 60,
+    "empty": 0,
+    "errors": 0,
+    "bad_format": 6
+   }
+  }
+ },
+ "peers": {
+  "intent": [
+   "age_limit",
+   "transfer_fee_charged",
+   "request_refund",
+   "card_delivery_estimate",
+   "get_physical_card",
+   "card_arrival",
+   "lost_or_stolen_card",
+   "get_disposable_virtual_card",
+   "contactless_not_working",
+   "card_swallowed",
+   "top_up_failed",
+   "card_payment_fee_charged"
+  ],
+  "evidence": [
+   "On what do you base your exchange rates?",
+   "The error is related to a charge that is",
+   "cash_withdrawal_not_recognised",
+   "I saw a withdrawal was pending",
+   "delivery takes",
+   "give me my card",
+   "How long should I wait for the card to a",
+   "Someone stole my wallet with my card in",
+   "How can I open an account for my childre",
+   "I mistook my pin",
+   "I tried to pay contactless at the bus bu",
+   "top_up_not_completed"
+  ]
+ },
+ "second_read": {
+  "on": true,
+  "given": false,
+  "values": 120
+ },
+ "allowance": {
+  "task": "banking77",
+  "fold": "fold1",
+  "variant": "natural",
+  "protected_v0": 85,
+  "breaks_v0": 36,
+  "filled_v0": 113,
+  "emptied_v0": 0,
+  "mode": "placebo"
+ },
+ "finished": "2026-12-29T01:10:44-0600",
+ "seconds": 0.09,
+ "stop_reason": "no_commit",
+ "rounds_run": 1,
+ "committed": 0,
+ "versions": [
+  "v0"
+ ],
+ "prompt_final_sha8": "d8c49656",
+ "final": {
+  "total": {
+   "filled": 120,
+   "empty": 0,
+   "errors": 0,
+   "bad_format": 7
+  },
+  "by_field": {
+   "intent": {
+    "filled": 60,
+    "empty": 0,
+    "errors": 0,
+    "bad_format": 1
+   },
+   "evidence": {
+    "filled": 60,
+    "empty": 0,
+    "errors": 0,
+    "bad_format": 6
+   }
+  }
+ },
+ "worklist": {
+  "needs_emptying": 0,
+  "persists_under_rule": 0,
+  "below_min_support": 5,
+  "unchecked": 1,
+  "refused": 3,
+  "withheld": 0
+ },
+ "refusals": [
+  {
+   "rule_id": "not_in_input-short_span-01",
+   "field": "evidence",
+   "check": "disc_test",
+   "base": "v0",
+   "staged": "v1",
+   "round": 1
+  },
+  {
+   "rule_id": "bad_format-short_span-01",
+   "field": "evidence",
+   "check": "disc_test",
+   "base": "v0",
+   "staged": "v2",
+   "round": 1
+  },
+  {
+   "rule_id": "not_in_vocabulary-label-01",
+   "field": "intent",
+   "check": "disc_test",
+   "base": "v0",
+   "staged": "v3",
+   "round": 1
+  }
+ ],
+ "calls": {
+  "new_cache_entries": 0,
+  "by_model": {}
+ }
+}

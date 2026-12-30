@@ -1,0 +1,53 @@
+{
+ "run_id": "banking77.fold2.planted.CR",
+ "sealed_at": "2026-12-29T04:18:40Z",
+ "final_prompt": {
+  "file": "prompt_final.json",
+  "sha256": "e8ad533c60f49203dadd81a62204577b333f9f0e98dad6562b67141a075da72d"
+ },
+ "config_sha256": "aa33904cdbcd15288f41caf05da8342bb988ac96928840110e203cc7789fe6b8",
+ "config_source": "manifest",
+ "files": {
+  "candidates.jsonl": "195601131d9aeb0d196741935f818de5e20a2bbf678aa31b5dc012611a0f5f98",
+  "critiques_round1.jsonl": "38cee464a784bd916947462777ecdd9fde6d5a174ba51226237ee44cd870ea4d",
+  "critiques_round2.jsonl": "6eb3e182c2b54d6aa0315dc3c4f3e046f80f1918484514d76973451868db8a06",
+  "decisions_round1.jsonl": "699cc465115397535d8e2205d3d7feb26b18f95d1dfab966f4a851d1d3525c1c",
+  "decisions_round2.jsonl": "153be837a240b8b146d4350155b2c2ed251e9f4ce62374058141c9ec39b63c98",
+  "history.json": "b34a0c753a38113eba0866a1f5881134c8ea1f756545b36a9b56fdf01799fec2",
+  "manifest.json": "00fa576993dfdd9acb7b9eb16fe9ce893e6ac979563070ed61fd2fbd9bc6a9f1",
+  "night.json": "cf69f67f2adab5acfc06233359ce374b9a52c14b17e20917c5eb49331003fd46",
+  "outputs_v0.jsonl": "0ddddf758a7f7479adb3d3c48b1134a1630fb4f6396cf2084f9f6e1c4c5d1505",
+  "outputs_v1.jsonl": "3cde3d883a1c1a17b8a57873af101fa3fb848599495e4ffc0a7f336b848f5f6a",
+  "prompt_final.json": "e8ad533c60f49203dadd81a62204577b333f9f0e98dad6562b67141a075da72d",
+  "prompt_v0.json": "5c12909ee0bd175ed49cd1ce0ad1c004a3acb38324dce183f50fe8f36d94cadd",
+  "worklist.jsonl": "2e578031a331b1412c254ae6dca31580ea1607e2076ac8e9a363b7a430d2b3b1"
+ },
+ "call_log": {
+  "path": "results/calls/night1.jsonl",
+  "present": true,
+  "experiment_prefix": "banking77.fold2.planted.CR",
+  "calls": 130,
+  "first": {
+   "line": 10050,
+   "offset": 33687641,
+   "ts": 1798517813.988815,
+   "call_id": "6179a21b823442eb986293282b3d6884"
+  },
+  "last": {
+   "line": 10179,
+   "offset": 34394770,
+   "ts": 1798517919.327643,
+   "call_id": "8bcdf0bb243e491891c2e5ac48ea2db2"
+  },
+  "statuses": {
+   "200": 130
+  },
+  "log_bytes": 34400442,
+  "log_sha256": "9b5e581ed0f12961af59c4a49e2c5da8e882042988f32e3ac44a0593095979c5"
+ },
+ "freezes": {
+  "F1": "52a9d2a2c13967127920803fc2e07822e2c65d58c269cedc90a9804ca3a6e1ad",
+  "F2": "251cfeabf87af4f9b3603a964676caf3cb5abd0f78b819a472565f9d3ea59922",
+  "F3": "90f7c31ec6082330d2680517abc5c5799667698c719860ec2a33b73852c19c70"
+ }
+}

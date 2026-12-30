@@ -1,0 +1,167 @@
+{
+ "downloads": {
+  "D1": {
+   "fetched": "2026-12-28T15:54:05-0600",
+   "files": [
+    {
+     "bytes": 4370528,
+     "file": "raw/squad2/dev-v2.0.json",
+     "sha256": "80a5225e94905956a6446d296ca1093975c4d3b3260f1d6c8f68bc2ab77182d8",
+     "url": "https://raw.githubusercontent.com/rajpurkar/SQuAD-explorer/240e165ab706d95bd4323653bb92421f446208cf/dataset/dev-v2.0.json"
+    }
+   ],
+   "id": "D1",
+   "license": "CC BY-SA 4.0",
+   "task": "squad2"
+  },
+  "D2": {
+   "fetched": "2026-12-28T15:54:05-0600",
+   "files": [
+    {
+     "bytes": 1581285,
+     "file": "raw/e2e/devel/devel-fixed.no-ol.csv",
+     "sha256": "bb88df2565826a463f96e93a5ab69a8c6460de54f2e68179eb94f0019f430d4d",
+     "url": "https://raw.githubusercontent.com/tuetschek/e2e-cleaning/164acdf986146d76f18893b3de9488725deda4c2/cleaned-data/devel-fixed.no-ol.csv"
+    }
+   ],
+   "id": "D2",
+   "license": "CC BY-SA 4.0",
+   "task": "e2e"
+  },
+  "D3": {
+   "fetched": "2026-12-28T15:54:06-0600",
+   "files": [
+    {
+     "bytes": 1915378,
+     "file": "raw/e2e/test/test-fixed.csv",
+     "sha256": "99b43c2769a09d62fc5d37dcffaa59d4092bcffdc611f226258681df61269b17",
+     "url": "https://raw.githubusercontent.com/tuetschek/e2e-cleaning/164acdf986146d76f18893b3de9488725deda4c2/cleaned-data/test-fixed.csv"
+    }
+   ],
+   "id": "D3",
+   "license": "CC BY-SA 4.0",
+   "task": "e2e"
+  },
+  "D4": {
+   "fetched": "2026-12-28T15:54:06-0600",
+   "files": [
+    {
+     "bytes": 839073,
+     "file": "raw/banking77/train.csv",
+     "sha256": "b06e26ac675513959a63135f11b94ea7786ed02da65db93a5650d8838cbc664b",
+     "url": "https://raw.githubusercontent.com/PolyAI-LDN/task-specific-datasets/57ec275d8078af65b7731c2a98be812d844a6d6b/banking_data/train.csv"
+    },
+    {
+     "bytes": 239961,
+     "file": "raw/banking77/test.csv",
+     "sha256": "d12d6e3bc4c3103966ae786dc435913c0c563dfa328f5a3646d0e62cfeeb474d",
+     "url": "https://raw.githubusercontent.com/PolyAI-LDN/task-specific-datasets/57ec275d8078af65b7731c2a98be812d844a6d6b/banking_data/test.csv"
+    },
+    {
+     "bytes": 2036,
+     "file": "raw/banking77/categories.json",
+     "sha256": "53261da888122daf2d120d925458631d9619e15d82e56052e7a42e535ce32b63",
+     "url": "https://raw.githubusercontent.com/PolyAI-LDN/task-specific-datasets/57ec275d8078af65b7731c2a98be812d844a6d6b/banking_data/categories.json"
+    }
+   ],
+   "id": "D4",
+   "license": "CC BY 4.0",
+   "task": "banking77"
+  },
+  "D5": {
+   "fetched": "2026-12-28T15:55:22-0600",
+   "files": [
+    {
+     "bytes": 490224630,
+     "column_bytes": 292174,
+     "file": "train-00000-of-00004-b4aaeceff1d90ecb.parquet",
+     "hub_sha256": "da3994eee1bf9bd3c57f0d53a72c3a6812c8696c5ba26245987949ddf73483cc",
+     "received": 357710,
+     "requests": 2,
+     "revision": "7f0115a4b758a71d6473b8d085751692da2fef98",
+     "row_groups": 1,
+     "rows": 200,
+     "split": "train",
+     "url": "https://huggingface.co/datasets/naver-clova-ix/cord-v2/resolve/7f0115a4b758a71d6473b8d085751692da2fef98/data/train-00000-of-00004-b4aaeceff1d90ecb.parquet"
+    },
+    {
+     "bytes": 441418432,
+     "column_bytes": 322569,
+     "file": "train-00001-of-00004-7dbbe248962764c5.parquet",
+     "hub_sha256": "cce4def16a0d6a6c75f80be712f7494c56c318a8829b712f5c62650155c9e58e",
+     "received": 388105,
+     "requests": 2,
+     "revision": "7f0115a4b758a71d6473b8d085751692da2fef98",
+     "row_groups": 1,
+     "rows": 200,
+     "split": "train",
+     "url": "https://huggingface.co/datasets/naver-clova-ix/cord-v2/resolve/7f0115a4b758a71d6473b8d085751692da2fef98/data/train-00001-of-00004-7dbbe248962764c5.parquet"
+    },
+    {
+     "bytes": 443802181,
+     "column_bytes": 295590,
+     "file": "train-00002-of-00004-688fe1305a55e5cc.parquet",
+     "hub_sha256": "591e2db8fe8b1d364b054f46e8c375b7f00e72578914ba46a573b6858162cab2",
+     "received": 361126,
+     "requests": 2,
+     "revision": "7f0115a4b758a71d6473b8d085751692da2fef98",
+     "row_groups": 1,
+     "rows": 200,
+     "split": "train",
+     "url": "https://huggingface.co/datasets/naver-clova-ix/cord-v2/resolve/7f0115a4b758a71d6473b8d085751692da2fef98/data/train-00002-of-00004-688fe1305a55e5cc.parquet"
+    },
+    {
+     "bytes": 455555434,
+     "column_bytes": 315404,
+     "file": "train-00003-of-00004-2d0cd200555ed7fd.parquet",
+     "hub_sha256": "1ffd9de8d6fbcee7630fd4cdfedff05b9b7fabc0fae4fc17557c5fe7cf178748",
+     "received": 380940,
+     "requests": 2,
+     "revision": "7f0115a4b758a71d6473b8d085751692da2fef98",
+     "row_groups": 1,
+     "rows": 200,
+     "split": "train",
+     "url": "https://huggingface.co/datasets/naver-clova-ix/cord-v2/resolve/7f0115a4b758a71d6473b8d085751692da2fef98/data/train-00003-of-00004-2d0cd200555ed7fd.parquet"
+    },
+    {
+     "bytes": 242080800,
+     "column_bytes": 143436,
+     "file": "validation-00000-of-00001-cc3c5779fe22e8ca.parquet",
+     "hub_sha256": "0d0f6dac11fdcc549de2746aa9f53136a3bc22a2a1aff2b0b847f7622ad60c15",
+     "received": 208972,
+     "requests": 2,
+     "revision": "7f0115a4b758a71d6473b8d085751692da2fef98",
+     "row_groups": 1,
+     "rows": 100,
+     "split": "validation",
+     "url": "https://huggingface.co/datasets/naver-clova-ix/cord-v2/resolve/7f0115a4b758a71d6473b8d085751692da2fef98/data/validation-00000-of-00001-cc3c5779fe22e8ca.parquet"
+    },
+    {
+     "bytes": 234202795,
+     "column_bytes": 148838,
+     "file": "test-00000-of-00001-9c204eb3f4e11791.parquet",
+     "hub_sha256": "51c65f1788faff392abe2a0b55b023eb23e9be551c509138eaa3a832514224e7",
+     "received": 214374,
+     "requests": 2,
+     "revision": "7f0115a4b758a71d6473b8d085751692da2fef98",
+     "row_groups": 1,
+     "rows": 100,
+     "split": "test",
+     "url": "https://huggingface.co/datasets/naver-clova-ix/cord-v2/resolve/7f0115a4b758a71d6473b8d085751692da2fef98/data/test-00000-of-00001-9c204eb3f4e11791.parquet"
+    }
+   ],
+   "id": "D5",
+   "license": "CC BY 4.0",
+   "limit_bytes": 20000000,
+   "method": "HTTP range requests, footer and the ground_truth column only",
+   "output": {
+    "file": "raw/cord/ground_truth.jsonl",
+    "rows": 1000,
+    "sha256": "c6feffe6d104fc8746f0d004eb33f1bad16c27333a023d2494b6d6d9e5cfd9cf"
+   },
+   "received_bytes": 1911227,
+   "revision": "7f0115a4b758a71d6473b8d085751692da2fef98",
+   "task": "cord"
+  }
+ }
+}

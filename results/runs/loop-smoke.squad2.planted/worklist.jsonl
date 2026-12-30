@@ -1,0 +1,2 @@
+{"kind": "unchecked", "field": "answer", "verdict": "wrapped_value", "item_id": "5a82001531013a001a3350a3", "rule_id": "", "check": "quote", "round": 1, "detail": "no quote, or the quote is not found whole in the shown evidence"}
+{"kind": "unchecked", "field": "answer", "verdict": "contradicted", "item_id": "5ad53e615b96ef001a10abde", "rule_id": "", "check": "quote", "round": 1, "detail": "no quote, or the quote is not found whole in the shown evidence"}

@@ -1,0 +1,22 @@
+{
+ "format": "checked-reasons/night/1",
+ "night": "2026-12-28",
+ "job": {
+  "id": "squad2.fold1.planted.CR-nofloor.heldout",
+  "block": "T2",
+  "kind": "heldout",
+  "tier": 2,
+  "task": "squad2",
+  "fold": "fold1",
+  "variant": "planted",
+  "condition": "CR-nofloor",
+  "source": "squad2.fold1.planted.CR-nofloor",
+  "depends": [
+   "squad2.fold1.planted.CR-nofloor"
+  ],
+  "subsample": 250
+ },
+ "gateway": "http://localhost:8100",
+ "after_dev_opening": true,
+ "labeled": "2026-12-29T02:15:18-0600"
+}

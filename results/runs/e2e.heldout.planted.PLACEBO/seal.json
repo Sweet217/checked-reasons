@@ -1,0 +1,44 @@
+{
+ "run_id": "e2e.heldout.planted.PLACEBO",
+ "sealed_at": "2026-12-29T08:09:39Z",
+ "final_prompt": {
+  "file": "prompt_final.json",
+  "sha256": "efe5d497a2a0a8dd7a4aa50ff66fbac47fda3cf7e318124be01c4917de7474f1"
+ },
+ "config_sha256": "aa33904cdbcd15288f41caf05da8342bb988ac96928840110e203cc7789fe6b8",
+ "config_source": "manifest",
+ "files": {
+  "manifest.json": "15688c5c40d2a95f9e373edf12943ab6e6f36e55a256ff9368e072870d013253",
+  "night.json": "e03571083478cc310a98dc2cfcba44e92955c77751e711356b54180fd6846ac8",
+  "outputs_heldout.jsonl": "4859f2fcb7fe878d9babcb206d3a46f45aa5525fa3fa6e926af6c21decfe5906",
+  "prompt_final.json": "efe5d497a2a0a8dd7a4aa50ff66fbac47fda3cf7e318124be01c4917de7474f1"
+ },
+ "call_log": {
+  "path": "results/calls/night1.jsonl",
+  "present": true,
+  "experiment_prefix": "e2e.heldout.planted.PLACEBO",
+  "calls": 250,
+  "first": {
+   "line": 27043,
+   "offset": 91391713,
+   "ts": 1798531578.691979,
+   "call_id": "703277fb089c480fa1f80e1fe4b9a1f9"
+  },
+  "last": {
+   "line": 27292,
+   "offset": 92238731,
+   "ts": 1798531778.471385,
+   "call_id": "13743866d9a046dab20db6a5ec7ba69d"
+  },
+  "statuses": {
+   "200": 250
+  },
+  "log_bytes": 92242032,
+  "log_sha256": "c2a221a392db23205ce9d6e783bce7872d050989f778aa175d147309023c6c85"
+ },
+ "freezes": {
+  "F1": "52a9d2a2c13967127920803fc2e07822e2c65d58c269cedc90a9804ca3a6e1ad",
+  "F2": "251cfeabf87af4f9b3603a964676caf3cb5abd0f78b819a472565f9d3ea59922",
+  "F3": "90f7c31ec6082330d2680517abc5c5799667698c719860ec2a33b73852c19c70"
+ }
+}

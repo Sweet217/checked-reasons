@@ -1,0 +1,50 @@
+{
+ "format": "checked-reasons/heldout/1",
+ "run_id": "banking77.fold1.planted.CR-zerobreak.heldout",
+ "task": "banking77",
+ "condition": "CR-zerobreak",
+ "variant": "planted",
+ "split": "heldout",
+ "items": 400,
+ "items_sha256": "143ed1494f26924247af32052e92e319682f1af962c782721640d67ab68398db",
+ "subsample": 0,
+ "source": {
+  "run": "banking77.fold1.planted.CR-zerobreak",
+  "seal_sha256": "443807003dacf5f551a7cf4911efeab86a2f63f4198ef44041547bdcf1091a44",
+  "kind": "history",
+  "version": "v0"
+ },
+ "prompt_sha8": "4c7b1c84",
+ "config_sha256": "ea6b0d946a710a5826a024ea4763a730be3f72748c958cc8a2f470c07e971f09",
+ "overrides": {
+  "BREAK_ALLOWANCE": "zero"
+ },
+ "task_model": "qwen2.5:1.5b",
+ "outputs": {
+  "total": {
+   "filled": 792,
+   "empty": 0,
+   "errors": 8,
+   "bad_format": 6
+  },
+  "by_field": {
+   "intent": {
+    "filled": 396,
+    "empty": 0,
+    "errors": 4,
+    "bad_format": 0
+   },
+   "evidence": {
+    "filled": 396,
+    "empty": 0,
+    "errors": 4,
+    "bad_format": 6
+   }
+  }
+ },
+ "errors": 8,
+ "status": "finished",
+ "started": "2026-12-29T02:03:22-0600",
+ "finished": "2026-12-29T02:03:22-0600",
+ "experiment": "banking77.fold1.planted.CR-zerobreak.heldout/heldout"
+}

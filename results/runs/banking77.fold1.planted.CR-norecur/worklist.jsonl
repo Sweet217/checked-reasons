@@ -1,0 +1,6 @@
+{"kind": "unchecked", "field": "intent", "verdict": "wrong_field", "item_id": "train-01668", "rule_id": "", "check": "claim", "round": 1, "detail": "the quote is found but a claim (should_be or other_field) fails its code check"}
+{"kind": "refused", "field": "intent", "verdict": "not_in_vocabulary", "item_id": "", "rule_id": "not_in_vocabulary-label-01", "check": "disc_test", "round": 1, "detail": "fixed 0/43, breaks 0, vetoes 0, emptied 0, net 0"}
+{"kind": "refused", "field": "evidence", "verdict": "not_in_input", "item_id": "", "rule_id": "not_in_input-short_span-01", "check": "disc_test", "round": 1, "detail": "fixed 0/12, breaks 0, vetoes 0, emptied 0, net 0"}
+{"kind": "refused", "field": "evidence", "verdict": "bad_format", "item_id": "", "rule_id": "bad_format-short_span-01", "check": "disc_test", "round": 1, "detail": "fixed 0/3, breaks 0, vetoes 0, emptied 0, net 0"}
+{"kind": "refused", "field": "intent", "verdict": "wrong_field", "item_id": "", "rule_id": "wrong_field-label-01", "check": "disc_test", "round": 1, "detail": "fixed 0/2, breaks 0, vetoes 0, emptied 0, net 0"}
+{"kind": "refused", "field": "intent", "verdict": "contradicted", "item_id": "", "rule_id": "contradicted-label-01", "check": "disc_test", "round": 1, "detail": "fixed 0/1, breaks 0, vetoes 0, emptied 0, net 0"}

@@ -1,0 +1,76 @@
+{
+ "layer": "F2",
+ "title": "judge layer",
+ "before": "any critic or second-read call",
+ "created_at": "2026-12-29T01:23:46Z",
+ "code": {
+  "commit": null,
+  "dirty": false,
+  "note": "the file hashes below are what the freeze guarantees"
+ },
+ "requires": {
+  "F1": "52a9d2a2c13967127920803fc2e07822e2c65d58c269cedc90a9804ca3a6e1ad"
+ },
+ "groups": {},
+ "amendable": [],
+ "files": {
+  "checked_reasons/critic.py": "7f5ecbdc8ed5f4ff0cbe04fcbfefafdb733e2c1c37a8ab0d0c8aa2da8cfe5021",
+  "checked_reasons/retrieve.py": "f49ef26c0fdcde921e0e7daf118048d4ccc4d604412b11b3fb243549b14e7628",
+  "checked_reasons/second.py": "7e0b65d45d4b05ce5ecfe40a1afaefa7b1a908aec71fc77880ba8d0ce8ae99fb",
+  "checked_reasons/verdicts.py": "b8dc663e72896b675d2af05fab69bdf68c69190adf7ac8bb8ebdc3c6b8ba7a1e"
+ },
+ "files_sha256": "3052b7d16dea5bf0edee021e496d973d4890495bbd30cfd9b8e2c13bc80b3562",
+ "provenance": {
+  "scripts/run_judges.py": "48570c6d682f63eb8741fa38746b15fd383b80d2f738dc0c0ac11d0cc170c3fe"
+ },
+ "settings": {
+  "verdict_question_sha256": "e041a012d9057a14f74e1e4ed0c80163521c4490ec7bd1caa49b7e43ca3c760f",
+  "judge_settings": {
+   "WINDOW": 1800,
+   "WINDOW_BEFORE": 900,
+   "WINDOW_AFTER": 1800,
+   "WHOLE_INPUT_MAX_CHARS": 2400,
+   "PRESENCE_SHARE": 0.8,
+   "PRESENCE_MIN_TOKEN_CHARS": 3,
+   "QUOTE_MAX_WORDS": 25,
+   "SAME_JACCARD": 0.6,
+   "PEERS": 8,
+   "PEER_CHARS": 40,
+   "CHUNK_CHARS": 900,
+   "CHUNK_OVERLAP": 300,
+   "PASSAGE_WIDTH": 2400,
+   "RETRIEVE_K": 2,
+   "RETRIEVE_MIN_GAP": 2,
+   "QUERY_PEERS": 12,
+   "QUERY_PEER_TOKENS": 6,
+   "MENU_BY_TYPE": true,
+   "NO_RECOVERY": false,
+   "QUOTE_CHECK": true,
+   "SECOND_ANSWER": true,
+   "SELF_CONSISTENCY": true,
+   "CRITIC_MODEL": "qwen3:8b",
+   "CONFIRM_MODEL": "qwen3:8b",
+   "SECOND_MODEL": "qwen3:8b",
+   "CONTRADICTION_MODEL": "qwen3:8b",
+   "INDUCER_MODEL": "qwen3:8b",
+   "REFLECT_MODEL": "qwen3:8b",
+   "STRONG_CRITIC_MODEL": "qwen3:32b",
+   "CRITIC_MAX_TOKENS": 300,
+   "CONFIRM_MAX_TOKENS": 300,
+   "INDUCER_MAX_TOKENS": 250,
+   "SECOND_MAX_TOKENS": null,
+   "CONTRADICTION_MAX_TOKENS": 120,
+   "REFLECT_FEEDBACK_MAX_TOKENS": 300,
+   "REFLECT_EDIT_MAX_TOKENS": 800,
+   "TASK_MAX_TOKENS": {
+    "squad2": 128,
+    "banking77": 128,
+    "e2e": 256,
+    "cord": 256
+   },
+   "TASK_MAX_TOKENS_DEFAULT": 256
+  }
+ },
+ "settings_sha256": "c5ac796204639cd1f8b37e18def2cf123b56418eba112c28cb6dd6a4db53e862",
+ "environment": null
+}

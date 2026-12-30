@@ -1,0 +1,259 @@
+{
+ "format": "checked-reasons/prompt-history/1",
+ "task": "squad2",
+ "variant": "planted",
+ "template_sha256": "b933cd7ac68102baaac9511e98b0258045bc0c48349e126a43cd57c030d8fd98",
+ "versions": [
+  {
+   "id": "v0",
+   "parent": null,
+   "round": 0,
+   "rule_id": null,
+   "field": null,
+   "rules_by_field": {},
+   "instructions": {},
+   "prompt_sha8": "78647e33",
+   "variant": "planted",
+   "instruction": "",
+   "block_sha8_before": "",
+   "block_sha8_after": "",
+   "effect": null,
+   "members": [],
+   "checks": {}
+  }
+ ],
+ "rules": {},
+ "rule_keys": {
+  "bad_format-short_span-01": [
+   "bad_format",
+   "length"
+  ]
+ },
+ "refusals": [
+  {
+   "rule": {
+    "id": "bad_format-short_span-01",
+    "verdict": "bad_format",
+    "archetype": "short_span",
+    "detail": "length",
+    "instruction_kind": "format",
+    "instructions": {
+     "answer": "Answer in at most 30 words."
+    },
+    "pattern": "",
+    "fields": [
+     "answer"
+    ],
+    "members": [
+     {
+      "item_id": "571c83f3dd7acb1400e4c0d8",
+      "field": "answer",
+      "value": {
+       "bad_format": "The shortest part of the passage that answers the question is:\n\n\"the result of sequential, low-to-high energy, or Aufbau, filling of orbitals\"\n\nThis answer captures the essence of how dioxygen is most simply described in the given text.",
+       "witness": "38 words, over the limit of 30"
+      },
+      "verdict": "bad_format",
+      "status": "fault",
+      "quote": "",
+      "found_in_window": false,
+      "found_in_input": false,
+      "witness": "38 words, over the limit of 30",
+      "should_be": "",
+      "other_field": "",
+      "claim_checked": true,
+      "note": "",
+      "model": "",
+      "call_id": "",
+      "settled_by": "code",
+      "prompt_sha8": "",
+      "with_peers": true
+     },
+     {
+      "item_id": "5727c3b02ca10214002d95bb",
+      "field": "answer",
+      "value": {
+       "bad_format": "Derived from William Ellery Channing and Ralph Waldo Emerson, these convictions were focused on the dignity and worth of human nature, the right and ability of each person to perceive truth, and the indwelling God in each person.",
+       "witness": "38 words, over the limit of 30"
+      },
+      "verdict": "bad_format",
+      "status": "fault",
+      "quote": "",
+      "found_in_window": false,
+      "found_in_input": false,
+      "witness": "38 words, over the limit of 30",
+      "should_be": "",
+      "other_field": "",
+      "claim_checked": true,
+      "note": "",
+      "model": "",
+      "call_id": "",
+      "settled_by": "code",
+      "prompt_sha8": "",
+      "with_peers": true
+     },
+     {
+      "item_id": "572a0ecb1d0469140077971a",
+      "field": "answer",
+      "value": {
+       "bad_format": "Unemployment can harm growth not only because it is a waste of resources, but also because it generates redistributive pressures and subsequent distortions, drives people to poverty, constrains liquidity limiting labor mobility, and erodes self-esteem promoting social dislocation, unrest and conflict.",
+       "witness": "41 words, over the limit of 30"
+      },
+      "verdict": "bad_format",
+      "status": "fault",
+      "quote": "",
+      "found_in_window": false,
+      "found_in_input": false,
+      "witness": "41 words, over the limit of 30",
+      "should_be": "",
+      "other_field": "",
+      "claim_checked": true,
+      "note": "",
+      "model": "",
+      "call_id": "",
+      "settled_by": "code",
+      "prompt_sha8": "",
+      "with_peers": true
+     },
+     {
+      "item_id": "572a1a5c6aef051400155284",
+      "field": "answer",
+      "value": {
+       "bad_format": "The effect of economic growth on poverty reduction – the growth elasticity of poverty – can depend on the existing level of inequality. For instance, with low inequality a country with a growth rate of 2% per head and 40% of its population living in poverty, can halve poverty in ten years, but a country with high inequality would take nearly 60 years to achieve the same reduction. In the words of the Secretary General of the United Nations Ban Ki-Moon: \"While economic growth is necessary, it is not sufficient for progress on reducing poverty.\"",
+       "witness": "93 words, over the limit of 30"
+      },
+      "verdict": "bad_format",
+      "status": "fault",
+      "quote": "",
+      "found_in_window": false,
+      "found_in_input": false,
+      "witness": "93 words, over the limit of 30",
+      "should_be": "",
+      "other_field": "",
+      "claim_checked": true,
+      "note": "",
+      "model": "",
+      "call_id": "",
+      "settled_by": "code",
+      "prompt_sha8": "",
+      "with_peers": true
+     },
+     {
+      "item_id": "5ad541ad5b96ef001a10abee",
+      "field": "answer",
+      "value": {
+       "bad_format": "The time required to solve a problem (or the space required, or any measure of complexity) is calculated as a function of the size of the instance. This is usually taken to be the size of the input in bits. Complexity theory is interested in how algorithms scale with an increase in the input size.",
+       "witness": "55 words, over the limit of 30"
+      },
+      "verdict": "bad_format",
+      "status": "fault",
+      "quote": "",
+      "found_in_window": false,
+      "found_in_input": false,
+      "witness": "55 words, over the limit of 30",
+      "should_be": "",
+      "other_field": "",
+      "claim_checked": true,
+      "note": "",
+      "model": "",
+      "call_id": "",
+      "settled_by": "code",
+      "prompt_sha8": "",
+      "with_peers": true
+     }
+    ],
+    "status": "refused",
+    "outcome": {
+     "answer": {
+      "effect": {
+       "flag": 5,
+       "accepted": 47,
+       "protected": 49,
+       "fixed": 3,
+       "unfixed": 2,
+       "broke": 13,
+       "vetoed": 1,
+       "drift": 6,
+       "side_fixed": 0,
+       "side_broke": 0,
+       "emptied": 1,
+       "filled": 0,
+       "support_emptied": 0,
+       "flag_emptied": 0,
+       "other_emptied": 1,
+       "filled_before": 53,
+       "changed": 26,
+       "stale": 0,
+       "errors": 0,
+       "sample_targets": 5,
+       "sample_changed": 4,
+       "sample_controls": 12,
+       "sample_control_breaks": 2,
+       "strict_breaks": 20,
+       "strict_support_emptied": 0
+      },
+      "kept": false,
+      "decided_by": "net",
+      "strict_kept": false,
+      "strict_decided_by": "disc_test",
+      "staged_version": "v1",
+      "base_version": "v0",
+      "round": 1,
+      "deferred": false,
+      "check": "net",
+      "base": "v0",
+      "staged": "v1"
+     }
+    },
+    "source": "induced",
+    "round": 1,
+    "cluster_size": 5,
+    "induction": {
+     "clustered": 5,
+     "support": 5,
+     "members_by_field": {
+      "answer": 5
+     },
+     "pattern": {
+      "status": "not_applicable",
+      "reason": "not a type verdict settled by the critic on filled values"
+     },
+     "revolt": {
+      "applied": true,
+      "shares": {
+       "answer": {
+        "covered": 5,
+        "parsed": 58,
+        "share": 0.0862
+       }
+      },
+      "withheld": [],
+      "exempt": [
+       "answer"
+      ]
+     },
+     "confirm": {
+      "ran": false,
+      "reason": "instruction kind 'format' cannot empty an output"
+     },
+     "transferred": [],
+     "blocked": {}
+    }
+   },
+   "field": "answer",
+   "check": "net",
+   "instruction": "Answer in at most 30 words.",
+   "base": "v0",
+   "staged": "v1",
+   "block_sha8": "0e74990a",
+   "round": 1
+  }
+ ],
+ "next_version": 2,
+ "rule_counts": [
+  [
+   "bad_format",
+   "short_span",
+   1
+  ]
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "task": "cord",
+ "source": "the spec's number_note: drop Rp (also written Rp.) or IDR; ',' and '.' are group marks before exactly 3 digits; drop a trailing ',00', ',-' or '.00'",
+ "number": {
+  "decimal_mark": ".",
+  "group_marks": [
+   ",",
+   "."
+  ],
+  "group_needs_3_digits": true,
+  "currency_tokens": [
+   "Rp",
+   "Rp.",
+   "IDR"
+  ],
+  "unit_tokens": [],
+  "drop_trailing": [
+   ",00",
+   ",-",
+   ".00"
+  ]
+ },
+ "aliases": {}
+}

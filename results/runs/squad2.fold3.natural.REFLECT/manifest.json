@@ -1,0 +1,24 @@
+{
+ "run_id": "squad2.fold3.natural.REFLECT",
+ "task": "squad2",
+ "condition": "REFLECT",
+ "fold": "fold3",
+ "variant": "natural",
+ "status": "finished",
+ "finished": "2026-12-29T00:32:55-0600",
+ "config_sha256": "aa33904cdbcd15288f41caf05da8342bb988ac96928840110e203cc7789fe6b8",
+ "rounds": 1,
+ "spent": {
+  "critic_calls": 8,
+  "task_calls": 30,
+  "total_calls": null
+ },
+ "budget": {
+  "task_calls": 31,
+  "critic_calls": 9,
+  "total": 40,
+  "source": "call_log",
+  "log_lines": 41
+ },
+ "budget_from": "squad2.fold3.natural.CR"
+}

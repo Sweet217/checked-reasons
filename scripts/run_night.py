@@ -1,0 +1,1357 @@
+#!/usr/bin/env python3
+"""The night runner: one priority queue over blocks A0 to tier 3, resumable from the cache, every run sealed.
+
+    uv run python -I scripts/run_night.py --preflight              # the checks before the night; runs nothing
+    uv run python -I scripts/run_night.py --plan                   # the queue in order, with what is already done
+    uv run python -I scripts/run_night.py                          # run until the queue is empty or 07:00
+    uv run python -I scripts/run_night.py --tiers 1 --tasks e2e banking77
+    uv run python -I scripts/run_night.py --d-tier2                # block D opens tier 2, after the dev opening
+    uv run python -I scripts/run_night.py --only e2e.fold1.planted.CR e2e.fold1.planted.CR.heldout
+
+The queue, in priority order (an overrun cuts from the end, never from A0 to C):
+
+Main tier (tier 1)
+  A0   scripts/run_task_passes.py: held-out BASE natural, BASE planted and PLACEBO natural; dev v0 and placebo on
+       folds 1 and 2, both variants; the R0 task repeats. Then the fixed-prompt held-out runs (BASE natural, BASE
+       planted, PLACEBO natural), answered from A0's cache, each in a run folder of its own so it can be sealed.
+  A1   scripts/run_judges.py: folds 1 and 2, both variants, the critiques of v0 and of the placebo's changes, the
+       second read once per fold, the R0 judge repeats.
+  B    CR on every task, folds 1 and 2, natural and planted, each followed by its held-out run. Every CR run waits
+       for A1, so the shared first pass (v0's outputs and critiques, the second read, the placebo's outputs and
+       critiques) is answered from the cache and never enters CR's call log, which is REFLECT's budget.
+  C    REFLECT on the same (task, fold, variant), each after its CR run, with the budget read from that CR run's
+       lines in the call log, each followed by its held-out run.
+  D    the six ablations, planted prompt, fold 1, e2e and banking77, with held-out subsamples. With --d-tier2 they
+       open tier 2 instead (after the dev opening, and labeled so).
+  then the dev stage seal and the dev opening (scripts/open_reference.py dev). The dev seal waits until every
+  main-tier dev run of every task is sealed, or failed tonight; a queue narrowed by --tasks, --tiers or --only
+  cannot seal the dev stage early.
+Tier 2: ORACLE planted, fold 3 (its own first pass: A0.fold3, the task passes of v0 and the placebo, and A1.fold3,
+  their critiques and the second read; then CR, which waits for A1.fold3, then REFLECT), the planted ablations of
+  squad2 and cord, the natural ablations, ORACLE natural, CR-none, REFLECT-raw, CR-zerobreak, PLACEBO planted
+  held-out, then CR-noveto, CR-nofloor and CR-goldflags.
+Tier 3: J1.5, SELF8 (with a BASE held-out run on the same task model), J32, TT-repair (no runner in this
+  repository: recorded as skipped).
+At the end, whatever stopped the queue: the held-out stage seal, expecting every tier-1 held-out run of every
+task (the pre-registered main tier, whatever part of the queue this invocation ran).
+
+The room gate (results/room_gate.json, frozen at F3) decides each task's natural arm: when it is closed, the
+task's natural-prompt correction jobs stay in the queue as skipped ("no room at this model size") and no seal
+expects them; its fixed-prompt held-out runs still run (answered from A0's cache).
+
+Resuming: a job is done when its result exists (A0 and A1: a finished manifest covering the tasks; a run: its
+seal; a stage seal or an opening: its file), whatever night wrote it, so running the script again continues where
+the last one stopped, and every call made before is answered from the full-request cache. A run folder left by
+an interrupted job is moved aside by the loop (never deleted). A failed job is recorded with its error and the
+queue goes on; a job whose dependency did not finish is skipped. The queue state is written atomically to
+results/night/<night>/queue.json after every job; errors with their tracebacks go to errors.log beside it.
+
+Before any call: the freezes the selected jobs need are checked (A0 and the fixed-prompt runs F1, A1 F2, every
+loop and every corrected held-out run F3), the gateway must answer /healthz, and the live instance on port 8000 is
+refused unless --allow-live-gateway. While a runner started by hand is alive (a pid file in results/run/ other than
+the gateway's, naming a process of this repository's scripts, such as A0's a0.pid), the night waits for it (or
+refuses with --no-wait): the experiment gateway admits one call in flight per model, so two runners on the task
+model fail each other's calls. A0 counts as done when every held-out and dev pass of folds 1 and 2 ran under the
+current prompt of its task, with no failed call a new attempt could change, and its R0 repeats exist; A0.fold3 the
+same for the dev passes of fold 3 (it makes no R0 repeats). A1 and A1.fold3 are done when their manifest is
+finished and covers their tasks and folds. The fold-3 jobs have run folders of their own, so A0's and A1's
+manifests are never touched by them.
+
+The stop time (default 07:00, the next one after the start) is checked before each job; a job that is running is
+never cut.
+"""
+from __future__ import annotations
+
+import argparse
+import dataclasses
+import datetime as _dt
+import hashlib
+import importlib.util
+import inspect
+import json
+import os
+import shutil
+import subprocess
+import sys
+import time
+import traceback
+import urllib.parse
+import urllib.request
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any, Callable, Iterable, Mapping, Sequence
+
+ROOT = Path(__file__).resolve().parent.parent
+SCRIPTS = Path(__file__).resolve().parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from checked_reasons import apply, config, conditions, llm, loop, prompts, records, reflect  # noqa: E402
+from checked_reasons.task import JsonTask  # noqa: E402
+from checked_reasons.types import Error, Item, Outputs, encode_value, is_empty, key_str  # noqa: E402
+
+
+def _script(name: str):
+    """A sibling script loaded as a module by its path (shared with the other scripts that load it)."""
+    mod_name = f"cr_script_{name}"
+    if mod_name in sys.modules:
+        return sys.modules[mod_name]
+    spec = importlib.util.spec_from_file_location(mod_name, SCRIPTS / f"{name}.py")
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[mod_name] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+seal = _script("seal")
+freeze = _script("freeze")
+
+TASKS = ("squad2", "e2e", "banking77", "cord")
+VARIANTS = ("natural", "planted")
+MAIN_FOLDS = ("fold1", "fold2")
+MAIN_FOLDS_N = (1, 2)
+TIER2_FOLD = "fold3"              # its first pass gets jobs of its own (A0.fold3, A1.fold3)
+ABLATIONS = ("CR-noquote", "CR-norecur", "CR-nodisc", "CR-noreverify", "CR-nosplit", "CR-norevolt")
+ABL_TASKS_MAIN = ("e2e", "banking77")            # the planted ablations of the main tier; the rest open tier 2
+HELDOUT_SUBSAMPLE = {"squad2": 250, "e2e": 150, "banking77": 250, "cord": 150}   # ablation held-out subsamples
+SUBSAMPLE_DEFAULT = 150
+R0_CRITIC_CALLS = 100
+R0_SECOND_CALLS = 50
+STOP_AT = "07:00"
+LIVE_PORT = 8000
+LIVE_IDLE_MINUTES = 15            # the live gateway counts as idle when its call log has not changed for this long
+MIN_FREE_BYTES = 1 << 30          # 1 GB for logs and caches
+NIGHT_FORMAT = "checked-reasons/night/1"
+HELDOUT_FORMAT = "checked-reasons/heldout/1"
+LABEL_FILE = "night.json"
+NO_ROOM = "no room at this model size (the room gate closed the natural arm)"
+
+RUN_KINDS = ("fixed", "loop", "reflect", "oracle", "heldout")
+NEEDS = {"passes": "F1", "fixed": "F1", "judges": "F2", "loop": "F3", "reflect": "F3", "oracle": "F3",
+         "heldout": "F3"}
+
+
+class JobError(Exception):
+    """A job that cannot run or did not finish (recorded; the queue goes on)."""
+
+
+# --------------------------------------------------------------------------- jobs and the queue
+
+@dataclass(frozen=True)
+class Job:
+    id: str                      # the run id for runs; a block name for the passes, seals and openings
+    block: str                   # A0, A1, B, C, D, T2, T3, seal
+    kind: str                    # passes, judges, fixed, loop, reflect, oracle, heldout, seal_dev, open_dev,
+                                 # seal_heldout, test_time
+    tier: int
+    task: str = ""
+    fold: str = ""               # passes, judges: "" for folds 1 and 2 (A0, A1), else the one fold covered
+    variant: str = ""
+    condition: str = ""
+    version: str = ""            # fixed: v0 or placebo
+    source: str = ""             # heldout: the dev run whose final prompt it runs; reflect, oracle: the CR run
+    depends: tuple[str, ...] = ()
+    after: str = ""              # "dev_opening": waits for the dev opening
+    subsample: int = 0           # held-out runs: items used (0: the whole held-out split)
+    tasks: tuple[str, ...] = ()  # passes, judges: the tasks covered
+    note: str = ""
+    skip: str = ""               # why the job is planned but never run (a natural arm the room gate closed)
+
+    def to_dict(self) -> dict[str, Any]:
+        d = dataclasses.asdict(self)
+        return {k: v for k, v in d.items() if v not in ("", (), 0, [], None) or k in ("id", "tier")}
+
+
+def dev_run_id(task: str, fold: str, variant: str, condition: str) -> str:
+    return f"{task}.{fold}.{variant}.{condition}"
+
+
+def fixed_run_id(task: str, variant: str, condition: str) -> str:
+    return f"{task}.heldout.{variant}.{condition}"
+
+
+def passes_job_id(fold: str) -> str:
+    """The job of a fold's task passes: A0 for folds 1 and 2, A0.<fold> otherwise."""
+    return "A0" if fold in MAIN_FOLDS else f"A0.{fold}"
+
+
+def judges_job_id(fold: str) -> str:
+    """The job of a fold's judge passes (the end of its shared first pass): A1 for folds 1 and 2, A1.<fold>
+    otherwise. A CR run waits for it, so its call log, REFLECT's budget, never holds the shared first pass."""
+    return "A1" if fold in MAIN_FOLDS else f"A1.{fold}"
+
+
+def _kind_of(cond: conditions.Condition) -> str:
+    return {"cr": "loop", "reflect": "reflect", "oracle": "oracle", "test_time": "test_time",
+            "none": "fixed"}[cond.loop]
+
+
+def plan(conds: Mapping[str, conditions.Condition], *, tasks: Sequence[str] | None = None,
+         tiers: Sequence[int] = (1, 2, 3), d_tier2: bool = False,
+         natural_arm: Mapping[str, bool] | None = None) -> list[Job]:
+    """Every job of the night in priority order (the held-out seal last). `tasks` defaults to TASKS.
+
+    `natural_arm` is the room gate's verdict per task (read_natural_arm); a task whose natural arm is closed
+    keeps every natural-prompt correction job in the queue with a skip reason (it is recorded, never run, and no
+    seal expects it). Its fixed-prompt held-out runs stay: BASE natural is the clean reference of the planted
+    causes, and they are answered from A0's cache."""
+    tasks = list(TASKS if tasks is None else tasks)
+    tiers = set(tiers)
+    jobs: list[Job] = []
+
+    def need(cid: str) -> conditions.Condition:
+        if cid not in conds:
+            raise KeyError(f"condition {cid} is not in conditions.json")
+        return conds[cid]
+
+    def closed(task: str, variant: str) -> str:
+        if variant == "natural" and natural_arm is not None and not natural_arm.get(task, True):
+            return NO_ROOM
+        return ""
+
+    def pair(task: str, fold: str, variant: str, cid: str, *, tier: int, block: str, subsample: int = 0,
+             after: str = "") -> None:
+        c = need(cid)
+        kind = _kind_of(c)
+        rid = dev_run_id(task, fold, variant, cid)
+        after = after or c.after
+        skip = closed(task, variant)
+        if kind == "test_time":
+            jobs.append(Job(rid, block, kind, tier, task=task, fold=fold, variant=variant, condition=cid,
+                            note="no runner in this repository", skip=skip))
+            return
+        depends: tuple[str, ...] = ()
+        source = ""
+        if kind in ("reflect", "oracle"):
+            source = dev_run_id(task, fold, variant, "CR")
+            depends = (source,)
+        elif kind == "loop" and cid == "CR":
+            depends = (judges_job_id(fold),)      # CR's calls are a budget: the first pass must be in the cache
+        jobs.append(Job(rid, block, kind, tier, task=task, fold=fold, variant=variant, condition=cid,
+                        source=source, depends=depends, after=after, skip=skip))
+        jobs.append(Job(rid + ".heldout", block, "heldout", tier, task=task, fold=fold, variant=variant,
+                        condition=cid, source=rid, depends=(rid,), after=after, subsample=subsample, skip=skip))
+
+    def fixed(task: str, variant: str, cid: str, *, tier: int, block: str, version: str = "",
+              run_id: str = "", subsample: int = 0) -> None:
+        c = need(cid)
+        version = version or c.version
+        jobs.append(Job(run_id or fixed_run_id(task, variant, cid), block, "fixed", tier, task=task,
+                        variant=variant, condition=cid, version=version, after=c.after, subsample=subsample))
+
+    def ablations(block: str, tier: int, task_list: Iterable[str], variant: str, after: str = "") -> None:
+        for task in task_list:
+            for cid in ABLATIONS:
+                pair(task, "fold1", variant, cid, tier=tier, block=block,
+                     subsample=HELDOUT_SUBSAMPLE.get(task, SUBSAMPLE_DEFAULT), after=after)
+
+    if 1 in tiers:
+        jobs.append(Job("A0", "A0", "passes", 1, tasks=tuple(tasks), note="task passes, held-out and dev, R0"))
+        for task in tasks:
+            fixed(task, "natural", "BASE", tier=1, block="A0")
+            fixed(task, "planted", "BASE", tier=1, block="A0")
+            fixed(task, "natural", "PLACEBO", tier=1, block="A0")
+        jobs.append(Job("A1", "A1", "judges", 1, tasks=tuple(tasks), depends=("A0",),
+                        note="critiques of v0 and placebo, second reads, R0"))
+        for fold in MAIN_FOLDS:
+            for task in tasks:
+                for variant in VARIANTS:
+                    pair(task, fold, variant, "CR", tier=1, block="B")
+        for fold in MAIN_FOLDS:
+            for task in tasks:
+                for variant in VARIANTS:
+                    pair(task, fold, variant, "REFLECT", tier=1, block="C")
+        if not d_tier2:
+            ablations("D", 1, [t for t in ABL_TASKS_MAIN if t in tasks], "planted")
+    if tiers & {1, 2}:
+        jobs.append(Job("dev_seal", "seal", "seal_dev", 1, note="dev stage seal"))
+        jobs.append(Job("dev_opening", "seal", "open_dev", 1, depends=("dev_seal",), note="dev gold opens"))
+    if 2 in tiers:
+        if d_tier2:
+            ablations("D", 2, [t for t in ABL_TASKS_MAIN if t in tasks], "planted", after="dev_opening")
+        for task in tasks:
+            pair(task, "fold1", "planted", "ORACLE", tier=2, block="T2")
+        # fold 3's shared first pass, as A0 and A1 make it for folds 1 and 2 (no held-out passes, no R0)
+        a0_fold = passes_job_id(TIER2_FOLD)
+        jobs.append(Job(a0_fold, "T2", "passes", 2, fold=TIER2_FOLD, tasks=tuple(tasks),
+                        note=f"task passes of {TIER2_FOLD}, v0 and placebo"))
+        jobs.append(Job(judges_job_id(TIER2_FOLD), "T2", "judges", 2, fold=TIER2_FOLD, tasks=tuple(tasks),
+                        depends=(a0_fold,), note=f"critiques of v0 and placebo and the second read on {TIER2_FOLD}"))
+        for task in tasks:
+            for variant in VARIANTS:
+                pair(task, TIER2_FOLD, variant, "CR", tier=2, block="T2")
+        for task in tasks:
+            for variant in VARIANTS:
+                pair(task, TIER2_FOLD, variant, "REFLECT", tier=2, block="T2")
+        ablations("T2", 2, [t for t in tasks if t not in ABL_TASKS_MAIN], "planted")
+        ablations("T2", 2, tasks, "natural")
+        for task in tasks:
+            pair(task, "fold1", "natural", "ORACLE", tier=2, block="T2")
+        for cid in ("CR-none", "REFLECT-raw", "CR-zerobreak"):
+            for task in tasks:
+                pair(task, "fold1", "planted", cid, tier=2, block="T2")
+        for task in tasks:
+            fixed(task, "planted", "PLACEBO", tier=2, block="T2")
+        for cid in ("CR-noveto", "CR-nofloor"):
+            for task in tasks:
+                pair(task, "fold1", "planted", cid, tier=2, block="T2",
+                     subsample=HELDOUT_SUBSAMPLE.get(task, SUBSAMPLE_DEFAULT))
+        for task in tasks:
+            pair(task, "fold1", "planted", "CR-goldflags", tier=2, block="T2")
+    if 3 in tiers:
+        for cid in ("J1.5", "SELF8", "J32"):
+            for task in tasks:
+                sub = HELDOUT_SUBSAMPLE.get(task, SUBSAMPLE_DEFAULT)
+                if "TASK_MODEL" in need(cid).overrides:
+                    # the same task model's own starting point, for the paired comparison
+                    fixed(task, "planted", cid, tier=3, block="T3", version="v0",
+                          run_id=fixed_run_id(task, "planted", f"BASE-{cid}"), subsample=sub)
+                pair(task, "fold1", "planted", cid, tier=3, block="T3", subsample=sub)
+        for task in tasks:
+            pair(task, "fold1", "planted", "TT-repair", tier=3, block="T3")
+    jobs.append(Job("heldout_seal", "seal", "seal_heldout", 0, note="held-out stage seal"))
+    ids = [j.id for j in jobs]
+    dup = sorted({i for i in ids if ids.count(i) > 1})
+    if dup:
+        raise ValueError(f"duplicate job ids: {dup}")
+    return jobs
+
+
+def expected_heldout(jobs: Sequence[Job]) -> list[str]:
+    """The pre-registered held-out runs: every tier-1 held-out run of the plan that is meant to run."""
+    return [j.id for j in jobs if j.tier == 1 and j.kind in ("heldout", "fixed") and not j.skip]
+
+
+def main_tier_dev_runs(jobs: Sequence[Job]) -> list[str]:
+    """The main tier's dev runs (tier-1 correction and reflection runs meant to run): the dev seal waits for them."""
+    return [j.id for j in jobs if j.tier == 1 and j.kind in ("loop", "reflect", "oracle") and not j.skip]
+
+
+def preregistered(conds: Mapping[str, conditions.Condition], *, tasks: Sequence[str] = (), d_tier2: bool = False,
+                  natural_arm: Mapping[str, bool] | None = None) -> list[Job]:
+    """The main tier as pre-registered: tier 1 over every task of TASKS (plus any other task named), whatever
+    part of the queue this invocation runs, so a narrowed queue can never seal a stage on part of it."""
+    names = list(TASKS) + [t for t in tasks if t not in TASKS]
+    return plan(conds, tasks=names, tiers=(1,), d_tier2=d_tier2, natural_arm=natural_arm)
+
+
+def read_natural_arm(path: Path | None = None) -> dict[str, bool] | None:
+    """The room gate's natural-arm verdict per task (results/room_gate.json), or None before it exists (F3
+    hashes that file, so a night that checks F3 always has it)."""
+    from cr_eval import room_gate
+    p = Path(path) if path is not None else room_gate.result_path()
+    data = _read_json(p)
+    if data is None:
+        return None
+    arm = data.get("natural_arm")
+    if not isinstance(arm, dict):
+        raise JobError(f"{p.name} holds no natural_arm verdicts")
+    return {str(t): bool(v) for t, v in arm.items()}
+
+
+def fold_seed(fold: str) -> int:
+    n = int(fold.removeprefix("fold"))
+    return int(config.FOLD_SEEDS[n - 1])
+
+
+def subsample_items(task: JsonTask, items: Sequence[Item], n: int) -> list[Item]:
+    """A seeded subsample of n items (file order kept); every item when n is 0 or covers them all."""
+    if n <= 0 or n >= len(items):
+        return list(items)
+
+    def rank(i: Item) -> str:
+        return hashlib.sha256(f"{config.SEED}:{task.name}:{i.id}".encode("utf-8")).hexdigest()
+
+    keep = {i.id for i in sorted(items, key=rank)[:n]}
+    return [i for i in items if i.id in keep]
+
+
+# --------------------------------------------------------------------------- the night's context
+
+@dataclass
+class Night:
+    night_id: str
+    gateway: str
+    conds: dict[str, conditions.Condition]
+    tasks_dir: Path | None = None
+    data_dir: Path | None = None
+    call_log: Path | None = None
+    allow_live: bool = False
+    log: Callable[[str], None] = print
+    freeze_problems: dict[str, list[str]] = field(default_factory=dict)
+    # The pre-registered main tier (preregistered()): the held-out runs the held-out seal expects and the dev
+    # runs the dev seal waits for. None: taken from the queue's own jobs (a caller that builds the queue itself).
+    expect_heldout: list[str] | None = None
+    main_dev: list[str] | None = None
+    state: dict[str, Any] = field(default_factory=dict)      # the queue state while run_queue runs
+    _tasks: dict[str, JsonTask] = field(default_factory=dict)
+
+    @property
+    def night_dir(self) -> Path:
+        return Path(config.RESULTS_DIR) / "night" / self.night_id
+
+    @property
+    def runs_dir(self) -> Path:
+        return Path(config.RUNS_DIR)
+
+    def task(self, name: str) -> JsonTask:
+        if name not in self._tasks:
+            self._tasks[name] = JsonTask.load(name, tasks_dir=self.tasks_dir, data_dir=self.data_dir)
+        return self._tasks[name]
+
+    def log_path(self) -> Path | None:
+        return self.call_log if self.call_log is not None else Path(config.CALL_LOG)
+
+
+def _write_json(path: Path, data: Any) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + ".partial")
+    tmp.write_text(json.dumps(data, indent=1, ensure_ascii=False, default=str) + "\n", encoding="utf-8")
+    os.replace(tmp, path)
+
+
+def _read_json(path: Path) -> dict[str, Any] | None:
+    try:
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return None
+    return data if isinstance(data, dict) else None
+
+
+def _now() -> str:
+    return time.strftime("%Y-%m-%dT%H:%M:%S%z")
+
+
+def dev_opened() -> bool:
+    from cr_eval import reference
+    return reference.opened("dev")
+
+
+# --------------------------------------------------------------------------- done or not
+
+def _pass_blocks(job: Job) -> tuple[list[str], list[int]]:
+    """(blocks, folds) of a task-pass job's passes: held-out and dev of folds 1 and 2 for A0, the dev passes of
+    its one fold otherwise."""
+    if job.fold:
+        return ["dev"], [int(job.fold.removeprefix("fold"))]
+    return ["heldout", "dev"], list(MAIN_FOLDS_N)
+
+
+def _judge_splits(job: Job) -> tuple[str, ...]:
+    return (job.fold,) if job.fold else MAIN_FOLDS
+
+
+def stale_passes(job: Job, night: Night) -> list[str]:
+    """The passes of a task-pass job (A0: held-out and dev, folds 1 and 2; A0.fold3: the dev passes of fold 3) that
+    are missing, ran under another prompt than the current version of their task (a spec changed after they ran),
+    or hold failed calls. Each is listed with why."""
+    rd = night.runs_dir
+    m = _read_json(rd / job.id / "manifest.json") or {}
+    done = {s.get("id"): s for s in m.get("passes") or () if isinstance(s, dict)}
+    mod = _script("run_task_passes")
+    out = []
+    blocks, folds = _pass_blocks(job)
+    for p in mod.plan(blocks, list(job.tasks), folds):
+        s = done.get(p.id)
+        if s is None:
+            out.append(f"{p.id} (not run)")
+            continue
+        want = mod.version_of(night.task(p.task), p).prompt_sha8
+        if s.get("prompt_sha8") != want:
+            out.append(f"{p.id} (prompt {s.get('prompt_sha8')}, now {want})")
+        elif int(s.get("errors") or 0):
+            n = len(retryable_errors(rd / job.id / "passes" / f"{p.id}.jsonl"))
+            if n:
+                out.append(f"{p.id} ({n} failed calls to ask again)")
+    return out
+
+
+# Errors a second run of the same request gives again from the cache: an answer cut at max_tokens (after its one
+# retry at double) is cached as it is. Every other failed call is not cached and is asked again.
+SETTLED_ERRORS = ("length:",)
+
+
+def retryable_errors(path: Path) -> list[str]:
+    """Item ids of a pass file whose call failed in a way a new attempt may change (not a cut answer)."""
+    out = []
+    try:
+        lines = Path(path).read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return ["(pass file missing)"]
+    for line in lines:
+        try:
+            row = json.loads(line)
+        except json.JSONDecodeError:
+            out.append("(unreadable row)")
+            continue
+        err = row.get("error") or ""
+        if err and not str(err).startswith(SETTLED_ERRORS):
+            out.append(str(row.get("id")))
+    return out
+
+
+def is_done(job: Job, night: Night) -> bool:
+    rd = night.runs_dir
+    if job.kind == "passes":
+        m = _read_json(rd / job.id / "manifest.json")
+        return bool(m and m.get("finished") and (job.fold or "r0" in m) and not stale_passes(job, night))
+    if job.kind == "judges":
+        m = _read_json(rd / job.id / "manifest.json")
+        return bool(m and m.get("finished") and set(job.tasks) <= set(m.get("tasks") or ())
+                    and set(_judge_splits(job)) <= set(m.get("splits") or ()))
+    if job.kind in RUN_KINDS:
+        return (rd / job.id / seal.SEAL_FILE).is_file()
+    if job.kind == "seal_dev":
+        return seal.stage_path("dev").is_file()
+    if job.kind == "seal_heldout":
+        return seal.stage_path("heldout").is_file()
+    if job.kind == "open_dev":
+        return dev_opened()
+    return False
+
+
+# --------------------------------------------------------------------------- the call log
+
+def _log_records(path: Path | None) -> Iterable[dict[str, Any]]:
+    log = seal.resolve_log(path)
+    if log is None:
+        return
+    import gzip
+    opener = gzip.open if log.name.endswith(".gz") else open
+    with opener(log, "rb") as f:
+        for line in f:
+            if not line.endswith(b"\n"):
+                return
+            try:
+                rec = json.loads(line.decode("utf-8", "replace"))
+            except json.JSONDecodeError:
+                continue
+            if isinstance(rec, dict):
+                yield rec
+
+
+def run_calls(run_id: str, *, task_model: str, call_log: Path | None, manifest: Mapping[str, Any] | None = None
+              ) -> dict[str, Any]:
+    """The calls one run made: task-model calls and the rest, from its answered lines (status 200) in the call
+    log, a task answer cut at max_tokens and its retry counted as one call, as REFLECT counts its own
+    (reflect.counted_lines); from the run manifest's new cache entries by model when the log holds none of its
+    lines."""
+    task_calls = other = 0
+    mine = [reflect.slim_line(rec) for rec in _log_records(call_log) if seal.matches(rec.get("experiment"), run_id)]
+    lines = len(mine)
+    for rec in reflect.counted_lines(mine):
+        model = rec.get("requested") or rec.get("served")
+        if model == task_model:
+            task_calls += 1
+        else:
+            other += 1
+    if lines:
+        return {"task_calls": task_calls, "critic_calls": other, "total": task_calls + other, "source": "call_log",
+                "log_lines": lines}
+    by_model = ((manifest or {}).get("calls") or {}).get("by_model") or {}
+    t = int(by_model.get(task_model, 0))
+    o = sum(int(v) for k, v in by_model.items() if k != task_model)
+    return {"task_calls": t, "critic_calls": o, "total": t + o, "source": "manifest", "log_lines": 0}
+
+
+def cr_budget(night: Night, cr_run: str) -> dict[str, Any]:
+    manifest = _read_json(night.runs_dir / cr_run / "manifest.json")
+    if manifest is None:
+        raise JobError(f"the CR run {cr_run} has no manifest: its budget cannot be read")
+    task_model = str((manifest.get("models") or {}).get("task") or config.TASK_MODEL)
+    return run_calls(cr_run, task_model=task_model, call_log=night.log_path(), manifest=manifest)
+
+
+# --------------------------------------------------------------------------- runners
+
+def _label(job: Job, night: Night, extra: Mapping[str, Any] | None = None) -> dict[str, Any]:
+    data = {"format": NIGHT_FORMAT, "night": night.night_id, "job": job.to_dict(), "gateway": night.gateway,
+            "after_dev_opening": dev_opened(), "labeled": _now()}
+    data.update(extra or {})
+    return data
+
+
+def _seal(job: Job, night: Night, extra: Mapping[str, Any] | None = None) -> dict[str, Any]:
+    """Label a finished run folder with its place in the night, then seal it."""
+    run_dir = night.runs_dir / job.id
+    _write_json(run_dir / LABEL_FILE, _label(job, night, extra))
+    s = seal.seal_run(run_dir, call_log=night.log_path(), experiment=job.id)
+    return {"seal": {"final_prompt": s["final_prompt"]["sha256"][:12], "calls": s["call_log"].get("calls", 0)}}
+
+
+def run_passes(job: Job, night: Night) -> dict[str, Any]:
+    """Block A0, or the dev passes of one more fold (A0.fold3, in its own run folder, without R0). Passes already
+    run under the current prompts are answered from the cache; A0's R0 repeats are made only when its run folder
+    has none yet (they bypass the cache, so a second set would be new calls)."""
+    mod = _script("run_task_passes")
+    m = _read_json(night.runs_dir / job.id / "manifest.json") or {}
+    blocks, folds = _pass_blocks(job)
+    if not job.fold and "r0" not in m:
+        blocks = blocks + ["r0"]
+    argv = ["--blocks", *blocks, "--tasks", *job.tasks, "--folds", *(str(n) for n in folds), "--run-id",
+            job.id, "--gateway", night.gateway, "--no-health-check"]
+    if night.allow_live:
+        argv.append("--allow-live-gateway")
+    if night.tasks_dir is not None:
+        argv += ["--tasks-dir", str(night.tasks_dir)]
+    if night.data_dir is not None:
+        argv += ["--data-dir", str(night.data_dir)]
+    rc = mod.main(argv, log=night.log)
+    if rc != 0:
+        raise JobError(f"run_task_passes exited with {rc}")
+    stale = stale_passes(job, night)
+    if stale:
+        raise JobError(f"{len(stale)} {job.id} passes are still not done: {', '.join(stale[:5])}")
+    return {}
+
+
+def run_judge_block(job: Job, night: Night) -> dict[str, Any]:
+    """Block A1, or the judge passes of one more fold (A1.fold3, in its own run folder, without R0 repeats)."""
+    mod = _script("run_judges")
+    tasks = [night.task(t) for t in job.tasks]
+    r0 = (0, 0) if job.fold else (R0_CRITIC_CALLS, R0_SECOND_CALLS)
+    with config.override({"RUN_ID": job.id}):
+        try:
+            manifest = mod.run(tasks, splits=_judge_splits(job), run_id=job.id, task_calls="cached",
+                               r0_critic_n=r0[0], r0_second_n=r0[1], log=night.log)
+        except mod.MissingTaskCalls as e:
+            raise JobError(f"task calls missing from the cache (run {passes_job_id(job.fold or MAIN_FOLDS[0])} "
+                           f"first): {e}") from None
+    return {"manifest_finished": manifest.get("finished")}
+
+
+def _outputs_rows(task: JsonTask, items: Sequence[Item], outputs: Outputs) -> list[dict[str, Any]]:
+    names = [f.name for f in task.fields]
+    return [{"key": key_str((i.id, n)), "value": encode_value(outputs[(i.id, n)])}
+            for i in items for n in names if (i.id, n) in outputs]
+
+
+def _fresh_dir(job: Job, night: Night) -> Path:
+    """The job's run folder, empty: one left by an interrupted attempt is renamed (never deleted), a sealed one
+    refuses the job. The loop does the same for its own folders."""
+    out = night.runs_dir / job.id
+    if (out / seal.SEAL_FILE).exists():
+        raise JobError(f"{job.id} is sealed")
+    if out.exists() and any(out.iterdir()):
+        n = 1
+        while out.with_name(f"{out.name}.interrupted-{n}").exists():
+            n += 1
+        out.rename(out.with_name(f"{out.name}.interrupted-{n}"))
+    out.mkdir(parents=True, exist_ok=True)
+    return out
+
+
+_heldout_dir = _fresh_dir
+
+
+def _outputs_summary(task: JsonTask, outputs: Outputs) -> dict[str, Any]:
+    return loop.outputs_summary(task, outputs)
+
+
+def _write_heldout(job: Job, night: Night, task: JsonTask, items: Sequence[Item], outputs: Outputs,
+                   prompt: Mapping[str, Any], *, source: Mapping[str, Any], started: str) -> None:
+    out = night.runs_dir / job.id
+    _write_json(out / "prompt_final.json", dict(prompt))
+    records.append_jsonl(out / "outputs_heldout.jsonl", _outputs_rows(task, items, outputs))
+    errors = sum(1 for v in outputs.values() if isinstance(v, Error))
+    _write_json(out / "manifest.json", {
+        "format": HELDOUT_FORMAT, "run_id": job.id, "task": task.name, "condition": job.condition,
+        "variant": job.variant, "split": "heldout", "items": len(items),
+        "items_sha256": hashlib.sha256("\n".join(i.id for i in items).encode("utf-8")).hexdigest(),
+        "subsample": job.subsample, "source": dict(source), "prompt_sha8": prompt.get("prompt_sha8"),
+        "config_sha256": conditions.config_sha256(), "overrides": dict(night.conds[job.condition].overrides),
+        "task_model": task.task_model, "outputs": _outputs_summary(task, outputs), "errors": errors,
+        "status": "finished", "started": started, "finished": _now(), "experiment": f"{job.id}/heldout",
+    })
+
+
+def run_fixed(job: Job, night: Night) -> dict[str, Any]:
+    """BASE or PLACEBO (or a scope condition's own v0) on the held-out split."""
+    task = night.task(job.task)
+    cond = night.conds[job.condition]
+    started = _now()
+    with conditions.applied(cond), config.override({"RUN_ID": job.id}):
+        version = prompts.v0(task, job.variant) if job.version == "v0" else prompts.placebo(task, job.variant)
+        items = subsample_items(task, task.items("heldout"), job.subsample)
+        _heldout_dir(job, night)
+        outputs, _ = apply.run_version(task, version, items, experiment=f"{job.id}/heldout")
+        _write_heldout(job, night, task, items, outputs, prompts.prompt_record(task, version),
+                       source={"kind": "fixed", "version": job.version}, started=started)
+    return _seal(job, night)
+
+
+def _gold_flag_filter(task: JsonTask, items: Sequence[Item]) -> Callable:
+    """Round-1 faults kept only where dev gold says the output is wrong (an outside judge, after the opening)."""
+    from cr_eval import reference, score
+    gold = reference.load_reference(task.name, [i.id for i in items], kind="dev")
+
+    def keep(c) -> bool:
+        g = gold.get(c.item_id)
+        return g is not None and score.cell_right(task, c.field, c.value, g) is False
+
+    return keep
+
+
+def run_loop_job(job: Job, night: Night) -> dict[str, Any]:
+    task = night.task(job.task)
+    cond = night.conds[job.condition]
+    items = task.items(job.fold)
+    flag_filter = _gold_flag_filter(task, items) if cond.flag_filter == "dev_gold" else None
+    with config.override({"RUN_ID": job.id}):
+        res = loop.run(task, items=items, fold=job.fold, fold_seed=fold_seed(job.fold), run_id=job.id,
+                       condition=cond.id, variant=job.variant, out_dir=night.runs_dir / job.id,
+                       overrides=cond.overrides, flag_filter=flag_filter, log=night.log)
+    info = {"rounds": res.rounds, "committed": res.committed, "stop_reason": res.stop_reason}
+    info.update(_seal(job, night))
+    return info
+
+
+# What each runner does without being told: a condition setting equal to this needs no parameter.
+BUILT_IN_SETTINGS = {"run_reflect": {"selection": True}, "run_oracle": {"failures": "gold", "selection": "gold"}}
+
+
+def _call_with_settings(fn: Callable, kwargs: dict[str, Any], settings: Mapping[str, Any], what: str) -> Any:
+    """Call fn with the condition's settings it takes as parameters. A setting it does not take refuses the job
+    unless it is what fn does anyway (BUILT_IN_SETTINGS), since the condition would otherwise run as another."""
+    params = inspect.signature(fn).parameters
+    takes_any = any(p.kind is inspect.Parameter.VAR_KEYWORD for p in params.values())
+    built_in = BUILT_IN_SETTINGS.get(what, {})
+    extra = {}
+    for k, v in settings.items():
+        if k in params or takes_any:
+            extra[k] = v
+        elif built_in.get(k) != v:
+            raise JobError(f"{what} takes no {k!r} setting, so this condition cannot run as written")
+    return fn(**kwargs, **extra)
+
+
+def _final_system(res: Any, run_dir: Path) -> str:
+    p = _read_json(run_dir / "prompt_final.json")
+    if p and isinstance(p.get("system"), str) and p["system"]:
+        return p["system"]
+    text = getattr(res, "system_final", "") or ""
+    if not text:
+        raise JobError(f"{run_dir.name} left no final prompt")
+    return text
+
+
+def _finish_free_run(job: Job, night: Night, task: JsonTask, res: Any, extra: Mapping[str, Any]) -> dict[str, Any]:
+    """Give a reflect or oracle run folder the files a seal needs, without replacing any the run wrote."""
+    run_dir = night.runs_dir / job.id
+    run_dir.mkdir(parents=True, exist_ok=True)
+    system = _final_system(res, run_dir)
+    if not (run_dir / "prompt_final.json").exists():
+        _write_json(run_dir / "prompt_final.json", {
+            "task": task.name, "variant": job.variant, "condition": job.condition, "prompt_sha8": llm.sha8(system),
+            "system": system, "user_template": task.prompts[job.variant].user,
+            "rounds": getattr(res, "rounds", None)})
+    if not (run_dir / "manifest.json").exists():
+        spent = getattr(res, "spent", None)
+        _write_json(run_dir / "manifest.json", {
+            "run_id": job.id, "task": task.name, "condition": job.condition, "fold": job.fold,
+            "variant": job.variant, "status": "finished", "finished": _now(),
+            "config_sha256": conditions.config_sha256(),
+            "rounds": getattr(res, "rounds", None),
+            "spent": dataclasses.asdict(spent) if dataclasses.is_dataclass(spent) else spent, **extra})
+    info = {"rounds": getattr(res, "rounds", None)}
+    info.update(_seal(job, night, extra))
+    return info
+
+
+def run_reflect_job(job: Job, night: Night) -> dict[str, Any]:
+    task = night.task(job.task)
+    cond = night.conds[job.condition]
+    calls = cr_budget(night, job.source)
+    budget = reflect.Budget(critic_calls=calls["critic_calls"], task_calls=calls["task_calls"])
+    out_dir = _fresh_dir(job, night)
+    with conditions.applied(cond), config.override({"RUN_ID": job.id}):
+        res = _call_with_settings(reflect.run_reflect, dict(
+            task=task, items=task.items(job.fold), fold=job.fold, fold_seed=fold_seed(job.fold),
+            variant=job.variant, budget=budget, run_id=job.id, out_dir=out_dir, call_log=night.log_path()),
+            cond.settings, "run_reflect")
+        return _finish_free_run(job, night, task, res, {"budget": calls, "budget_from": job.source})
+
+
+def run_oracle_job(job: Job, night: Night) -> dict[str, Any]:
+    from cr_eval import oracle
+    task = night.task(job.task)
+    cond = night.conds[job.condition]
+    calls = cr_budget(night, job.source)
+    out_dir = _fresh_dir(job, night)
+    with conditions.applied(cond), config.override({"RUN_ID": job.id}):
+        res = _call_with_settings(oracle.run_oracle, dict(
+            task=task, items=task.items(job.fold), fold=job.fold, fold_seed=fold_seed(job.fold),
+            variant=job.variant, total_calls=calls["total"], run_id=job.id, out_dir=out_dir), cond.settings,
+            "run_oracle")
+        return _finish_free_run(job, night, task, res, {"budget": calls, "budget_from": job.source})
+
+
+def system_outputs(task: JsonTask, system: str, items: Sequence[Item], variant: str, *, experiment: str,
+                   prompt_sha8: str = "") -> Outputs:
+    """Outputs of a free-text system prompt (a reflection's final prompt) with the task's user turn."""
+    if task.layout != "joint":
+        raise JobError(f"{task.name}: a free-text prompt is run on joint-layout tasks only")
+    names = [f.name for f in task.fields]
+    sha = prompt_sha8 or llm.sha8(system)
+    out: Outputs = {}
+    for item in items:
+        messages = [{"role": "system", "content": system}, {"role": "user", "content": task.user_text(item, variant)}]
+        raw, _ = llm.chat("task", messages, model=task.task_model, max_tokens=task.max_tokens, prompt_version=sha,
+                          experiment=experiment)
+        values = task.parse(raw)
+        for n in names:
+            out[(item.id, n)] = values[n] if n in values else Error("the parsed reply holds no value for this field")
+    return out
+
+
+def run_heldout(job: Job, night: Night) -> dict[str, Any]:
+    """A finished dev run's final prompt on the held-out split (or its subsample)."""
+    task = night.task(job.task)
+    cond = night.conds[job.condition]
+    src_dir = night.runs_dir / job.source
+    src_seal = src_dir / seal.SEAL_FILE
+    if not src_seal.is_file():
+        raise JobError(f"the dev run {job.source} is not sealed")
+    source = {"run": job.source, "seal_sha256": seal.sha256_file(src_seal)}
+    started = _now()
+    with conditions.applied(cond), config.override({"RUN_ID": job.id}):
+        items = subsample_items(task, task.items("heldout"), job.subsample)
+        experiment = f"{job.id}/heldout"
+        if (src_dir / "history.json").is_file():
+            history = prompts.PromptHistory.load(src_dir / "history.json", task)
+            head = history.head
+            record = prompts.prompt_record(task, head)
+            final = _read_json(src_dir / "prompt_final.json") or {}
+            if final.get("prompt_sha8") and final["prompt_sha8"] != record["prompt_sha8"]:
+                raise JobError(f"{job.source}: history.json does not render its prompt_final.json")
+            _heldout_dir(job, night)
+            outputs, _ = apply.run_version(task, head, items, experiment=experiment)
+            source.update(kind="history", version=head.id)
+        else:
+            system = _final_system(None, src_dir)
+            record = dict(_read_json(src_dir / "prompt_final.json") or {})
+            record.update(task=task.name, variant=job.variant, system=system)
+            record.setdefault("prompt_sha8", llm.sha8(system))
+            record.setdefault("user_template", task.prompts[job.variant].user)
+            _heldout_dir(job, night)
+            outputs = system_outputs(task, system, items, job.variant, experiment=experiment,
+                                     prompt_sha8=str(record["prompt_sha8"]))
+            source.update(kind="system")
+        _write_heldout(job, night, task, items, outputs, record, source=source, started=started)
+    return _seal(job, night)
+
+
+def _dev_runs(jobs: Sequence[Job], night: Night, upto: str) -> list[str]:
+    """Sealed dev runs of the jobs before `upto` in the queue."""
+    out = []
+    for j in jobs:
+        if j.id == upto:
+            break
+        if j.kind in ("loop", "reflect", "oracle") and (night.runs_dir / j.id / seal.SEAL_FILE).is_file():
+            out.append(j.id)
+    return out
+
+
+# A main-tier dev run with one of these statuses was attempted and will not seal tonight: the dev seal goes on
+# without it (one failed run must not hold back the dev opening). Any other run not sealed holds the seal back.
+ATTEMPTED = ("failed", "skipped")
+
+
+def unfinished_main_tier(night: Night, jobs: Sequence[Job]) -> list[str]:
+    """Main-tier dev runs that are neither sealed nor attempted and failed (or skipped for a failed dependency)
+    in this night's queue: the dev seal waits for them."""
+    main = night.main_dev if night.main_dev is not None else main_tier_dev_runs(jobs)
+    jobs_state = night.state.get("jobs") or {}
+    return [r for r in main if not (night.runs_dir / r / seal.SEAL_FILE).is_file()
+            and (jobs_state.get(r) or {}).get("status") not in ATTEMPTED]
+
+
+def run_seal_dev(job: Job, night: Night, jobs: Sequence[Job]) -> dict[str, Any]:
+    pending = unfinished_main_tier(night, jobs)
+    if pending:
+        raise JobError(f"dev seal refused: {len(pending)} main-tier dev runs have not run yet (the main tier is "
+                       f"not finished), first {', '.join(pending[:5])}")
+    main = night.main_dev if night.main_dev is not None else []
+    runs = sorted(set(_dev_runs(jobs, night, job.id))
+                  | {r for r in main if (night.runs_dir / r / seal.SEAL_FILE).is_file()})
+    try:
+        s = seal.seal_stage("dev", runs, call_log=night.log_path())
+    except seal.SealError as e:
+        raise JobError(f"dev seal refused: {e}") from None
+    return {"runs": len(s["runs"])}
+
+
+def run_open_dev(job: Job, night: Night, jobs: Sequence[Job]) -> dict[str, Any]:
+    mod = _script("open_reference")
+    try:
+        marker = mod.open_kind("dev", call_log=night.log_path())
+    except mod.OpeningError as e:
+        raise JobError(f"dev opening refused: {e}") from None
+    return {"opened_at": marker.get("opened_at")}
+
+
+def run_seal_heldout(job: Job, night: Night, jobs: Sequence[Job]) -> dict[str, Any]:
+    expect = night.expect_heldout if night.expect_heldout is not None else expected_heldout(jobs)
+    runs = [j.id for j in jobs if j.kind in ("heldout", "fixed")
+            and (night.runs_dir / j.id / seal.SEAL_FILE).is_file()]
+    _write_json(night.night_dir / "heldout_expect.json", expect)
+    try:
+        s = seal.seal_stage("heldout", runs, expect=expect, call_log=night.log_path())
+    except seal.SealError as e:
+        raise JobError(f"held-out seal refused: {e}. When the missing runs are done: uv run python -I "
+                       f"scripts/seal.py heldout --all --expect "
+                       f"{(night.night_dir / 'heldout_expect.json').as_posix()}") from None
+    return {"runs": len(s["runs"]), "expected": len(expect)}
+
+
+RUNNERS: dict[str, Callable[[Job, Night], dict[str, Any]]] = {
+    "passes": run_passes, "judges": run_judge_block, "fixed": run_fixed, "loop": run_loop_job,
+    "reflect": run_reflect_job, "oracle": run_oracle_job, "heldout": run_heldout,
+}
+STAGE_RUNNERS = {"seal_dev": run_seal_dev, "open_dev": run_open_dev, "seal_heldout": run_seal_heldout}
+
+
+# --------------------------------------------------------------------------- the queue
+
+def stop_time(text: str, now: _dt.datetime | None = None) -> _dt.datetime | None:
+    """The next local HH:MM after `now` (None for "none")."""
+    if text.lower() == "none":
+        return None
+    hh, mm = (int(x) for x in text.split(":"))
+    now = now or _dt.datetime.now()
+    t = now.replace(hour=hh, minute=mm, second=0, microsecond=0)
+    return t if t > now else t + _dt.timedelta(days=1)
+
+
+def _state_path(night: Night) -> Path:
+    return night.night_dir / "queue.json"
+
+
+def load_state(night: Night) -> dict[str, Any]:
+    data = _read_json(_state_path(night))
+    if data and data.get("format") == NIGHT_FORMAT:
+        return data
+    return {"format": NIGHT_FORMAT, "night": night.night_id, "started": _now(), "jobs": {}, "order": []}
+
+
+def save_state(night: Night, state: Mapping[str, Any]) -> None:
+    _write_json(_state_path(night), state)
+
+
+def _log_error(night: Night, job: Job, exc: BaseException) -> None:
+    night.night_dir.mkdir(parents=True, exist_ok=True)
+    with open(night.night_dir / "errors.log", "a", encoding="utf-8") as f:
+        f.write(f"{_now()} {job.id}\n{''.join(traceback.format_exception(exc))}\n")
+
+
+def run_queue(jobs: Sequence[Job], night: Night, *, stop_at: _dt.datetime | None = None,
+              only: Sequence[str] | None = None, max_jobs: int | None = None, heldout_seal: bool = True,
+              clock: Callable[[], _dt.datetime] = _dt.datetime.now) -> dict[str, Any]:
+    """Run the queue in order; returns the state (also in results/night/<night>/queue.json)."""
+    state = load_state(night)
+    night.state = state
+    state["order"] = [j.id for j in jobs]
+    state["resumed"] = _now()
+    by_id = {j.id: j for j in jobs}
+    wanted = set(only) if only else None
+    ran = 0
+    stopped = ""
+
+    def status(jid: str) -> str:
+        return (state["jobs"].get(jid) or {}).get("status", "")
+
+    for job in jobs:
+        if job.kind == "seal_heldout":
+            continue
+        if wanted is not None and job.id not in wanted:
+            continue
+        st = state["jobs"].setdefault(job.id, {})
+        st.update({"tier": job.tier, "block": job.block, "kind": job.kind})
+        if is_done(job, night):
+            if st.get("status") != "done":
+                st.update(status="done", note="found done")
+            continue
+        if job.skip:
+            if st.get("status") != "skipped":
+                st.update(status="skipped", reason=job.skip)
+                night.log(f"skip {job.id}: {job.skip}")
+                save_state(night, state)
+            continue
+        if not stopped:
+            if stop_at is not None and clock() >= stop_at:
+                stopped = "the stop time passed"
+            elif max_jobs is not None and ran >= max_jobs:
+                stopped = "the job limit was reached"
+            if stopped:
+                night.log(f"queue stopped: {stopped}")
+        if stopped:
+            st.update(status="stopped", reason=stopped)
+            continue
+        missing = [d for d in job.depends if status(d) != "done" and not (d in by_id and is_done(by_id[d], night))]
+        if missing:
+            st.update(status="skipped", reason=f"needs {', '.join(missing)}")
+            night.log(f"skip {job.id}: needs {', '.join(missing)}")
+            save_state(night, state)
+            continue
+        if job.after == "dev_opening" and not dev_opened():
+            st.update(status="skipped", reason="needs the dev opening")
+            night.log(f"skip {job.id}: needs the dev opening")
+            save_state(night, state)
+            continue
+        if job.kind == "test_time":
+            st.update(status="skipped", reason=job.note or "no runner")
+            save_state(night, state)
+            continue
+        layer = NEEDS.get(job.kind)
+        problems = night.freeze_problems.get(layer, []) if layer else []
+        if problems:
+            st.update(status="failed", error=f"{layer} check: " + "; ".join(problems[:5]))
+            night.log(f"fail {job.id}: {layer} does not check")
+            save_state(night, state)
+            continue
+        st.update(status="running", started=_now())
+        st.pop("error", None)
+        st.pop("reason", None)
+        save_state(night, state)
+        night.log(f"run  {job.id} ({job.block}, tier {job.tier})")
+        t0 = time.perf_counter()
+        try:
+            if job.kind in STAGE_RUNNERS:
+                info = STAGE_RUNNERS[job.kind](job, night, jobs)
+            else:
+                info = RUNNERS[job.kind](job, night)
+        except KeyboardInterrupt:
+            st.update(status="interrupted", finished=_now())
+            save_state(night, state)
+            raise
+        except Exception as e:  # a failed job is recorded and the queue goes on
+            st.update(status="failed", error=f"{type(e).__name__}: {e}", finished=_now(),
+                      seconds=round(time.perf_counter() - t0, 1))
+            _log_error(night, job, e)
+            night.log(f"fail {job.id}: {type(e).__name__}: {e}")
+        else:
+            st.update(info)
+            st.update(status="done", finished=_now(), seconds=round(time.perf_counter() - t0, 1))
+            ran += 1
+        save_state(night, state)
+
+    seal_job = next((j for j in jobs if j.kind == "seal_heldout"), None)
+    if seal_job is not None and heldout_seal and (wanted is None or seal_job.id in wanted):
+        st = state["jobs"].setdefault(seal_job.id, {"tier": 0, "block": "seal", "kind": seal_job.kind})
+        if is_done(seal_job, night):
+            st.update(status="done", note="found done")
+        else:
+            try:
+                info = run_seal_heldout(seal_job, night, jobs)
+            except Exception as e:
+                st.update(status="failed", error=f"{type(e).__name__}: {e}", finished=_now())
+                _log_error(night, seal_job, e)
+                night.log(f"fail {seal_job.id}: {e}")
+            else:
+                st.update(info)
+                st.update(status="done", finished=_now())
+                night.log(f"held-out seal written: {info['runs']} runs, {info['expected']} expected")
+    state["stopped"] = _now()
+    counts: dict[str, int] = {}
+    for s in state["jobs"].values():
+        counts[s.get("status", "")] = counts.get(s.get("status", ""), 0) + 1
+    state["counts"] = dict(sorted(counts.items()))
+    save_state(night, state)
+    return state
+
+
+# --------------------------------------------------------------------------- other runners
+
+RUNNER_PID_DIR = "run"            # results/run/<name>.pid: a runner started by hand (A0 before the night)
+SERVICE_PID_PREFIXES = ("gateway",)   # pid files of services the night needs running, never waited for
+WAIT_POLL_S = 30
+WAIT_LOG_EVERY_S = 300
+
+
+def _pid_command(pid: int) -> str | None:
+    """The command line of a live process, or None when there is no such process."""
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return None
+    except PermissionError:
+        pass
+    try:
+        out = subprocess.run(["ps", "-o", "command=", "-p", str(pid)], capture_output=True, text=True, timeout=10)
+    except (OSError, subprocess.SubprocessError):
+        return ""
+    return out.stdout.strip() if out.returncode == 0 else None
+
+
+def other_runners(pid_dir: Path | None = None) -> list[dict[str, Any]]:
+    """Runners of this repository still alive, read from results/run/*.pid (gateway pid files are services and are
+    left out). A pid file whose process is gone, or whose pid now belongs to an unrelated program (no "scripts/"
+    in its command line), does not count."""
+    d = Path(pid_dir) if pid_dir is not None else Path(config.RESULTS_DIR) / RUNNER_PID_DIR
+    found = []
+    if not d.is_dir():
+        return found
+    for f in sorted(d.glob("*.pid")):
+        if f.name.startswith(SERVICE_PID_PREFIXES):
+            continue
+        try:
+            pid = int(f.read_text(encoding="utf-8").split()[0])
+        except (OSError, ValueError, IndexError):
+            continue
+        if pid == os.getpid():
+            continue
+        cmd = _pid_command(pid)
+        if cmd is None or (cmd and "scripts/" not in cmd):
+            continue
+        found.append({"file": f.name, "pid": pid, "command": cmd})
+    return found
+
+
+def wait_for_runners(night: Night, *, stop_at: _dt.datetime | None = None, pid_dir: Path | None = None,
+                     poll_s: float = WAIT_POLL_S, clock: Callable[[], _dt.datetime] = _dt.datetime.now,
+                     sleep: Callable[[float], None] | None = None) -> bool:
+    """Wait until no other runner of this repository is alive (A0 started by hand shares the task model's single
+    lane on the experiment gateway, and a second A0 would repeat its calls). False when the stop time passed first."""
+    sleep = sleep or time.sleep
+    last = 0.0
+    while True:
+        busy = other_runners(pid_dir)
+        if not busy:
+            return True
+        if stop_at is not None and clock() >= stop_at:
+            night.log("the stop time passed while waiting for: "
+                      + ", ".join(f"{b['file']} (pid {b['pid']})" for b in busy))
+            return False
+        now = time.monotonic()
+        if now - last >= WAIT_LOG_EVERY_S or not last:
+            night.log("waiting for " + ", ".join(f"{b['file']} (pid {b['pid']}: {b['command'][:80]})" for b in busy)
+                      + " to finish")
+            last = now
+        sleep(poll_s)
+
+
+# --------------------------------------------------------------------------- preflight
+
+def healthy(url: str, timeout: float = 5.0) -> bool:
+    try:
+        with urllib.request.urlopen(url.rstrip("/") + "/healthz", timeout=timeout) as resp:
+            return resp.status == 200
+    except Exception:
+        return False
+
+
+def is_live(url: str) -> bool:
+    u = urllib.parse.urlparse(url)
+    return (u.port or (443 if u.scheme == "https" else 80)) == LIVE_PORT
+
+
+def _get_json(url: str, timeout: float = 5.0) -> Any:
+    with urllib.request.urlopen(url, timeout=timeout) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def live_log_path() -> Path:
+    return Path(config.REPO_ROOT).parent / "gatewise" / "logs" / "calls.jsonl"
+
+
+def preflight(night: Night, *, ollama_url: str = freeze.OLLAMA_URL, live_log: Path | None = None,
+              probe: Callable[[Path], dict[str, Any]] | None = None, root: Path = ROOT,
+              free_path: Path | None = None, now: float | None = None,
+              pid_dir: Path | None = None) -> list[tuple[str, bool, str]]:
+    """(check, passed, detail) for every check of the night's preflight. Reads only; starts nothing."""
+    checks: list[tuple[str, bool, str]] = []
+    busy = other_runners(pid_dir)
+    checks.append(("no other runner", not busy,
+                   "; ".join(f"{b['file']} names pid {b['pid']}, still running ({b['command'][:80]}); the night "
+                             f"waits for it" for b in busy) or "no live pid file in results/run"))
+    exe = shutil.which("caffeinate")
+    checks.append(("caffeinate -i", exe is not None,
+                   "the night starts caffeinate -i -w <pid>" if exe else "caffeinate is not on PATH"))
+    checks.append(("experiment gateway not live", not is_live(night.gateway) or night.allow_live,
+                   night.gateway))
+    checks.append(("experiment gateway healthy", healthy(night.gateway), night.gateway.rstrip("/") + "/healthz"))
+    live = Path(live_log) if live_log is not None else live_log_path()
+    if live.exists():
+        age = ((now or time.time()) - live.stat().st_mtime) / 60
+        checks.append(("live gateway idle", age >= LIVE_IDLE_MINUTES,
+                       f"its call log last changed {age:.0f} min ago (idle at {LIVE_IDLE_MINUTES} min)"))
+    else:
+        checks.append(("live gateway idle", True, f"no call log at {live}"))
+    used = freeze.models_used()
+    try:
+        ps = _get_json(ollama_url.rstrip("/") + "/api/ps")
+        loaded = sorted(str(m.get("name") or m.get("model")) for m in ps.get("models", []) if isinstance(m, dict))
+        others = [m for m in loaded if m not in used]
+        checks.append(("nothing else on Ollama", not others,
+                       f"loaded: {', '.join(loaded) or 'none'}" + (f"; not ours: {', '.join(others)}" if others
+                                                                    else "")))
+    except Exception as e:
+        checks.append(("nothing else on Ollama", False, f"{ollama_url}/api/ps: {type(e).__name__}: {e}"))
+    probe = probe or freeze.Probe(ollama_url=ollama_url)
+    try:
+        envr = probe(root)
+        problems = freeze.environment_problems(envr)
+        checks.append(("model digests pinned", not problems, "; ".join(problems) or "Ollama version and digests"))
+    except Exception as e:
+        envr = None
+        checks.append(("model digests pinned", False, f"probe failed: {type(e).__name__}: {e}"))
+    for layer in ("F1", "F2", "F3"):
+        try:
+            problems = freeze.check(layer, root=root, frozen_dir=Path(config.FROZEN_DIR),
+                                    probe=(lambda _r, e=envr: e) if (layer == "F1" and envr is not None) else None)
+        except Exception as e:
+            problems = [f"{type(e).__name__}: {e}"]
+        checks.append((f"{layer} checks" + (" (with the environment: digests match F1)" if layer == "F1" else ""),
+                       not problems, "; ".join(problems[:6]) + (" ..." if len(problems) > 6 else "")))
+    target = free_path or Path(config.RESULTS_DIR)
+    probe_dir = target if target.exists() else Path(config.REPO_ROOT)
+    free = shutil.disk_usage(probe_dir).free
+    checks.append(("at least 1 GB free", free >= MIN_FREE_BYTES, f"{free / 1e9:.1f} GB free at {probe_dir}"))
+    return checks
+
+
+def freeze_checks(layers: Iterable[str], *, root: Path = ROOT) -> dict[str, list[str]]:
+    out = {}
+    for layer in sorted(set(layers)):
+        try:
+            out[layer] = freeze.check(layer, root=root, frozen_dir=Path(config.FROZEN_DIR))
+        except Exception as e:
+            out[layer] = [f"{type(e).__name__}: {e}"]
+    return out
+
+
+# --------------------------------------------------------------------------- command line
+
+def _plan_lines(jobs: Sequence[Job], night: Night) -> list[str]:
+    lines = []
+    for j in jobs:
+        done = is_done(j, night)
+        flag = "done" if done else ("skip" if j.kind == "test_time" or j.skip else "todo")
+        extra = []
+        if j.after:
+            extra.append("after the dev opening")
+        if j.subsample:
+            extra.append(f"subsample {j.subsample}")
+        if j.source and j.kind == "heldout":
+            extra.append(f"prompt of {j.source}")
+        if j.source and j.kind in ("reflect", "oracle"):
+            extra.append(f"budget of {j.source}")
+        if j.note:
+            extra.append(j.note)
+        if j.skip:
+            extra.append(j.skip)
+        lines.append(f"{flag:4s}  T{j.tier}  {j.block:4s}  {j.kind:12s}  {j.id}" + (f"  ({'; '.join(extra)})"
+                                                                                    if extra else ""))
+    return lines
+
+
+def main(argv: Sequence[str] | None = None, *, log: Callable[[str], None] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--plan", action="store_true", help="print the queue with what is done; run nothing")
+    ap.add_argument("--preflight", action="store_true", help="run the night's checks; run nothing")
+    ap.add_argument("--tiers", nargs="*", type=int, default=[1, 2, 3], choices=[1, 2, 3])
+    ap.add_argument("--tasks", nargs="*", default=list(TASKS))
+    ap.add_argument("--d-tier2", action="store_true", help="block D opens tier 2 instead of ending the main tier")
+    ap.add_argument("--only", nargs="*", default=None, help="run only these job ids (dependencies must be done)")
+    ap.add_argument("--max-jobs", type=int, default=None, help="stop after this many jobs ran")
+    ap.add_argument("--stop-at", default=STOP_AT, help="local HH:MM after which no job starts, or none")
+    ap.add_argument("--night", default="", help="the night's name (default: today's date)")
+    ap.add_argument("--gateway", default="", help="gateway URL (default: the experiment instance)")
+    ap.add_argument("--allow-live-gateway", action="store_true")
+    ap.add_argument("--no-health-check", action="store_true")
+    ap.add_argument("--no-freeze-check", action="store_true", help="run without checking the freezes (recorded)")
+    ap.add_argument("--no-caffeinate", action="store_true")
+    ap.add_argument("--no-wait", action="store_true",
+                    help="refuse to start while a runner named in results/run/*.pid is alive (default: wait for it)")
+    ap.add_argument("--no-heldout-seal", action="store_true", help="leave the held-out seal for later")
+    ap.add_argument("--call-log", type=Path, default=None, help=f"default {config.CALL_LOG}")
+    ap.add_argument("--conditions", type=Path, default=None, help="default tasks/conditions.json")
+    ap.add_argument("--tasks-dir", type=Path, default=None)
+    ap.add_argument("--data-dir", type=Path, default=None)
+    args = ap.parse_args(argv)
+    say = log or (lambda s: print(s, file=sys.stderr, flush=True))
+
+    conds = conditions.load_conditions(args.conditions)
+    gateway = args.gateway or config.EXPERIMENT_GATEWAY_URL
+    natural = read_natural_arm()
+    if natural is None:
+        say("no room gate result yet: every natural arm is planned (F3 needs the result)")
+    elif any(not v for v in natural.values()):
+        say(f"room gate: natural arm closed for {', '.join(sorted(t for t, v in natural.items() if not v))}")
+    prereg = preregistered(conds, tasks=args.tasks, d_tier2=args.d_tier2, natural_arm=natural)
+    night = Night(night_id=args.night or time.strftime("%Y-%m-%d"), gateway=gateway, conds=conds,
+                  tasks_dir=args.tasks_dir, data_dir=args.data_dir, call_log=args.call_log,
+                  allow_live=args.allow_live_gateway, log=say, expect_heldout=expected_heldout(prereg),
+                  main_dev=main_tier_dev_runs(prereg))
+    jobs = plan(conds, tasks=args.tasks, tiers=args.tiers, d_tier2=args.d_tier2, natural_arm=natural)
+
+    if args.preflight:
+        checks = preflight(night)
+        for name, ok, detail in checks:
+            say(f"{'ok  ' if ok else 'FAIL'}  {name}: {detail}")
+        return 0 if all(ok for _, ok, _ in checks) else 1
+    if args.plan:
+        for line in _plan_lines(jobs, night):
+            say(line)
+        say(f"{len(jobs)} jobs; the held-out seal expects {len(night.expect_heldout or [])} tier-1 held-out runs "
+            f"and the dev seal waits for {len(night.main_dev or [])} main-tier dev runs (all tasks)")
+        return 0
+
+    if is_live(gateway) and not args.allow_live_gateway:
+        say(f"refused: {gateway} is the live gateway; use the experiment instance or --allow-live-gateway")
+        return 2
+    if not args.no_health_check and not healthy(gateway):
+        say(f"refused: {gateway}/healthz does not answer")
+        return 2
+    stop_at = stop_time(args.stop_at)
+    busy = other_runners()
+    if busy and args.no_wait:
+        say("refused: another runner is still running: "
+            + ", ".join(f"results/run/{b['file']} names pid {b['pid']}" for b in busy))
+        return 2
+    caffeinate = None
+    if not args.no_caffeinate and shutil.which("caffeinate"):
+        caffeinate = subprocess.Popen(["caffeinate", "-i", "-w", str(os.getpid())])
+    try:
+        if busy and not wait_for_runners(night, stop_at=stop_at):
+            say("refused: the stop time passed before the other runner finished")
+            return 2
+        return _run_night(args, night, jobs, gateway, stop_at, say)
+    finally:
+        if caffeinate is not None:
+            caffeinate.terminate()
+
+
+def _run_night(args: argparse.Namespace, night: Night, jobs: list[Job], gateway: str,
+               stop_at: _dt.datetime | None, say: Callable[[str], None]) -> int:
+    if not args.no_health_check and not healthy(gateway):
+        say(f"refused: {gateway}/healthz does not answer")
+        return 2
+    needed = {NEEDS[j.kind] for j in jobs if j.kind in NEEDS and not j.skip and (not args.only or j.id in args.only)
+              and not is_done(j, night)}
+    if args.no_freeze_check:
+        night.freeze_problems = {}
+        say("warning: the freezes are not checked (--no-freeze-check)")
+    else:
+        night.freeze_problems = freeze_checks(needed)    # outside the gateway override: the hash is the frozen one
+        for layer, problems in sorted(night.freeze_problems.items()):
+            if problems:
+                say(f"{layer} does not check ({len(problems)} problems): {problems[0]}")
+    say(f"night {night.night_id}: {len(jobs)} jobs, gateway {gateway}, "
+        f"stop at {stop_at.strftime('%Y-%m-%d %H:%M') if stop_at else 'none'}")
+    try:
+        with config.override({"GATEWAY_URL": gateway}):
+            state = run_queue(jobs, night, stop_at=stop_at, only=args.only, max_jobs=args.max_jobs,
+                              heldout_seal=not args.no_heldout_seal)
+            if args.no_freeze_check:
+                state["freeze_check"] = "skipped"
+                save_state(night, state)
+    except KeyboardInterrupt:
+        say("interrupted: the queue state is saved; run again to resume")
+        return 130
+    say(f"done: {state['counts']} (state in {_state_path(night)})")
+    return 0 if not state["counts"].get("failed") else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

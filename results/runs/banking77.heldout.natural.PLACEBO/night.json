@@ -1,0 +1,17 @@
+{
+ "format": "checked-reasons/night/1",
+ "night": "2026-12-28",
+ "job": {
+  "id": "banking77.heldout.natural.PLACEBO",
+  "block": "A0",
+  "kind": "fixed",
+  "tier": 1,
+  "task": "banking77",
+  "variant": "natural",
+  "condition": "PLACEBO",
+  "version": "placebo"
+ },
+ "gateway": "http://localhost:8100",
+ "after_dev_opening": false,
+ "labeled": "2026-12-28T19:49:34-0600"
+}

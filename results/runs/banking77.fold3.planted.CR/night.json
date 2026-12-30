@@ -1,0 +1,20 @@
+{
+ "format": "checked-reasons/night/1",
+ "night": "2026-12-28",
+ "job": {
+  "id": "banking77.fold3.planted.CR",
+  "block": "T2",
+  "kind": "loop",
+  "tier": 2,
+  "task": "banking77",
+  "fold": "fold3",
+  "variant": "planted",
+  "condition": "CR",
+  "depends": [
+   "A1.fold3"
+  ]
+ },
+ "gateway": "http://localhost:8100",
+ "after_dev_opening": true,
+ "labeled": "2026-12-29T00:27:46-0600"
+}

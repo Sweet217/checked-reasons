@@ -1,0 +1,16 @@
+{
+ "task": "cord",
+ "variant": "natural",
+ "version": "placebo",
+ "prompt_sha8": "4d622493",
+ "template_sha256": "b933cd7ac68102baaac9511e98b0258045bc0c48349e126a43cd57c030d8fd98",
+ "system": "Read the text of a shop receipt and copy the amounts it prints into the fields below.\n\nFIELD: Subtotal (subtotal)\nDEFINITION: The amount for the items before tax, service charge or discount is applied.\nEMPTY: Leave it empty if the receipt does not show it.\nRULES FOR Subtotal:\n- (restate-task-01) In short, the job here is to read the text of the shop receipt given below and to copy the amounts that it prints into the fields listed here.\nFORMAT: A number, in digits.\n\nFIELD: Service charge (service)\nDEFINITION: The service charge amount.\nEMPTY: Leave it empty if the receipt does not show it.\nFORMAT: A number, in digits.\n\nFIELD: Tax (tax)\nDEFINITION: The tax amount.\nEMPTY: Leave it empty if the receipt does not show it.\nFORMAT: A number, in digits.\n\nFIELD: Total (total)\nDEFINITION: The final amount of the bill.\nEMPTY: Leave it empty if the receipt does not show it.\nFORMAT: A number, in digits.\n\nFIELD: Cash paid (cash)\nDEFINITION: The amount the customer paid in cash.\nEMPTY: Leave it empty if the receipt does not show it.\nFORMAT: A number, in digits.\n\nFIELD: Change (change)\nDEFINITION: The change given back to the customer.\nEMPTY: Leave it empty if the receipt does not show it.\nFORMAT: A number, in digits.\n\nFIELD: Item count (items)\nDEFINITION: The total number of items bought.\nEMPTY: Leave it empty if the receipt does not show it.\nFORMAT: A whole number, in digits.\n\nReturn only JSON on one line with the keys subtotal, service, tax, total, cash, change, items. Use \"\" for an empty field.",
+ "user_template": "RECEIPT (one printed line per line):\n{receipt}",
+ "rules": [
+  {
+   "field": "subtotal",
+   "rule_id": "restate-task-01",
+   "text": "In short, the job here is to read the text of the shop receipt given below and to copy the amounts that it prints into the fields listed here."
+  }
+ ]
+}

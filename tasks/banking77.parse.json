@@ -1,0 +1,15 @@
+{
+ "task": "banking77",
+ "source": "default profile (the spec's labels_note asks that label strings stay exactly as shipped, so no aliases)",
+ "number": {
+  "decimal_mark": ".",
+  "group_marks": [
+   ","
+  ],
+  "group_needs_3_digits": true,
+  "currency_tokens": [],
+  "unit_tokens": [],
+  "drop_trailing": []
+ },
+ "aliases": {}
+}

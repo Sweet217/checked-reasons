@@ -1,0 +1,18 @@
+{
+ "format": "checked-reasons/night/1",
+ "night": "2026-12-28",
+ "job": {
+  "id": "banking77.fold1.planted.CR-norecur",
+  "block": "D",
+  "kind": "loop",
+  "tier": 2,
+  "task": "banking77",
+  "fold": "fold1",
+  "variant": "planted",
+  "condition": "CR-norecur",
+  "after": "dev_opening"
+ },
+ "gateway": "http://localhost:8100",
+ "after_dev_opening": true,
+ "labeled": "2026-12-28T23:28:21-0600"
+}

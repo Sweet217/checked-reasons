@@ -1,0 +1,21 @@
+{
+ "format": "checked-reasons/night/1",
+ "night": "2026-12-28",
+ "job": {
+  "id": "banking77.fold2.planted.CR.heldout",
+  "block": "B",
+  "kind": "heldout",
+  "tier": 1,
+  "task": "banking77",
+  "fold": "fold2",
+  "variant": "planted",
+  "condition": "CR",
+  "source": "banking77.fold2.planted.CR",
+  "depends": [
+   "banking77.fold2.planted.CR"
+  ]
+ },
+ "gateway": "http://localhost:8100",
+ "after_dev_opening": false,
+ "labeled": "2026-12-28T22:21:31-0600"
+}

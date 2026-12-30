@@ -1,0 +1,52 @@
+{
+ "run_id": "banking77.fold1.natural.CR-nodisc",
+ "sealed_at": "2026-12-29T07:10:42Z",
+ "final_prompt": {
+  "file": "prompt_final.json",
+  "sha256": "540c2b8e5bc57ed6c7688ee15900899a243457e4f75fe95acf618db843061d35"
+ },
+ "config_sha256": "d4b8c7fb30e28b9909d64f7efc30ff94b19b757486a0d2dfdea22114031159f2",
+ "config_source": "manifest",
+ "files": {
+  "candidates.jsonl": "4291cede0f72f0648f82d2c85dbcdf4ca1c7c478cdaa465d8785e7fcdbf5589b",
+  "critiques_round1.jsonl": "ea2caa5f19eab5c1b34d4c13ab434e7be747094a019f48615ef771f8d98c3f72",
+  "critiques_round2.jsonl": "784ada34b2cc7fdf9cc9ad61c142e5fc3b5483667242cc3d3b8b8532cf554bfa",
+  "decisions_round1.jsonl": "3090b2ed44a318059e6c8ffd0271415d140fbc04bb87441522c33a79de679810",
+  "history.json": "40a5b0f214dd09126ff826ef477e93f470db89e84cec1180b597d272dcc9cfd4",
+  "manifest.json": "fb44150794e61d377116fec808cbe2e8f0a128f3323915901226ae2b72ad4ecd",
+  "night.json": "e644845ff1d0ede107b3c171d80c1cd6885b5f95210111f7c07fcddaa9a2696a",
+  "outputs_v0.jsonl": "993232e7efab73c9a64b91ba8f52164d3cb2145d008b133349c3df6f4868eb3b",
+  "outputs_v3.jsonl": "bfa937e9d8c96411b5b1a5924f75611d8a91d05ddc45c7341b98f54d9e734f93",
+  "prompt_final.json": "540c2b8e5bc57ed6c7688ee15900899a243457e4f75fe95acf618db843061d35",
+  "prompt_v0.json": "e283fabf85ac8c29708beb89d2830f3fd8de4d5860d50bd58c2829d839e1e261",
+  "worklist.jsonl": "85e7c53c4d78bf0f65df8afe14aca1d9cac17bca00b0594a7992ad669c8f0e9f"
+ },
+ "call_log": {
+  "path": "results/calls/night1.jsonl",
+  "present": true,
+  "experiment_prefix": "banking77.fold1.natural.CR-nodisc",
+  "calls": 158,
+  "first": {
+   "line": 21876,
+   "offset": 74480560,
+   "ts": 1798528123.4878862,
+   "call_id": "23900eb896324cb1a8748d467c7c9943"
+  },
+  "last": {
+   "line": 22033,
+   "offset": 75182336,
+   "ts": 1798528240.518309,
+   "call_id": "8ff1f91eea8144c393090abc542f4c5e"
+  },
+  "statuses": {
+   "200": 158
+  },
+  "log_bytes": 75188103,
+  "log_sha256": "a6e0b91447319ed069d4cde8d8fa4b1b9fd7f2c20cb2176e9ff4c67316d5b0ba"
+ },
+ "freezes": {
+  "F1": "52a9d2a2c13967127920803fc2e07822e2c65d58c269cedc90a9804ca3a6e1ad",
+  "F2": "251cfeabf87af4f9b3603a964676caf3cb5abd0f78b819a472565f9d3ea59922",
+  "F3": "90f7c31ec6082330d2680517abc5c5799667698c719860ec2a33b73852c19c70"
+ }
+}

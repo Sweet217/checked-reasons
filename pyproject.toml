@@ -1,0 +1,24 @@
+[project]
+name = "checked-reasons"
+version = "0.1.0"
+description = "Prompt correction without gold labels: each instruction written into a prompt rests on a typed reason checked against the input, and is kept only when re-run outputs pass the same checks."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Gabriel Velazquez Berrueta" }]
+requires-python = ">=3.11"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["checked_reasons", "cr_eval"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

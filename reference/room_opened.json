@@ -1,0 +1,73 @@
+{
+ "format": "checked-reasons/opening/1",
+ "kind": "room",
+ "opened_at": "2026-12-29T01:24:42Z",
+ "tasks": {
+  "banking77": {
+   "splits": [
+    "room"
+   ],
+   "ids": 40,
+   "ids_sha256": "a32e569dd15f91550a50f3f883d0f1b292da4c5c8a182d5877c8fa0c0ee4dd2c",
+   "reference_sha256": "e44a06a996bbba602ddb0bde55ca0fd8037bbe50c8b26a4c96ec8476704e0578"
+  },
+  "cord": {
+   "splits": [
+    "room"
+   ],
+   "ids": 40,
+   "ids_sha256": "1333f3f2b0cbc919712fb71e965ff7c60925d8349b924af8e61b9dd656e3a36f",
+   "reference_sha256": "2ca9b0de9d3401253694d921460c58d2de5cbe2e44199020aa7be8c6d0af11ad"
+  },
+  "e2e": {
+   "splits": [
+    "room"
+   ],
+   "ids": 40,
+   "ids_sha256": "8b769eea7cb6a23834c15afd6db5f4aeff8d642171fc114908407ec577be3642",
+   "reference_sha256": "84e0297131d4edbd3f03811c51f6a9821de60a63d4ea7ae610653c56278add8e"
+  },
+  "squad2": {
+   "splits": [
+    "room"
+   ],
+   "ids": 40,
+   "ids_sha256": "acd4df7244074613c47de2e7b1632dbbac2d5bc5985d2483f679894d51fd717e",
+   "reference_sha256": "598d06f27b774bfbb2dd3056c061a381d764a84359d66554008e98c7f37f0253"
+  }
+ },
+ "freezes": {
+  "F1": "52a9d2a2c13967127920803fc2e07822e2c65d58c269cedc90a9804ca3a6e1ad",
+  "F2": "251cfeabf87af4f9b3603a964676caf3cb5abd0f78b819a472565f9d3ea59922",
+  "F3": null
+ },
+ "checks": [
+  "written once",
+  "F1 reference and splits hashes",
+  "reference files present",
+  "room passes hold exactly the room ids",
+  "F3 not yet written"
+ ],
+ "room_run": {
+  "run": "room",
+  "passes": {
+   "banking77": {
+    "file": "passes/banking77.room.natural.v0.jsonl",
+    "sha256": "d240fe7af4d741e90d89984616d75317f81f86178170257ac443976b06e7da8a"
+   },
+   "cord": {
+    "file": "passes/cord.room.natural.v0.jsonl",
+    "sha256": "37a1af2ceceb16d03fba3bdbdbceb2481bbddb080a359fb3a852200f6a2a4318"
+   },
+   "e2e": {
+    "file": "passes/e2e.room.natural.v0.jsonl",
+    "sha256": "8285d003752627ce61135806336747e3b4c9501ce6d3cb5afdc9f52cfc6b4a13"
+   },
+   "squad2": {
+    "file": "passes/squad2.room.natural.v0.jsonl",
+    "sha256": "e713020f9e89172e5d074e9043b869bc9b7f7010f25d4d065a8b7c1a8ae31a5a"
+   }
+  },
+  "seal_sha256": null
+ }
+}

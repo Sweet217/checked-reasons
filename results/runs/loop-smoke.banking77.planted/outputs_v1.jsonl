@@ -1,0 +1,9 @@
+{"key": "train-00885::intent", "value": "supported_cards_and_currencies", "version": "v1", "parent": "v0"}
+{"key": "train-02248::intent", "value": "top_up_limits", "version": "v1", "parent": "v0"}
+{"key": "train-02248::evidence", "value": "What is the greatest number of times that I can top-up?", "version": "v1", "parent": "v0"}
+{"key": "train-02455::intent", "value": "balance_not_updated_after_cheque_or_cash_deposit", "version": "v1", "parent": "v0"}
+{"key": "train-03312::intent", "value": "balance_not_updated_after_cheque_or_cash_deposit", "version": "v1", "parent": "v0"}
+{"key": "train-03312::evidence", "value": "my balance has not changed, despite depositing a cheque", "version": "v1", "parent": "v0"}
+{"key": "train-03915::intent", "value": "verify_source_of_funds", "version": "v1", "parent": "v0"}
+{"key": "train-04888::intent", "value": "activate_my_card", "version": "v1", "parent": "v0"}
+{"key": "train-06539::intent", "value": "verify_source_of_funds", "version": "v1", "parent": "v0"}

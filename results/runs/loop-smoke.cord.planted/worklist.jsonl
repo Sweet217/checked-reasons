@@ -1,0 +1,4 @@
+{"kind": "unchecked", "field": "change", "verdict": "missing_but_present", "item_id": "train-706", "rule_id": "", "check": "claim", "round": 1, "detail": "the quote is found but a claim (should_be or other_field) fails its code check"}
+{"kind": "below_min_support", "field": "total", "verdict": "contradicted", "item_id": "train-205", "rule_id": "", "check": "recurrence", "round": 1, "detail": "cluster contradicted/money has 1 checked members, fewer than 3"}
+{"kind": "refused", "field": "tax", "verdict": "not_in_input", "item_id": "", "rule_id": "not_in_input-money-01", "check": "disc_test", "round": 1, "detail": "fixed 0/4, breaks 0, vetoes 0, emptied 0, net 0"}
+{"kind": "refused", "field": "items", "verdict": "not_in_input", "item_id": "", "rule_id": "not_in_input-count-01", "check": "disc_test", "round": 1, "detail": "fixed 0/3, breaks 0, vetoes 0, emptied 0, net 0"}

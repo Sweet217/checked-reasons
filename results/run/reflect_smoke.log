@@ -1,0 +1,1 @@
+SUMMARY reflect-smoke.e2e.planted {"rounds": 1, "stop": "budget", "accepted": 1, "spent": "Budget(critic_calls=39, task_calls=20, total_calls=None)", "floor": "Budget(critic_calls=164, task_calls=20, total_calls=None)", "seconds": 79.2}

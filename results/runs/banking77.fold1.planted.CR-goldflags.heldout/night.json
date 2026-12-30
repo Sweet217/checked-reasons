@@ -1,0 +1,22 @@
+{
+ "format": "checked-reasons/night/1",
+ "night": "2026-12-28",
+ "job": {
+  "id": "banking77.fold1.planted.CR-goldflags.heldout",
+  "block": "T2",
+  "kind": "heldout",
+  "tier": 2,
+  "task": "banking77",
+  "fold": "fold1",
+  "variant": "planted",
+  "condition": "CR-goldflags",
+  "source": "banking77.fold1.planted.CR-goldflags",
+  "depends": [
+   "banking77.fold1.planted.CR-goldflags"
+  ],
+  "after": "dev_opening"
+ },
+ "gateway": "http://localhost:8100",
+ "after_dev_opening": true,
+ "labeled": "2026-12-29T02:15:24-0600"
+}

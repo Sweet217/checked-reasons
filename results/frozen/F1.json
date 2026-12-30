@@ -1,0 +1,269 @@
+{
+ "layer": "F1",
+ "title": "task layer",
+ "before": "any task-model call on dev or held-out",
+ "created_at": "2026-12-29T01:11:40Z",
+ "code": {
+  "commit": null,
+  "dirty": false,
+  "note": "the file hashes below are what the freeze guarantees"
+ },
+ "requires": {},
+ "groups": {
+  "client": [
+   "checked_reasons/llm.py",
+   "checked_reasons/cache.py"
+  ],
+  "parser": [
+   "checked_reasons/task.py",
+   "checked_reasons/evidence.py",
+   "checked_reasons/types.py"
+  ]
+ },
+ "amendable": [
+  "checked_reasons/evidence.py",
+  "checked_reasons/task.py",
+  "checked_reasons/types.py"
+ ],
+ "files": {
+  "checked_reasons/cache.py": "8c40359619f501610a6d4205c4e8298c44f699a55fcdddd8f9b5a21842a97a2a",
+  "checked_reasons/evidence.py": "d0b72c43a5c59691f0cb58108b185c4006627e142aa377ff17656efd7ed3f97c",
+  "checked_reasons/llm.py": "ec6ecbbbe48320c6763a60857d1b015feccf691138ac49f32932371268946873",
+  "checked_reasons/task.py": "d1c1eb69a2bb049c24fa663e24f94edc503507823a52ba95bf88754edb19638f",
+  "checked_reasons/types.py": "4fc7075c0e12f8eaa3b2e2ee9abdc0543a5a592d11d9bcc0767ecd3e113931a8",
+  "data/RAW.sha256": "cb3ab1fabde6536efb8992ca2c7dcd7b5d6aeb79c6d9fb385d5b0149c3f55e4d",
+  "data/banking77/items.jsonl": "eafe8bacd5a74c73aea315805265ddd30ad866aba3cd3d1117521f7f8fec7cc1",
+  "data/cord/items.jsonl": "c7b224be32667be78bc1114b6a6d44e77ac62491bef1be1d1ca49ec4381bfdf2",
+  "data/downloads.json": "3ddfceb402f210c39223df1268069dcd133a29ad178ae56a6ee83b466a757723",
+  "data/e2e/items.jsonl": "406282651ba20b72221db68977b3267093e110adde4cc842fd9932c1fda58dc1",
+  "data/splits.json": "31b775f34dbda9746fc67de22ac850518b4b94b9db02dbbce88b6c1d8bf73109",
+  "data/squad2/items.jsonl": "153913c84f6162836340b0ffa1a471e0952e70609ee645400a154fb9aed2d0ff",
+  "reference/banking77/reference.jsonl": "e44a06a996bbba602ddb0bde55ca0fd8037bbe50c8b26a4c96ec8476704e0578",
+  "reference/cord/reference.jsonl": "2ca9b0de9d3401253694d921460c58d2de5cbe2e44199020aa7be8c6d0af11ad",
+  "reference/e2e/reference.jsonl": "84e0297131d4edbd3f03811c51f6a9821de60a63d4ea7ae610653c56278add8e",
+  "reference/squad2/reference.jsonl": "598d06f27b774bfbb2dd3056c061a381d764a84359d66554008e98c7f37f0253",
+  "scripts/gateway_experiment.sh": "b56e9df19557582464d0e173ffdcbc745780c7e74e54e55e800e296d2160f29d",
+  "tasks/FROZEN.sha256": "3937b150921e44bc1f220f2e3c2424ca4ea68332863c0cc83d7fa75910b1f991",
+  "tasks/PARSE.sha256": "97f4d3a515fbe08bf8dfa080b78e12edc53820f79d776f19a0bfcbaba6d6d196",
+  "tasks/banking77.json": "113f4a08cd840fcab1ca0649ec8f33478e02d0c19cea86841bdefb15933101bb",
+  "tasks/banking77.parse.json": "766a8851b837f7d39630d790a5e74176e3d9e45f5fc92ab0596b83ced6afb301",
+  "tasks/cord.json": "2ff3979d64926f15689886dff93e32104b5ff933e5f4d896655f2ca3f1f8400a",
+  "tasks/cord.parse.json": "63eb4255e6d25c25f2de8df5f1a15f9abf84b260f0f4933b54c054a83f89e588",
+  "tasks/e2e.json": "7877a35ded8fa91fad2c5e5abb51863e263662a11f17663039fdb641c0431ff6",
+  "tasks/e2e.parse.json": "322105c1fe7774e580cad10e08a062d0745a58f87cf9c19d1ca6e7f9fd21ae44",
+  "tasks/prompts/banking77.base_prompt.txt": "8449a5c6f4d3cbe5e308858672231b94e0193a8a7a8ce4a43f08bf965b9e2b0d",
+  "tasks/prompts/banking77.planted_prompt.txt": "ce7de4aabb92121e7ee9baaa44105a49fb9855a546967afc118381da244e4755",
+  "tasks/prompts/cord.base_prompt.txt": "cc40c0797b3768ed2f59ea57e581bc6437e6d74bc88b9509320a684b37a4bfea",
+  "tasks/prompts/cord.planted_prompt.txt": "9d2f5ce30059c4c911910563f4a924f064b416ca413195f33559668fd643896b",
+  "tasks/prompts/e2e.base_prompt.txt": "4d546d3f4acf691952863f06bfa32ad167c9ed186cdaea71d0f87f036f818fa0",
+  "tasks/prompts/e2e.planted_prompt.txt": "6ac70ddb4a8537ac6d509cdd1b7fc720fb369489ac5a58493f9357e7ba6181b5",
+  "tasks/prompts/squad2.base_prompt.txt": "7315d3fb3ca665420484cdede638a37da382e1edb885943fcbfd8d461e3192c6",
+  "tasks/prompts/squad2.planted_prompt.txt": "73beda6087808cba4789378ec013e526c8c8507b1f0da979703ae174a10b54c7",
+  "tasks/squad2.json": "ae6d3d8cd8b70ed4591b70178ba2731b49f46a9f6770d7bcf2ae79bacb8e151a",
+  "tasks/squad2.parse.json": "d3de61eb6f7b9c68955cdf6cb5b666676b20f643ae445293b4d4232b656bca35"
+ },
+ "files_sha256": "4512cf7abc5429ee40ce0a7ac5399c01b2399a57ae7f4a0235f03786ae52f5c8",
+ "provenance": {
+  "pyproject.toml": "e9561d9010e4a732007f804921d946a16da5665694c62be49b8dc97dcda1dddd",
+  "scripts/build_banking77.py": "b44ab4f33b11e2662e72a1470b4947043cd1bbefe577bfbc0aff4c815df9bc65",
+  "scripts/build_cord.py": "515f284c796cb70bf6135417850de90a3978a8bac17cb97f6e8dda18cd6da7c3",
+  "scripts/build_e2e.py": "c1059d638f7bc5134f5257992f7dc478e2539da960298b9a5aa963a89f702040",
+  "scripts/build_squad2.py": "17cca2132db6b2aee828cabe581464d97fbc9935bdfcd4e6772f2b12b5ec8b66",
+  "scripts/fetch_cord.py": "97ab87791f806540cae38c157bddfc65d0785f8c59b5daafa8487144f1ec7a68",
+  "scripts/fetch_data.py": "81d0c101d6e6a2f75f0ffd77a42ea7ec35ec033947bc29ef7ab223346b4db4d6",
+  "scripts/freeze.py": "29f68be33b5eb26986f74c4e8041a25358bd6c5a2ae02490634e30e7d4e8b44f",
+  "scripts/make_splits.py": "52b720d88b559990865ce54c2779edffdfb1d97668615d6cc988c5156b562a82",
+  "scripts/run_task_passes.py": "4693288e8c83ee85cfa220a756a8a30eb0856a8ba59e621b504480a0e246ddf9",
+  "uv.lock": "6ba2b19ae6d756ae13fc55e79d515f4bce960d30142a8bdc6996308a8da01f7e"
+ },
+ "settings": {
+  "tasks": [
+   "banking77",
+   "cord",
+   "e2e",
+   "squad2"
+  ],
+  "task_requests": {
+   "banking77": {
+    "model": "qwen2.5:1.5b",
+    "temperature": 0.0,
+    "think": false,
+    "seed": 0,
+    "max_tokens": 128,
+    "length_retry_factor": 2,
+    "length_retry_roles": [
+     "task"
+    ]
+   },
+   "cord": {
+    "model": "qwen2.5:1.5b",
+    "temperature": 0.0,
+    "think": false,
+    "seed": 0,
+    "max_tokens": 256,
+    "length_retry_factor": 2,
+    "length_retry_roles": [
+     "task"
+    ]
+   },
+   "e2e": {
+    "model": "qwen2.5:1.5b",
+    "temperature": 0.0,
+    "think": false,
+    "seed": 0,
+    "max_tokens": 256,
+    "length_retry_factor": 2,
+    "length_retry_roles": [
+     "task"
+    ]
+   },
+   "squad2": {
+    "model": "qwen2.5:1.5b",
+    "temperature": 0.0,
+    "think": false,
+    "seed": 0,
+    "max_tokens": 128,
+    "length_retry_factor": 2,
+    "length_retry_roles": [
+     "task"
+    ]
+   }
+  },
+  "client": {
+   "client_id": "checked-reasons",
+   "chat_path": "/v1/chat/completions",
+   "max_tries": 5,
+   "retry_statuses": [
+    429,
+    503
+   ],
+   "no_retry_statuses": [
+    400,
+    404
+   ],
+   "model_timeout_s": {
+    "qwen3:8b": 300,
+    "qwen2.5:1.5b": 300,
+    "qwen3:32b": 600
+   },
+   "model_timeout_default_s": 300,
+   "experiment_gateway_url": "http://localhost:8100",
+   "socket_slack_s": 10.0,
+   "retry_backoff_s": 1.0,
+   "retry_wait_max_s": 120.0
+  },
+  "gateway_env": {
+   "GATEWISE_CALL_LOG": "results/calls/night1.jsonl",
+   "GATEWISE_CHAIN": "qwen3:8b",
+   "GATEWISE_CLIENT_BUCKET": "600,10",
+   "GATEWISE_DEFAULT_MAX_INFLIGHT": "1",
+   "GATEWISE_DEFAULT_NUM_CTX": "8192",
+   "GATEWISE_DEFAULT_THINK": "false",
+   "GATEWISE_DEFAULT_TIMEOUT_S": "300",
+   "GATEWISE_EXCLUSIVE": "[[\"qwen3:32b\", \"qwen3:8b\"]]",
+   "GATEWISE_KEY_PREFIX": "cr2",
+   "GATEWISE_LOG_BODIES": "1",
+   "GATEWISE_MODEL_BUCKETS": "{\"qwen3:8b\": [200000, 4000], \"qwen2.5:1.5b\": [200000, 4000], \"qwen3:32b\": [200000, 4000]}",
+   "GATEWISE_NUM_CTX": "{\"qwen3:32b\": 4096}",
+   "GATEWISE_PORT": "8100",
+   "GATEWISE_SHARED_PREFIX": "gatewise",
+   "GATEWISE_TIMEOUTS": "{\"qwen3:32b\": 600}"
+  },
+  "pinned": {
+   "ollama_version": "0.32.1",
+   "model_digests": {
+    "qwen3:8b": "500a1f067a9f",
+    "qwen2.5:1.5b": "65ec06548149",
+    "qwen3:32b": "030ee887880f"
+   }
+  }
+ },
+ "settings_sha256": "24ff9996423ce159f61601c8bd00849c41d3580839b31dcc6d3f20a75ddb1064",
+ "environment": {
+  "gatewise": {
+   "commit": "1f94ea03588a2ad2aba5e326d170c789e92c34cc",
+   "dirty": true,
+   "code_sha256": "c2d10be85237e860a8380feea581445fbbfebf1c1db8bbbd4b79330b434fbf18",
+   "pyproject.toml": "d627d6d9b3d6c4015a3f9e687f8bd6e19c107e84701416b9b8805385f834fd7c",
+   "uv.lock": "11daba606ccb654ad226ac80998fe5a5160d3da4630e276934d4172df3da7d50"
+  },
+  "ollama": {
+   "url": "http://127.0.0.1:11434",
+   "version": "0.32.1",
+   "models": {
+    "qwen2.5:1.5b": {
+     "present": true,
+     "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+     "size": 986061892,
+     "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen2",
+      "families": [
+       "qwen2"
+      ],
+      "parameter_size": "1.5B",
+      "quantization_level": "Q4_K_M"
+     },
+     "parameters": "",
+     "template_sha256": "eb4402837c7829a690fa845de4d7f3fd842c2adee476d5341da8a46ea9255175",
+     "capabilities": [
+      "completion",
+      "tools"
+     ]
+    },
+    "qwen3:32b": {
+     "present": true,
+     "digest": "030ee887880fc378860c2dd35101da424377520441ae4bfe7be6deff8ade7840",
+     "size": 20201253829,
+     "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen3",
+      "families": [
+       "qwen3"
+      ],
+      "parameter_size": "32.8B",
+      "quantization_level": "Q4_K_M"
+     },
+     "parameters": "repeat_penalty                 1\nstop                           \"<|im_start|>\"\nstop                           \"<|im_end|>\"\ntemperature                    0.6\ntop_k                          20\ntop_p                          0.95",
+     "template_sha256": "ae370d884f108d16e7cc8fd5259ebc5773a0afa6e078b11f4ed7e39a27e0dfc4",
+     "capabilities": [
+      "completion",
+      "tools",
+      "thinking"
+     ]
+    },
+    "qwen3:8b": {
+     "present": true,
+     "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+     "size": 5225388164,
+     "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen3",
+      "families": [
+       "qwen3"
+      ],
+      "parameter_size": "8.2B",
+      "quantization_level": "Q4_K_M"
+     },
+     "parameters": "temperature                    0.6\ntop_k                          20\ntop_p                          0.95\nrepeat_penalty                 1\nstop                           \"<|im_start|>\"\nstop                           \"<|im_end|>\"",
+     "template_sha256": "ae370d884f108d16e7cc8fd5259ebc5773a0afa6e078b11f4ed7e39a27e0dfc4",
+     "capabilities": [
+      "completion",
+      "tools",
+      "thinking"
+     ]
+    }
+   }
+  },
+  "ollama_service": {
+   "plist": "~/Library/LaunchAgents/sh.brew.ollama.plist",
+   "env": {
+    "OLLAMA_FLASH_ATTENTION": "1",
+    "OLLAMA_KV_CACHE_TYPE": "q8_0"
+   }
+  }
+ }
+}

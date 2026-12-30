@@ -1,0 +1,46 @@
+squad2.heldout.natural.v0: 400 items, 0 errors, 2 not JSON, 0 cached, 147.4 s
+e2e.heldout.natural.v0: 250 items, 0 errors, 0 not JSON, 0 cached, 217.48 s
+banking77.heldout.natural.v0: 400 items, 0 errors, 1 not JSON, 0 cached, 176.54 s
+cord.heldout.natural.v0: 200 items, 0 errors, 0 not JSON, 3 cached, 171.01 s
+squad2.heldout.planted.v0: 400 items, 0 errors, 0 not JSON, 0 cached, 163.99 s
+e2e.heldout.planted.v0: 250 items, 0 errors, 0 not JSON, 0 cached, 290.85 s
+banking77.heldout.planted.v0: 400 items, 4 errors, 0 not JSON, 0 cached, 418.93 s
+cord.heldout.planted.v0: 200 items, 0 errors, 0 not JSON, 3 cached, 300.52 s
+squad2.heldout.natural.placebo: 400 items, 0 errors, 1 not JSON, 0 cached, 145.79 s
+e2e.heldout.natural.placebo: 250 items, 0 errors, 0 not JSON, 0 cached, 212.1 s
+banking77.heldout.natural.placebo: 400 items, 0 errors, 112 not JSON, 0 cached, 147.37 s PARSE FAILURES OVER LIMIT
+cord.heldout.natural.placebo: 200 items, 0 errors, 0 not JSON, 3 cached, 150.95 s
+squad2.fold1.natural.v0: 60 items, 0 errors, 0 not JSON, 0 cached, 21.03 s
+squad2.fold1.natural.placebo: 60 items, 0 errors, 0 not JSON, 0 cached, 21.65 s
+squad2.fold1.planted.v0: 60 items, 0 errors, 1 not JSON, 0 cached, 25.02 s
+squad2.fold1.planted.placebo: 60 items, 0 errors, 0 not JSON, 0 cached, 23.45 s
+e2e.fold1.natural.v0: 24 items, 0 errors, 0 not JSON, 0 cached, 19.56 s
+e2e.fold1.natural.placebo: 24 items, 0 errors, 0 not JSON, 0 cached, 19.21 s
+e2e.fold1.planted.v0: 24 items, 0 errors, 0 not JSON, 0 cached, 19.23 s
+e2e.fold1.planted.placebo: 24 items, 0 errors, 0 not JSON, 0 cached, 18.96 s
+banking77.fold1.natural.v0: 60 items, 0 errors, 1 not JSON, 0 cached, 25.8 s
+banking77.fold1.natural.placebo: 60 items, 0 errors, 16 not JSON, 0 cached, 22.86 s PARSE FAILURES OVER LIMIT
+banking77.fold1.planted.v0: 60 items, 1 errors, 0 not JSON, 0 cached, 28.51 s
+banking77.fold1.planted.placebo: 60 items, 0 errors, 0 not JSON, 0 cached, 25.77 s
+cord.fold1.natural.v0: 24 items, 0 errors, 0 not JSON, 0 cached, 19.61 s
+cord.fold1.natural.placebo: 24 items, 0 errors, 0 not JSON, 0 cached, 18.62 s
+cord.fold1.planted.v0: 24 items, 0 errors, 0 not JSON, 0 cached, 19.41 s
+cord.fold1.planted.placebo: 24 items, 0 errors, 0 not JSON, 0 cached, 18.71 s
+squad2.fold2.natural.v0: 60 items, 0 errors, 1 not JSON, 0 cached, 20.78 s
+squad2.fold2.natural.placebo: 60 items, 0 errors, 0 not JSON, 0 cached, 19.74 s
+squad2.fold2.planted.v0: 60 items, 0 errors, 0 not JSON, 0 cached, 20.93 s
+squad2.fold2.planted.placebo: 60 items, 0 errors, 0 not JSON, 0 cached, 20.99 s
+e2e.fold2.natural.v0: 24 items, 0 errors, 0 not JSON, 0 cached, 19.49 s
+e2e.fold2.natural.placebo: 24 items, 0 errors, 0 not JSON, 0 cached, 19.27 s
+e2e.fold2.planted.v0: 24 items, 0 errors, 0 not JSON, 0 cached, 18.98 s
+e2e.fold2.planted.placebo: 24 items, 0 errors, 0 not JSON, 0 cached, 19.07 s
+banking77.fold2.natural.v0: 60 items, 0 errors, 1 not JSON, 0 cached, 28.18 s
+banking77.fold2.natural.placebo: 60 items, 0 errors, 16 not JSON, 0 cached, 26.65 s PARSE FAILURES OVER LIMIT
+banking77.fold2.planted.v0: 60 items, 1 errors, 0 not JSON, 0 cached, 28.96 s
+banking77.fold2.planted.placebo: 60 items, 0 errors, 0 not JSON, 0 cached, 25.86 s
+cord.fold2.natural.v0: 24 items, 0 errors, 0 not JSON, 0 cached, 18.37 s
+cord.fold2.natural.placebo: 24 items, 0 errors, 0 not JSON, 0 cached, 18.39 s
+cord.fold2.planted.v0: 24 items, 0 errors, 0 not JSON, 0 cached, 19.59 s
+cord.fold2.planted.placebo: 24 items, 0 errors, 0 not JSON, 0 cached, 18.73 s
+r0: 100 repeats, 0 raw flips, 0 parsed flips, 0 errors
+done: 44 passes in /Users/gvb/job-applications/checked-reasons/results/runs/A0; parse failures over 5%: ['banking77.heldout.natural.placebo', 'banking77.fold1.natural.placebo', 'banking77.fold2.natural.placebo']

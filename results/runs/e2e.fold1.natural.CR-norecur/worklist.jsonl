@@ -1,0 +1,2 @@
+{"kind": "refused", "field": "priceRange", "verdict": "not_in_vocabulary", "item_id": "", "rule_id": "not_in_vocabulary-label-01", "check": "disc_test", "round": 1, "detail": "fixed 0/1, breaks 0, vetoes 0, emptied 0, net 0"}
+{"kind": "refused", "field": "near", "verdict": "wrong_kind_of_thing", "item_id": "", "rule_id": "wrong_kind_of_thing-entity_name-01", "check": "disc_test", "round": 1, "detail": "fixed 0/1, breaks 0, vetoes 0, emptied 0, net 0"}

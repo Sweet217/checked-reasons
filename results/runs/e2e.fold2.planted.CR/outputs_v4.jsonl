@@ -1,0 +1,30 @@
+{"key": "devel-1191::priceRange", "value": "low", "version": "v4", "parent": "v0"}
+{"key": "devel-1191::customerRating", "value": "5 out of 5", "version": "v4", "parent": "v0"}
+{"key": "devel-1191::area", "value": "", "version": "v4", "parent": "v0"}
+{"key": "devel-1191::near", "value": "", "version": "v4", "parent": "v0"}
+{"key": "devel-1577::priceRange", "value": "average", "version": "v4", "parent": "v0"}
+{"key": "devel-1977::area", "value": "", "version": "v4", "parent": "v0"}
+{"key": "devel-2004::area", "value": "city centre", "version": "v4", "parent": "v0"}
+{"key": "devel-2004::near", "value": "The Portland Arms", "version": "v4", "parent": "v0"}
+{"key": "devel-2023::priceRange", "value": "low", "version": "v4", "parent": "v0"}
+{"key": "devel-2023::area", "value": "city centre", "version": "v4", "parent": "v0"}
+{"key": "devel-2023::near", "value": "The Portland Arms", "version": "v4", "parent": "v0"}
+{"key": "devel-2108::food", "value": "English", "version": "v4", "parent": "v0"}
+{"key": "devel-2108::priceRange", "value": "low", "version": "v4", "parent": "v0"}
+{"key": "devel-2108::customerRating", "value": "3 out of 5", "version": "v4", "parent": "v0"}
+{"key": "devel-3031::food", "value": "British-style dishes", "version": "v4", "parent": "v0"}
+{"key": "devel-3031::priceRange", "value": "costly", "version": "v4", "parent": "v0"}
+{"key": "devel-3778::customerRating", "value": "3 out of 5", "version": "v4", "parent": "v0"}
+{"key": "devel-3778::area", "value": "", "version": "v4", "parent": "v0"}
+{"key": "devel-3778::near", "value": "", "version": "v4", "parent": "v0"}
+{"key": "devel-3802::food", "value": "English", "version": "v4", "parent": "v0"}
+{"key": "devel-3802::customerRating", "value": "3 out of 5", "version": "v4", "parent": "v0"}
+{"key": "devel-3802::near", "value": "The Sorrento", "version": "v4", "parent": "v0"}
+{"key": "devel-3836::eatType", "value": "", "version": "v4", "parent": "v0"}
+{"key": "devel-3836::food", "value": "", "version": "v4", "parent": "v0"}
+{"key": "devel-3836::priceRange", "value": "", "version": "v4", "parent": "v0"}
+{"key": "devel-3836::customerRating", "value": "high", "version": "v4", "parent": "v0"}
+{"key": "devel-3836::area", "value": "", "version": "v4", "parent": "v0"}
+{"key": "devel-4194::near", "value": "the Ranch", "version": "v4", "parent": "v0"}
+{"key": "devel-4297::area", "value": "riverside", "version": "v4", "parent": "v0"}
+{"key": "devel-4297::near", "value": "Ranch", "version": "v4", "parent": "v0"}

@@ -1,0 +1,24 @@
+{
+ "run_id": "cord.fold3.natural.REFLECT",
+ "task": "cord",
+ "condition": "REFLECT",
+ "fold": "fold3",
+ "variant": "natural",
+ "status": "finished",
+ "finished": "2026-12-29T00:53:13-0600",
+ "config_sha256": "aa33904cdbcd15288f41caf05da8342bb988ac96928840110e203cc7789fe6b8",
+ "rounds": 2,
+ "spent": {
+  "critic_calls": 34,
+  "task_calls": 78,
+  "total_calls": null
+ },
+ "budget": {
+  "task_calls": 78,
+  "critic_calls": 33,
+  "total": 111,
+  "source": "call_log",
+  "log_lines": 111
+ },
+ "budget_from": "cord.fold3.natural.CR"
+}

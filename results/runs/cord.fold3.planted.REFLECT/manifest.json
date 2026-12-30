@@ -1,0 +1,24 @@
+{
+ "run_id": "cord.fold3.planted.REFLECT",
+ "task": "cord",
+ "condition": "REFLECT",
+ "fold": "fold3",
+ "variant": "planted",
+ "status": "finished",
+ "finished": "2026-12-29T00:59:39-0600",
+ "config_sha256": "aa33904cdbcd15288f41caf05da8342bb988ac96928840110e203cc7789fe6b8",
+ "rounds": 2,
+ "spent": {
+  "critic_calls": 37,
+  "task_calls": 80,
+  "total_calls": null
+ },
+ "budget": {
+  "task_calls": 85,
+  "critic_calls": 30,
+  "total": 115,
+  "source": "call_log",
+  "log_lines": 115
+ },
+ "budget_from": "cord.fold3.planted.CR"
+}

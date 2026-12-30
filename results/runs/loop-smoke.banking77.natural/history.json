@@ -1,0 +1,30 @@
+{
+ "format": "checked-reasons/prompt-history/1",
+ "task": "banking77",
+ "variant": "natural",
+ "template_sha256": "b933cd7ac68102baaac9511e98b0258045bc0c48349e126a43cd57c030d8fd98",
+ "versions": [
+  {
+   "id": "v0",
+   "parent": null,
+   "round": 0,
+   "rule_id": null,
+   "field": null,
+   "rules_by_field": {},
+   "instructions": {},
+   "prompt_sha8": "d8c49656",
+   "variant": "natural",
+   "instruction": "",
+   "block_sha8_before": "",
+   "block_sha8_after": "",
+   "effect": null,
+   "members": [],
+   "checks": {}
+  }
+ ],
+ "rules": {},
+ "rule_keys": {},
+ "refusals": [],
+ "next_version": 1,
+ "rule_counts": []
+}

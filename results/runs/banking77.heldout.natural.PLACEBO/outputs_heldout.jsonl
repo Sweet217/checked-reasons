@@ -1,0 +1,800 @@
+{"key": "test-0002::intent", "value": "card_delivery_estimate"}
+{"key": "test-0002::evidence", "value": "I ordered a card but it has not arrived"}
+{"key": "test-0006::intent", "value": "card_arrival"}
+{"key": "test-0006::evidence", "value": "Do you know if there is a tracking number for the new card you sent me?"}
+{"key": "test-0019::intent", "value": "card_delivery_estimate"}
+{"key": "test-0019::evidence", "value": "My card still hasn't arrived after 2 weeks. Is it lost?"}
+{"key": "test-0026::intent", "value": "card_delivery_estimate"}
+{"key": "test-0026::evidence", "value": "I think something went wrong with my card delivery as I haven't received it yet."}
+{"key": "test-0039::intent", "value": "card_delivery_estimate"}
+{"key": "test-0039::evidence", "value": "tracking number"}
+{"key": "test-0046::intent", "value": "readd_card_to_app"}
+{"key": "test-0046::evidence", "value": "How do I re-add a card to the app?"}
+{"key": "test-0048::intent", "value": "activate_my_card"}
+{"key": "test-0048::evidence", "value": "Can I put my old card back into the system? I just found it/"}
+{"key": "test-0050::intent", "value": "card_linking"}
+{"key": "test-0050::evidence", "value": "link a new card"}
+{"key": "test-0055::intent", "value": {"bad_format": "activate_my_card\nI need to reactivate my lost or stolen card.", "witness": "reply is not JSON"}}
+{"key": "test-0055::evidence", "value": {"bad_format": "activate_my_card\nI need to reactivate my lost or stolen card.", "witness": "reply is not JSON"}}
+{"key": "test-0067::intent", "value": "activate_my_card"}
+{"key": "test-0067::evidence", "value": "how do I link a card I already have"}
+{"key": "test-0086::intent", "value": {"bad_format": "RULES: verify_source_of_funds\nEVIDENCE: How often do your exchange rates change", "witness": "reply is not JSON"}}
+{"key": "test-0086::evidence", "value": {"bad_format": "RULES: verify_source_of_funds\nEVIDENCE: How often do your exchange rates change", "witness": "reply is not JSON"}}
+{"key": "test-0094::intent", "value": {"bad_format": "exchange_rate  \nThe exchange rate on this app.", "witness": "reply is not JSON"}}
+{"key": "test-0094::evidence", "value": {"bad_format": "exchange_rate  \nThe exchange rate on this app.", "witness": "reply is not JSON"}}
+{"key": "test-0110::intent", "value": {"bad_format": "verify_source_of_funds\nThe customer is asking about the origin of the exchange rates used by the bank.", "witness": "reply is not JSON"}}
+{"key": "test-0110::evidence", "value": {"bad_format": "verify_source_of_funds\nThe customer is asking about the origin of the exchange rates used by the bank.", "witness": "reply is not JSON"}}
+{"key": "test-0114::intent", "value": "request_refund"}
+{"key": "test-0114::evidence", "value": "Can you tell me the foreign exchange rate?"}
+{"key": "test-0119::intent", "value": "exchange_rate"}
+{"key": "test-0119::evidence", "value": "What is the current exchange rate for me?"}
+{"key": "test-0134::intent", "value": "wrong_exchange_rate_for_cash_withdrawal"}
+{"key": "test-0134::evidence", "value": "I bought an item and noticed the exchange rate was not correct."}
+{"key": "test-0142::intent", "value": {"bad_format": "verify_source_of_funds, They charged me wrong for a currency exchange on a purchase.", "witness": "reply is not JSON"}}
+{"key": "test-0142::evidence", "value": {"bad_format": "verify_source_of_funds, They charged me wrong for a currency exchange on a purchase.", "witness": "reply is not JSON"}}
+{"key": "test-0147::intent", "value": "verify_source_of_funds"}
+{"key": "test-0147::evidence", "value": "I need you to check the official interbank exchange please."}
+{"key": "test-0153::intent", "value": "declined_cash_withdrawal"}
+{"key": "test-0153::evidence", "value": "The incorrect rate was used in my foreign purchase"}
+{"key": "test-0170::intent", "value": "cash_withdrawal_charge"}
+{"key": "test-0170::evidence", "value": "extra charge_on_statement"}
+{"key": "test-0187::intent", "value": "balance_not_updated_after_bank_transfer"}
+{"key": "test-0187::evidence", "value": "extra_charge_on_statement"}
+{"key": "test-0202::intent", "value": "Refund_not_showing_up"}
+{"key": "test-0202::evidence", "value": "My transaction is still showing that is pending from my cash withdrawal."}
+{"key": "test-0212::intent", "value": "pending_cash_withdrawal"}
+{"key": "test-0212::evidence", "value": "My cash in the ATM is still pending"}
+{"key": "test-0217::intent", "value": {"bad_format": "verify_source_of_funds\nwhy_verify_identity\nwrong_amount_of_cash_received", "witness": "reply is not JSON"}}
+{"key": "test-0217::evidence", "value": {"bad_format": "verify_source_of_funds\nwhy_verify_identity\nwrong_amount_of_cash_received", "witness": "reply is not JSON"}}
+{"key": "test-0223::intent", "value": "request_refund"}
+{"key": "test-0223::evidence", "value": "Is my cash withdrawal pending?"}
+{"key": "test-0232::intent", "value": "card_swallowed"}
+{"key": "test-0232::evidence", "value": {"bad_format": "I tried to take money from my card, but it didn't work. Later I saw that the transaction is still in progress. What's going on?", "witness": "25 words, over the limit of 20"}}
+{"key": "test-0263::intent", "value": {"bad_format": "supported_cards_and_currencies\nCan you tell me what currency I can have?", "witness": "reply is not JSON"}}
+{"key": "test-0263::evidence", "value": {"bad_format": "supported_cards_and_currencies\nCan you tell me what currency I can have?", "witness": "reply is not JSON"}}
+{"key": "test-0284::intent", "value": "card_arrival"}
+{"key": "test-0284::evidence", "value": "I'm just wondering when my card will get here."}
+{"key": "test-0302::intent", "value": {"bad_format": "CARD_ARRIVAL  \nThe customer wants to know when their new card is expected to be delivered.", "witness": "reply is not JSON"}}
+{"key": "test-0302::evidence", "value": {"bad_format": "CARD_ARRIVAL  \nThe customer wants to know when their new card is expected to be delivered.", "witness": "reply is not JSON"}}
+{"key": "test-0304::intent", "value": "card_arrival"}
+{"key": "test-0304::evidence", "value": "When will the card arrive?"}
+{"key": "test-0319::intent", "value": "card_delivery_estimate"}
+{"key": "test-0319::evidence", "value": "Can I have it be delivered at a certain time?"}
+{"key": "test-0321::intent", "value": "inquire_about_auto_top_up_limit"}
+{"key": "test-0321::evidence", "value": "Is there a limit when using auto top-up?"}
+{"key": "test-0326::intent", "value": "balance_not_updated_after_bank_transfer"}
+{"key": "test-0326::evidence", "value": "If there isn't much money left can it automatically top-up?"}
+{"key": "test-0330::intent", "value": "locate_auto_top_feature"}
+{"key": "test-0330::evidence", "value": "Where can I find the \"auto-top\" feature?"}
+{"key": "test-0337::intent", "value": "get_disposable_virtual_card"}
+{"key": "test-0337::evidence", "value": "Why are there limits on auto top-up?"}
+{"key": "test-0352::intent", "value": "inquire_about_top_up_options"}
+{"key": "test-0352::evidence", "value": "If there isn't much money left?"}
+{"key": "test-0358::intent", "value": "inquire_about_auto_top_up_limit"}
+{"key": "test-0358::evidence", "value": "What is the highest limit for Auto Top?"}
+{"key": "test-0360::intent", "value": "card_not_working"}
+{"key": "test-0360::evidence", "value": "I've tried my card a bunch of times and it never worked."}
+{"key": "test-0367::intent", "value": "card_not_working"}
+{"key": "test-0367::evidence", "value": "Can you please identify the problem with my bank card?"}
+{"key": "test-0377::intent", "value": "card_payment_wrong_exchange_rate"}
+{"key": "test-0377::evidence", "value": "My card was declined today when eating"}
+{"key": "test-0378::intent", "value": "card_not_working"}
+{"key": "test-0378::evidence", "value": "My card doesn't work."}
+{"key": "test-0384::intent", "value": "card_not_working"}
+{"key": "test-0384::evidence", "value": "My card is broke, what do I do?"}
+{"key": "test-0405::intent", "value": "How to use the app to convert currencies"}
+{"key": "test-0405::evidence", "value": "How do I convert currencies with the app?"}
+{"key": "test-0413::intent", "value": "request_refund"}
+{"key": "test-0413::evidence", "value": "Can I get some money exchanged?"}
+{"key": "test-0415::intent", "value": "Exchange currency"}
+{"key": "test-0415::evidence", "value": "How do I exchange my GBP to AUD?"}
+{"key": "test-0420::intent", "value": {"bad_format": "supported_cards_and_currencies  \nExchange via app", "witness": "reply is not JSON"}}
+{"key": "test-0420::evidence", "value": {"bad_format": "supported_cards_and_currencies  \nExchange via app", "witness": "reply is not JSON"}}
+{"key": "test-0423::intent", "value": "change_pin"}
+{"key": "test-0423::evidence", "value": "I might need AUD instead of GBP, how to change?"}
+{"key": "test-0430::intent", "value": {"bad_format": "supported_cards_and_currencies\nCan this app help me exchange currencies?", "witness": "reply is not JSON"}}
+{"key": "test-0430::evidence", "value": {"bad_format": "supported_cards_and_currencies\nCan this app help me exchange currencies?", "witness": "reply is not JSON"}}
+{"key": "test-0435::intent", "value": "request_refund"}
+{"key": "test-0435::evidence", "value": "AUD\" and \"GBP"}
+{"key": "test-0440::intent", "value": "card_swallowed"}
+{"key": "test-0440::evidence", "value": "My entire gym bag, including my wallet, was stolen out of my locker today."}
+{"key": "test-0444::intent", "value": "card_swallowed"}
+{"key": "test-0444::evidence", "value": "My card is lost! What can I do?"}
+{"key": "test-0449::intent", "value": "lost_or_stolen_card"}
+{"key": "test-0449::evidence", "value": "Help. I have a stolen card!"}
+{"key": "test-0453::intent", "value": {"bad_format": "verify_my_identity\nIs a copy of the police report necessary for completing the report process?", "witness": "reply is not JSON"}}
+{"key": "test-0453::evidence", "value": {"bad_format": "verify_my_identity\nIs a copy of the police report necessary for completing the report process?", "witness": "reply is not JSON"}}
+{"key": "test-0456::intent", "value": "** freeze_card"}
+{"key": "test-0456::evidence", "value": "** Can you freeze my card it was stolen"}
+{"key": "test-0473::intent", "value": "lost_or_stolen_card"}
+{"key": "test-0473::evidence", "value": "I believe my credit card was stolen."}
+{"key": "test-0484::intent", "value": "age_limit"}
+{"key": "test-0484::evidence", "value": "How old do we have to be?"}
+{"key": "test-0494::intent", "value": {"bad_format": "age_limit\nThe customer wants to know the minimum age requirement to open an account.", "witness": "reply is not JSON"}}
+{"key": "test-0494::evidence", "value": {"bad_format": "age_limit\nThe customer wants to know the minimum age requirement to open an account.", "witness": "reply is not JSON"}}
+{"key": "test-0496::intent", "value": "request_refund"}
+{"key": "test-0496::evidence", "value": "Can I open a bank account for my newborn baby?"}
+{"key": "test-0500::intent", "value": "request_refund"}
+{"key": "test-0500::evidence", "value": "Can my 19 year old daughter open a savings account at the bank?"}
+{"key": "test-0502::intent", "value": "inquire_age_limit"}
+{"key": "test-0502::evidence", "value": "What's the minimum age for opening an account?"}
+{"key": "test-0514::intent", "value": {"bad_format": "age_limit\nFIELD: Evidence (evidence):\nFORMAT: At most 20 words copied from the message.\nAGE: 3-18", "witness": "reply is not JSON"}}
+{"key": "test-0514::evidence", "value": {"bad_format": "age_limit\nFIELD: Evidence (evidence):\nFORMAT: At most 20 words copied from the message.\nAGE: 3-18", "witness": "reply is not JSON"}}
+{"key": "test-0525::intent", "value": "verify_my_identity"}
+{"key": "test-0525::evidence", "value": "I used the wrong ping too many times and now the account is blocked."}
+{"key": "test-0528::intent", "value": "passcode_forgotten"}
+{"key": "test-0528::evidence", "value": "** When I put the wrong pin too much, I got blocked, so can you help me unblock my pin."}
+{"key": "test-0541::intent", "value": "password_forgotten"}
+{"key": "test-0541::evidence", "value": "Help! I forgot my PIN and have been locked out of using my card."}
+{"key": "test-0551::intent", "value": "reactivate_pin"}
+{"key": "test-0551::evidence", "value": "Can I reactivate my PIN?"}
+{"key": "test-0566::intent", "value": "card_swallowed"}
+{"key": "test-0566::evidence", "value": "I've been unable to pay contactless with my card for over a week now."}
+{"key": "test-0569::intent", "value": "card_not_working"}
+{"key": "test-0569::evidence", "value": {"bad_format": "Do I need to replace my card if it didn't work when I tried to pay contactless at the shop today?", "witness": "21 words, over the limit of 20"}}
+{"key": "test-0572::intent", "value": "contactless_not_working"}
+{"key": "test-0572::evidence", "value": "Contactless isn't working for me"}
+{"key": "test-0574::intent", "value": "verify_my_identity"}
+{"key": "test-0574::evidence", "value": "How do I check my security settings to allow contactless pay?"}
+{"key": "test-0578::intent", "value": "card_swallowed"}
+{"key": "test-0578::evidence", "value": "My contactless is not working"}
+{"key": "test-0584::intent", "value": "card_not_working"}
+{"key": "test-0584::evidence", "value": "contactless_not_working"}
+{"key": "test-0600::intent", "value": "transfer_fee_charged"}
+{"key": "test-0600::evidence", "value": "how much do you charge to accept transfers"}
+{"key": "test-0602::intent", "value": "Need information about transfer fees"}
+{"key": "test-0602::evidence", "value": "I need to make a transfer, what will the fee be?"}
+{"key": "test-0609::intent", "value": {"bad_format": "supported_cards_and_currencies\ntransfer_into_account", "witness": "reply is not JSON"}}
+{"key": "test-0609::evidence", "value": {"bad_format": "supported_cards_and_currencies\ntransfer_into_account", "witness": "reply is not JSON"}}
+{"key": "test-0614::intent", "value": "Is there a transfer fee?"}
+{"key": "test-0614::evidence", "value": "Will a transfer incur a fee?"}
+{"key": "test-0615::intent", "value": "inquiry_about_transfer_charges"}
+{"key": "test-0615::evidence", "value": "Are there charges for receiving a SEPA transfer?"}
+{"key": "test-0618::intent", "value": "balance_not_updated_after_top_up"}
+{"key": "test-0618::evidence", "value": "top_up_failed"}
+{"key": "test-0625::intent", "value": "Is there a fee for top-up via bank transfer?"}
+{"key": "test-0625::evidence", "value": "Is there a charge for topping up by transfer?"}
+{"key": "test-0644::intent", "value": "card_top_up_failed"}
+{"key": "test-0644::evidence", "value": "Is there a reason my top up hasn't gone through"}
+{"key": "test-0647::intent", "value": "top_up_failed"}
+{"key": "test-0647::evidence", "value": "I've already topped up, but I cannot see the funds being available."}
+{"key": "test-0655::intent", "value": "top_up_failed"}
+{"key": "test-0655::evidence", "value": "All it says is pending, pending, pending!"}
+{"key": "test-0660::intent", "value": "why_verify_identity"}
+{"key": "test-0660::evidence", "value": "Why hasn't my top-up been completed?"}
+{"key": "test-0670::intent", "value": "top_up_failed"}
+{"key": "test-0670::evidence", "value": "My top up hasn't worked, it's been stuck in pending for the last couple hours"}
+{"key": "test-0674::intent", "value": "top_up_by_card_charge"}
+{"key": "test-0674::evidence", "value": {"bad_format": "I tried to top up today (my first time ever) and it's been stuck at \"pending\" for over an hour now.", "witness": "21 words, over the limit of 20"}}
+{"key": "test-0676::intent", "value": "Card not working"}
+{"key": "test-0676::evidence", "value": "Topping up my card is not working because I believe the top up is pending"}
+{"key": "test-0693::intent", "value": "cancel_transfer"}
+{"key": "test-0693::evidence", "value": "Help me cancel my transaction"}
+{"key": "test-0697::intent", "value": {"bad_format": "terminate_account\nreverted_card_payment?", "witness": "reply is not JSON"}}
+{"key": "test-0697::evidence", "value": {"bad_format": "terminate_account\nreverted_card_payment?", "witness": "reply is not JSON"}}
+{"key": "test-0698::intent", "value": "cancel_transfer"}
+{"key": "test-0698::evidence", "value": "I'd like to cancel a transfer"}
+{"key": "test-0702::intent", "value": {"bad_format": "terminate_account\ncancel_transfer", "witness": "reply is not JSON"}}
+{"key": "test-0702::evidence", "value": {"bad_format": "terminate_account\ncancel_transfer", "witness": "reply is not JSON"}}
+{"key": "test-0704::intent", "value": "transfer_fee_charged"}
+{"key": "test-0704::evidence", "value": "I made a mistake with a transaction!"}
+{"key": "test-0712::intent", "value": {"bad_format": "cancel_transfer\nThe customer needs to cancel a transaction.", "witness": "reply is not JSON"}}
+{"key": "test-0712::evidence", "value": {"bad_format": "cancel_transfer\nThe customer needs to cancel a transaction.", "witness": "reply is not JSON"}}
+{"key": "test-0732::intent", "value": "get_top_up_limits"}
+{"key": "test-0732::evidence", "value": "Is there a limit to top-up amounts?"}
+{"key": "test-0738::intent", "value": "get_top_up_limits"}
+{"key": "test-0738::evidence", "value": "Is there a limit to top-ups?"}
+{"key": "test-0744::intent", "value": "top_up_limits"}
+{"key": "test-0744::evidence", "value": "Are there limits to top-ups?"}
+{"key": "test-0751::intent", "value": "inquire_about_top_up_limit"}
+{"key": "test-0751::evidence", "value": "what is the most i can top up?"}
+{"key": "test-0753::intent", "value": "get_top_up_limits"}
+{"key": "test-0753::evidence", "value": "Is there an amount limit to my top-up?"}
+{"key": "test-0756::intent", "value": "balance_not_updated_after_bank_transfer"}
+{"key": "test-0756::evidence", "value": "balance_not_updated_after_cheque_or_cash_deposit"}
+{"key": "test-0767::intent", "value": "cash_withdrawal_not_recognised"}
+{"key": "test-0767::evidence", "value": {"bad_format": "The ATM gave me the wrong amount of cash today when I went to withdraw. The app says it was more.", "witness": "21 words, over the limit of 20"}}
+{"key": "test-0768::intent", "value": {"bad_format": "verify_source_of_funds\nwrong_amount_of_cash_received", "witness": "reply is not JSON"}}
+{"key": "test-0768::evidence", "value": {"bad_format": "verify_source_of_funds\nwrong_amount_of_cash_received", "witness": "reply is not JSON"}}
+{"key": "test-0821::intent", "value": "request_refund"}
+{"key": "test-0821::evidence", "value": {"bad_format": "Can I check somewhere if there will be a fee on my payment or not? Seems you are charging in some cases, what's the pattern there?", "witness": "26 words, over the limit of 20"}}
+{"key": "test-0826::intent", "value": "balance_not_updated_after_bank_transfer"}
+{"key": "test-0826::evidence", "value": "Is there a fee when you pay with your card?"}
+{"key": "test-0827::intent", "value": "card_payment_fee_charged"}
+{"key": "test-0827::evidence", "value": "I have been charged with a fee for paying with my card."}
+{"key": "test-0828::intent", "value": "balance_not_updated_after_bank_transfer"}
+{"key": "test-0828::evidence", "value": "For the first time I got a fee on my account."}
+{"key": "test-0834::intent", "value": "** Why verify identity"}
+{"key": "test-0834::evidence", "value": "** why_verify_identity"}
+{"key": "test-0849::intent", "value": "inquire_about_transfer_timing"}
+{"key": "test-0849::evidence", "value": "how long do money transfers take?"}
+{"key": "test-0862::intent", "value": {"bad_format": "transfer_timing, why_hasn_t_the_transfer_reached_the_recipient", "witness": "reply is not JSON"}}
+{"key": "test-0862::evidence", "value": {"bad_format": "transfer_timing, why_hasn_t_the_transfer_reached_the_recipient", "witness": "reply is not JSON"}}
+{"key": "test-0865::intent", "value": "request_refund"}
+{"key": "test-0865::evidence", "value": "My friend still hasn't gotten a transaction I made."}
+{"key": "test-0866::intent", "value": "balance_not_updated_after_bank_transfer"}
+{"key": "test-0866::evidence", "value": "Im waiting for my transaction to go through."}
+{"key": "test-0869::intent", "value": "inquire_about_transaction_completion_time"}
+{"key": "test-0869::evidence", "value": "How long will it take for my transaction to be completed?"}
+{"key": "test-0889::intent", "value": "supported_cards_and_currencies"}
+{"key": "test-0889::evidence", "value": "can you tell me what cards and currencies you take?"}
+{"key": "test-0901::intent", "value": {"bad_format": "supported_cards_and_currencies\nacceptance_of_fiat_currency", "witness": "reply is not JSON"}}
+{"key": "test-0901::evidence", "value": {"bad_format": "supported_cards_and_currencies\nacceptance_of_fiat_currency", "witness": "reply is not JSON"}}
+{"key": "test-0913::intent", "value": {"bad_format": "supported_cards_and_currencies  \nCan I use any currency to add money?", "witness": "reply is not JSON"}}
+{"key": "test-0913::evidence", "value": {"bad_format": "supported_cards_and_currencies  \nCan I use any currency to add money?", "witness": "reply is not JSON"}}
+{"key": "test-0919::intent", "value": {"bad_format": "supported_cards_and_currencies  \nWhich cards and currencies do you support?", "witness": "reply is not JSON"}}
+{"key": "test-0919::evidence", "value": {"bad_format": "supported_cards_and_currencies  \nWhich cards and currencies do you support?", "witness": "reply is not JSON"}}
+{"key": "test-0921::intent", "value": "get_virtual_card"}
+{"key": "test-0921::evidence", "value": "How do you get a virtual card?"}
+{"key": "test-0925::intent", "value": {"bad_format": "verify_my_identity\nWhy_verify_identity", "witness": "reply is not JSON"}}
+{"key": "test-0925::evidence", "value": {"bad_format": "verify_my_identity\nWhy_verify_identity", "witness": "reply is not JSON"}}
+{"key": "test-0927::intent", "value": "get_virtual_card"}
+{"key": "test-0927::evidence", "value": "Where is the virtual card?"}
+{"key": "test-0928::intent", "value": "card_not_working"}
+{"key": "test-0928::evidence", "value": "virtual_card_not_working"}
+{"key": "test-0933::intent", "value": "get_virtual_card"}
+{"key": "test-0933::evidence", "value": "Can you tell me where I can order a virtual card?"}
+{"key": "test-0935::intent", "value": "get_disposable_virtual_card"}
+{"key": "test-0935::evidence", "value": "Is this where I order a virtual card?"}
+{"key": "test-0938::intent", "value": "get_physical_card"}
+{"key": "test-0938::evidence", "value": "Where is the virtual card located?"}
+{"key": "test-0944::intent", "value": "get_virtual_card"}
+{"key": "test-0944::evidence", "value": "Can you help me sign up for a virtual card?"}
+{"key": "test-0945::intent", "value": "card_delivery_estimate"}
+{"key": "test-0945::evidence", "value": "Can I get a copy of the card by email?"}
+{"key": "test-0956::intent", "value": "get_physical_card"}
+{"key": "test-0956::evidence", "value": "reorder my virtual card"}
+{"key": "test-0962::intent", "value": "supported_cards_and_currencies"}
+{"key": "test-0962::evidence", "value": "Can I use my card for payment all over the world?"}
+{"key": "test-0983::intent", "value": "check_card_acceptance"}
+{"key": "test-0983::evidence", "value": "Is my card usable anywhere?"}
+{"key": "test-0985::intent", "value": "activate_my_card"}
+{"key": "test-0985::evidence", "value": "Can I use my card everywhere?"}
+{"key": "test-0992::intent", "value": "card_acceptance"}
+{"key": "test-0992::evidence", "value": "Does every place of business accept this card?"}
+{"key": "test-0993::intent", "value": "card_acceptance"}
+{"key": "test-0993::evidence", "value": "What places will accept my card?"}
+{"key": "test-0994::intent", "value": "activate_my_card"}
+{"key": "test-0994::evidence", "value": "Can I use my card anywere?"}
+{"key": "test-0995::intent", "value": "card_acceptance"}
+{"key": "test-0995::evidence", "value": "Will any business take this card?"}
+{"key": "test-1000::intent", "value": {"bad_format": "refund_not_showing_up\nExactly you asked about your top-up being canceled and if there would be a refund available.", "witness": "reply is not JSON"}}
+{"key": "test-1000::evidence", "value": {"bad_format": "refund_not_showing_up\nExactly you asked about your top-up being canceled and if there would be a refund available.", "witness": "reply is not JSON"}}
+{"key": "test-1005::intent", "value": "top_up_reverted"}
+{"key": "test-1005::evidence", "value": "transfer_not_received_by_recipient"}
+{"key": "test-1015::intent", "value": "transfer_not_received_by_recipient"}
+{"key": "test-1015::evidence", "value": "The application reverted my top-up."}
+{"key": "test-1021::intent", "value": "transfer_not_received_by_recipient"}
+{"key": "test-1021::evidence", "value": "transfer_timing"}
+{"key": "test-1025::intent", "value": "top_up_by_cash_or_cheque"}
+{"key": "test-1025::evidence", "value": "transfer_fee_charged"}
+{"key": "test-1028::intent", "value": "request_refund"}
+{"key": "test-1028::evidence", "value": "transfer_reverted_by_recipient"}
+{"key": "test-1036::intent", "value": "card_top_up_failed"}
+{"key": "test-1036::evidence", "value": "Im very upset as my top-up was canceled and I have no idea why."}
+{"key": "test-1040::intent", "value": "balance_not_updated_after_cheque_or_cash_deposit"}
+{"key": "test-1040::evidence", "value": "I tried making an update to my balance using cheque just yesterday but it doesn't appear to have worked"}
+{"key": "test-1043::intent", "value": "Refund_not_showing_up"}
+{"key": "test-1043::evidence", "value": "I don't know why the deposit I made a week ago still hasn't shown up"}
+{"key": "test-1048::intent", "value": "cash_withdrawal_not_recognised"}
+{"key": "test-1048::evidence", "value": "cash from this morning has not deposited"}
+{"key": "test-1053::intent", "value": "verify_source_of_funds"}
+{"key": "test-1053::evidence", "value": "cash deposit to my account has shown a red flag"}
+{"key": "test-1060::intent", "value": "balance_not_updated_after_cheque_or_cash_deposit"}
+{"key": "test-1060::evidence", "value": "Where is my deposit?"}
+{"key": "test-1075::intent", "value": "cash_withdrawal_not_recognised"}
+{"key": "test-1075::evidence", "value": {"bad_format": "This can't be right. There must be some mistake. Where did my cash go. You better not have lost it as I need this money asap.", "witness": "26 words, over the limit of 20"}}
+{"key": "test-1081::intent", "value": "declined_card_payment"}
+{"key": "test-1081::evidence", "value": "** There is a charge on my card that I did not make"}
+{"key": "test-1083::intent", "value": "card_payment_wrong_exchange_rate"}
+{"key": "test-1083::evidence", "value": "payment that is not mine in the app"}
+{"key": "test-1085::intent", "value": "card_payment_not_recognised"}
+{"key": "test-1085::evidence", "value": "I did not make this card payment."}
+{"key": "test-1089::intent", "value": {"bad_format": "verify_my_identity, I don't recall making that payment?", "witness": "reply is not JSON"}}
+{"key": "test-1089::evidence", "value": {"bad_format": "verify_my_identity, I don't recall making that payment?", "witness": "reply is not JSON"}}
+{"key": "test-1097::intent", "value": "card_payment_not_recognised"}
+{"key": "test-1097::evidence", "value": "There is a card payment I do not recognise."}
+{"key": "test-1104::intent", "value": "request_refund"}
+{"key": "test-1104::evidence", "value": "I have a payment listed in error"}
+{"key": "test-1109::intent", "value": {"bad_format": "verify_source_of_funds\nwrong_amount_of_cash_received", "witness": "reply is not JSON"}}
+{"key": "test-1109::evidence", "value": {"bad_format": "verify_source_of_funds\nwrong_amount_of_cash_received", "witness": "reply is not JSON"}}
+{"key": "test-1111::intent", "value": "card_payment_not_recognised"}
+{"key": "test-1111::evidence", "value": "I know I didn't make this payment showing up on my card, I don't remember this person at all."}
+{"key": "test-1116::intent", "value": {"bad_format": "verify_source_of_funds  \nI think there has been a purchase made that wasn't by me.", "witness": "reply is not JSON"}}
+{"key": "test-1116::evidence", "value": {"bad_format": "verify_source_of_funds  \nI think there has been a purchase made that wasn't by me.", "witness": "reply is not JSON"}}
+{"key": "test-1117::intent", "value": {"bad_format": "verify_source_of_funds\nThe fraudulent charge on your statement needs verification.", "witness": "reply is not JSON"}}
+{"key": "test-1117::evidence", "value": {"bad_format": "verify_source_of_funds\nThe fraudulent charge on your statement needs verification.", "witness": "reply is not JSON"}}
+{"key": "test-1124::intent", "value": "change_pin"}
+{"key": "test-1124::evidence", "value": "got married, need to change account name"}
+{"key": "test-1142::intent", "value": "get_disposable_virtual_card"}
+{"key": "test-1142::evidence", "value": "Where can I go to update my personal profile?"}
+{"key": "test-1145::intent", "value": "change_pin"}
+{"key": "test-1145::evidence", "value": "need help changing my last name on my account."}
+{"key": "test-1153::intent", "value": "edit_personal_details"}
+{"key": "test-1153::evidence", "value": "moved"}
+{"key": "test-1156::intent", "value": {"bad_format": "change_personal_details\nCHANGE_PERSONAL_DETAILS", "witness": "reply is not JSON"}}
+{"key": "test-1156::evidence", "value": {"bad_format": "change_personal_details\nCHANGE_PERSONAL_DETAILS", "witness": "reply is not JSON"}}
+{"key": "test-1159::intent", "value": "change_pin"}
+{"key": "test-1159::evidence", "value": "What do I need to do to change the address on my account?"}
+{"key": "test-1160::intent", "value": {"bad_format": "verify_my_identity\nWhy do you require so many details about my identity?", "witness": "reply is not JSON"}}
+{"key": "test-1160::evidence", "value": {"bad_format": "verify_my_identity\nWhy do you require so many details about my identity?", "witness": "reply is not JSON"}}
+{"key": "test-1172::intent", "value": {"bad_format": "verify_my_identity\nWhy do you require all my identity details?", "witness": "reply is not JSON"}}
+{"key": "test-1172::evidence", "value": {"bad_format": "verify_my_identity\nWhy do you require all my identity details?", "witness": "reply is not JSON"}}
+{"key": "test-1173::intent", "value": {"bad_format": "verify_my_identity\nWhy do you need so much information to verify my identity?", "witness": "reply is not JSON"}}
+{"key": "test-1173::evidence", "value": {"bad_format": "verify_my_identity\nWhy do you need so much information to verify my identity?", "witness": "reply is not JSON"}}
+{"key": "test-1181::intent", "value": {"bad_format": "verify_my_identity\nWhy am I being asked to have an identity check?", "witness": "reply is not JSON"}}
+{"key": "test-1181::evidence", "value": {"bad_format": "verify_my_identity\nWhy am I being asked to have an identity check?", "witness": "reply is not JSON"}}
+{"key": "test-1188::intent", "value": {"bad_format": "verify_my_identity\nI want to skip verification of my identity.", "witness": "reply is not JSON"}}
+{"key": "test-1188::evidence", "value": {"bad_format": "verify_my_identity\nI want to skip verification of my identity.", "witness": "reply is not JSON"}}
+{"key": "test-1195::intent", "value": {"bad_format": "verify_my_identity\nCan I use my account if the identity verification is not complete?", "witness": "reply is not JSON"}}
+{"key": "test-1195::evidence", "value": {"bad_format": "verify_my_identity\nCan I use my account if the identity verification is not complete?", "witness": "reply is not JSON"}}
+{"key": "test-1200::intent", "value": {"bad_format": "verify_my_identity  \nI cannot verify my identity", "witness": "reply is not JSON"}}
+{"key": "test-1200::evidence", "value": {"bad_format": "verify_my_identity  \nI cannot verify my identity", "witness": "reply is not JSON"}}
+{"key": "test-1205::intent", "value": {"bad_format": "verify_my_identity  \nIt is impossible to verify my identity", "witness": "reply is not JSON"}}
+{"key": "test-1205::evidence", "value": {"bad_format": "verify_my_identity  \nIt is impossible to verify my identity", "witness": "reply is not JSON"}}
+{"key": "test-1213::intent", "value": {"bad_format": "verify_source_of_funds  \nI am not being recognized by the app.", "witness": "reply is not JSON"}}
+{"key": "test-1213::evidence", "value": {"bad_format": "verify_source_of_funds  \nI am not being recognized by the app.", "witness": "reply is not JSON"}}
+{"key": "test-1217::intent", "value": {"bad_format": "verify_my_identity  \nI cannot prove my own identity.", "witness": "reply is not JSON"}}
+{"key": "test-1217::evidence", "value": {"bad_format": "verify_my_identity  \nI cannot prove my own identity.", "witness": "reply is not JSON"}}
+{"key": "test-1229::intent", "value": {"bad_format": "verify_my_identity  \nI am unable to verify your identity", "witness": "reply is not JSON"}}
+{"key": "test-1229::evidence", "value": {"bad_format": "verify_my_identity  \nI am unable to verify your identity", "witness": "reply is not JSON"}}
+{"key": "test-1236::intent", "value": {"bad_format": "verify_my_identity\nThe app won't let me log in as myself.", "witness": "reply is not JSON"}}
+{"key": "test-1236::evidence", "value": {"bad_format": "verify_my_identity\nThe app won't let me log in as myself.", "witness": "reply is not JSON"}}
+{"key": "test-1248::intent", "value": {"bad_format": "verify_my_identity\nverify_pin", "witness": "reply is not JSON"}}
+{"key": "test-1248::evidence", "value": {"bad_format": "verify_my_identity\nverify_pin", "witness": "reply is not JSON"}}
+{"key": "test-1266::intent", "value": {"bad_format": "verify_my_identity\n\"Still can't access my account because I'm unable to verify my identity.\"", "witness": "reply is not JSON"}}
+{"key": "test-1266::evidence", "value": {"bad_format": "verify_my_identity\n\"Still can't access my account because I'm unable to verify my identity.\"", "witness": "reply is not JSON"}}
+{"key": "test-1268::intent", "value": "card_linking"}
+{"key": "test-1268::evidence", "value": "I cannot locate the card PIN."}
+{"key": "test-1284::intent", "value": "age_limit"}
+{"key": "test-1284::evidence", "value": "Are both Visa and Mastercard accepted?"}
+{"key": "test-1288::intent", "value": "choose_card_type"}
+{"key": "test-1288::evidence", "value": "How to decide if I get a Visa or Mastercard?"}
+{"key": "test-1289::intent", "value": "get_physical_card"}
+{"key": "test-1289::evidence", "value": "Can I get a mastercard?"}
+{"key": "test-1314::intent", "value": {"bad_format": "visa_or_mastercard\nsupported_cards_and_currencies", "witness": "reply is not JSON"}}
+{"key": "test-1314::evidence", "value": {"bad_format": "visa_or_mastercard\nsupported_cards_and_currencies", "witness": "reply is not JSON"}}
+{"key": "test-1317::intent", "value": "age_limit"}
+{"key": "test-1317::evidence", "value": "Can you let me know if Visa is among the card scheme assignments?"}
+{"key": "test-1365::intent", "value": "card_about_to_expire"}
+{"key": "test-1365::evidence", "value": "what is the disposable cards limit?"}
+{"key": "test-1367::intent", "value": "card_about_to_expire"}
+{"key": "test-1367::evidence", "value": "Do these virtual cards have any caps on using them?"}
+{"key": "test-1374::intent", "value": "request_refund"}
+{"key": "test-1374::evidence", "value": "Are you able to explain the restrictions of the disposable cards?"}
+{"key": "test-1386::intent", "value": "card_payment_fee_charged"}
+{"key": "test-1386::evidence", "value": "virtual_card_not_working"}
+{"key": "test-1388::intent", "value": "get_disposable_virtual_card"}
+{"key": "test-1388::evidence", "value": "I need to create several disposable cards per day."}
+{"key": "test-1408::intent", "value": "freeze_account"}
+{"key": "test-1408::evidence", "value": "Please freeze it asap"}
+{"key": "test-1409::intent", "value": "lost_or_stolen_card"}
+{"key": "test-1409::evidence", "value": "Someone else may be using my card.  There are transactions I don't recognize."}
+{"key": "test-1423::intent", "value": {"bad_format": "verify_my_identity\nverify_source_of_funds", "witness": "reply is not JSON"}}
+{"key": "test-1423::evidence", "value": {"bad_format": "verify_my_identity\nverify_source_of_funds", "witness": "reply is not JSON"}}
+{"key": "test-1425::intent", "value": {"bad_format": "terminate_account\nHow do I freeze my account?", "witness": "reply is not JSON"}}
+{"key": "test-1425::evidence", "value": {"bad_format": "terminate_account\nHow do I freeze my account?", "witness": "reply is not JSON"}}
+{"key": "test-1431::intent", "value": "card_about_to_expire"}
+{"key": "test-1431::evidence", "value": "If I feel someone has my card information, can I get a new card?"}
+{"key": "test-1443::intent", "value": "request_refund"}
+{"key": "test-1443::evidence", "value": "Is there a list of ATM machines?"}
+{"key": "test-1452::intent", "value": "locate_atm"}
+{"key": "test-1452::evidence", "value": "How can I find the nearest ATM?"}
+{"key": "test-1470::intent", "value": "request_refund"}
+{"key": "test-1470::evidence", "value": "Where can I withdraw my money?"}
+{"key": "test-1484::intent", "value": "Refund_not_showing_up"}
+{"key": "test-1484::evidence", "value": "what is this charge on my account"}
+{"key": "test-1490::intent", "value": {"bad_format": "verify_source_of_funds  \nWhy is there a direct debit payment on my app that is not from me?", "witness": "reply is not JSON"}}
+{"key": "test-1490::evidence", "value": {"bad_format": "verify_source_of_funds  \nWhy is there a direct debit payment on my app that is not from me?", "witness": "reply is not JSON"}}
+{"key": "test-1527::intent", "value": {"bad_format": "verify_my_identity\n\"Something is wrong with my passcode\"", "witness": "reply is not JSON"}}
+{"key": "test-1527::evidence", "value": {"bad_format": "verify_my_identity\n\"Something is wrong with my passcode\"", "witness": "reply is not JSON"}}
+{"key": "test-1536::intent", "value": {"bad_format": "verify_my_identity\nHow_do_I_reset_passcode?", "witness": "reply is not JSON"}}
+{"key": "test-1536::evidence", "value": {"bad_format": "verify_my_identity\nHow_do_I_reset_passcode?", "witness": "reply is not JSON"}}
+{"key": "test-1553::intent", "value": {"bad_format": "verify_my_identity\nverify_passcode", "witness": "reply is not JSON"}}
+{"key": "test-1553::evidence", "value": {"bad_format": "verify_my_identity\nverify_passcode", "witness": "reply is not JSON"}}
+{"key": "test-1563::intent", "value": "cash_withdrawal_not_recognised"}
+{"key": "test-1563::evidence", "value": "The ATM did not allow me to withdraw"}
+{"key": "test-1573::intent", "value": "unable_to_verify_identity"}
+{"key": "test-1573::evidence", "value": "I can't get money out of the ATM"}
+{"key": "test-1577::intent", "value": "Why was I declined at the ATM today when I was trying to make a withdraw?"}
+{"key": "test-1577::evidence", "value": "I was trying to make a withdraw"}
+{"key": "test-1602::intent", "value": "card_payment_not_recognised"}
+{"key": "test-1602::evidence", "value": "My card payment is still pending."}
+{"key": "test-1620::intent", "value": "why_verify_identity"}
+{"key": "test-1620::evidence", "value": "Why is a payment showing up on my card as pending?"}
+{"key": "test-1628::intent", "value": "why_verify_identity"}
+{"key": "test-1628::evidence", "value": "pending_card_payment\" \"verify_my_identity\" \"wrong_amount_of_cash_received\" \"why_verify_identity\" \"wrong_exchange_rate_for_cash_withdrawal"}
+{"key": "test-1633::intent", "value": "pending_transfer"}
+{"key": "test-1633::evidence", "value": "I bought some things this morning but the payment shows that it is pending"}
+{"key": "test-1641::intent", "value": {"bad_format": "verify_my_identity\nlost_or_stolen_phone", "witness": "reply is not JSON"}}
+{"key": "test-1641::evidence", "value": {"bad_format": "verify_my_identity\nlost_or_stolen_phone", "witness": "reply is not JSON"}}
+{"key": "test-1652::intent", "value": {"bad_format": "verify_source_of_funds\nverify_my_identity", "witness": "reply is not JSON"}}
+{"key": "test-1652::evidence", "value": {"bad_format": "verify_source_of_funds\nverify_my_identity", "witness": "reply is not JSON"}}
+{"key": "test-1665::intent", "value": "Help needed due to app malfunction"}
+{"key": "test-1665::evidence", "value": "Someone attacked me yesterday and took my things"}
+{"key": "test-1668::intent", "value": {"bad_format": "verify_my_identity\nI got mugged yesterday and lost access to the app. I need to regain it.", "witness": "reply is not JSON"}}
+{"key": "test-1668::evidence", "value": {"bad_format": "verify_my_identity\nI got mugged yesterday and lost access to the app. I need to regain it.", "witness": "reply is not JSON"}}
+{"key": "test-1687::intent", "value": "return_item"}
+{"key": "test-1687::evidence", "value": "want to return an item"}
+{"key": "test-1690::intent", "value": "cancel_transfer"}
+{"key": "test-1690::evidence", "value": "I need to cancel an order I recently made and start processing a refund"}
+{"key": "test-1709::intent", "value": {"bad_format": "refund_not_showing_up\nrequest_refund\nrefund_not_showing_up", "witness": "reply is not JSON"}}
+{"key": "test-1709::evidence", "value": {"bad_format": "refund_not_showing_up\nrequest_refund\nrefund_not_showing_up", "witness": "reply is not JSON"}}
+{"key": "test-1713::intent", "value": {"bad_format": "refund_not_showing_up\nwrong_amount_of_cash_received\nwhy_verify_identity\nwrong_exchange_rate_for_cash_withdrawal", "witness": "reply is not JSON"}}
+{"key": "test-1713::evidence", "value": {"bad_format": "refund_not_showing_up\nwrong_amount_of_cash_received\nwhy_verify_identity\nwrong_exchange_rate_for_cash_withdrawal", "witness": "reply is not JSON"}}
+{"key": "test-1718::intent", "value": {"bad_format": "refund_not_showing_up  \nExactly one label from the list, copied exactly.", "witness": "reply is not JSON"}}
+{"key": "test-1718::evidence", "value": {"bad_format": "refund_not_showing_up  \nExactly one label from the list, copied exactly.", "witness": "reply is not JSON"}}
+{"key": "test-1719::intent", "value": {"bad_format": "terminate_account\ncancel_transfer", "witness": "reply is not JSON"}}
+{"key": "test-1719::evidence", "value": {"bad_format": "terminate_account\ncancel_transfer", "witness": "reply is not JSON"}}
+{"key": "test-1736::intent", "value": "why_verify_identity"}
+{"key": "test-1736::evidence", "value": "Unable to verify identity"}
+{"key": "test-1765::intent", "value": "Refund_not_showing_up"}
+{"key": "test-1765::evidence", "value": {"bad_format": "I need help. I asked for a refund from a merchant a while ago, but I have not gotten my money back. I keep checking my account, but nothing is showing up.", "witness": "32 words, over the limit of 20"}}
+{"key": "test-1797::intent", "value": "request_refund"}
+{"key": "test-1797::evidence", "value": {"bad_format": "I would like some help getting a refund back from a seller. It still isn't showing up on my statement and I requested this a long time ago. I'm not sure why it's not returned yet.", "witness": "36 words, over the limit of 20"}}
+{"key": "test-1802::intent", "value": {"bad_format": "verify_source_of_funds  \nWhy verify_identity  \nwrong_amount_of_cash_received  \nwrong_exchange_rate_for_cash_withdrawal", "witness": "reply is not JSON"}}
+{"key": "test-1802::evidence", "value": {"bad_format": "verify_source_of_funds  \nWhy verify_identity  \nwrong_amount_of_cash_received  \nwrong_exchange_rate_for_cash_withdrawal", "witness": "reply is not JSON"}}
+{"key": "test-1810::intent", "value": {"bad_format": "verify_source_of_funds  \nWhy verify identity?", "witness": "reply is not JSON"}}
+{"key": "test-1810::evidence", "value": {"bad_format": "verify_source_of_funds  \nWhy verify identity?", "witness": "reply is not JSON"}}
+{"key": "test-1816::intent", "value": "card_payment_not_recognised"}
+{"key": "test-1816::evidence", "value": "I have a card payment that was declined"}
+{"key": "test-1829::intent", "value": "why_verify_identity"}
+{"key": "test-1829::evidence", "value": "Do you know why my card payment is declined?"}
+{"key": "test-1837::intent", "value": "card_payment_wrong_exchange_rate"}
+{"key": "test-1837::evidence", "value": "I tried using my card and it kept getting declined"}
+{"key": "test-1839::intent", "value": "Why is my payment being declined?"}
+{"key": "test-1839::evidence", "value": "I tried several times already with this card"}
+{"key": "test-1840::intent", "value": "Transfer not received by recipient"}
+{"key": "test-1840::evidence", "value": "I did transfer, why is it pending"}
+{"key": "test-1845::intent", "value": "pending_transfer"}
+{"key": "test-1845::evidence", "value": "i transfered, it's still pending"}
+{"key": "test-1869::intent", "value": {"bad_format": "transfer_not_received_by_recipient\ntransfer_timing", "witness": "reply is not JSON"}}
+{"key": "test-1869::evidence", "value": {"bad_format": "transfer_not_received_by_recipient\ntransfer_timing", "witness": "reply is not JSON"}}
+{"key": "test-1870::intent", "value": "transfer_not_received_by_recipient"}
+{"key": "test-1870::evidence", "value": "Why does my transfer say 'pending'?"}
+{"key": "test-1875::intent", "value": "transfer_fee_charged"}
+{"key": "test-1875::evidence", "value": "Will I be charged a fee?"}
+{"key": "test-1877::intent", "value": "transfer_not_received_by_recipient"}
+{"key": "test-1877::evidence", "value": "My transfer hasn't gone through yet."}
+{"key": "test-1892::intent", "value": {"bad_format": "terminate_account\nI would like to close my account.", "witness": "reply is not JSON"}}
+{"key": "test-1892::evidence", "value": {"bad_format": "terminate_account\nI would like to close my account.", "witness": "reply is not JSON"}}
+{"key": "test-1899::intent", "value": {"bad_format": "terminate_account\nHow do I get rid of my account ASAP?", "witness": "reply is not JSON"}}
+{"key": "test-1899::evidence", "value": {"bad_format": "terminate_account\nHow do I get rid of my account ASAP?", "witness": "reply is not JSON"}}
+{"key": "test-1919::intent", "value": {"bad_format": "terminate_account\nCan you terminate my account?", "witness": "reply is not JSON"}}
+{"key": "test-1919::evidence", "value": {"bad_format": "terminate_account\nCan you terminate my account?", "witness": "reply is not JSON"}}
+{"key": "test-1934::intent", "value": "atm_support"}
+{"key": "test-1934::evidence", "value": "My ATM got stuck"}
+{"key": "test-1944::intent", "value": "card_swallowed"}
+{"key": "test-1944::evidence", "value": "ATM swallowed my card"}
+{"key": "test-1947::intent", "value": "card_swallowed"}
+{"key": "test-1947::evidence", "value": "The stupid machine just swallowed my card!! I need a new one ASAP"}
+{"key": "test-1972::intent", "value": "Refund_not_showing_up"}
+{"key": "test-1972::evidence", "value": {"bad_format": "It appears that I am being double charged for some items that I have purchased this past week. Please review and correct.", "witness": "22 words, over the limit of 20"}}
+{"key": "test-1977::intent", "value": "verify_my_identity"}
+{"key": "test-1977::evidence", "value": "I see what looks like duplicate charges on account."}
+{"key": "test-1986::intent", "value": "transaction_charged_twice"}
+{"key": "test-1986::evidence", "value": "I've been charged more than once for the same transaction"}
+{"key": "test-1989::intent", "value": "transaction_charged_twice"}
+{"key": "test-1989::evidence", "value": "why_verify_identity"}
+{"key": "test-2005::intent", "value": {"bad_format": "verify_source_of_funds\nThe source of your funds.", "witness": "reply is not JSON"}}
+{"key": "test-2005::evidence", "value": {"bad_format": "verify_source_of_funds\nThe source of your funds.", "witness": "reply is not JSON"}}
+{"key": "test-2016::intent", "value": {"bad_format": "verify_my_identity\nI need my funds verified.", "witness": "reply is not JSON"}}
+{"key": "test-2016::evidence", "value": {"bad_format": "verify_my_identity\nI need my funds verified.", "witness": "reply is not JSON"}}
+{"key": "test-2017::intent", "value": {"bad_format": "verify_source_of_funds\nThe customer needs help verifying how the money arrived.", "witness": "reply is not JSON"}}
+{"key": "test-2017::evidence", "value": {"bad_format": "verify_source_of_funds\nThe customer needs help verifying how the money arrived.", "witness": "reply is not JSON"}}
+{"key": "test-2021::intent", "value": {"bad_format": "verify_source_of_funds\nVerify source of funds", "witness": "reply is not JSON"}}
+{"key": "test-2021::evidence", "value": {"bad_format": "verify_source_of_funds\nVerify source of funds", "witness": "reply is not JSON"}}
+{"key": "test-2030::intent", "value": {"bad_format": "verify_source_of_funds  \nHow can I see where my money comes from?", "witness": "reply is not JSON"}}
+{"key": "test-2030::evidence", "value": {"bad_format": "verify_source_of_funds  \nHow can I see where my money comes from?", "witness": "reply is not JSON"}}
+{"key": "test-2040::intent", "value": "inquire_about_transfer_timings"}
+{"key": "test-2040::evidence", "value": "What is the number of days I have to wait for my Europe transfer?"}
+{"key": "test-2041::intent", "value": "inquire_transfer_time"}
+{"key": "test-2041::evidence", "value": "What is the wait time for a transfer from the US?"}
+{"key": "test-2048::intent", "value": "inquire_about_transfer_timings"}
+{"key": "test-2048::evidence", "value": "how long dies it take for transfers to reflect on my balance"}
+{"key": "test-2053::intent", "value": "Verify identity"}
+{"key": "test-2053::evidence", "value": "Will my transfer immediately show up in my account?"}
+{"key": "test-2057::intent", "value": "inquiry_about_funds_transfers"}
+{"key": "test-2057::evidence", "value": "How long does it take for funds to come through the US to my account?"}
+{"key": "test-2058::intent", "value": "inquire_about_transfer_wait_time"}
+{"key": "test-2058::evidence", "value": "How long is my Europe transfer wait?"}
+{"key": "test-2072::intent", "value": "inquire_transfer_timing"}
+{"key": "test-2072::evidence", "value": "How long to I have to wait for a transfer to reach my account?"}
+{"key": "test-2081::intent", "value": "card_payment_not_recognised"}
+{"key": "test-2081::evidence", "value": "My card payment was reverted."}
+{"key": "test-2083::intent", "value": "card_payment_wrong_exchange_rate"}
+{"key": "test-2083::evidence", "value": "My card payment was cancelled."}
+{"key": "test-2085::intent", "value": "card_payment_not_recognised"}
+{"key": "test-2085::evidence", "value": "transfer_fee_charged"}
+{"key": "test-2086::intent", "value": "card_payment_not_recognised"}
+{"key": "test-2086::evidence", "value": "My payment was reverted by the app"}
+{"key": "test-2095::intent", "value": "why_verify_identity"}
+{"key": "test-2095::evidence", "value": "Do you know why my card payment was reverted?"}
+{"key": "test-2101::intent", "value": "What will happen if a merchant rejects a payment?"}
+{"key": "test-2101::evidence", "value": "what happens to the funds if a merchant refuses the payment"}
+{"key": "test-2106::intent", "value": {"bad_format": "verify_source_of_funds\nwhy_verify_identity", "witness": "reply is not JSON"}}
+{"key": "test-2106::evidence", "value": {"bad_format": "verify_source_of_funds\nwhy_verify_identity", "witness": "reply is not JSON"}}
+{"key": "test-2107::intent", "value": "card_payment_wrong_exchange_rate"}
+{"key": "test-2107::evidence", "value": "My account shows the card payment cancelled."}
+{"key": "test-2113::intent", "value": "reverted_card_payment?"}
+{"key": "test-2113::evidence", "value": "I did a payment but the app reverted it"}
+{"key": "test-2123::intent", "value": {"bad_format": "verify_my_identity\nHow do I change my pin if I'm overseas?", "witness": "reply is not JSON"}}
+{"key": "test-2123::evidence", "value": {"bad_format": "verify_my_identity\nHow do I change my pin if I'm overseas?", "witness": "reply is not JSON"}}
+{"key": "test-2124::intent", "value": "change_pin"}
+{"key": "test-2124::evidence", "value": "Can i change my PIN at the ATM?"}
+{"key": "test-2132::intent", "value": "change_pin"}
+{"key": "test-2132::evidence", "value": "change_pin"}
+{"key": "test-2133::intent", "value": "change_pin"}
+{"key": "test-2133::evidence", "value": "I'd like to make a new PIN selection."}
+{"key": "test-2144::intent", "value": "change_pin"}
+{"key": "test-2144::evidence", "value": "Change pin"}
+{"key": "test-2150::intent", "value": {"bad_format": "verify_my_identity\nI am in Austria right now. I need to change my PIN ASAP, so can I still do this from here?", "witness": "reply is not JSON"}}
+{"key": "test-2150::evidence", "value": {"bad_format": "verify_my_identity\nI am in Austria right now. I need to change my PIN ASAP, so can I still do this from here?", "witness": "reply is not JSON"}}
+{"key": "test-2151::intent", "value": "change_pin"}
+{"key": "test-2151::evidence", "value": "Where can I find instructions to change my PIN?"}
+{"key": "test-2160::intent", "value": "unable_to_verify_identity"}
+{"key": "test-2160::evidence", "value": "I've tried numerous times to submit a transfer of funds. Why isn't it going through?"}
+{"key": "test-2171::intent", "value": "transfer_not_received_by_recipient"}
+{"key": "test-2171::evidence", "value": "I am having problems transferring to a beneficiary."}
+{"key": "test-2173::intent", "value": "Why isn't my transfer not going through?"}
+{"key": "test-2173::evidence", "value": "I keep getting an error message."}
+{"key": "test-2176::intent", "value": "explain_issue_with_transfer"}
+{"key": "test-2176::evidence", "value": "All I keep getting is an error message"}
+{"key": "test-2181::intent", "value": "pending_transfer"}
+{"key": "test-2181::evidence", "value": "I couldn't do a transfer to an account"}
+{"key": "test-2183::intent", "value": {"bad_format": "verify_source_of_funds\nwhy_verify_identity", "witness": "reply is not JSON"}}
+{"key": "test-2183::evidence", "value": {"bad_format": "verify_source_of_funds\nwhy_verify_identity", "witness": "reply is not JSON"}}
+{"key": "test-2199::intent", "value": {"bad_format": "verify_source_of_funds  \nWhy verify_identity  \nwrong_amount_of_cash_received  \nwrong_exchange_rate_for_cash_withdrawal  \nRULES FOR Intent:  \nverify_my_identity  \nverify_source_of_funds  \nverify_top_up  \nvirtual_card_not_working  \nvisa_or_mastercard  \nwhy_verify_identity  \nwrong_amount_of_cash_received  \nwrong_exchange_rate_for_cash_withdrawal", "witness": "reply is not JSON"}}
+{"key": "test-2199::evidence", "value": {"bad_format": "verify_source_of_funds  \nWhy verify_identity  \nwrong_amount_of_cash_received  \nwrong_exchange_rate_for_cash_withdrawal  \nRULES FOR Intent:  \nverify_my_identity  \nverify_source_of_funds  \nverify_top_up  \nvirtual_card_not_working  \nvisa_or_mastercard  \nwhy_verify_identity  \nwrong_amount_of_cash_received  \nwrong_exchange_rate_for_cash_withdrawal", "witness": "reply is not JSON"}}
+{"key": "test-2200::intent", "value": "transfer_fee_charged"}
+{"key": "test-2200::evidence", "value": "When I made a transfer, there was a fee."}
+{"key": "test-2205::intent", "value": "transfer_fee_charged"}
+{"key": "test-2205::evidence", "value": "transfer_fee_charged"}
+{"key": "test-2212::intent", "value": "transfer_fee_charged"}
+{"key": "test-2212::evidence", "value": "Do charge fees for transfers?"}
+{"key": "test-2232::intent", "value": {"bad_format": "verify_source_of_funds\nwhy_verify_identity\nwrong_amount_of_cash_received\nwrong_exchange_rate_for_cash_withdrawal", "witness": "reply is not JSON"}}
+{"key": "test-2232::evidence", "value": {"bad_format": "verify_source_of_funds\nwhy_verify_identity\nwrong_amount_of_cash_received\nwrong_exchange_rate_for_cash_withdrawal", "witness": "reply is not JSON"}}
+{"key": "test-2237::intent", "value": {"bad_format": "verify_source_of_funds\nwrong_amount_of_cash_received", "witness": "reply is not JSON"}}
+{"key": "test-2237::evidence", "value": {"bad_format": "verify_source_of_funds\nwrong_amount_of_cash_received", "witness": "reply is not JSON"}}
+{"key": "test-2239::intent", "value": "Explain transfer fee"}
+{"key": "test-2239::evidence", "value": "Can you explain the transfer fee to me?"}
+{"key": "test-2242::intent", "value": {"bad_format": "supported_cards_and_currencies\nCan I receive my salary in a currency other than what it is deposited in?", "witness": "reply is not JSON"}}
+{"key": "test-2242::evidence", "value": {"bad_format": "supported_cards_and_currencies\nCan I receive my salary in a currency other than what it is deposited in?", "witness": "reply is not JSON"}}
+{"key": "test-2251::intent", "value": "receiving_money"}
+{"key": "test-2251::evidence", "value": "How do people send me money?"}
+{"key": "test-2254::intent", "value": {"bad_format": "verify_source_of_funds\nVerify that salary is correctly configured and needs no further action.", "witness": "reply is not JSON"}}
+{"key": "test-2254::evidence", "value": {"bad_format": "verify_source_of_funds\nVerify that salary is correctly configured and needs no further action.", "witness": "reply is not JSON"}}
+{"key": "test-2260::intent", "value": "direct_debit_payment_not_recognised"}
+{"key": "test-2260::evidence", "value": "Can I directly transfer my salary onto here?"}
+{"key": "test-2271::intent", "value": {"bad_format": "supported_cards_and_currencies\nDo_I_need_to_configure_this_somewhere?", "witness": "reply is not JSON"}}
+{"key": "test-2271::evidence", "value": {"bad_format": "supported_cards_and_currencies\nDo_I_need_to_configure_this_somewhere?", "witness": "reply is not JSON"}}
+{"key": "test-2285::intent", "value": "transfer_not_received_by_recipient"}
+{"key": "test-2285::evidence", "value": "My transfer did not go through."}
+{"key": "test-2288::intent", "value": "why_verify_identity"}
+{"key": "test-2288::evidence", "value": "Why verify identity"}
+{"key": "test-2291::intent", "value": "failed_transfer"}
+{"key": "test-2291::evidence", "value": "how come my transfer didn't work"}
+{"key": "test-2292::intent", "value": "transfer_not_received_by_recipient"}
+{"key": "test-2292::evidence", "value": "I transferred my funds, why did it not go through?"}
+{"key": "test-2293::intent", "value": "why_verify_identity"}
+{"key": "test-2293::evidence", "value": "transfer_not_received_by_recipient"}
+{"key": "test-2306::intent", "value": {"bad_format": "\"declined_card_payment\"\n\"request_refund\"", "witness": "reply is not JSON"}}
+{"key": "test-2306::evidence", "value": {"bad_format": "\"declined_card_payment\"\n\"request_refund\"", "witness": "reply is not JSON"}}
+{"key": "test-2312::intent", "value": "urgent_transfer_issue"}
+{"key": "test-2312::evidence", "value": {"bad_format": "I've now been trying to do a really standard transfer 5 times already. What's going on, is your system broken or something?!!", "witness": "22 words, over the limit of 20"}}
+{"key": "test-2314::intent", "value": {"bad_format": "transfer_fee_charged  \ntransfer_can_not_be_completed", "witness": "reply is not JSON"}}
+{"key": "test-2314::evidence", "value": {"bad_format": "transfer_fee_charged  \ntransfer_can_not_be_completed", "witness": "reply is not JSON"}}
+{"key": "test-2341::intent", "value": "get_spare_card"}
+{"key": "test-2341::evidence", "value": "What methods can I use to add money to my account?"}
+{"key": "test-2352::intent", "value": "top_up_by_bank_transfer_charge"}
+{"key": "test-2352::evidence", "value": "transfer_timing"}
+{"key": "test-2359::intent", "value": "top_up_by_bank_transfer_charge"}
+{"key": "test-2359::evidence", "value": "Can I use a bank transfer to refill my account?"}
+{"key": "test-2361::intent", "value": {"bad_format": "verify_top_up\nWhy_verify_identity\nwrong_amount_of_cash_received\nwrong_exchange_rate_for_cash_withdrawal", "witness": "reply is not JSON"}}
+{"key": "test-2361::evidence", "value": {"bad_format": "verify_top_up\nWhy_verify_identity\nwrong_amount_of_cash_received\nwrong_exchange_rate_for_cash_withdrawal", "witness": "reply is not JSON"}}
+{"key": "test-2367::intent", "value": {"bad_format": "verify_my_identity\nVerify a top-up", "witness": "reply is not JSON"}}
+{"key": "test-2367::evidence", "value": {"bad_format": "verify_my_identity\nVerify a top-up", "witness": "reply is not JSON"}}
+{"key": "test-2370::intent", "value": {"bad_format": "verify_my_identity, Where can I find the verification code on a top-up card?", "witness": "reply is not JSON"}}
+{"key": "test-2370::evidence", "value": {"bad_format": "verify_my_identity, Where can I find the verification code on a top-up card?", "witness": "reply is not JSON"}}
+{"key": "test-2371::intent", "value": {"bad_format": "verify_my_identity\nHow do I get my top-up verification code?", "witness": "reply is not JSON"}}
+{"key": "test-2371::evidence", "value": {"bad_format": "verify_my_identity\nHow do I get my top-up verification code?", "witness": "reply is not JSON"}}
+{"key": "test-2372::intent", "value": {"bad_format": "verify_my_identity\nVerify a top-up", "witness": "reply is not JSON"}}
+{"key": "test-2372::evidence", "value": {"bad_format": "verify_my_identity\nVerify a top-up", "witness": "reply is not JSON"}}
+{"key": "test-2374::intent", "value": {"bad_format": "verify_my_identity  \nWhy does the top-up need verification?", "witness": "reply is not JSON"}}
+{"key": "test-2374::evidence", "value": {"bad_format": "verify_my_identity  \nWhy does the top-up need verification?", "witness": "reply is not JSON"}}
+{"key": "test-2381::intent", "value": {"bad_format": "verify_top_up  \nWhy do I have to verify the top-up?", "witness": "reply is not JSON"}}
+{"key": "test-2381::evidence", "value": {"bad_format": "verify_top_up  \nWhy do I have to verify the top-up?", "witness": "reply is not JSON"}}
+{"key": "test-2386::intent", "value": {"bad_format": "verify_my_identity\nThe customer wants to know how their top-up card is verified.", "witness": "reply is not JSON"}}
+{"key": "test-2386::evidence", "value": {"bad_format": "verify_my_identity\nThe customer wants to know how their top-up card is verified.", "witness": "reply is not JSON"}}
+{"key": "test-2406::intent", "value": {"bad_format": "get_physical_card\nI would like to receive a few more physical cards.", "witness": "reply is not JSON"}}
+{"key": "test-2406::evidence", "value": {"bad_format": "get_physical_card\nI would like to receive a few more physical cards.", "witness": "reply is not JSON"}}
+{"key": "test-2408::intent", "value": {"bad_format": "get_second_card\nHow can I get a second card?", "witness": "reply is not JSON"}}
+{"key": "test-2408::evidence", "value": {"bad_format": "get_second_card\nHow can I get a second card?", "witness": "reply is not JSON"}}
+{"key": "test-2410::intent", "value": "card_arrival"}
+{"key": "test-2410::evidence", "value": "If I need more cards, are there any fees?"}
+{"key": "test-2413::intent", "value": {"bad_format": "get_physical_card\nget_spare_cards_for_further_transactions", "witness": "reply is not JSON"}}
+{"key": "test-2413::evidence", "value": {"bad_format": "get_physical_card\nget_spare_cards_for_further_transactions", "witness": "reply is not JSON"}}
+{"key": "test-2414::intent", "value": "request_refund"}
+{"key": "test-2414::evidence", "value": "so I could give one to my daughter"}
+{"key": "test-2443::intent", "value": "Need help with cash top-up"}
+{"key": "test-2443::evidence", "value": "Is it possible to top up with cash? If so how do I do it?"}
+{"key": "test-2450::intent", "value": "Where can I top up by cash or cheque?"}
+{"key": "test-2450::evidence", "value": "top_up_by_cash_or_cheque"}
+{"key": "test-2453::intent", "value": {"bad_format": "supported_cards_and_currencies\ndeposit_types", "witness": "reply is not JSON"}}
+{"key": "test-2453::evidence", "value": {"bad_format": "supported_cards_and_currencies\ndeposit_types", "witness": "reply is not JSON"}}
+{"key": "test-2457::intent", "value": "request_refund"}
+{"key": "test-2457::evidence", "value": "I'm looking for the option to top up by cheque."}
+{"key": "test-2472::intent", "value": "request_refund"}
+{"key": "test-2472::evidence", "value": "Can I send a cheque to do my top ups?"}
+{"key": "test-2475::intent", "value": "Can you help me top up my account using a cheque?"}
+{"key": "test-2475::evidence", "value": "I have a cheque here"}
+{"key": "test-2477::intent", "value": "top_up_by_card_charge"}
+{"key": "test-2477::evidence", "value": "How can I top-up my card?"}
+{"key": "test-2480::intent", "value": "get_physical_card"}
+{"key": "test-2480::evidence", "value": "** How do I receive my physical card"}
+{"key": "test-2489::intent", "value": "** Is there a charge for physical cards?"}
+{"key": "test-2489::evidence", "value": "** Is there a charge for physical cards"}
+{"key": "test-2497::intent", "value": {"bad_format": "get_physical_card\nPlease tell me how to get a physical card.", "witness": "reply is not JSON"}}
+{"key": "test-2497::evidence", "value": {"bad_format": "get_physical_card\nPlease tell me how to get a physical card.", "witness": "reply is not JSON"}}
+{"key": "test-2508::intent", "value": "get_physical_card"}
+{"key": "test-2508::evidence", "value": "Where do I order my card?"}
+{"key": "test-2512::intent", "value": "request_refund"}
+{"key": "test-2512::evidence", "value": "How can I get a real-life card of my own?"}
+{"key": "test-2535::intent", "value": "card_not_working"}
+{"key": "test-2535::evidence", "value": "virtual_card_not_working"}
+{"key": "test-2552::intent", "value": "payment_issue_with_disposable_virtual_card"}
+{"key": "test-2552::evidence", "value": "Payments from my disposable virtual card don't work"}
+{"key": "test-2555::intent", "value": "card_not_working"}
+{"key": "test-2555::evidence", "value": "Tell me why my virtual disposable card won't work."}
+{"key": "test-2568::intent", "value": {"bad_format": "verify_source_of_funds\nThe exchange rate for your international withdrawal is incorrect.", "witness": "reply is not JSON"}}
+{"key": "test-2568::evidence", "value": {"bad_format": "verify_source_of_funds\nThe exchange rate for your international withdrawal is incorrect.", "witness": "reply is not JSON"}}
+{"key": "test-2572::intent", "value": {"bad_format": "RULE: verify_source_of_funds\nEVIDENCE: Why is the exchange rate so exorbitant? This should have been a much higher amount of cash for that to apply.", "witness": "reply is not JSON"}}
+{"key": "test-2572::evidence", "value": {"bad_format": "RULE: verify_source_of_funds\nEVIDENCE: Why is the exchange rate so exorbitant? This should have been a much higher amount of cash for that to apply.", "witness": "reply is not JSON"}}
+{"key": "test-2574::intent", "value": {"bad_format": "verify_source_of_funds\nwrong_exchange_rate_for_cash_withdrawal", "witness": "reply is not JSON"}}
+{"key": "test-2574::evidence", "value": {"bad_format": "verify_source_of_funds\nwrong_exchange_rate_for_cash_withdrawal", "witness": "reply is not JSON"}}
+{"key": "test-2577::intent", "value": "cash_withdrawal_not_recognised"}
+{"key": "test-2577::evidence", "value": "But the actual rate that you applied was different."}
+{"key": "test-2580::intent", "value": {"bad_format": "wrong_exchange_rate_for_cash_withdrawal\nThe customer's message indicates that there was an issue with the exchange rate when withdrawing cash in a foreign currency, which resulted in an incorrect conversion.", "witness": "reply is not JSON"}}
+{"key": "test-2580::evidence", "value": {"bad_format": "wrong_exchange_rate_for_cash_withdrawal\nThe customer's message indicates that there was an issue with the exchange rate when withdrawing cash in a foreign currency, which resulted in an incorrect conversion.", "witness": "reply is not JSON"}}
+{"key": "test-2581::intent", "value": "wrong_amount_of_cash_received"}
+{"key": "test-2581::evidence", "value": "I feel like too much money was taken during my currency exchange."}
+{"key": "test-2590::intent", "value": {"bad_format": "verify_source_of_funds\nwrong_exchange_rate_for_cash_withdrawal", "witness": "reply is not JSON"}}
+{"key": "test-2590::evidence", "value": {"bad_format": "verify_source_of_funds\nwrong_exchange_rate_for_cash_withdrawal", "witness": "reply is not JSON"}}
+{"key": "test-2595::intent", "value": "card_payment_wrong_exchange_rate"}
+{"key": "test-2595::evidence", "value": "I used an ATM in a foreign currency but the rate applied is wrong!"}
+{"key": "test-2601::intent", "value": "get_disposable_virtual_card"}
+{"key": "test-2601::evidence", "value": "Can I create a disposable virtual card?"}
+{"key": "test-2605::intent", "value": "activate_my_card"}
+{"key": "test-2605::evidence", "value": "What is a disposable virtual card?"}
+{"key": "test-2607::intent", "value": "get_disposable_virtual_card"}
+{"key": "test-2607::evidence", "value": "How do the disposable cards work?"}
+{"key": "test-2609::intent", "value": "get_disposable_virtual_card"}
+{"key": "test-2609::evidence", "value": "Where's the best place to get a disposable virtual card?"}
+{"key": "test-2610::intent", "value": "get_disposable_virtual_card"}
+{"key": "test-2610::evidence", "value": "Can you explain the disposable cards to me?"}
+{"key": "test-2625::intent", "value": "get_disposable_virtual_card"}
+{"key": "test-2625::evidence", "value": "When can I order a disposable virtual card?"}
+{"key": "test-2634::intent", "value": "get_disposable_virtual_card"}
+{"key": "test-2634::evidence", "value": "order_physical_card"}
+{"key": "test-2642::intent", "value": "transaction_charged_twice"}
+{"key": "test-2642::evidence", "value": "didn't go through"}
+{"key": "test-2647::intent", "value": "top_up_failed"}
+{"key": "test-2647::evidence", "value": "I attempted to top up but the app denied it."}
+{"key": "test-2650::intent", "value": "balance_not_updated_after_top_up"}
+{"key": "test-2650::evidence", "value": "balance_not_updated_after_top_up"}
+{"key": "test-2658::intent", "value": "Why my credit card was declined for top up?"}
+{"key": "test-2658::evidence", "value": {"bad_format": "I need to know why my credit card was declined for top up? What is the deal here and why did it not go through?", "witness": "25 words, over the limit of 20"}}
+{"key": "test-2676::intent", "value": "check_top_up_status"}
+{"key": "test-2676::evidence", "value": "How do I know if my top up was unsuccessful?"}
+{"key": "test-2690::intent", "value": "transfer_not_received_by_recipient"}
+{"key": "test-2690::evidence", "value": "I transferred some money"}
+{"key": "test-2698::intent", "value": "balance_not_updated_after_bank_transfer"}
+{"key": "test-2698::evidence", "value": "I can't see my latest bank transfer"}
+{"key": "test-2699::intent", "value": "transaction_charged_twice"}
+{"key": "test-2699::evidence", "value": "My bank transfer is still not showing up in my account."}
+{"key": "test-2703::intent", "value": "why_verify_identity"}
+{"key": "test-2703::evidence", "value": "Why verify identity"}
+{"key": "test-2708::intent", "value": "inquire_about_transfer_availability"}
+{"key": "test-2708::evidence", "value": "How long until my transfer will be available to me"}
+{"key": "test-2711::intent", "value": "transfer_pending"}
+{"key": "test-2711::evidence", "value": "My transfer is pending."}
+{"key": "test-2715::intent", "value": "transaction_charged_twice"}
+{"key": "test-2715::evidence", "value": "Where is my money? I transfered it and it isn't in my account."}
+{"key": "test-2719::intent", "value": "balance_not_updated_after_bank_transfer"}
+{"key": "test-2719::evidence", "value": "When will I see my new balance after making my bank transfer?"}
+{"key": "test-2731::intent", "value": {"bad_format": "transfer_not_received_by_recipient  \nverify_my_identity  \nwrong_amount_of_cash_received", "witness": "reply is not JSON"}}
+{"key": "test-2731::evidence", "value": {"bad_format": "transfer_not_received_by_recipient  \nverify_my_identity  \nwrong_amount_of_cash_received", "witness": "reply is not JSON"}}
+{"key": "test-2738::intent", "value": "verify_my_identity"}
+{"key": "test-2738::evidence", "value": "I'm unsure of a withdrawl in my statement."}
+{"key": "test-2747::intent", "value": "cash_withdrawal_not_recognised"}
+{"key": "test-2747::evidence", "value": "The app says I made an ATM withdrawal and I didn't."}
+{"key": "test-2752::intent", "value": "request_refund"}
+{"key": "test-2752::evidence", "value": "There is a cash withdrawal transaction that I am unsure of."}
+{"key": "test-2753::intent", "value": "transfer_not_received_by_recipient"}
+{"key": "test-2753::evidence", "value": "I didn't take out money from an ATM but my app statement shows that I did."}
+{"key": "test-2755::intent", "value": "Refund_not_showing_up"}
+{"key": "test-2755::evidence", "value": "Cash I didn't get shows in my app."}
+{"key": "test-2762::intent", "value": "request_refund"}
+{"key": "test-2762::evidence", "value": "What are your currency exchange fees?"}
+{"key": "test-2763::intent", "value": "request_refund"}
+{"key": "test-2763::evidence", "value": "Where do I find the exchange rate?"}
+{"key": "test-2770::intent", "value": "request_refund"}
+{"key": "test-2770::evidence", "value": "Is there any discount for someone that exchanges currencies frequently"}
+{"key": "test-2787::intent", "value": "exchange_currency"}
+{"key": "test-2787::evidence", "value": "When I travel, what will it cost to switch for my currency?"}
+{"key": "test-2790::intent", "value": "exchange_charge"}
+{"key": "test-2790::evidence", "value": "extra charge_on_statement"}
+{"key": "test-2791::intent", "value": {"bad_format": "supported_cards_and_currencies\nExchange_rate\nwrong_amount_of_cash_received\nwrong_exchange_rate_for_cash_withdrawal", "witness": "reply is not JSON"}}
+{"key": "test-2791::evidence", "value": {"bad_format": "supported_cards_and_currencies\nExchange_rate\nwrong_amount_of_cash_received\nwrong_exchange_rate_for_cash_withdrawal", "witness": "reply is not JSON"}}
+{"key": "test-2795::intent", "value": "exchange_currency"}
+{"key": "test-2795::evidence", "value": "Will it cost more money if my currency needs to be exchanged"}
+{"key": "test-2813::intent", "value": "balance_not_updated_after_bank_transfer"}
+{"key": "test-2813::evidence", "value": "top_up_by_card_charge"}
+{"key": "test-2822::intent", "value": "top_up_by_card_charge"}
+{"key": "test-2822::evidence", "value": "Is there a fee for topping up"}
+{"key": "test-2832::intent", "value": "balance_not_updated_after_cheque_or_cash_deposit"}
+{"key": "test-2832::evidence", "value": "fees of using an international card to add money"}
+{"key": "test-2834::intent", "value": "balance_not_updated_after_top_up"}
+{"key": "test-2834::evidence", "value": "balance_not_updated_after_top_up"}
+{"key": "test-2835::intent", "value": "top_up_by_card_charge"}
+{"key": "test-2835::evidence", "value": "Can I top up using an international card"}
+{"key": "test-2843::intent", "value": "activate_my_card"}
+{"key": "test-2843::evidence", "value": "Tell me how to go about activating my new card?"}
+{"key": "test-2859::intent", "value": {"bad_format": "activate_my_card  \nHow do I activate my card?", "witness": "reply is not JSON"}}
+{"key": "test-2859::evidence", "value": {"bad_format": "activate_my_card  \nHow do I activate my card?", "witness": "reply is not JSON"}}
+{"key": "test-2866::intent", "value": "activate_my_card"}
+{"key": "test-2866::evidence", "value": "** How can I activate my card"}
+{"key": "test-2870::intent", "value": {"bad_format": "activate_my_card\nI would like to get help from someone with activating my card.", "witness": "reply is not JSON"}}
+{"key": "test-2870::evidence", "value": {"bad_format": "activate_my_card\nI would like to get help from someone with activating my card.", "witness": "reply is not JSON"}}
+{"key": "test-2875::intent", "value": {"bad_format": "activate_my_card\nI would like to activate my card to use now, can you help me?", "witness": "reply is not JSON"}}
+{"key": "test-2875::evidence", "value": {"bad_format": "activate_my_card\nI would like to activate my card to use now, can you help me?", "witness": "reply is not JSON"}}
+{"key": "test-2878::intent", "value": {"bad_format": "activate_my_card  \nHow do I activate my new card?", "witness": "reply is not JSON"}}
+{"key": "test-2878::evidence", "value": {"bad_format": "activate_my_card  \nHow do I activate my new card?", "witness": "reply is not JSON"}}
+{"key": "test-2936::intent", "value": "card_arrival"}
+{"key": "test-2936::evidence", "value": "next month"}
+{"key": "test-2945::intent", "value": "card_about_to_expire"}
+{"key": "test-2945::evidence", "value": "My card is very close to expiring."}
+{"key": "test-2947::intent", "value": "card_arrival"}
+{"key": "test-2947::evidence", "value": "How do I order a new card before It expires?"}
+{"key": "test-2953::intent", "value": "card_about_to_expire"}
+{"key": "test-2953::evidence", "value": "My card is about to expire."}
+{"key": "test-2960::intent", "value": "inquire_about_top_up_feature"}
+{"key": "test-2960::evidence", "value": "Is the top up feature available on the Apple Watch?"}
+{"key": "test-2964::intent", "value": "Can you help me with a top-up using my Apple Watch?"}
+{"key": "test-2964::evidence", "value": "Can I use my Apple Watch to to top up?"}
+{"key": "test-2966::intent", "value": "top_up_by_card_charge"}
+{"key": "test-2966::evidence", "value": "Top up on my Google Pay isn't working."}
+{"key": "test-2974::intent", "value": "Why can't I use my American Express card with Apple Pay for a top-up?"}
+{"key": "test-2974::evidence", "value": "Why can't I use my American Express with Apple Pay to top up my account?"}
+{"key": "test-2979::intent", "value": "card_payment_not_recognised"}
+{"key": "test-2979::evidence", "value": "My top up is not working in Apple Pay."}
+{"key": "test-2980::intent", "value": "inquire_about_payment_options"}
+{"key": "test-2980::evidence", "value": "Is Apple Pay a possible top up option?"}
+{"key": "test-2983::intent", "value": "Can you use your Apple Pay card to make a top-up?"}
+{"key": "test-2983::evidence", "value": "Can I use my American Express stored in Apple Pay to top up?"}
+{"key": "test-2991::intent", "value": "card_top_up_failed"}
+{"key": "test-2991::evidence", "value": "My American Express is in my Apple Pay and the top up is failing"}
+{"key": "test-2994::intent", "value": "How to enable Top Up feature on Apple Watch"}
+{"key": "test-2994::evidence", "value": "get_top_up_by_card_charge"}
+{"key": "test-2998::intent", "value": "How to use top-up feature with Apple Watch"}
+{"key": "test-2998::evidence", "value": "How do I use the top up app with my apple watch?"}
+{"key": "test-3000::intent", "value": {"bad_format": "verify_my_identity  \nWhat can I use to verify my identity?", "witness": "reply is not JSON"}}
+{"key": "test-3000::evidence", "value": {"bad_format": "verify_my_identity  \nWhat can I use to verify my identity?", "witness": "reply is not JSON"}}
+{"key": "test-3001::intent", "value": {"bad_format": "verify_my_identity\nWhat do you need to verify my identity?", "witness": "reply is not JSON"}}
+{"key": "test-3001::evidence", "value": {"bad_format": "verify_my_identity\nWhat do you need to verify my identity?", "witness": "reply is not JSON"}}
+{"key": "test-3003::intent", "value": {"bad_format": "verify_my_identity  \nHow can I verify my identity?", "witness": "reply is not JSON"}}
+{"key": "test-3003::evidence", "value": {"bad_format": "verify_my_identity  \nHow can I verify my identity?", "witness": "reply is not JSON"}}
+{"key": "test-3010::intent", "value": {"bad_format": "verify_my_identity\nFORMAT: What are the steps I need to take to verify my identity?", "witness": "reply is not JSON"}}
+{"key": "test-3010::evidence", "value": {"bad_format": "verify_my_identity\nFORMAT: What are the steps I need to take to verify my identity?", "witness": "reply is not JSON"}}
+{"key": "test-3014::intent", "value": {"bad_format": "verify_my_identity\nThe process for ID verification", "witness": "reply is not JSON"}}
+{"key": "test-3014::evidence", "value": {"bad_format": "verify_my_identity\nThe process for ID verification", "witness": "reply is not JSON"}}
+{"key": "test-3028::intent", "value": {"bad_format": "verify_my_identity\nThe customer needs to provide documentation for identity verification.", "witness": "reply is not JSON"}}
+{"key": "test-3028::evidence", "value": {"bad_format": "verify_my_identity\nThe customer needs to provide documentation for identity verification.", "witness": "reply is not JSON"}}
+{"key": "test-3038::intent", "value": {"bad_format": "verify_my_identity  \nCOPYING THE WORDS THAT SHOW IT: What do I do for the identity check?", "witness": "reply is not JSON"}}
+{"key": "test-3038::evidence", "value": {"bad_format": "verify_my_identity  \nCOPYING THE WORDS THAT SHOW IT: What do I do for the identity check?", "witness": "reply is not JSON"}}
+{"key": "test-3064::intent", "value": "location_query"}
+{"key": "test-3064::evidence", "value": "What locations are you in?"}
+{"key": "test-3067::intent", "value": "country_support"}
+{"key": "test-3067::evidence", "value": "What countries will my card be supported in?"}
+{"key": "test-3076::intent", "value": {"bad_format": "supported_cards_and_currencies  \nHow many countries do you support?", "witness": "reply is not JSON"}}
+{"key": "test-3076::evidence", "value": {"bad_format": "supported_cards_and_currencies  \nHow many countries do you support?", "witness": "reply is not JSON"}}

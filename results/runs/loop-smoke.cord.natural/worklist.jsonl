@@ -1,0 +1,2 @@
+{"kind": "below_min_support", "field": "tax", "verdict": "not_in_input", "item_id": "train-054", "rule_id": "", "check": "recurrence", "round": 1, "detail": "cluster not_in_input/money has 1 checked members, fewer than 3"}
+{"kind": "refused", "field": "items", "verdict": "not_in_input", "item_id": "", "rule_id": "not_in_input-count-01", "check": "disc_test", "round": 1, "detail": "fixed 0/3, breaks 0, vetoes 0, emptied 0, net 0"}

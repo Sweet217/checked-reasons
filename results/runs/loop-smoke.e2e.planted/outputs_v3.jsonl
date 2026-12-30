@@ -1,0 +1,16 @@
+{"key": "devel-0301::name", "value": "Aromi", "version": "v3", "parent": "v0"}
+{"key": "devel-0301::near", "value": "", "version": "v3", "parent": "v0"}
+{"key": "devel-1797::name", "value": "The Cambridge Blue", "version": "v3", "parent": "v0"}
+{"key": "devel-1797::priceRange", "value": "moderate", "version": "v3", "parent": "v0"}
+{"key": "devel-2059::area", "value": "city centre", "version": "v3", "parent": "v0"}
+{"key": "devel-2104::priceRange", "value": "high", "version": "v3", "parent": "v0"}
+{"key": "devel-2104::customerRating", "value": "low", "version": "v3", "parent": "v0"}
+{"key": "devel-3084::food", "value": "", "version": "v3", "parent": "v0"}
+{"key": "devel-3084::priceRange", "value": "", "version": "v3", "parent": "v0"}
+{"key": "devel-3084::customerRating", "value": "low", "version": "v3", "parent": "v0"}
+{"key": "devel-3084::near", "value": "", "version": "v3", "parent": "v0"}
+{"key": "devel-3137::food", "value": "English", "version": "v3", "parent": "v0"}
+{"key": "devel-3137::priceRange", "value": "moderate", "version": "v3", "parent": "v0"}
+{"key": "devel-3137::customerRating", "value": "average", "version": "v3", "parent": "v0"}
+{"key": "devel-3137::familyFriendly", "value": "yes", "version": "v3", "parent": "v0"}
+{"key": "devel-3322::near", "value": "riverside", "version": "v3", "parent": "v0"}

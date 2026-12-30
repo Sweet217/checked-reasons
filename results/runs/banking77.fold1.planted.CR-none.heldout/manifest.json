@@ -1,0 +1,57 @@
+{
+ "format": "checked-reasons/heldout/1",
+ "run_id": "banking77.fold1.planted.CR-none.heldout",
+ "task": "banking77",
+ "condition": "CR-none",
+ "variant": "planted",
+ "split": "heldout",
+ "items": 400,
+ "items_sha256": "143ed1494f26924247af32052e92e319682f1af962c782721640d67ab68398db",
+ "subsample": 0,
+ "source": {
+  "run": "banking77.fold1.planted.CR-none",
+  "seal_sha256": "e5908a62c9020377e62d34033f2e37ecf378f54bf060539b609edecd6d43c904",
+  "kind": "history",
+  "version": "v1"
+ },
+ "prompt_sha8": "5d3e32a1",
+ "config_sha256": "3bd248631cc229fb5239aea0c823d26d238df059eee3685effd979ad05b1a777",
+ "overrides": {
+  "QUOTE_CHECK": false,
+  "MIN_SUPPORT": 1,
+  "DISC_TEST": false,
+  "REVERIFY": false,
+  "ACT_ON_SUPPORT": true,
+  "REVOLT_GUARD": false,
+  "SECOND_ANSWER": false,
+  "COVERAGE_FLOOR": 1.0
+ },
+ "task_model": "qwen2.5:1.5b",
+ "outputs": {
+  "total": {
+   "filled": 800,
+   "empty": 0,
+   "errors": 0,
+   "bad_format": 7
+  },
+  "by_field": {
+   "intent": {
+    "filled": 400,
+    "empty": 0,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "evidence": {
+    "filled": 400,
+    "empty": 0,
+    "errors": 0,
+    "bad_format": 7
+   }
+  }
+ },
+ "errors": 0,
+ "status": "finished",
+ "started": "2026-12-29T01:40:20-0600",
+ "finished": "2026-12-29T01:40:20-0600",
+ "experiment": "banking77.fold1.planted.CR-none.heldout/heldout"
+}

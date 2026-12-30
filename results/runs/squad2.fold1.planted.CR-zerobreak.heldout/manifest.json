@@ -1,0 +1,44 @@
+{
+ "format": "checked-reasons/heldout/1",
+ "run_id": "squad2.fold1.planted.CR-zerobreak.heldout",
+ "task": "squad2",
+ "condition": "CR-zerobreak",
+ "variant": "planted",
+ "split": "heldout",
+ "items": 400,
+ "items_sha256": "8e07f7aed2660a84747125d870f1511d7b12c62d7a09852aaad01f70bf0779da",
+ "subsample": 0,
+ "source": {
+  "run": "squad2.fold1.planted.CR-zerobreak",
+  "seal_sha256": "5c261fb06b121f7fc029006bd808d130433c886896122b1944790c9da46d25c4",
+  "kind": "history",
+  "version": "v0"
+ },
+ "prompt_sha8": "78647e33",
+ "config_sha256": "ea6b0d946a710a5826a024ea4763a730be3f72748c958cc8a2f470c07e971f09",
+ "overrides": {
+  "BREAK_ALLOWANCE": "zero"
+ },
+ "task_model": "qwen2.5:1.5b",
+ "outputs": {
+  "total": {
+   "filled": 394,
+   "empty": 6,
+   "errors": 0,
+   "bad_format": 18
+  },
+  "by_field": {
+   "answer": {
+    "filled": 394,
+    "empty": 6,
+    "errors": 0,
+    "bad_format": 18
+   }
+  }
+ },
+ "errors": 0,
+ "status": "finished",
+ "started": "2026-12-29T02:03:21-0600",
+ "finished": "2026-12-29T02:03:21-0600",
+ "experiment": "squad2.fold1.planted.CR-zerobreak.heldout/heldout"
+}

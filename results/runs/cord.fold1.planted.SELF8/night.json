@@ -1,0 +1,17 @@
+{
+ "format": "checked-reasons/night/1",
+ "night": "2026-12-28",
+ "job": {
+  "id": "cord.fold1.planted.SELF8",
+  "block": "T3",
+  "kind": "loop",
+  "tier": 3,
+  "task": "cord",
+  "fold": "fold1",
+  "variant": "planted",
+  "condition": "SELF8"
+ },
+ "gateway": "http://localhost:8100",
+ "after_dev_opening": true,
+ "labeled": "2026-12-29T03:22:00-0600"
+}

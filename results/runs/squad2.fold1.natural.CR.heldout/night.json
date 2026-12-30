@@ -1,0 +1,21 @@
+{
+ "format": "checked-reasons/night/1",
+ "night": "2026-12-28",
+ "job": {
+  "id": "squad2.fold1.natural.CR.heldout",
+  "block": "B",
+  "kind": "heldout",
+  "tier": 1,
+  "task": "squad2",
+  "fold": "fold1",
+  "variant": "natural",
+  "condition": "CR",
+  "source": "squad2.fold1.natural.CR",
+  "depends": [
+   "squad2.fold1.natural.CR"
+  ]
+ },
+ "gateway": "http://localhost:8100",
+ "after_dev_opening": false,
+ "labeled": "2026-12-28T21:54:36-0600"
+}

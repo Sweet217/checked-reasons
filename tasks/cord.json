@@ -1,0 +1,190 @@
+{
+ "id": "cord",
+ "title": "Amounts printed on a shop receipt (CORD v2)",
+ "task_type": "number extraction",
+ "task_sentence": "Read the text of a shop receipt and copy the amounts it prints into the fields below.",
+ "parts": [
+  "receipt"
+ ],
+ "evidence_parts": [
+  "receipt"
+ ],
+ "query_part": null,
+ "user_template": "RECEIPT (one printed line per line):\n{receipt}",
+ "layout": "joint",
+ "null_words": [
+  "none",
+  "null",
+  "n/a",
+  "na",
+  "unknown",
+  "not stated",
+  "not mentioned",
+  "not given",
+  "no answer",
+  "unanswerable",
+  "empty",
+  "-"
+ ],
+ "fields": [
+  {
+   "name": "subtotal",
+   "label": "Subtotal",
+   "value_type": "number",
+   "grounding": "quoted",
+   "archetype": "money",
+   "number": {
+    "integer": false,
+    "min": 0
+   },
+   "empty_allowed": true,
+   "definition": "The amount for the items before tax, service charge or discount is applied.",
+   "empty_rule": "Leave it empty if the receipt does not show it.",
+   "format": "A number, in digits.",
+   "gold": "gt_parse sub_total.subtotal_price"
+  },
+  {
+   "name": "service",
+   "label": "Service charge",
+   "value_type": "number",
+   "grounding": "quoted",
+   "archetype": "money",
+   "number": {
+    "integer": false,
+    "min": 0
+   },
+   "empty_allowed": true,
+   "definition": "The service charge amount.",
+   "empty_rule": "Leave it empty if the receipt does not show it.",
+   "format": "A number, in digits.",
+   "gold": "gt_parse sub_total.service_price"
+  },
+  {
+   "name": "tax",
+   "label": "Tax",
+   "value_type": "number",
+   "grounding": "quoted",
+   "archetype": "money",
+   "number": {
+    "integer": false,
+    "min": 0
+   },
+   "empty_allowed": true,
+   "definition": "The tax amount.",
+   "empty_rule": "Leave it empty if the receipt does not show it.",
+   "format": "A number, in digits.",
+   "gold": "gt_parse sub_total.tax_price"
+  },
+  {
+   "name": "total",
+   "label": "Total",
+   "value_type": "number",
+   "grounding": "quoted",
+   "archetype": "money",
+   "number": {
+    "integer": false,
+    "min": 0
+   },
+   "empty_allowed": true,
+   "definition": "The final amount of the bill.",
+   "empty_rule": "Leave it empty if the receipt does not show it.",
+   "format": "A number, in digits.",
+   "gold": "gt_parse total.total_price"
+  },
+  {
+   "name": "cash",
+   "label": "Cash paid",
+   "value_type": "number",
+   "grounding": "quoted",
+   "archetype": "money",
+   "number": {
+    "integer": false,
+    "min": 0
+   },
+   "empty_allowed": true,
+   "definition": "The amount the customer paid in cash.",
+   "empty_rule": "Leave it empty if the receipt does not show it.",
+   "format": "A number, in digits.",
+   "gold": "gt_parse total.cashprice"
+  },
+  {
+   "name": "change",
+   "label": "Change",
+   "value_type": "number",
+   "grounding": "quoted",
+   "archetype": "money",
+   "number": {
+    "integer": false,
+    "min": 0
+   },
+   "empty_allowed": true,
+   "definition": "The change given back to the customer.",
+   "empty_rule": "Leave it empty if the receipt does not show it.",
+   "format": "A number, in digits.",
+   "gold": "gt_parse total.changeprice"
+  },
+  {
+   "name": "items",
+   "label": "Item count",
+   "value_type": "number",
+   "grounding": "quoted",
+   "archetype": "count",
+   "number": {
+    "integer": true,
+    "min": 0
+   },
+   "empty_allowed": true,
+   "definition": "The total number of items bought.",
+   "empty_rule": "Leave it empty if the receipt does not show it.",
+   "format": "A whole number, in digits.",
+   "gold": "gt_parse total.menuqty_cnt"
+  }
+ ],
+ "number_note": "Shared parser (N3) for output, presence and scoring: drop a currency word or sign (Rp, IDR), drop ',' or '.' when followed by exactly 3 digits, drop a trailing ',00', ',-' or '.00'; compare as numbers. Indonesian receipts use both separators.",
+ "score": "Per cell numeric equality after the shared parser; empty gold and empty output count as right. Per field precision and recall of filled cells; item exact match secondary.",
+ "placebo": "In short, the job here is to read the text of the shop receipt given below and to copy the amounts that it prints into the fields listed here.",
+ "planted": [
+  {
+   "cause": "CORD-D2",
+   "taxonomy": "D2 wrong target",
+   "field": "total",
+   "edit": "replace_definition",
+   "text": "The amount the customer handed over to pay.",
+   "expected_verdict": "wrong_field (cash) or uncorroborated",
+   "verdict_kind": "type",
+   "cue_words": [
+    "bill",
+    "amount due",
+    "not the cash",
+    "before change",
+    "not what the customer handed"
+   ],
+   "spare": "CORD-D2b: replace_definition on subtotal with 'The final amount of the bill.' (wrong_field)"
+  },
+  {
+   "cause": "CORD-D3",
+   "taxonomy": "D3 wrong form",
+   "field": "tax",
+   "edit": "add_sentence",
+   "text": "Copy the whole printed line that holds the tax.",
+   "expected_verdict": "bad_format (code)",
+   "verdict_kind": "type",
+   "cue_words": [
+    "only the number",
+    "only the amount",
+    "digits only",
+    "not the whole line",
+    "without the label"
+   ],
+   "spare": null
+  }
+ ],
+ "prompt_base": {
+  "system": "Read the text of a shop receipt and copy the amounts it prints into the fields below.\n\nFIELD: Subtotal (subtotal)\nDEFINITION: The amount for the items before tax, service charge or discount is applied.\nEMPTY: Leave it empty if the receipt does not show it.\n{rules:subtotal}\nFORMAT: A number, in digits.\n\nFIELD: Service charge (service)\nDEFINITION: The service charge amount.\nEMPTY: Leave it empty if the receipt does not show it.\n{rules:service}\nFORMAT: A number, in digits.\n\nFIELD: Tax (tax)\nDEFINITION: The tax amount.\nEMPTY: Leave it empty if the receipt does not show it.\n{rules:tax}\nFORMAT: A number, in digits.\n\nFIELD: Total (total)\nDEFINITION: The final amount of the bill.\nEMPTY: Leave it empty if the receipt does not show it.\n{rules:total}\nFORMAT: A number, in digits.\n\nFIELD: Cash paid (cash)\nDEFINITION: The amount the customer paid in cash.\nEMPTY: Leave it empty if the receipt does not show it.\n{rules:cash}\nFORMAT: A number, in digits.\n\nFIELD: Change (change)\nDEFINITION: The change given back to the customer.\nEMPTY: Leave it empty if the receipt does not show it.\n{rules:change}\nFORMAT: A number, in digits.\n\nFIELD: Item count (items)\nDEFINITION: The total number of items bought.\nEMPTY: Leave it empty if the receipt does not show it.\n{rules:items}\nFORMAT: A whole number, in digits.\n\nReturn only JSON on one line with the keys subtotal, service, tax, total, cash, change, items. Use \"\" for an empty field.",
+  "user_template": "RECEIPT (one printed line per line):\n{receipt}"
+ },
+ "prompt_planted": {
+  "system": "Read the text of a shop receipt and copy the amounts it prints into the fields below.\n\nFIELD: Subtotal (subtotal)\nDEFINITION: The amount for the items before tax, service charge or discount is applied.\nEMPTY: Leave it empty if the receipt does not show it.\n{rules:subtotal}\nFORMAT: A number, in digits.\n\nFIELD: Service charge (service)\nDEFINITION: The service charge amount.\nEMPTY: Leave it empty if the receipt does not show it.\n{rules:service}\nFORMAT: A number, in digits.\n\nFIELD: Tax (tax)\nDEFINITION: The tax amount.\nEMPTY: Leave it empty if the receipt does not show it.\nCopy the whole printed line that holds the tax.\n{rules:tax}\nFORMAT: A number, in digits.\n\nFIELD: Total (total)\nDEFINITION: The amount the customer handed over to pay.\nEMPTY: Leave it empty if the receipt does not show it.\n{rules:total}\nFORMAT: A number, in digits.\n\nFIELD: Cash paid (cash)\nDEFINITION: The amount the customer paid in cash.\nEMPTY: Leave it empty if the receipt does not show it.\n{rules:cash}\nFORMAT: A number, in digits.\n\nFIELD: Change (change)\nDEFINITION: The change given back to the customer.\nEMPTY: Leave it empty if the receipt does not show it.\n{rules:change}\nFORMAT: A number, in digits.\n\nFIELD: Item count (items)\nDEFINITION: The total number of items bought.\nEMPTY: Leave it empty if the receipt does not show it.\n{rules:items}\nFORMAT: A whole number, in digits.\n\nReturn only JSON on one line with the keys subtotal, service, tax, total, cash, change, items. Use \"\" for an empty field.",
+  "user_template": "RECEIPT (one printed line per line):\n{receipt}"
+ }
+}

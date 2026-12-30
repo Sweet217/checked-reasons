@@ -1,0 +1,675 @@
+# Decisions
+
+Numbered. Each gives the decision, why, what else was considered, what failed, and its status. "Default" means the
+work proceeds on it until I confirm or change it; a change is a new dated line under the decision.
+
+## D1. No gold in the loop (2026-12-28)
+
+**Decision.** The method reads no gold label, labeled example, label prior or validation split. Gold lives in
+`reference/`, which only `cr_eval` opens, and only after the run it scores is sealed (dev gold after the dev
+opening, held-out gold after the held-out opening, the room sample's gold after the room opening).
+
+**Why.** The claim is prompt correction without gold labels. Any gold in the loop, even for selection, would turn
+the method into an optimizer that learns from labels, and make its comparison with a gold-using baseline meaningless.
+
+**Alternatives.** A small labeled split for selecting corrections: that is the ORACLE condition, run separately and
+after the dev seal, as an upper bound.
+
+**Enforced by.** `checked_reasons` never imports `cr_eval` (a test walks every module's imports); the task loader
+refuses paths under `reference/` and reads only a spec's method keys; the reference loader refuses gold before
+its opening.
+
+**Status.** Fixed.
+
+## D2. Four public tasks (2026-12-28)
+
+**Decision.** squad2 (SQuAD 2.0 dev set: span QA with unanswerable questions), e2e (E2E NLG, cleaned: slots from a
+short description), banking77 (Banking77: one of 77 intents, with a quoted reason checked by code) and cord (CORD
+v2: amounts from a receipt's text).
+
+**Why.** Four input shapes and four value types, and the error kinds differ: answering what the input does not
+answer; mapping words onto a closed vocabulary and inventing unmentioned values; a valid label that is the wrong
+one; a number in the input that is not the one asked. A method that only learns "leave it empty" would help one
+task and not the others.
+
+**Alternatives.** Intent detection with out-of-scope messages, booking dialogues, slots from dialogues, and long
+contracts (the only option that exercises retrieval and the second-window check). Kept as backups.
+
+**Data.** Every source URL is pinned to a commit or revision (ATTRIBUTION.md). Default: the repository holds item
+ids, build scripts and the sha256 of every downloaded file, not the data. Alternative: commit the derived subsets
+with attribution (the squad2 and e2e subsets would stay CC BY-SA 4.0).
+
+**Status.** Done. The five downloads were fetched on 2026-12-28 between 15:54:05 and 15:55:22
+(`data/downloads.json`, `data/RAW.sha256`), and the night ran on these four tasks. The data rule is still the
+default: the repository holds ids, build scripts and raw hashes, not the data (`.gitignore`).
+
+**2026-12-29.** Status corrected: it still said that no file had been downloaded. The `.gitignore` comment on
+derived data cites "decision D8"; the rule is the Data paragraph of this decision (D8 is the gateway instance).
+
+**2026-12-30.** The repository went public with the data rule unchanged: no item file and no gold file
+(`reference/<task>/`) is committed; of `reference/`, only the two opening markers are. The run records and the
+compressed call log are committed. They quote the items' text and the label lists, and ORACLE's feedback requests
+in the call log show dev gold values (after the dev opening), so ATTRIBUTION.md now says which license covers a
+record that quotes a dataset. The `.gitignore` comment now cites the Data paragraph of this decision.
+
+## D3. Task model and critic (2026-12-28)
+
+**Decision.** The prompt under correction is qwen2.5:1.5b's. The critic, confirmation, inducer, second read and
+contradiction check use qwen3:8b, temperature 0, thinking off.
+
+**Why.** A judge that is a different, larger model than the one it judges does not share its confident mistakes;
+the small task model makes the many re-runs about three times faster; and it leaves room to improve (published
+zero-shot Banking77 accuracy of Qwen2.5-1.5B-Instruct on the full test set is 0.415,
+https://arxiv.org/abs/2607.27421).
+
+**Alternatives.** qwen3:8b as the task model, judged by itself, and a 32b critic: both later conditions.
+
+**Status.** Default.
+
+## D4. The spec is the standard, the prompt a rendering (2026-12-28)
+
+**Decision.** Each task has a spec (field definitions, allowed values, empty rules) and a starting prompt rendered
+from it. The critic and the second reader see only the spec and the input, never the prompt they correct. A planted
+variant edits a rendering copy of the prompt, never the spec.
+
+**Why.** The method changes the prompt. A judge that read the current prompt could validate the method's own rules
+by reading them back.
+
+**Alternatives.** Judges that read the current prompt: rejected as circular.
+
+**Status.** Fixed.
+
+## D5. The verdict list (2026-12-28)
+
+**Decision.** A closed list of 15 verdicts, each with a kind (type: is this the right kind of thing for the field;
+support: does the input back it; recovery: adds information), the side that settles it (code or critic) and an
+instruction kind. Presence, vocabulary and format are settled by code with a witness and never offered to the
+model; menus are filtered by value type, grounding and whether the output is empty. A critic fault acts only with
+a verbatim quote found in the text it was shown, and with its claims checked by code.
+
+**Why.** A closed list makes reasons countable and checkable, and code settles what code can.
+
+**Alternatives.** Free-text reasons: that is what the REFLECT baseline uses.
+
+**Status.** Fixed; the question lines are frozen with hashes before the first critic call.
+
+## D6. Template instructions (2026-12-28)
+
+**Decision.** A correction's text is rendered from a frozen template per instruction kind, filled only from the
+spec and checked rule data (the only model text allowed is a note that at least three members repeat). It is
+written only into the field's rules slot, after the definition and empty rule and before the format line; one
+instruction per verdict and detail per field.
+
+**Why.** Auditable and bounded, and it separates the value of checked reasons from the value of a model's wording.
+
+**Alternatives.** A model that writes the instruction: that is what REFLECT tests.
+
+**Status.** Fixed; templates are frozen with hashes before the first staged re-run.
+
+## D7. The keep rule and the placebo allowance (2026-12-28)
+
+**Decision.** A correction is kept in a field only if it passes nine checks in order: recurrence, non-vacuous,
+the discriminative sample, fixes, breaks, kind, coverage floor, net effect, no errors. A correction may break no
+more protected outputs than a content-free sentence of the same length breaks: the placebo's break rate is
+measured once per task, fold and prompt variant, and applied to the protected outputs at the staging base. Every
+decision record also stores the strict counterfactual (no break allowed, any change of a protected output a
+break), and the strict reading runs as its own condition.
+
+**Why.** A small model's answers move under any edit. A rule that allowed no change at all on outputs that were
+right would refuse almost every edit, including good ones; the placebo measures what any edit costs.
+
+**Alternatives.** The strict reading as the primary rule.
+
+**Thresholds.** Their origin is stated in one sentence: "Every threshold was fixed in the code, mostly in
+`checked_reasons/config.py`, before any data of this study was read, and none was tuned on these tasks." The
+file time of `checked_reasons/config.py` (2026-12-28 15:46:22) is earlier than the first download (15:54:05).
+
+**Status.** Fixed. The keep rule ran as written under F3. CR-zerobreak, the strict reading run as its own
+condition, ran on fold 1 planted for the four tasks (tier 2). The analysis also counts the strict counterfactual of
+every kept correction (D25).
+
+**2026-12-29.** The threshold sentence is settled (D24, a'). It replaces the wording proposed on 2026-12-28, which
+is withdrawn.
+
+**2026-12-29.** A stale comment in a frozen file. At `checked_reasons/config.py` line 36, the comment on
+`MAX_FALSE_FIRE` says "the allowance of CR-zerobreak". That is wrong. `MAX_FALSE_FIRE` is only the shape test's
+limit on false fires among accepted values (`induce.shape_test`). CR-zerobreak sets `BREAK_ALLOWANCE` to "zero"
+(`tasks/conditions.json`). F3's config hash freezes the settings and the file stays as it ran, so the correction
+is recorded here.
+
+## D8. The gateway instance (2026-12-28)
+
+**Decision.** Every model call goes through the local gateway. The client's default is the running instance on
+port 8000. The long runs use a second, experiment instance on port 8100 next to it (same Ollama, its own key
+prefix, a one-model chain, large buckets, one call in flight, call log with bodies), and the instance on 8000 is
+left idle. The client refuses any answer whose served model differs from the request or that came from a fallback.
+
+**Why.** The running instance's buckets would hold the long runs to under half speed, and its fallback chain could
+serve a different model than the one asked for.
+
+**Alternatives.** Restart the running instance with large buckets.
+
+**Status.** Default.
+
+## D9. Staged freezes (2026-12-28)
+
+**Decision.** Three freezes, each written as `results/frozen/F<n>.json` with the code commit and hashes: F1 the task
+layer (specs, prompts, parse profiles, splits and items, task-model request settings, client and parser, gateway
+and Ollama settings, model digests) before any task-model call on dev or held-out items; F2 the judge layer
+(verdicts, critic and second-read prompts, code checks, windows, peers, max_tokens per role) before any critic or
+second-read call; F3 the loop layer (thresholds, templates, keep rule, sampling, ordering, the baseline's prompts,
+conditions, the list of planted causes, scorers, the room gate result) before any staged re-run. A later layer never
+changes an earlier one. Every run writes a seal.
+
+**Why.** Task-model calls can start while the later layers are still being built, and the full-request cache means
+an early call is reused later; no later layer can reach back.
+
+**Alternatives.** One freeze before everything: it would hold every call until the last part is built.
+
+**Status.** Default.
+
+## D10. Parse profiles (2026-12-28)
+
+**Decision.** Number format and spelling aliases are per-task data in `tasks/<id>.parse.json`, written from the
+specs' free-text notes before any data was read, hashed in `tasks/PARSE.sha256`; the spec files are not edited.
+
+- Default (squad2, banking77, and the number format of e2e): "." is the decimal mark; "," is a group mark only
+  before exactly 3 digits; no currency or unit tokens; no aliases. So "1,234" is 1234, "3.125" is 3.125, "-3.5" is
+  -3.5, and "1,23" is not a number.
+- cord: "," and "." are both group marks before exactly 3 digits; "Rp" and "IDR" are dropped; a trailing ",00",
+  ",-" or ".00" is dropped. So "50.000", "50,000" and "Rp 50.000,-" all read 50000.
+- e2e: "city center" is read as "city centre" (area) and "coffeeshop" as "coffee shop" (eatType); case is folded by
+  the normalizer. No meaning-level aliases (such as "expensive" for "high"): those are for the method to find or not.
+- banking77: label strings stay exactly as shipped, so no aliases; in particular nothing maps plain words onto the
+  underscored labels.
+
+**Why.** Without the profile, the shared parser would have to hard-code one dataset's receipt conventions and
+another's spellings, which is task code in the method.
+
+**Alternatives.** One rule for every task that drops any separator before exactly 3 digits: it would read "3.125"
+as 3125. A default where "," is a group mark anywhere: it would read "1,23" as 123.
+
+**Status.** Fixed at F1 with the specs.
+
+## D11. The cord planted arm after the smoke check (2026-12-28)
+
+**Decision.** CORD-D5 (the item count may never be empty) is replaced by its listed spare CORD-D3 (a sentence after
+the tax field's EMPTY line: "Copy the whole printed line that holds the tax."; expected verdict bad_format, settled by
+code; kind type; CR may act). CORD-D2 (total defined as the amount handed over) stays. The cord spec's two
+expected-verdict notes now use the closed list's key (`uncorroborated`), as `tasks/planted_registry.json` already
+did. The registry keeps CORD-D5 with `active: false` and the reason, and adds CORD-D3 with `replaces: CORD-D5`.
+
+**Why.** The rule fixed before any data was read: a planted cause that changes its field on fewer than 3 of the 10
+smoke items is replaced by its listed spare, never tuned. On the smoke split CORD-D5 changed the item count on 0 of
+10 receipts (the natural prompt already fills it on every one) and CORD-D2 changed the total on 1 of 10 (most smoke
+receipts were paid with the exact amount). CORD-D3 changed the tax on 7 of 10 (four empty taxes read as "0", one as
+7000, two amounts changed), measured with the final planted prompt (CORD-D2 and CORD-D3 together; an earlier
+trial with both spares gave 6 of 10). CORD-D2's spare CORD-D2b (subtotal defined as the final amount of the bill)
+changed the subtotal on 1 of 10 in that trial, so swapping it would change the spec for no gain; CORD-D2 has no
+second spare and stays, recorded as a cause that did nothing on the smoke split. The spare as listed had no cue
+words; its five ("only the number", "only the amount", "digits only", "not the whole line", "without the label")
+were written at the swap from the cause's own wording, after the smoke trial and before any dev or held-out output
+under it existed.
+
+**Consequences.** Per fold, cord now has 2 causes CR may act on (CORD-D2, CORD-D3) and no split test, so the plan's
+"6 causes CR may act on, 2 split tests" becomes 7 and 1 (SQ-D5). The swap changed `tasks/cord.json`,
+`tasks/prompts/cord.planted_prompt.txt` and `tasks/FROZEN.sha256` after the first F1 (17:23), so F1 was taken
+again at 19:11; the first F1 is kept in `results/frozen/superseded/` with the reason. The only other change in the
+new F1 is the cord parse profile (D12).
+The A0 passes on the cord planted prompt (held-out and both folds, v0 and placebo: 296 calls) were run again under
+the new prompt before F2; no critic or second-read call had been made on dev or held-out items.
+
+**Status.** Done at the smoke check. The night ran with CORD-D2 and CORD-D3 under the registry frozen at F3, so no
+other spare enters this study.
+
+**2026-12-29.** Status updated after the night; it said that another spare could still be swapped in. As
+`paper/parts/04-tasks.html` says, both cord changes (this swap and the "Rp." token of D12) came after the first
+F1, and the parser change of D12 came before it.
+
+## D12. Parse fixes found at the smoke check (2026-12-28)
+
+**Decision.** Two changes to how replies are read, both before F2, both re-parsed from cached replies at no cost:
+
+1. `task.parse` reads three more reply shapes after its JSON steps, in this order: an object whose braces were
+   left out (`"answer": "x"` inside a fence); one key line per field (`answer: x`; every non-empty line must name a
+   field); and, only when the call asked for one field, the whole reply as that field's value, cleaned like any
+   value (an echo of the field name or a null word reads empty, and the word limit still applies). An empty reply,
+   or one that opens an object or a list that does not decode, stays bad_format. A multi-field reply without keys
+   (banking77's placebo: a label on one line and words on the next) stays bad_format: reading lines by position
+   would guess at a structure the reply does not state.
+2. The cord parse profile drops the currency token "Rp." as well as "Rp" and "IDR" ("Rp. 50.000" is 50000). The
+   receipts print "Rp." 59 times, in 21 of the 1,000 receipts, and without it a copied amount was bad_format.
+
+**Why.** On the smoke split 28 of 120 task replies (23%) held their answer in one of these shapes and were
+bad_format on every field, against the 5% limit per role; after the fix 4 of 120 (3.3%). A0 as a whole: 152 of
+5,094 task replies (3.0%) are not JSON, 144 of them on banking77's natural placebo prompt (see D15).
+
+**Status.** Fixed, both before F2 (19:23). Change 1 went in before the first F1 (17:23:17), so before any task
+call on dev or held-out items; the smoke replies were parsed again from the cache. Change 2 came after the first
+F1, so it is in the second F1 (19:11), with the cord swap of D11.
+
+**2026-12-29.** Status reworded to agree with D11 and `paper/parts/04-tasks.html`. It said only that the second F1
+holds both changes, which read as if both came after the first F1.
+
+## D13. Contract changes made while building (2026-12-28)
+
+Each is backward compatible; each piece's entry in the engineering log gives the detail.
+
+- `types.instruction_key(rule_id, field)` and `PromptVersion.rules_for(field)`: a rule staged in several fields of
+  an archetype keeps one text per field (`<rule_id>@<field>`), read first; the plain key keeps the first field's.
+- `types.Rule.induction` (a JSON-ready record of the pattern step, revolt shares, confirmation, blocked and
+  transferred fields) and `WORK_KINDS` gains `withheld` (a checked fault in a field a rule may not enter).
+- `types.Decision` gains `strict_kept`, `strict_decided_by` and `contradiction` (defaulted, at the end); its
+  `new_status` may be `not_run` (a flagged output a refused staging never re-ran).
+- `task.SPEC_METHOD_KEYS` gains `evidence_rule`.
+- `evidence.same(..., lenient=False)`: the default reading decides "unchanged" while staging; `lenient=True` (a
+  value found inside the other, a token subset, two lists sharing an entry) decides agreement between the output
+  and the second read.
+- `types.py` may be amended after F1 like `task.py` and `evidence.py` (a reason and a logged line), because the
+  parser returns its value types.
+- `PromptHistory.refuse` accepts only keep-check names, `errors` and `deferred`; `load` refuses a history written
+  with other templates.
+- `cache.refusal()` is the one acceptance check of an answer; the cache stores only answers the client accepts.
+
+**Status.** In the code and its tests.
+
+## D14. Choices in induction the plan left open (2026-12-28)
+
+**Decision.** (1) A field whose rule members are all settled by code (they carry a witness) is exempt from the revolt
+guard. (2) bad_format clusters split by the witness's format case (reply, number, length, required, list, form).
+(3) A bad_format cluster of the reply case counts once per item for MIN_SUPPORT, since one reply that is not JSON
+gives the verdict on every field of its item. (4) Rules written by a person (seed rules, no members) are staged with
+recurrence held by provenance; the checks that need flagged members (the target part of K3, K4, K8) are left out,
+and K2, the control part of K3, K5, K6, K7 and K9 decide them. No task uses seed rules.
+
+**Why.** (1) Without it, a planted cause that puts not_in_vocabulary on most of a field (E2E-D1, B77-D1) could never
+be corrected, though code has proved every member. (2) One instruction per (verdict, detail) per field, and the
+format templates have one sentence per case. (3) Otherwise one unreadable reply on a six-field item would reach
+MIN_SUPPORT alone.
+
+**Status.** Default; frozen at F3.
+
+## D15. The placebo on banking77 (2026-12-28)
+
+**Finding, no change.** The content-free placebo sentence breaks banking77's output format on the natural prompt:
+in A0, 112 of 400 held-out replies (28%) and 16 of 60 on each dev fold are not JSON (a label on one line and words
+on the next), against 1 on each of the same passes without the placebo sentence. The placebo is fixed before any
+data, so it stays, and the parser does not read lines by position (D12). Consequence: banking77's natural
+allowances measured on the placebo (breaks for K3 and K5, emptied outputs for K6) will be large (the loop smoke
+measured 12 breaks of 18 protected outputs), so on that arm the keep rule leans on K4 (fix rate), K8 (net) and the
+re-verification of each change. CR-zerobreak (tier 2) shows the strict reading. The parse rule of 5% per role
+holds for the task role as a whole (3.0% over A0), not for this one pass.
+
+**Status.** Reported in the results next to every banking77 natural decision.
+
+## D16. One lane, and nothing else on the task model while a block runs (2026-12-28)
+
+**Decision.** LANES stays 1. The night refuses to share the experiment gateway's task-model lane with a runner
+started by hand: `run_night.py` waits (or with `--no-wait` refuses) while a pid file in `results/run/` (other than
+the gateway's) names a live process of this repository's scripts, and the preflight reports it. The A0 job counts
+as done only when every held-out and dev pass of folds 1 and 2 exists under the current prompt of its task, holds
+no failed call a new attempt could change (an answer cut at max_tokens is cached as it is), and the R0 repeats
+exist; when it runs again it repeats only what is missing (cache hits otherwise) and never makes a second set of R0
+repeats.
+
+**Why.** The experiment gateway admits one call in flight per model. While A0 ran, a second process's task-model
+calls got 429 on all 5 tries (10 of 10 failed in one smoke re-run), so two runners on the 1.5b lane do not mix.
+Calls on different models do run together, but they share the GPU. The judge smoke (qwen3:8b) and A0 overlapped
+for 12.1 minutes (17:41 to 17:53): 541 task calls and 213 judge calls (173 critic, 40 second read). In that window
+A0's task calls slowed from 0.42 to 1.03 s (banking77), 0.85 to 2.19 s (cord) and 0.84 to 2.37 s (e2e), and the
+critic calls from 2.49 to 3.47 s. The same calls one after the other at their solo seconds take 715 s plus the
+second reads (40 calls, solo time not measured: 40 to 130 s at 1.0 to 3.26 s each), against 728.5 s of wall time,
+so the two together did 0.98 to 1.16 times the work of one lane, about 1.1 at the planning figure for the second
+read. That is under the 20% gain LANES=2 needs, and two lanes would also need two task-model slots.
+
+**Status.** Default.
+
+## D17. Block D opens tier 2 (2026-12-28)
+
+**Decision.** The night runs with `--d-tier2`: the six planted ablations of e2e and banking77 (block D) run first in
+tier 2, after the dev opening, labeled as tier 2.
+
+**Why.** The rule fixed with the budget: D runs inside the main tier only if the seconds measured on the smoke put
+the whole main tier under 8 hours. `scripts/budget.py --measured` (the planning model of calls, priced with the mean
+gateway seconds of answered calls in A0, the room passes, the planted judge smoke, the loop smoke and one REFLECT
+smoke run, all made with nothing else on the GPU) gives 9.50 h for the main tier: A0 0.90, R0 0.12, A1 1.44, B 2.70,
+C 3.26, D 1.07. The planning figures gave 8.64 h. The difference is mostly the critic on squad2 (4.17 s per call
+against 2.3; its prompts carry whole paragraphs), the reflection edit call (20.5 s against 10; 509 reply tokens), and
+cord's critic (2.52 s against 2.4). A0 and R0 are done, so the night's remaining main tier is about 7.5 h (A1, B, C
+and the R0 judge repeats) and fits the window before 07:00; with D it would be about 8.6 h. Tier 2 then starts
+with D (1.07 h) and goes on until the stop time.
+
+**Measured seconds per call** (results/budget/measured.json): task model squad2 0.37, e2e 0.92, banking77 0.56,
+cord 0.95 (n 1,066 to 1,771 each); critic on a filled value squad2 4.17, e2e 2.04, banking77 1.98, cord 2.52 (n 13
+to 57); critic on an empty value e2e 1.56, cord 1.92; reflection feedback 5.88 and edit 20.52 (n 2 each). The second
+read and the inducer keep their planning figures: the clean judge smoke answered its second reads from the cache,
+and no smoke cluster needed the inducer (every smoke candidate came from a code-settled verdict).
+
+**Status.** Default for this night; `scripts/budget.py --measured` re-prices it from any later call log.
+
+## D18. REFLECT's budget: taken after CR's first pass, counted as CR's (2026-12-28)
+
+**Decision.** (1) Every CR loop job depends on its fold's judge job: A1 for folds 1 and 2, and for fold 3 (tier 2)
+the new A1.fold3, after the new A0.fold3, each in a run folder of its own. CR therefore never makes the shared
+first pass itself, and REFLECT's budget, read from CR's call log, never absorbs it. (2) REFLECT's plan() and
+refresh() reserve only the task calls and the next round's feedback and edit calls, not the worst case of judging
+again every field of every evaluation item. judge() and propose() still check each call before it is made, so the
+limit is never passed, and the one-round floor is unchanged. (3) One counting rule for both sides: a call is one
+request that reached the gateway under the run's own id and was answered, and a task request with its single
+length retry is one call. An answer from another run's call is free and recorded in reflect.json's `cached`; a
+failed or refused call costs nothing; a replay of the same run is charged as its first attempt.
+
+**Why before any loop ran.** Block C's claim is "the same budget", and the budget is read from CR's call log: once
+a CR run has logged its calls, its count, and every REFLECT run priced from it, is fixed. At 20:51 the night had A0
+done and A1 running, and no CR, REFLECT or ORACLE run had started, so the fix changes no number made tonight. Under
+the old code fold 3 always gave REFLECT CR's first pass free (about two task calls per item plus a fold of
+critiques and the second read), and on e2e and cord REFLECT would have selected on 10 of 24 evaluation items and
+stopped with about half its critic budget unspent: one bias toward REFLECT and one against it, neither of which a
+later reading could undo.
+
+**Alternatives.** Charging REFLECT for its cache hits (the old rule): it then pays for requests CR got free.
+Keeping the worst-case reservation: safe, but it measures REFLECT on a smaller evaluation set than its budget allows.
+
+**Consequences.** reflect.py is F3 code, so F3 is taken again before a loop job runs; run_night.py is provenance.
+A candidate may now spend its task calls and then be over_budget when its changed outputs are judged, so a round at
+the floor is no longer sure to judge both candidates (to check: over_budget candidates in reflect_rounds.jsonl of
+the e2e and cord REFLECT runs). A refused answer stays the one case counted differently (a status-200 line for CR,
+free for REFLECT).
+
+**Status.** In the code and its tests; frozen at the next F3.
+
+## D19. The keep rule and the loop records: seven fixes before the first staging (2026-12-28)
+
+**Decision.** (1) After a commit within a round, an output whose text changed but that evidence.same calls
+unchanged keeps its base judgment for the rest of the round (no new call). (2) A BadFormat value is not a filled
+output in any emptied count or its population (K6, K7, the floor counts, the placebo allowance); the transitions,
+and so K8, are unchanged. (3) A deferral writes no decision record, and the evaluation readers (the funnel and the
+planted judgment) read a deferred outcome as "stale", the bucket plan 5.3 item 3 names, not as a K1 refusal. (4) A
+refused support rule with ACT_ON_SUPPORT off lists every FLAG output its re-run emptied as needs_emptying,
+whichever check refused it (a staging refused for errors lists none). (5) A round with no commit whose only error
+refusals were answers cut at max_tokens stops with no_commit. (6) Critique rows also carry "acts" (whether the
+fault acted under the run's settings), and the manifest summary counts with the same test. Planted "found" stays
+on "checked", as plan 4.5 defines it. (7) critique_only judges round 1's v0 outputs (rows marked refreshed are
+skipped).
+
+**Why before any loop ran.** Keep decisions are made only in loop runs, and each fix changes how a staging is
+decided or recorded (1, 2, 4, 5) or what the reports read of it (3, 6, 7). Fixed before the first staging, every
+CR condition of the night is decided by one rule; fixed later, the conditions on either side of the change would
+differ in their keep rule. Fix 1 matters most: without it a later staging of the round could change an accepted
+output without the change counting as a break. Fix 2 keeps a correct format fix from being refused as coverage
+lost. Fix 5 saves night time on rounds that could only repeat the same refusal.
+
+**Alternatives.** For (2), also changing classify: that would move K8's credit, which the plan ties to the
+transitions. For (6), switching "found" to "acts" under CR-noquote: that changes a pre-registered definition, and
+the column already lets the report show both.
+
+**Consequences.** apply.py, loop.py and critique_only.py are F3 code, and cr_eval/audit.py and cr_eval/planted.py
+are F3 scorers. The decisions_roundN.jsonl files gain no rows for deferrals, and critiques_roundN.jsonl a column.
+
+**Status.** In the code and its tests; frozen at the next F3.
+
+## D20. Induction: the repeat check, the case sentence and the "form" case (2026-12-28)
+
+**Decision.** (1) The shape test refuses a part repeated without bound only when it can match the same text in
+more than one way: an alternation whose branches can start alike or both be empty, or two parts of varying length
+that can trade characters, read from the re module's own parse tree with case ignored and every character the
+pattern names tried. It no longer refuses every nested unbounded quantifier. A part repeated more than twice under a bound is refused on the same test (added before the restart, see D23). (2)
+The inducer is told that patterns are matched with case ignored. (3) A bad_format "form" cluster on a field that is
+neither a number nor a list renders no instruction and goes to the worklist as withheld (unrenderable), instead of
+taking the JSON reply sentence.
+
+**Why before any loop ran.** The inducer is called only inside loop runs, so no rule of tonight had been induced
+under the old check. The old check refused the linear shapes the inducer is asked for (words with spaces between,
+numbers with a decimal part) and passed alternations that backtrack exponentially on a long value; nothing that
+runs a pattern has a time limit, so one such pattern could have stalled a run in the shape test, in FLAG or in
+re-verification. The "form" sentence did not address its fault and could have counted B77-D1 as named by its
+verdict alone. Fixed after some loop runs, CR conditions would have run under two shape tests.
+
+**Alternatives.** A time limit on each search: the re module has none, and a thread or process per search costs
+more than the check. Leaving bounded repeats unchecked: rejected before the restart, because `^(?:\w+\s?){2,5}$` takes
+about 23 s on a 160-character value with no match (polynomial, not exponential), and nothing that runs a pattern has a
+time limit. A repeat of at most two rounds stays allowed: its cost is at most quadratic.
+
+**Consequences.** The inducer request text changed, so no inducer answer cached earlier is reused (no inducer call
+had been made tonight). No template text changed, so the template hash is the one F3 recorded. induce.py and
+instruct.py are F3 code. The revolt denominator (judged not a bug) stays as the plan words it.
+
+**Status.** In the code and its tests; frozen at the next F3.
+
+**2026-12-29.** Where the bounded-repeat limit came from, and when. It came from a timing test of the code, not
+from data: in the pre-run review, `^(?:\w+\s?){2,5}$` took about 23 s on one 160-character value with no match
+(engineering log, "2026-12-28, later: pre-run review fixes"). It went in between the stop at 21:10 and the restart
+at 21:54 (D23). By then the first runs had read dev inputs: A0's task passes (dev and held-out inputs), A1's
+critiques and the three loop jobs of D23. No gold of the dev folds or the held-out split had been opened (only the
+room sample's, for the gate); dev gold was opened at 23:27:32, after the dev seal. So "Why before any loop ran" holds for parts (1) to (3) as first made. For this limit it holds
+only in that every loop result the study uses ran under it, since the three loop jobs ran again under the new code.
+In the code it is `hi > 2 and ambiguous` in `induce.nested_quantifier`, tested by
+`test_a_bounded_repeat_that_can_split_text_more_than_one_way_is_refused`.
+
+## D21. Scoring: the planted removal, the held-out reader and long squad2 answers (2026-12-28)
+
+**Decision.** (1) The automatic planted judgment of REFLECT and ORACLE keeps plan 4.5 item 1's reading (`named`:
+an added or changed sentence holding a cue word, or the planted sentence removed), but the planted sentence counts
+as removed only when no sentence of the final prompt is a near-copy of it (token Jaccard without function words at
+SAME_JACCARD, as evidence.same reads it). A stricter reading is reported beside it as `named_scoped`: a changed
+sentence in the cause's field block or a task-wide paragraph, not a near-copy of the planted sentence, holding a
+cue word that block did not hold at v0. `stopped_by` follows `named`, and the blind check stays primary for the
+claim. (2) score.read_rows also reads the night's held-out rows (one per cell), and a held-out score is named after
+its run folder. (3) On squad2, an answer over the 30-word limit is scored on its text with SQuAD EM and F1, and is
+still counted as a BadFormat.
+
+**Why before any loop ran.** These are scoring rules, so they are fixed before any result they score exists: no
+REFLECT or ORACLE run had been judged, no held-out file had been scored, and the held-out reference stays sealed.
+Under the old removal rule a changed comma counted as removing the planted sentence, so REFLECT's automatic named
+rate would have come close to "touched the planted line", biasing the CR vs REFLECT McNemar toward REFLECT. Without
+the reader no held-out number of blocks B, C and D could be scored, and each held-out score would have replaced
+the one before. squad2's score key is SQuAD 2.0 EM and F1, which has no length cut. The scoped reading is reported,
+not made primary, because that would change a pre-registered rule.
+
+**Alternatives.** The scoped reading as the primary `named` (the first version of the fix): refused for that
+reason. Removal by exact text (the old rule): counts punctuation as removal.
+
+**Consequences.** cr_eval/planted.py and cr_eval/score.py are F3 scorers; score_all.py is provenance. A negated
+planted sentence (Jaccard 4/6) counts as kept, not removed; the blind check reads the diff. squad2 held-out F1
+moves slightly where answers run long (6, 10 and 17 of 400 in natural BASE, natural PLACEBO and planted BASE), so
+the planted damage that restoration divides by changes a little; the room gate result is unchanged.
+
+**Status.** In the code and its tests; frozen at the next F3.
+
+## D22. Confirmed findings left as they are, because their layer already ran (2026-12-28)
+
+**Decision.** Three confirmed minor findings are not fixed tonight. Their code is in F1's parser or F2's critic,
+both frozen and in use before the review: A0's task passes were parsed under F1, and A1's critic calls run under F2.
+
+1. critic.py:509 (F2). Boolean claims are not read as the parser reads booleans: a should_be of "true" or "false"
+   on e2e familyFriendly does not snap to "yes" or "no", so such a fault is recorded unchecked (claim) and never
+   acts. Likely effect: none or close to none. It is the safe direction, the critic is shown "ALLOWED VALUES: yes;
+   no", and none of the 821 critic replies cached at the time of the review had true or false in should_be.
+2. evidence.py:474 (F1 parser). Number presence keeps the sign, so a positive amount that a receipt prints with a
+   minus sign ("Cash CHANGE -4,500") is not in the input, while the negative value is below the field's minimum:
+   no value of that field can pass the code checks on such a receipt. Likely effect tonight: none. The signed field
+   lines in cord are on held-out receipts, whose outputs are never critiqued or re-verified; the signed lines on
+   dev receipts are discount lines, and cord has no discount field.
+3. evidence.py:327 (F1 parser). The stem step of snap turns an off-list answer whose first five characters pick
+   out one choice into that choice. In banking77's cached dev passes there are about 14 such wrong neighbors on
+   fold 1 and 11 on fold 2 ("change personal details" to change_pin, "contact support" to contactless_not_working);
+   on e2e the only stem snaps are "moderately priced" to "moderate", which are right. Likely effect: a score changes
+   only when the neighbor is the gold label (an off-list label is wrong anyway), and the same parser serves every
+   condition, so no comparison is biased. CR loses the not_in_vocabulary witness on those outputs, which slightly
+   shrinks the B77-D1 vocabulary cluster in every condition alike. The stem step is the plan's pre-registered rule
+   (taken only when one choice matches).
+
+**Why.** A0's outputs were parsed, and A1's critiques made, with this code. A parse amendment (allowed for
+evidence.py) re-parses the stored passes, so A1's critiques would judge values that are no longer the outputs; a
+critic change needs a new F2 and new critic calls. Either would mix two versions of the first pass in one night,
+for effects that are none or small and the same in every condition.
+
+**For a later run.** (1) Map yes or true, and no or false, onto the declared choices before snap, as task._boolean
+does. (2) Compare by absolute value when the field's minimum is at least 0, in _number_present and in the
+quoted-number branch of check_claims. (3) Refuse the stem step for an answer holding "_", and for plain words ask
+that the answer with its spaces read as underscores equal the choice or be a word-bounded prefix of it. (2) and (3)
+re-parse every stored pass under an F1 amendment; (1) needs a new F2.
+
+**Status.** Open; reported with the results.
+
+## D23. The night was stopped at the first loop job and restarted under a new F3 (2026-12-28)
+
+**What happened.** The fixes of D18 to D21 were made in a copy of the repo while A1 ran, so the night kept its code.
+A watcher was set to stop the night (SIGINT) when the first block B job started. It checked the log every 3 s, and
+the first two B jobs finished inside that gap: squad2.fold1.natural.CR (round 1: 60 judgments, 0 candidates, stopped
+with no_candidates, no version committed) and its held-out run under v0. The third, squad2.fold1.planted.CR, was
+interrupted at 21:10 after its round-1 judgments (2 candidates), before any keep decision.
+
+**Decision.** Those three run folders move to `results/superseded/2026-12-28T21-10/` (kept, not deleted) and the
+three jobs run again under the new code. The F3 of 19:34 moves to `results/frozen/superseded/`, with the reason in
+its README, and F3 is taken again over the fixed files. A0 and A1 stand: no F1 or F2 file changed.
+
+**Why.** Every loop result of the night then comes from one version of the loop code. The natural squad2 run never
+staged a rule, so the old and new code give the same result there, but a run record should not need that argument.
+The re-runs cost almost nothing: their task and critic requests are the same, so they come from the cache.
+
+**Also added before the restart.** The bounded-repeat refusal of D20 (a test in tests/test_induce.py).
+
+**Status.** Done at the restart; the night log records the new start.
+
+## D24. Decisions on the paper's text (2026-12-28 and 2026-12-29)
+
+**Decision.** Choices about what the paper says and how, one or two lines each. a to m were made on 2026-12-28;
+a', n and o on 2026-12-29, with a' in place of a.
+
+- **a.** The origin of the thresholds is stated in one fixed sentence, wherever the paper states it. Replaced by a'.
+- **a'.** That sentence is now: "Every threshold was fixed in the code, mostly in `checked_reasons/config.py`, before
+  any data of this study was read, and none was tuned on these tasks." The file path is set as code.
+- **b.** No blind human check of naming. Naming is read by code only, the paper says that no human reading was
+  done, and Table VI is the automatic reading.
+- **c.** The sentence that the code, records and log are public at github.com/Sweet217/checked-reasons stays.
+  I publish the repository before the paper goes out.
+- **d.** Three references were added to `paper/refs.html`, each checked against its source.
+- **e.** Tables are numbered by first mention.
+- **f.** Results prose waits for scoring: the R_*_TEXT placeholders stay placeholders until the held-out scores
+  exist.
+- **g.** The loop of one run is given as a boxed Algorithm 1 in the Method section.
+- **h.** The Introduction states research questions RQ1 to RQ4, and Setup states the expected directions as
+  expectations, not tests.
+- **i.** The hardware is stated: Setup A gives the models, the machine and the runtime.
+- **j.** The paper says that the parts for long inputs (retrieval, the window around a located value, the
+  second-window contradiction check) never ran in these experiments.
+- **k.** A design-choices table goes in the appendix, and `notes/test-ids.md` gives one line per test id.
+- **l.** TT-repair was not run: it has no runner in this repository, and the paper says so.
+- **m.** The sentence that names the gatewise gateway appears at most twice in the paper.
+- **n.** Planted naming is descriptive, not a test. CR names a cause when a kept rule carries one of the cause's
+  expected verdicts, which I wrote from CR's own closed verdict list, while REFLECT must name it in words.
+  So the comparison favors CR. The McNemar numbers are still reported, labeled descriptive. Restoration, one
+  gold-based measure for both, leads the planted results, with BASE on the natural prompt reported as its ceiling.
+- **o.** Why CR corrects by appending rules instead of rendering the prompt again from the spec: a deployed prompt
+  carries edits nobody tracked against any spec, and rendering again would discard them. In the planted setting
+  the spec is right by construction, which is why BASE natural is the ceiling for restoration.
+
+**Why.** These settle the text before the results exist, so that the results prose only fills in numbers. a' says
+only what the code and its file times show. n and o answer a review of the draft: it found that the naming test
+favors CR, and that the paper did not say why the prompt is not simply rendered again.
+
+**Alternatives.** For n, keeping McNemar as a pre-registered test with the bias stated: rejected, since a test
+whose two sides are read by different rules does not compare the methods. For c, a conditional sentence until the
+repository is public, an option a review raised: rejected, since I publish before the paper goes out.
+
+**Status.** In the paper's parts as of 2026-12-29, except f, which waits for the scoring.
+
+## D25. Analysis changes before the record (2026-12-29)
+
+**Decision.** `scripts/make_figdata.py` changed in five ways before `--record` fixes its sha256.
+`notes/preregistration.md` states the result, and the engineering log of 2026-12-29 lists each fault and fix.
+
+1. **Partial rows.** A pooled row missing fold 1 or 2, or an across-task row missing an open task, is not
+   complete. It keeps its numbers and its reason, enters its Holm family with p = 1, carries no claim and no
+   cluster check, and its keys read "not run". Why: a number from one fold or from some tasks is not the planned
+   test, but under the pooled or all-task label it would read as one. On the real night J32 would have shown
+   squad2's number as all tasks.
+2. **Frozen files hashed again.** `--record` and the default mode hash every frozen file again, apart from the
+   files under `reference/`, which the openings check (D26 added the data files), and compare the settings with
+   F3's config hash. A difference is refused, even with `--deviation`. F1's amendable files and the
+   pre-registration are fixed by the record. Why: the hashes of F1.json to F3.json alone do not show a later edit
+   to a file they list, and such an edit could move every interval and claim.
+3. **New measures**, each with its reason:
+   - REFLECT's calls against CR's matched budget, run by run: the paper says REFLECT ran at CR's budget, and this
+     shows where the budget floor let it spend more.
+   - The strict reading of every kept correction, with the dev outputs won and lost by those it would refuse. The
+     placebo allowance is a claim of the paper, and this shows what the allowance lets through.
+   - Worklist entries by kind: what the method leaves for a person is part of its reach.
+   - Kept corrections per round: plan 5.3 item 2 asks for them.
+   - Round-1 protected and AGREE outputs right by dev gold: the break check (K5) assumes that protected outputs
+     are right, and dev gold can test that.
+   - CR-noreverify and CR-nodisc against BASE on their subsamples: the expectation that they hurt more items needs
+     a comparison with BASE, not only with CR.
+   - CR-norecur's held-out attribution by field: the expectation about rules that do not carry over needs it. Its
+     eight runs kept no correction, so it has no rule to test.
+   - The smallest significant difference per task: a null on 150 to 400 items needs a scale. It reads no gold and
+     is not a power figure.
+   - TT-repair read as skipped, not stopped by the clock: it has no runner, so it could not have run.
+4. **Naming descriptive** (D24, n). The McNemar row is labeled descriptive and is in no family and no claim.
+   Restoration leads the planted results, and BASE natural is reported as its ceiling.
+5. **The pre-registration in the record.** `notes/preregistration.md` states the analysis for a reader to check.
+   The record stores its sha256, `--record` is refused while it is missing, and a later change needs
+   `--deviation`.
+
+**Alternatives.** Letting a partial row enter its family with its own p: rejected, since it tests a different
+question from the planned one. Comparing only the freeze records: rejected, see item 2. A key for CR-norecur's
+attribution: none was named, and its runs kept no correction.
+
+**Status.** In the script and its tests (128 pass when this entry was written), and in the gold-free check.
+Fixed by the record, before the held-out opening. D26 adds the last changes.
+
+## D26. The last analysis changes before the record (2026-12-29)
+
+**Decision.** Ten more changes to `scripts/make_figdata.py` and `notes/preregistration.md` before `--record`, each
+from a review of D25's script. The analysis spec gives each as 14c.1 to 14c.12.
+
+- **p. REFLECT's budget on the main tier.** The budget counts get a second scope, tier 1 on folds 1 and 2 (16
+  runs). Why: those are the runs the confirmatory CR - REFLECT rows read; the all-runs count mixes in tier 2.
+- **q. Wilson intervals** for CR's planted found, proposed and kept rates, the over-budget shares and the strict
+  refusals. Why: the setup promised k of n with intervals for every share. The two trials of one cause are not
+  independent, so these intervals describe and test nothing.
+- **r. CR - BASE on the ablation items.** Why: "CR-x hurts more items than CR" needs CR's hurt count on the same
+  subsample items, not on the whole split. Descriptive, in no family.
+- **s. The shared first pass by stage.** Both methods read v0's outputs and critiques; only CR reads the placebo
+  pass and the second read. CR-only calls are charged to CR's runs. Why: the budget leaves the shared pass out,
+  and a reader needs to see how much of it only CR uses.
+- **t. A dev-seal guard.** A main-tier dev run not listed in the dev seal is left out of every dev-gold analysis.
+  Why: the dev gold was opened against that seal, so a run outside it would read gold it was not sealed with.
+  All 32 are listed, so it leaves out nothing.
+- **u. Smallest significant difference at the Holm bar,** with alpha 0.05 over the family size beside the plain
+  bar, in points. Why: the strongest test of a family must clear the Holm bar, not 0.05. It is a threshold at
+  whole-item moves, not power.
+- **v. Claims rest on the intervals,** fold means and helped and hurt counts, not on the Holm p, which is printed
+  beside each claim. Why: plan 5.5 fixed the claim rules that way; the families control the tests reported.
+- **w. REFLECT's totals.** Runs whose total calls exceed CR's are counted, with the excess of the totals. Why: a
+  run counts as over budget when one part is over, and three of the seven main-tier runs over budget spent no
+  more calls in all than CR.
+- **x. Zero budgets.** Runs whose CR budget is 0 calls are counted, with their excess. Why: in three main-tier
+  runs CR found no candidate and made no call, so the floor alone set REFLECT's limit, and those runs hold most
+  of the excess.
+- **y. Calls no row file records,** per stage of the shared pass. Why: 24 A0 BASE and 24 A0 PLACEBO calls per
+  fold belong to passes no run reads, and the stage counts would otherwise read as calls the methods used.
+
+**Alternatives.** A totals-only budget: rejected, since REFLECT's limit is per model, as `reflect.excess_over`
+reads it, and both views are now given. Charging the unrecorded calls to some run: rejected, since no record says
+which. Guessing the stage of a label that names none: rejected; the split then reads "not run".
+
+**Also changed.** The pre-registration's timeline no longer gives times that no file shows (the analysis spec's
+first time and this file's first time); file times show only last changes. Its claim sentences name the counts.
+
+**Review of w, x and y.** A review found no wrong value and five edge cases, fixed before the record: each
+stage's count of unread calls now fails only on its own inputs; a row file counts only for its own job's labels,
+and a placebo call id that two files record is charged to no run; a missing placebo file leaves the CR-only count
+"not run", as a missing v0 file does the both-stage count; the pre-registration names the second-read rule; and
+tests cover each branch. The gold-free values did not change.
+
+**Second review.** Two more checks recounted every new value from the raw files and found them right. They found
+that the record did not hash the frozen data files again (items, splits, downloads): it now does, and all seven
+match F1. They also found wording that overstated the unattributed counts and a timeline row placed before the
+times a reader can check; both are fixed. Two cached A1 placebo critiques of fold 2 also serve planted v0 critique
+files, so the CR-only stage counts 2 calls both methods read; the pre-registration says so.
+
+**Status.** Done. In the script and its tests (161 pass in the two figdata test files, 1563 in all), in the
+gold-free check, and in the pre-registration. Fixed by the record of 2026-12-29 17:22:25, before the held-out
+opening.

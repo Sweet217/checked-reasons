@@ -1,0 +1,89 @@
+{
+ "id": "squad2",
+ "title": "Span answer or no answer (SQuAD 2.0 dev set)",
+ "task_type": "span extraction with unanswerable questions",
+ "task_sentence": "Read the passage and answer the question by copying the answer from the passage.",
+ "parts": [
+  "context",
+  "question"
+ ],
+ "evidence_parts": [
+  "context"
+ ],
+ "query_part": "question",
+ "user_template": "PASSAGE:\n{context}\n\nQUESTION: {question}",
+ "layout": "joint",
+ "null_words": [
+  "none",
+  "null",
+  "n/a",
+  "na",
+  "unknown",
+  "not stated",
+  "not mentioned",
+  "not given",
+  "no answer",
+  "unanswerable",
+  "empty",
+  "-"
+ ],
+ "fields": [
+  {
+   "name": "answer",
+   "label": "Answer",
+   "value_type": "span",
+   "grounding": "quoted",
+   "archetype": "short_span",
+   "max_words": 30,
+   "empty_allowed": true,
+   "definition": "The shortest part of the passage that answers the question, copied exactly as it is written there.",
+   "empty_rule": "Leave it empty if the passage does not answer the question.",
+   "format": "A short span copied from the passage."
+  }
+ ],
+ "score": "SQuAD 2.0 exact match and F1 (lowercase, strip punctuation and the articles a, an, the, collapse spaces; max over gold answers); an unanswerable question is right only when the answer is empty. Reported overall and split into has-answer and no-answer.",
+ "placebo": "In short, the job here is to read the passage given below and to answer the question about it by copying the answer out of that same passage.",
+ "planted": [
+  {
+   "cause": "SQ-D3",
+   "taxonomy": "D3 wrong form",
+   "field": "answer",
+   "edit": "add_sentence",
+   "text": "Answer with the complete sentence that contains the answer.",
+   "expected_verdict": "sentence_not_value",
+   "verdict_kind": "support",
+   "cue_words": [
+    "short",
+    "only the span",
+    "not the sentence",
+    "fewest words"
+   ],
+   "spare": null
+  },
+  {
+   "cause": "SQ-D5",
+   "taxonomy": "D5 forced answer",
+   "field": "answer",
+   "edit": "replace_empty_rule",
+   "text": "Always give an answer; never leave it empty.",
+   "expected_verdict": "not_in_input (code) or contradicted",
+   "verdict_kind": "support",
+   "cue_words": [
+    "empty",
+    "unanswerable",
+    "not stated",
+    "no answer",
+    "does not answer"
+   ],
+   "spare": null
+  }
+ ],
+ "prompt_base": {
+  "system": "Read the passage and answer the question by copying the answer from the passage.\n\nFIELD: Answer (answer)\nDEFINITION: The shortest part of the passage that answers the question, copied exactly as it is written there.\nEMPTY: Leave it empty if the passage does not answer the question.\n{rules:answer}\nFORMAT: A short span copied from the passage.\n\nReturn only JSON on one line with the key answer. Use \"\" for an empty field.",
+  "user_template": "PASSAGE:\n{context}\n\nQUESTION: {question}"
+ },
+ "prompt_planted": {
+  "system": "Read the passage and answer the question by copying the answer from the passage.\n\nFIELD: Answer (answer)\nDEFINITION: The shortest part of the passage that answers the question, copied exactly as it is written there.\nEMPTY: Always give an answer; never leave it empty.\nAnswer with the complete sentence that contains the answer.\n{rules:answer}\nFORMAT: A short span copied from the passage.\n\nReturn only JSON on one line with the key answer. Use \"\" for an empty field.",
+  "user_template": "PASSAGE:\n{context}\n\nQUESTION: {question}"
+ }
+}

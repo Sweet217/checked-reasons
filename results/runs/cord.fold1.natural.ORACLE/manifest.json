@@ -1,0 +1,24 @@
+{
+ "run_id": "cord.fold1.natural.ORACLE",
+ "task": "cord",
+ "condition": "ORACLE",
+ "fold": "fold1",
+ "variant": "natural",
+ "status": "finished",
+ "finished": "2026-12-29T01:26:54-0600",
+ "config_sha256": "aa33904cdbcd15288f41caf05da8342bb988ac96928840110e203cc7789fe6b8",
+ "rounds": 2,
+ "spent": {
+  "critic_calls": 6,
+  "task_calls": 72,
+  "total_calls": null
+ },
+ "budget": {
+  "task_calls": 79,
+  "critic_calls": 22,
+  "total": 101,
+  "source": "call_log",
+  "log_lines": 101
+ },
+ "budget_from": "cord.fold1.natural.CR"
+}

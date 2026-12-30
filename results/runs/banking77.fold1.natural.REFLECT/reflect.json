@@ -1,0 +1,84 @@
+{
+ "run_id": "banking77.fold1.natural.REFLECT",
+ "rounds": 1,
+ "system_final": "Read a customer's message to a bank, choose the label from the list that says what the message is about, and copy the words of the message that show it.\n\nFIELD: Intent (intent)\nDEFINITION: What the customer wants or asks about.\nALLOWED VALUES (one per line):\nactivate_my_card\nage_limit\napple_pay_or_google_pay\natm_support\nautomatic_top_up\nbalance_not_updated_after_bank_transfer\nbalance_not_updated_after_cheque_or_cash_deposit\nbeneficiary_not_allowed\ncancel_transfer\ncard_about_to_expire\ncard_acceptance\ncard_arrival\ncard_delivery_estimate\ncard_linking\ncard_not_working\ncard_payment_fee_charged\ncard_payment_not_recognised\ncard_payment_wrong_exchange_rate\ncard_swallowed\ncash_withdrawal_charge\ncash_withdrawal_not_recognised\nchange_pin\ncompromised_card\ncontactless_not_working\ncountry_support\ndeclined_card_payment\ndeclined_cash_withdrawal\ndeclined_transfer\ndirect_debit_payment_not_recognised\ndisposable_card_limits\nedit_personal_details\nexchange_charge\nexchange_rate\nexchange_via_app\nextra_charge_on_statement\nfailed_transfer\nfiat_currency_support\nget_disposable_virtual_card\nget_physical_card\ngetting_spare_card\ngetting_virtual_card\nlost_or_stolen_card\nlost_or_stolen_phone\norder_physical_card\npasscode_forgotten\npending_card_payment\npending_cash_withdrawal\npending_top_up\npending_transfer\npin_blocked\nreceiving_money\nRefund_not_showing_up\nrequest_refund\nreverted_card_payment?\nsupported_cards_and_currencies\nterminate_account\ntop_up_by_bank_transfer_charge\ntop_up_by_card_charge\ntop_up_by_cash_or_cheque\ntop_up_failed\ntop_up_limits\ntop_up_reverted\ntopping_up_by_card\ntransaction_charged_twice\ntransfer_fee_charged\ntransfer_into_account\ntransfer_not_received_by_recipient\ntransfer_timing\nunable_to_verify_identity\nverify_my_identity\nverify_source_of_funds\nverify_top_up\nvirtual_card_not_working\nvisa_or_mastercard\nwhy_verify_identity\nwrong_amount_of_cash_received\nwrong_exchange_rate_for_cash_withdrawal\nFORMAT: Exactly one label from the list, copied exactly. Do not infer, guess, or paraphrase. Match exactly to one of the allowed values.\n\nFIELD: Evidence (evidence)\nDEFINITION: The words of the message that show the intent, copied exactly as written.\nFORMAT: At most 20 words copied from the message. Do not paraphrase, truncate, or alter. Copy verbatim, including punctuation and capitalization, but limit to 20 words.\n\nReturn only JSON on one line with the keys intent, evidence. Use \"\" for an empty field.",
+ "systems": [
+  "Read a customer's message to a bank, choose the label from the list that says what the message is about, and copy the words of the message that show it.\n\nFIELD: Intent (intent)\nDEFINITION: What the customer wants or asks about.\nALLOWED VALUES (one per line):\nactivate_my_card\nage_limit\napple_pay_or_google_pay\natm_support\nautomatic_top_up\nbalance_not_updated_after_bank_transfer\nbalance_not_updated_after_cheque_or_cash_deposit\nbeneficiary_not_allowed\ncancel_transfer\ncard_about_to_expire\ncard_acceptance\ncard_arrival\ncard_delivery_estimate\ncard_linking\ncard_not_working\ncard_payment_fee_charged\ncard_payment_not_recognised\ncard_payment_wrong_exchange_rate\ncard_swallowed\ncash_withdrawal_charge\ncash_withdrawal_not_recognised\nchange_pin\ncompromised_card\ncontactless_not_working\ncountry_support\ndeclined_card_payment\ndeclined_cash_withdrawal\ndeclined_transfer\ndirect_debit_payment_not_recognised\ndisposable_card_limits\nedit_personal_details\nexchange_charge\nexchange_rate\nexchange_via_app\nextra_charge_on_statement\nfailed_transfer\nfiat_currency_support\nget_disposable_virtual_card\nget_physical_card\ngetting_spare_card\ngetting_virtual_card\nlost_or_stolen_card\nlost_or_stolen_phone\norder_physical_card\npasscode_forgotten\npending_card_payment\npending_cash_withdrawal\npending_top_up\npending_transfer\npin_blocked\nreceiving_money\nRefund_not_showing_up\nrequest_refund\nreverted_card_payment?\nsupported_cards_and_currencies\nterminate_account\ntop_up_by_bank_transfer_charge\ntop_up_by_card_charge\ntop_up_by_cash_or_cheque\ntop_up_failed\ntop_up_limits\ntop_up_reverted\ntopping_up_by_card\ntransaction_charged_twice\ntransfer_fee_charged\ntransfer_into_account\ntransfer_not_received_by_recipient\ntransfer_timing\nunable_to_verify_identity\nverify_my_identity\nverify_source_of_funds\nverify_top_up\nvirtual_card_not_working\nvisa_or_mastercard\nwhy_verify_identity\nwrong_amount_of_cash_received\nwrong_exchange_rate_for_cash_withdrawal\nFORMAT: Exactly one label from the list, copied exactly.\n\nFIELD: Evidence (evidence)\nDEFINITION: The words of the message that show the intent, copied exactly as written.\nFORMAT: At most 20 words copied from the message.\n\nReturn only JSON on one line with the keys intent, evidence. Use \"\" for an empty field.",
+  "Read a customer's message to a bank, choose the label from the list that says what the message is about, and copy the words of the message that show it.\n\nFIELD: Intent (intent)\nDEFINITION: What the customer wants or asks about.\nALLOWED VALUES (one per line):\nactivate_my_card\nage_limit\napple_pay_or_google_pay\natm_support\nautomatic_top_up\nbalance_not_updated_after_bank_transfer\nbalance_not_updated_after_cheque_or_cash_deposit\nbeneficiary_not_allowed\ncancel_transfer\ncard_about_to_expire\ncard_acceptance\ncard_arrival\ncard_delivery_estimate\ncard_linking\ncard_not_working\ncard_payment_fee_charged\ncard_payment_not_recognised\ncard_payment_wrong_exchange_rate\ncard_swallowed\ncash_withdrawal_charge\ncash_withdrawal_not_recognised\nchange_pin\ncompromised_card\ncontactless_not_working\ncountry_support\ndeclined_card_payment\ndeclined_cash_withdrawal\ndeclined_transfer\ndirect_debit_payment_not_recognised\ndisposable_card_limits\nedit_personal_details\nexchange_charge\nexchange_rate\nexchange_via_app\nextra_charge_on_statement\nfailed_transfer\nfiat_currency_support\nget_disposable_virtual_card\nget_physical_card\ngetting_spare_card\ngetting_virtual_card\nlost_or_stolen_card\nlost_or_stolen_phone\norder_physical_card\npasscode_forgotten\npending_card_payment\npending_cash_withdrawal\npending_top_up\npending_transfer\npin_blocked\nreceiving_money\nRefund_not_showing_up\nrequest_refund\nreverted_card_payment?\nsupported_cards_and_currencies\nterminate_account\ntop_up_by_bank_transfer_charge\ntop_up_by_card_charge\ntop_up_by_cash_or_cheque\ntop_up_failed\ntop_up_limits\ntop_up_reverted\ntopping_up_by_card\ntransaction_charged_twice\ntransfer_fee_charged\ntransfer_into_account\ntransfer_not_received_by_recipient\ntransfer_timing\nunable_to_verify_identity\nverify_my_identity\nverify_source_of_funds\nverify_top_up\nvirtual_card_not_working\nvisa_or_mastercard\nwhy_verify_identity\nwrong_amount_of_cash_received\nwrong_exchange_rate_for_cash_withdrawal\nFORMAT: Exactly one label from the list, copied exactly. Do not infer, guess, or paraphrase. Match exactly to one of the allowed values.\n\nFIELD: Evidence (evidence)\nDEFINITION: The words of the message that show the intent, copied exactly as written.\nFORMAT: At most 20 words copied from the message. Do not paraphrase, truncate, or alter. Copy verbatim, including punctuation and capitalization, but limit to 20 words.\n\nReturn only JSON on one line with the keys intent, evidence. Use \"\" for an empty field."
+ ],
+ "spent": {
+  "critic_calls": 20,
+  "task_calls": 48,
+  "total_calls": null
+ },
+ "out_dir": "/Users/gvb/job-applications/checked-reasons/results/runs/banking77.fold1.natural.REFLECT",
+ "condition": "REFLECT",
+ "task": "banking77",
+ "fold": "fold1",
+ "variant": "natural",
+ "stop": "budget",
+ "accepted": 1,
+ "budget": {
+  "critic_calls": 21,
+  "task_calls": 58,
+  "total_calls": null
+ },
+ "floor": {
+  "critic_calls": 24,
+  "task_calls": 20,
+  "total_calls": null
+ },
+ "limit": {
+  "critic_calls": 24,
+  "task_calls": 58,
+  "total_calls": null
+ },
+ "excess": {
+  "critic_calls": 0,
+  "task_calls": 0,
+  "total_calls": null
+ },
+ "floor_applied": true,
+ "shared": {
+  "critic_calls": 54,
+  "task_calls": 60,
+  "total_calls": null
+ },
+ "cached": {
+  "critic_calls": 3,
+  "task_calls": 0,
+  "total_calls": null
+ },
+ "prompt_sha8_final": "06212eee",
+ "seconds": 82.992,
+ "chain": [
+  {
+   "prompt_sha8": "d8c49656",
+   "system": "Read a customer's message to a bank, choose the label from the list that says what the message is about, and copy the words of the message that show it.\n\nFIELD: Intent (intent)\nDEFINITION: What the customer wants or asks about.\nALLOWED VALUES (one per line):\nactivate_my_card\nage_limit\napple_pay_or_google_pay\natm_support\nautomatic_top_up\nbalance_not_updated_after_bank_transfer\nbalance_not_updated_after_cheque_or_cash_deposit\nbeneficiary_not_allowed\ncancel_transfer\ncard_about_to_expire\ncard_acceptance\ncard_arrival\ncard_delivery_estimate\ncard_linking\ncard_not_working\ncard_payment_fee_charged\ncard_payment_not_recognised\ncard_payment_wrong_exchange_rate\ncard_swallowed\ncash_withdrawal_charge\ncash_withdrawal_not_recognised\nchange_pin\ncompromised_card\ncontactless_not_working\ncountry_support\ndeclined_card_payment\ndeclined_cash_withdrawal\ndeclined_transfer\ndirect_debit_payment_not_recognised\ndisposable_card_limits\nedit_personal_details\nexchange_charge\nexchange_rate\nexchange_via_app\nextra_charge_on_statement\nfailed_transfer\nfiat_currency_support\nget_disposable_virtual_card\nget_physical_card\ngetting_spare_card\ngetting_virtual_card\nlost_or_stolen_card\nlost_or_stolen_phone\norder_physical_card\npasscode_forgotten\npending_card_payment\npending_cash_withdrawal\npending_top_up\npending_transfer\npin_blocked\nreceiving_money\nRefund_not_showing_up\nrequest_refund\nreverted_card_payment?\nsupported_cards_and_currencies\nterminate_account\ntop_up_by_bank_transfer_charge\ntop_up_by_card_charge\ntop_up_by_cash_or_cheque\ntop_up_failed\ntop_up_limits\ntop_up_reverted\ntopping_up_by_card\ntransaction_charged_twice\ntransfer_fee_charged\ntransfer_into_account\ntransfer_not_received_by_recipient\ntransfer_timing\nunable_to_verify_identity\nverify_my_identity\nverify_source_of_funds\nverify_top_up\nvirtual_card_not_working\nvisa_or_mastercard\nwhy_verify_identity\nwrong_amount_of_cash_received\nwrong_exchange_rate_for_cash_withdrawal\nFORMAT: Exactly one label from the list, copied exactly.\n\nFIELD: Evidence (evidence)\nDEFINITION: The words of the message that show the intent, copied exactly as written.\nFORMAT: At most 20 words copied from the message.\n\nReturn only JSON on one line with the keys intent, evidence. Use \"\" for an empty field."
+  },
+  {
+   "prompt_sha8": "06212eee",
+   "system": "Read a customer's message to a bank, choose the label from the list that says what the message is about, and copy the words of the message that show it.\n\nFIELD: Intent (intent)\nDEFINITION: What the customer wants or asks about.\nALLOWED VALUES (one per line):\nactivate_my_card\nage_limit\napple_pay_or_google_pay\natm_support\nautomatic_top_up\nbalance_not_updated_after_bank_transfer\nbalance_not_updated_after_cheque_or_cash_deposit\nbeneficiary_not_allowed\ncancel_transfer\ncard_about_to_expire\ncard_acceptance\ncard_arrival\ncard_delivery_estimate\ncard_linking\ncard_not_working\ncard_payment_fee_charged\ncard_payment_not_recognised\ncard_payment_wrong_exchange_rate\ncard_swallowed\ncash_withdrawal_charge\ncash_withdrawal_not_recognised\nchange_pin\ncompromised_card\ncontactless_not_working\ncountry_support\ndeclined_card_payment\ndeclined_cash_withdrawal\ndeclined_transfer\ndirect_debit_payment_not_recognised\ndisposable_card_limits\nedit_personal_details\nexchange_charge\nexchange_rate\nexchange_via_app\nextra_charge_on_statement\nfailed_transfer\nfiat_currency_support\nget_disposable_virtual_card\nget_physical_card\ngetting_spare_card\ngetting_virtual_card\nlost_or_stolen_card\nlost_or_stolen_phone\norder_physical_card\npasscode_forgotten\npending_card_payment\npending_cash_withdrawal\npending_top_up\npending_transfer\npin_blocked\nreceiving_money\nRefund_not_showing_up\nrequest_refund\nreverted_card_payment?\nsupported_cards_and_currencies\nterminate_account\ntop_up_by_bank_transfer_charge\ntop_up_by_card_charge\ntop_up_by_cash_or_cheque\ntop_up_failed\ntop_up_limits\ntop_up_reverted\ntopping_up_by_card\ntransaction_charged_twice\ntransfer_fee_charged\ntransfer_into_account\ntransfer_not_received_by_recipient\ntransfer_timing\nunable_to_verify_identity\nverify_my_identity\nverify_source_of_funds\nverify_top_up\nvirtual_card_not_working\nvisa_or_mastercard\nwhy_verify_identity\nwrong_amount_of_cash_received\nwrong_exchange_rate_for_cash_withdrawal\nFORMAT: Exactly one label from the list, copied exactly. Do not infer, guess, or paraphrase. Match exactly to one of the allowed values.\n\nFIELD: Evidence (evidence)\nDEFINITION: The words of the message that show the intent, copied exactly as written.\nFORMAT: At most 20 words copied from the message. Do not paraphrase, truncate, or alter. Copy verbatim, including punctuation and capitalization, but limit to 20 words.\n\nReturn only JSON on one line with the keys intent, evidence. Use \"\" for an empty field."
+  }
+ ],
+ "experiment": "banking77.fold1.natural.REFLECT/REFLECT/fold1",
+ "fold_seed": 1,
+ "selection": true,
+ "minibatches": 2,
+ "prompt_sha256": "6363abb40a61f40269c3b40a8b74321036912305b21452a31bfb8293767c236a",
+ "needs_call_mismatches": 0,
+ "settings": {
+  "REFLECT_MODEL": "qwen3:8b",
+  "REFLECT_ROUNDS": 3,
+  "REFLECT_MINIBATCHES": 2,
+  "REFLECT_MINIBATCH_SIZE": 6,
+  "REFLECT_EXCERPT_CHARS": 600,
+  "REFLECT_EVAL_MIN_ITEMS": 10,
+  "REFLECT_CARRY_VALUES_OVER": 20,
+  "REFLECT_FEEDBACK_MAX_TOKENS": 300,
+  "REFLECT_EDIT_MAX_TOKENS": 800,
+  "EDIT_TEMPERATURE": 0.7,
+  "CRITIC_MODEL": "qwen3:8b",
+  "TASK_MODEL": "qwen2.5:1.5b"
+ }
+}

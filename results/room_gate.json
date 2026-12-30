@@ -1,0 +1,169 @@
+{
+ "format": "checked-reasons/room-gate/1",
+ "computed_at": "2026-12-29T01:24:42Z",
+ "run": "room",
+ "opening": {
+  "marker": "room_opened.json",
+  "sha256": "f4b783f072be84f2e7d64f93c4505a6c24b94d18ff775fcc08f3381e99e44cce"
+ },
+ "passes": {
+  "banking77": "d240fe7af4d741e90d89984616d75317f81f86178170257ac443976b06e7da8a",
+  "cord": "37a1af2ceceb16d03fba3bdbdbceb2481bbddb080a359fb3a852200f6a2a4318",
+  "e2e": "8285d003752627ce61135806336747e3b4c9501ce6d3cb5afdc9f52cfc6b4a13",
+  "squad2": "e713020f9e89172e5d074e9043b869bc9b7f7010f25d4d065a8b7c1a8ae31a5a"
+ },
+ "gates": {
+  "banking77": {
+   "unit": "items",
+   "threshold": 0.1
+  },
+  "cord": {
+   "unit": "cells",
+   "threshold": 0.035
+  },
+  "e2e": {
+   "unit": "cells",
+   "threshold": 0.03
+  },
+  "squad2": {
+   "unit": "items",
+   "threshold": 0.1
+  }
+ },
+ "tasks": {
+  "banking77": {
+   "task": "banking77",
+   "unit": "items",
+   "errors": 29,
+   "n": 40,
+   "share": 0.725,
+   "threshold": 0.1,
+   "passes": true,
+   "decided": true,
+   "items": 40,
+   "call_errors_left_out": 0,
+   "items_without_scored_cell": 0,
+   "bad_format": 0,
+   "gold_unreadable": 0
+  },
+  "cord": {
+   "task": "cord",
+   "unit": "cells",
+   "errors": 95,
+   "n": 280,
+   "share": 0.3392857142857143,
+   "threshold": 0.035,
+   "passes": true,
+   "decided": true,
+   "items": 40,
+   "call_errors_left_out": 0,
+   "items_without_scored_cell": 0,
+   "bad_format": 0,
+   "gold_unreadable": 3,
+   "per_field": {
+    "subtotal": {
+     "n": 40,
+     "errors": 17
+    },
+    "service": {
+     "n": 40,
+     "errors": 3
+    },
+    "tax": {
+     "n": 40,
+     "errors": 8
+    },
+    "total": {
+     "n": 40,
+     "errors": 17
+    },
+    "cash": {
+     "n": 40,
+     "errors": 7
+    },
+    "change": {
+     "n": 40,
+     "errors": 10
+    },
+    "items": {
+     "n": 40,
+     "errors": 33
+    }
+   }
+  },
+  "e2e": {
+   "task": "e2e",
+   "unit": "cells",
+   "errors": 96,
+   "n": 320,
+   "share": 0.3,
+   "threshold": 0.03,
+   "passes": true,
+   "decided": true,
+   "items": 40,
+   "call_errors_left_out": 0,
+   "items_without_scored_cell": 0,
+   "bad_format": 0,
+   "gold_unreadable": 0,
+   "per_field": {
+    "name": {
+     "n": 40,
+     "errors": 3
+    },
+    "eatType": {
+     "n": 40,
+     "errors": 15
+    },
+    "food": {
+     "n": 40,
+     "errors": 11
+    },
+    "priceRange": {
+     "n": 40,
+     "errors": 25
+    },
+    "customerRating": {
+     "n": 40,
+     "errors": 17
+    },
+    "area": {
+     "n": 40,
+     "errors": 10
+    },
+    "familyFriendly": {
+     "n": 40,
+     "errors": 13
+    },
+    "near": {
+     "n": 40,
+     "errors": 2
+    }
+   }
+  },
+  "squad2": {
+   "task": "squad2",
+   "unit": "items",
+   "errors": 25,
+   "n": 40,
+   "share": 0.625,
+   "threshold": 0.1,
+   "passes": true,
+   "decided": true,
+   "items": 40,
+   "call_errors_left_out": 0,
+   "items_without_scored_cell": 0,
+   "bad_format": 1,
+   "gold_unreadable": 0,
+   "mean_f1": 0.4178030303030303
+  }
+ },
+ "natural_arm": {
+  "banking77": true,
+  "cord": true,
+  "e2e": true,
+  "squad2": true
+ },
+ "below_gate": [],
+ "note": "A task whose base error is below its gate keeps its planted arm and reports no room at this model size; a backup task may be offered, never swapped in without the author's approval.",
+ "undecided": []
+}

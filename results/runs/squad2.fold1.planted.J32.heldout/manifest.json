@@ -1,0 +1,45 @@
+{
+ "format": "checked-reasons/heldout/1",
+ "run_id": "squad2.fold1.planted.J32.heldout",
+ "task": "squad2",
+ "condition": "J32",
+ "variant": "planted",
+ "split": "heldout",
+ "items": 250,
+ "items_sha256": "60d271752b9a65bf9a3773ca62799d33a4ea46a4a3c3e8f526126a1ad791f8ca",
+ "subsample": 250,
+ "source": {
+  "run": "squad2.fold1.planted.J32",
+  "seal_sha256": "75f8a35516337dbe4a6059043fe415034ef374ff75d9d49cf14872ae99c4022c",
+  "kind": "history",
+  "version": "v0"
+ },
+ "prompt_sha8": "78647e33",
+ "config_sha256": "8180e1f0eb5fb3e5a36516e4f079cbe567c8aed9bd46e12e1ed86d44f3423d9d",
+ "overrides": {
+  "CRITIC_MODEL": "qwen3:32b",
+  "CONFIRM_MODEL": "qwen3:32b"
+ },
+ "task_model": "qwen2.5:1.5b",
+ "outputs": {
+  "total": {
+   "filled": 246,
+   "empty": 4,
+   "errors": 0,
+   "bad_format": 9
+  },
+  "by_field": {
+   "answer": {
+    "filled": 246,
+    "empty": 4,
+    "errors": 0,
+    "bad_format": 9
+   }
+  }
+ },
+ "errors": 0,
+ "status": "finished",
+ "started": "2026-12-29T06:25:01-0600",
+ "finished": "2026-12-29T06:25:01-0600",
+ "experiment": "squad2.fold1.planted.J32.heldout/heldout"
+}

@@ -1,0 +1,50 @@
+{
+ "stage": "dev",
+ "sealed_at": "2026-12-29T05:27:31Z",
+ "runs": {
+  "banking77.fold1.natural.CR": "e84332edd98ba6f8104e8a633f27453e64eaeab9de3f0c23d8e5b77d77f4c7ab",
+  "banking77.fold1.natural.REFLECT": "f20880d56c25615f1b2e6665cdb451a47968d5f0ab28924059dce4f6e073f88f",
+  "banking77.fold1.planted.CR": "cf75c7a4caffbd83305a7c715ecd028c123bb04e58a78dae7f81caa089641342",
+  "banking77.fold1.planted.REFLECT": "351ca1d98ab31b3813b2432077af95f8f8dab5b9fb9f622f3a1b0fa60f692b28",
+  "banking77.fold2.natural.CR": "7c8b92304055d7526858d14cc4af9d2c4a95d09b5bef926c2a9c3cc61bdd3c5e",
+  "banking77.fold2.natural.REFLECT": "63de2dff9680dc12e5fa3586ae463482eb31e259187560ff47f33efadc81c311",
+  "banking77.fold2.planted.CR": "69c5cd12df15ebe698bb5d64f169aa6b34adba19e6a5b8dedeaf349919e5ef39",
+  "banking77.fold2.planted.REFLECT": "f9d926b9072529cd6e5f1373e97600f6d39225554d3d2223bce0d7235d9f87e3",
+  "cord.fold1.natural.CR": "f35c07957c866600712f292cb9d1469e6f05a342b4919975c0b768d958309523",
+  "cord.fold1.natural.REFLECT": "aaf65ec10254b79c9be8181d6cb75bcc97e8635a844cc82d3d367f5bc958e8be",
+  "cord.fold1.planted.CR": "f37101f8a88679f7e8f6a88a439f373f8dd21926844f5cefe3563a53f94e0194",
+  "cord.fold1.planted.REFLECT": "cb258d9c4da4b666b07ae10c171d2eb531f02c9fa966f6e96a0934b9e230ba1c",
+  "cord.fold2.natural.CR": "fcbe5a5fd09abb0563d9b86af94fdc75b2f6ddf1147e458bbec95f1a72db0594",
+  "cord.fold2.natural.REFLECT": "be8aad6de4610da163fa35367ac94b4181102ee2768723183443e5621cc614f8",
+  "cord.fold2.planted.CR": "12fced82877fbdac31bde82cda67f47a0c29ef4d7261a19457fb353ac285d0a3",
+  "cord.fold2.planted.REFLECT": "b35550d834b24b90ac02c1ae52fbd73aec663d724abd32dcdddcfca701fa1cbf",
+  "e2e.fold1.natural.CR": "6e5cd87b7ec2c6b3a7d7e3186d648a85b6c7d06fea3d0fc7ec1e2f2219fa7d32",
+  "e2e.fold1.natural.REFLECT": "1ea49b286eeb47916e760df3b93062fd8547543ce07fbc49de90ac965fc7940a",
+  "e2e.fold1.planted.CR": "b26ded5ada5084107eaa9438df391c424ad8bad06531b6e768b786a8521f75d3",
+  "e2e.fold1.planted.REFLECT": "0a661ceaea537f67ff198a5af2bc19cc13c1802dd5c67ad9282525b7b9c16c0d",
+  "e2e.fold2.natural.CR": "577aecdb83a3332f1acc851f004633c3315c1b7a532780a0925d478961ba6d3d",
+  "e2e.fold2.natural.REFLECT": "7b33431c0e4669a9e58d3c21a787c2b337bebefd0294dddfbc855311a9fef819",
+  "e2e.fold2.planted.CR": "90581bc407255d557fd1f9c7ad0a4d0c30e9a25dfd9677b4d669fb975f6343e7",
+  "e2e.fold2.planted.REFLECT": "cff290c3d976272afd38011eb3f8eade8aa1ac50451bee501cecd92d017a1385",
+  "squad2.fold1.natural.CR": "cde1305ad37157d589e094500d9282401e3a4e8291f1e1768627347c466088d1",
+  "squad2.fold1.natural.REFLECT": "63d3e429dfcb80d6d7ad43234a518d4e63c97c7696e62985928be50e304271d7",
+  "squad2.fold1.planted.CR": "f21c07bc5e435e842dcd8c66fa72cca929e625aea099823972eccb92ea26d4e0",
+  "squad2.fold1.planted.REFLECT": "7bc27d272171838caf3686862b9ab7fe9acc5444d39d7b14a111adc14f3ed329",
+  "squad2.fold2.natural.CR": "3d1da3bcc408f29e7e1192662b96695f72301a4796bd6b355e8a582ea9a12b61",
+  "squad2.fold2.natural.REFLECT": "1ac3c9a1c7971cda99e1ca39d5e461fd7fdbe91d7f7dad598341efc3e10f3164",
+  "squad2.fold2.planted.CR": "78dd72e7b0189ece26afaeeb5a2dfb4f9cc84898c6c3abda7545c792ae60df2a",
+  "squad2.fold2.planted.REFLECT": "01187e0eb5838649a87d7a16c445539447a1a67c2d2d5b5e6e26571e92ad5104"
+ },
+ "expected": [],
+ "freezes": {
+  "F1": "52a9d2a2c13967127920803fc2e07822e2c65d58c269cedc90a9804ca3a6e1ad",
+  "F2": "251cfeabf87af4f9b3603a964676caf3cb5abd0f78b819a472565f9d3ea59922",
+  "F3": "90f7c31ec6082330d2680517abc5c5799667698c719860ec2a33b73852c19c70"
+ },
+ "call_log": {
+  "path": "results/calls/night1.jsonl",
+  "present": true,
+  "log_bytes": 51320827,
+  "log_sha256": "7513b3b61538e57e2c80f6e6637be43c08b10a36698ad53cf3b4be2bf2790887"
+ }
+}

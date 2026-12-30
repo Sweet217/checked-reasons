@@ -1,0 +1,86 @@
+{
+ "format": "checked-reasons/heldout/1",
+ "run_id": "e2e.fold1.natural.CR-nodisc.heldout",
+ "task": "e2e",
+ "condition": "CR-nodisc",
+ "variant": "natural",
+ "split": "heldout",
+ "items": 150,
+ "items_sha256": "ba69398043ca7552f1ed514cbb916e26f2046a1e1bbdaada5aaa1aec8abf6217",
+ "subsample": 150,
+ "source": {
+  "run": "e2e.fold1.natural.CR-nodisc",
+  "seal_sha256": "24c2b437480a9f916ab759b538d74d40321182cd2e70ec16dee4f0222f2b57f0",
+  "kind": "history",
+  "version": "v0"
+ },
+ "prompt_sha8": "8a0ca709",
+ "config_sha256": "d4b8c7fb30e28b9909d64f7efc30ff94b19b757486a0d2dfdea22114031159f2",
+ "overrides": {
+  "DISC_TEST": false
+ },
+ "task_model": "qwen2.5:1.5b",
+ "outputs": {
+  "total": {
+   "filled": 1171,
+   "empty": 29,
+   "errors": 0,
+   "bad_format": 4
+  },
+  "by_field": {
+   "name": {
+    "filled": 150,
+    "empty": 0,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "eatType": {
+    "filled": 150,
+    "empty": 0,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "food": {
+    "filled": 130,
+    "empty": 20,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "priceRange": {
+    "filled": 148,
+    "empty": 2,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "customerRating": {
+    "filled": 147,
+    "empty": 3,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "area": {
+    "filled": 149,
+    "empty": 1,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "familyFriendly": {
+    "filled": 150,
+    "empty": 0,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "near": {
+    "filled": 147,
+    "empty": 3,
+    "errors": 0,
+    "bad_format": 4
+   }
+  }
+ },
+ "errors": 0,
+ "status": "finished",
+ "started": "2026-12-29T01:07:03-0600",
+ "finished": "2026-12-29T01:07:03-0600",
+ "experiment": "e2e.fold1.natural.CR-nodisc.heldout/heldout"
+}

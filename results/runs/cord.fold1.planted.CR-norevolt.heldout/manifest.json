@@ -1,0 +1,80 @@
+{
+ "format": "checked-reasons/heldout/1",
+ "run_id": "cord.fold1.planted.CR-norevolt.heldout",
+ "task": "cord",
+ "condition": "CR-norevolt",
+ "variant": "planted",
+ "split": "heldout",
+ "items": 150,
+ "items_sha256": "e987ebdade761d0ad02276bdec952770960602ad2123c8185299e1c05d204ac6",
+ "subsample": 150,
+ "source": {
+  "run": "cord.fold1.planted.CR-norevolt",
+  "seal_sha256": "4f25e90ed0f15833529c1f42ea4f11af884e7be596dd976f3a6981a356fca00b",
+  "kind": "history",
+  "version": "v0"
+ },
+ "prompt_sha8": "b0a2865e",
+ "config_sha256": "75f78f8a9b4c41ea592db46b0dc9db322244124da88e7ea1faf773257d07ea9e",
+ "overrides": {
+  "REVOLT_GUARD": false
+ },
+ "task_model": "qwen2.5:1.5b",
+ "outputs": {
+  "total": {
+   "filled": 806,
+   "empty": 244,
+   "errors": 0,
+   "bad_format": 2
+  },
+  "by_field": {
+   "subtotal": {
+    "filled": 150,
+    "empty": 0,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "service": {
+    "filled": 24,
+    "empty": 126,
+    "errors": 0,
+    "bad_format": 1
+   },
+   "tax": {
+    "filled": 137,
+    "empty": 13,
+    "errors": 0,
+    "bad_format": 1
+   },
+   "total": {
+    "filled": 150,
+    "empty": 0,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "cash": {
+    "filled": 108,
+    "empty": 42,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "change": {
+    "filled": 87,
+    "empty": 63,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "items": {
+    "filled": 150,
+    "empty": 0,
+    "errors": 0,
+    "bad_format": 0
+   }
+  }
+ },
+ "errors": 0,
+ "status": "finished",
+ "started": "2026-12-29T01:06:05-0600",
+ "finished": "2026-12-29T01:06:05-0600",
+ "experiment": "cord.fold1.planted.CR-norevolt.heldout/heldout"
+}

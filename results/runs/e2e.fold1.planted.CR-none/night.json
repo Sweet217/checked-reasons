@@ -1,0 +1,17 @@
+{
+ "format": "checked-reasons/night/1",
+ "night": "2026-12-28",
+ "job": {
+  "id": "e2e.fold1.planted.CR-none",
+  "block": "T2",
+  "kind": "loop",
+  "tier": 2,
+  "task": "e2e",
+  "fold": "fold1",
+  "variant": "planted",
+  "condition": "CR-none"
+ },
+ "gateway": "http://localhost:8100",
+ "after_dev_opening": true,
+ "labeled": "2026-12-29T01:34:51-0600"
+}

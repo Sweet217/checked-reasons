@@ -1,0 +1,3 @@
+{"kind": "below_min_support", "field": "near", "verdict": "bad_format", "item_id": "devel-1400", "rule_id": "", "check": "recurrence", "round": 1, "detail": "cluster bad_format/entity_name/length has 1 checked members, fewer than 3"}
+{"kind": "below_min_support", "field": "customerRating", "verdict": "contradicted", "item_id": "devel-1535", "rule_id": "", "check": "recurrence", "round": 1, "detail": "cluster contradicted/label has 1 checked members, fewer than 3"}
+{"kind": "below_min_support", "field": "priceRange", "verdict": "not_in_vocabulary", "item_id": "devel-3131", "rule_id": "", "check": "recurrence", "round": 1, "detail": "cluster not_in_vocabulary/label has 1 checked members, fewer than 3"}

@@ -1,0 +1,497 @@
+{
+ "run_id": "judge-smoke",
+ "block": "A1",
+ "tasks": [
+  "squad2",
+  "e2e",
+  "banking77",
+  "cord"
+ ],
+ "splits": [
+  "smoke"
+ ],
+ "variants": [
+  "natural"
+ ],
+ "critic_model": "qwen3:8b",
+ "second_model": "qwen3:8b",
+ "seed": 0,
+ "config_sha256": "bd998a254a5652d62236602950ac79477c53972795ef53f38fdb3d8632ac8d3f",
+ "verdict_question_sha256": "e041a012d9057a14f74e1e4ed0c80163521c4490ec7bd1caa49b7e43ca3c760f",
+ "critic_prompt_sha256": "8656736e96c649ddc7234316798545cae57e4b76b6c4214b5470414de115923f",
+ "started": "2026-12-28T17:41:07-0600",
+ "passes": {
+  "squad2": {
+   "smoke": {
+    "items": 10,
+    "natural": {
+     "peers": {
+      "answer": [
+       "Enrique Pérez de Guzmán",
+       "Besançon Hugues",
+       "the Electorate of Brandenburg and Electo",
+       "John Pell",
+       "seizures",
+       "green spaces",
+       "1916",
+       "to advance learning and perpetuate it to",
+       "complex",
+       "P versus NP"
+      ]
+     },
+     "v0": {
+      "outputs": 10,
+      "errors_skipped": 0,
+      "critiques": 10,
+      "status": {
+       "ok": 7,
+       "fault": 3
+      },
+      "settled_by": {
+       "critic": 10
+      },
+      "fault_verdicts": {
+       "contradicted": 3
+      },
+      "checked_faults": 1,
+      "checked_by_verdict": {
+       "contradicted": 1
+      },
+      "unchecked": {
+       "claim": 1,
+       "quote": 1
+      },
+      "critic_judged": 10,
+      "call_failed": 0,
+      "unparsed_share": 0.0,
+      "quote_found_share": 0.6667,
+      "new_cache_entries": 32,
+      "seconds": 54.542
+     },
+     "placebo": {
+      "outputs": 3,
+      "errors_skipped": 0,
+      "critiques": 3,
+      "status": {
+       "ok": 3
+      },
+      "settled_by": {
+       "critic": 3
+      },
+      "fault_verdicts": {},
+      "checked_faults": 0,
+      "checked_by_verdict": {},
+      "unchecked": {},
+      "critic_judged": 3,
+      "call_failed": 0,
+      "unparsed_share": 0.0,
+      "quote_found_share": null,
+      "changed_outputs": 3,
+      "new_cache_entries": 8,
+      "seconds": 11.432
+     }
+    },
+    "second": {
+     "read": {
+      "items": 10,
+      "calls": 10,
+      "cached": 0,
+      "error_items": 0,
+      "passage_items": 0,
+      "dropped_bad_format": 0,
+      "dropped_not_in_vocabulary": 0,
+      "dropped_not_in_input": 0
+     },
+     "new_cache_entries": 18,
+     "seconds": 21.03,
+     "agreement_natural": {
+      "agree": 9,
+      "contested": 1,
+      "only_output": 0,
+      "only_second": 0,
+      "both_empty": 0
+     }
+    }
+   }
+  },
+  "e2e": {
+   "smoke": {
+    "items": 10,
+    "natural": {
+     "peers": {
+      "name": [
+       "The Aromi",
+       "Cotto coffee Shop",
+       "Fitzbillies",
+       "Cambridge Blue",
+       "The Cricketers",
+       "The Eagle",
+       "The Phoenix",
+       "The Punter"
+      ],
+      "eatType": [
+       "coffee shop",
+       "restaurant"
+      ],
+      "food": [
+       "English",
+       "breakfast",
+       "Chinese"
+      ],
+      "priceRange": [
+       "cheap",
+       "high",
+       "moderate",
+       "less than £20",
+       "more than £30"
+      ],
+      "customerRating": [
+       "low",
+       "3 out of 5",
+       "average",
+       "5 out of 5"
+      ],
+      "area": [
+       "city centre",
+       "riverside"
+      ],
+      "familyFriendly": [
+       "no",
+       "yes"
+      ],
+      "near": [
+       "The Portland Arms",
+       "Burger King",
+       "Café Brazil",
+       "by the riverside",
+       "city centre"
+      ]
+     },
+     "v0": {
+      "outputs": 80,
+      "errors_skipped": 0,
+      "critiques": 80,
+      "status": {
+       "ok": 76,
+       "fault": 4
+      },
+      "settled_by": {
+       "critic": 78,
+       "code": 2
+      },
+      "fault_verdicts": {
+       "not_in_vocabulary": 1,
+       "contradicted": 2,
+       "not_in_input": 1
+      },
+      "checked_faults": 4,
+      "checked_by_verdict": {
+       "not_in_vocabulary": 1,
+       "contradicted": 2,
+       "not_in_input": 1
+      },
+      "unchecked": {},
+      "critic_judged": 78,
+      "call_failed": 0,
+      "unparsed_share": 0.0,
+      "quote_found_share": 1.0,
+      "new_cache_entries": 310,
+      "seconds": 246.367
+     },
+     "placebo": {
+      "outputs": 4,
+      "errors_skipped": 0,
+      "critiques": 4,
+      "status": {
+       "fault": 1,
+       "ok": 3
+      },
+      "settled_by": {
+       "critic": 4
+      },
+      "fault_verdicts": {
+       "contradicted": 1
+      },
+      "checked_faults": 0,
+      "checked_by_verdict": {},
+      "unchecked": {
+       "claim": 1
+      },
+      "critic_judged": 4,
+      "call_failed": 0,
+      "unparsed_share": 0.0,
+      "quote_found_share": 1.0,
+      "changed_outputs": 4,
+      "new_cache_entries": 18,
+      "seconds": 14.547
+     }
+    },
+    "second": {
+     "read": {
+      "items": 10,
+      "calls": 10,
+      "cached": 0,
+      "error_items": 0,
+      "passage_items": 0,
+      "dropped_bad_format": 0,
+      "dropped_not_in_vocabulary": 0,
+      "dropped_not_in_input": 0
+     },
+     "new_cache_entries": 35,
+     "seconds": 40.304,
+     "agreement_natural": {
+      "agree": 47,
+      "contested": 4,
+      "only_output": 25,
+      "only_second": 0,
+      "both_empty": 4
+     }
+    }
+   }
+  },
+  "banking77": {
+   "smoke": {
+    "items": 10,
+    "natural": {
+     "peers": {
+      "intent": [
+       "supported_cards_and_currencies",
+       "cancel_transfer",
+       "top_up_by_card_charge",
+       "balance_not_updated_after_cheque_or_cash",
+       "unable_to_verify_identity",
+       "verify_source_of_funds"
+      ],
+      "evidence": [
+       "Can I have money in more than one curren",
+       "can I cancel a transfer",
+       "What is the greatest number of times tha",
+       "ATM didn't give me what I asked for but",
+       "my balance has not changed, despite depo",
+       "I am not able to prove my identity",
+       "disputed a direct debit",
+       "I can't access my account.",
+       "need to verify source of funds",
+       "top_up_failed"
+      ]
+     },
+     "v0": {
+      "outputs": 20,
+      "errors_skipped": 0,
+      "critiques": 20,
+      "status": {
+       "ok": 18,
+       "fault": 2
+      },
+      "settled_by": {
+       "critic": 10,
+       "code": 10
+      },
+      "fault_verdicts": {
+       "not_in_input": 2
+      },
+      "checked_faults": 2,
+      "checked_by_verdict": {
+       "not_in_input": 2
+      },
+      "unchecked": {},
+      "critic_judged": 10,
+      "call_failed": 0,
+      "unparsed_share": 0.0,
+      "quote_found_share": null,
+      "new_cache_entries": 47,
+      "seconds": 36.789
+     },
+     "placebo": {
+      "outputs": 14,
+      "errors_skipped": 0,
+      "critiques": 14,
+      "status": {
+       "fault": 12,
+       "ok": 2
+      },
+      "settled_by": {
+       "code": 13,
+       "critic": 1
+      },
+      "fault_verdicts": {
+       "bad_format": 8,
+       "not_in_vocabulary": 3,
+       "contradicted": 1
+      },
+      "checked_faults": 12,
+      "checked_by_verdict": {
+       "bad_format": 8,
+       "not_in_vocabulary": 3,
+       "contradicted": 1
+      },
+      "unchecked": {},
+      "critic_judged": 1,
+      "call_failed": 0,
+      "unparsed_share": 0.0,
+      "quote_found_share": 1.0,
+      "changed_outputs": 14,
+      "new_cache_entries": 4,
+      "seconds": 3.151
+     }
+    },
+    "second": {
+     "read": {
+      "items": 10,
+      "calls": 10,
+      "cached": 0,
+      "error_items": 0,
+      "passage_items": 0,
+      "dropped_bad_format": 0,
+      "dropped_not_in_vocabulary": 1,
+      "dropped_not_in_input": 0
+     },
+     "new_cache_entries": 36,
+     "seconds": 23.032,
+     "agreement_natural": {
+      "agree": 13,
+      "contested": 6,
+      "only_output": 1,
+      "only_second": 0,
+      "both_empty": 0
+     }
+    }
+   }
+  },
+  "cord": {
+   "smoke": {
+    "items": 10,
+    "natural": {
+     "peers": {
+      "subtotal": [
+       "26364",
+       "49636",
+       "130000",
+       "45000",
+       "70000",
+       "29000",
+       "58000",
+       "340909",
+       "75000",
+       "20000"
+      ],
+      "service": [
+       "2636"
+      ],
+      "tax": [
+       "2900",
+       "4964",
+       "34091"
+      ],
+      "total": [
+       "30000",
+       "54600",
+       "130000",
+       "50000",
+       "70000",
+       "29000",
+       "58000",
+       "375000",
+       "75000",
+       "20000"
+      ],
+      "cash": [
+       "30000",
+       "130000",
+       "50000",
+       "70000",
+       "100000",
+       "375000",
+       "75000",
+       "20000"
+      ],
+      "change": [
+       "1000",
+       "5500",
+       "5000",
+       "21000",
+       "42000"
+      ],
+      "items": [
+       "2",
+       "1",
+       "5",
+       "7"
+      ]
+     },
+     "v0": {
+      "outputs": 70,
+      "errors_skipped": 0,
+      "critiques": 70,
+      "status": {
+       "ok": 66,
+       "fault": 4
+      },
+      "settled_by": {
+       "critic": 66,
+       "code": 4
+      },
+      "fault_verdicts": {
+       "not_in_input": 4
+      },
+      "checked_faults": 4,
+      "checked_by_verdict": {
+       "not_in_input": 4
+      },
+      "unchecked": {},
+      "critic_judged": 66,
+      "call_failed": 0,
+      "unparsed_share": 0.0,
+      "quote_found_share": null,
+      "new_cache_entries": 213,
+      "seconds": 231.554
+     },
+     "placebo": {
+      "outputs": 1,
+      "errors_skipped": 0,
+      "critiques": 1,
+      "status": {
+       "ok": 1
+      },
+      "settled_by": {
+       "critic": 1
+      },
+      "fault_verdicts": {},
+      "checked_faults": 0,
+      "checked_by_verdict": {},
+      "unchecked": {},
+      "critic_judged": 1,
+      "call_failed": 0,
+      "unparsed_share": 0.0,
+      "quote_found_share": null,
+      "changed_outputs": 1,
+      "new_cache_entries": 2,
+      "seconds": 3.377
+     }
+    },
+    "second": {
+     "read": {
+      "items": 10,
+      "calls": 10,
+      "cached": 0,
+      "error_items": 0,
+      "passage_items": 0,
+      "dropped_bad_format": 0,
+      "dropped_not_in_vocabulary": 0,
+      "dropped_not_in_input": 3
+     },
+     "new_cache_entries": 33,
+     "seconds": 46.075,
+     "agreement_natural": {
+      "agree": 39,
+      "contested": 2,
+      "only_output": 7,
+      "only_second": 4,
+      "both_empty": 18
+     }
+    }
+   }
+  }
+ },
+ "finished": "2026-12-28T17:53:19-0600"
+}

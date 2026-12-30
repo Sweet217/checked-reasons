@@ -1,0 +1,17 @@
+{
+ "format": "checked-reasons/night/1",
+ "night": "2026-12-28",
+ "job": {
+  "id": "squad2.fold1.planted.CR-noquote",
+  "block": "T2",
+  "kind": "loop",
+  "tier": 2,
+  "task": "squad2",
+  "fold": "fold1",
+  "variant": "planted",
+  "condition": "CR-noquote"
+ },
+ "gateway": "http://localhost:8100",
+ "after_dev_opening": true,
+ "labeled": "2026-12-29T01:02:38-0600"
+}

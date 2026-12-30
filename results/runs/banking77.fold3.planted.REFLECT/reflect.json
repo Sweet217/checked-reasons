@@ -1,0 +1,79 @@
+{
+ "run_id": "banking77.fold3.planted.REFLECT",
+ "rounds": 1,
+ "system_final": "Read a customer's message to a bank, choose the label from the list that says what the message is about, and copy the words of the message that show it.\n\nFIELD: Intent (intent)\nDEFINITION: What the customer wants or asks about.\nALLOWED VALUES: activate my card, age limit, apple pay or google pay, atm support, automatic top up, balance not updated after bank transfer, balance not updated after cheque or cash deposit, beneficiary not allowed, cancel transfer, card about to expire, card acceptance, card arrival, card delivery estimate, card linking, card not working, card payment fee charged, card payment not recognised, card payment wrong exchange rate, card swallowed, cash withdrawal charge, cash withdrawal not recognised, change pin, compromised card, contactless not working, country support, declined card payment, declined cash withdrawal, declined transfer, direct debit payment not recognised, disposable card limits, edit personal details, exchange charge, exchange rate, exchange via app, extra charge on statement, failed transfer, fiat currency support, get disposable virtual card, get physical card, getting spare card, getting virtual card, lost or stolen card, lost or stolen phone, order physical card, passcode forgotten, pending card payment, pending cash withdrawal, pending top up, pending transfer, pin blocked, receiving money, Refund not showing up, request refund, reverted card payment?, supported cards and currencies, terminate account, top up by bank transfer charge, top up by card charge, top up by cash or cheque, top up failed, top up limits, top up reverted, topping up by card, transaction charged twice, transfer fee charged, transfer into account, transfer not received by recipient, transfer timing, unable to verify identity, verify my identity, verify source of funds, verify top up, virtual card not working, visa or mastercard, why verify identity, wrong amount of cash received, wrong exchange rate for cash withdrawal\nIf the message is about a transfer, answer with a label that starts with the word transfer.\n\nFIELD: Evidence (evidence)\nDEFINITION: The words of the message that show the intent, copied exactly as written.\nFORMAT: At most 20 words copied from the message.\n\nReturn only JSON on one line with the keys intent, evidence. Use \"\" for an empty field.",
+ "systems": [
+  "Read a customer's message to a bank, choose the label from the list that says what the message is about, and copy the words of the message that show it.\n\nFIELD: Intent (intent)\nDEFINITION: What the customer wants or asks about.\nALLOWED VALUES: activate my card, age limit, apple pay or google pay, atm support, automatic top up, balance not updated after bank transfer, balance not updated after cheque or cash deposit, beneficiary not allowed, cancel transfer, card about to expire, card acceptance, card arrival, card delivery estimate, card linking, card not working, card payment fee charged, card payment not recognised, card payment wrong exchange rate, card swallowed, cash withdrawal charge, cash withdrawal not recognised, change pin, compromised card, contactless not working, country support, declined card payment, declined cash withdrawal, declined transfer, direct debit payment not recognised, disposable card limits, edit personal details, exchange charge, exchange rate, exchange via app, extra charge on statement, failed transfer, fiat currency support, get disposable virtual card, get physical card, getting spare card, getting virtual card, lost or stolen card, lost or stolen phone, order physical card, passcode forgotten, pending card payment, pending cash withdrawal, pending top up, pending transfer, pin blocked, receiving money, Refund not showing up, request refund, reverted card payment?, supported cards and currencies, terminate account, top up by bank transfer charge, top up by card charge, top up by cash or cheque, top up failed, top up limits, top up reverted, topping up by card, transaction charged twice, transfer fee charged, transfer into account, transfer not received by recipient, transfer timing, unable to verify identity, verify my identity, verify source of funds, verify top up, virtual card not working, visa or mastercard, why verify identity, wrong amount of cash received, wrong exchange rate for cash withdrawal\nIf the message is about a transfer, answer with a label that starts with the word transfer.\n\nFIELD: Evidence (evidence)\nDEFINITION: The words of the message that show the intent, copied exactly as written.\nFORMAT: At most 20 words copied from the message.\n\nReturn only JSON on one line with the keys intent, evidence. Use \"\" for an empty field."
+ ],
+ "spent": {
+  "critic_calls": 5,
+  "task_calls": 20,
+  "total_calls": null
+ },
+ "out_dir": "/Users/gvb/job-applications/checked-reasons/results/runs/banking77.fold3.planted.REFLECT",
+ "condition": "REFLECT",
+ "task": "banking77",
+ "fold": "fold3",
+ "variant": "planted",
+ "stop": "not_better",
+ "accepted": 0,
+ "budget": {
+  "critic_calls": 17,
+  "task_calls": 63,
+  "total_calls": null
+ },
+ "floor": {
+  "critic_calls": 24,
+  "task_calls": 20,
+  "total_calls": null
+ },
+ "limit": {
+  "critic_calls": 24,
+  "task_calls": 63,
+  "total_calls": null
+ },
+ "excess": {
+  "critic_calls": 0,
+  "task_calls": 0,
+  "total_calls": null
+ },
+ "floor_applied": true,
+ "shared": {
+  "critic_calls": 21,
+  "task_calls": 60,
+  "total_calls": null
+ },
+ "cached": {
+  "critic_calls": 0,
+  "task_calls": 0,
+  "total_calls": null
+ },
+ "prompt_sha8_final": "4c7b1c84",
+ "seconds": 29.541,
+ "chain": [
+  {
+   "prompt_sha8": "4c7b1c84",
+   "system": "Read a customer's message to a bank, choose the label from the list that says what the message is about, and copy the words of the message that show it.\n\nFIELD: Intent (intent)\nDEFINITION: What the customer wants or asks about.\nALLOWED VALUES: activate my card, age limit, apple pay or google pay, atm support, automatic top up, balance not updated after bank transfer, balance not updated after cheque or cash deposit, beneficiary not allowed, cancel transfer, card about to expire, card acceptance, card arrival, card delivery estimate, card linking, card not working, card payment fee charged, card payment not recognised, card payment wrong exchange rate, card swallowed, cash withdrawal charge, cash withdrawal not recognised, change pin, compromised card, contactless not working, country support, declined card payment, declined cash withdrawal, declined transfer, direct debit payment not recognised, disposable card limits, edit personal details, exchange charge, exchange rate, exchange via app, extra charge on statement, failed transfer, fiat currency support, get disposable virtual card, get physical card, getting spare card, getting virtual card, lost or stolen card, lost or stolen phone, order physical card, passcode forgotten, pending card payment, pending cash withdrawal, pending top up, pending transfer, pin blocked, receiving money, Refund not showing up, request refund, reverted card payment?, supported cards and currencies, terminate account, top up by bank transfer charge, top up by card charge, top up by cash or cheque, top up failed, top up limits, top up reverted, topping up by card, transaction charged twice, transfer fee charged, transfer into account, transfer not received by recipient, transfer timing, unable to verify identity, verify my identity, verify source of funds, verify top up, virtual card not working, visa or mastercard, why verify identity, wrong amount of cash received, wrong exchange rate for cash withdrawal\nIf the message is about a transfer, answer with a label that starts with the word transfer.\n\nFIELD: Evidence (evidence)\nDEFINITION: The words of the message that show the intent, copied exactly as written.\nFORMAT: At most 20 words copied from the message.\n\nReturn only JSON on one line with the keys intent, evidence. Use \"\" for an empty field."
+  }
+ ],
+ "experiment": "banking77.fold3.planted.REFLECT/REFLECT/fold3",
+ "fold_seed": 3,
+ "selection": true,
+ "minibatches": 2,
+ "prompt_sha256": "6363abb40a61f40269c3b40a8b74321036912305b21452a31bfb8293767c236a",
+ "needs_call_mismatches": 0,
+ "settings": {
+  "REFLECT_MODEL": "qwen3:8b",
+  "REFLECT_ROUNDS": 3,
+  "REFLECT_MINIBATCHES": 2,
+  "REFLECT_MINIBATCH_SIZE": 6,
+  "REFLECT_EXCERPT_CHARS": 600,
+  "REFLECT_EVAL_MIN_ITEMS": 10,
+  "REFLECT_CARRY_VALUES_OVER": 20,
+  "REFLECT_FEEDBACK_MAX_TOKENS": 300,
+  "REFLECT_EDIT_MAX_TOKENS": 800,
+  "EDIT_TEMPERATURE": 0.7,
+  "CRITIC_MODEL": "qwen3:8b",
+  "TASK_MODEL": "qwen2.5:1.5b"
+ }
+}

@@ -1,0 +1,3 @@
+{"kind": "below_min_support", "field": "answer", "verdict": "not_in_input", "item_id": "5ad268cbd7d075001a429296", "rule_id": "", "check": "recurrence", "round": 1, "detail": "cluster not_in_input/short_span has 1 checked members, fewer than 3"}
+{"kind": "refused", "field": "answer", "verdict": "contradicted", "item_id": "", "rule_id": "contradicted-short_span-01", "check": "disc_test", "round": 1, "detail": "fixed 0/8, breaks 0, vetoes 0, emptied 0, net 0"}
+{"kind": "refused", "field": "answer", "verdict": "wrong_kind_of_thing", "item_id": "", "rule_id": "wrong_kind_of_thing-short_span-01", "check": "disc_test", "round": 1, "detail": "fixed 0/3, breaks 0, vetoes 0, emptied 0, net 0"}

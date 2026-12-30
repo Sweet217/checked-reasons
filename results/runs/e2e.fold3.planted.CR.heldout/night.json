@@ -1,0 +1,21 @@
+{
+ "format": "checked-reasons/night/1",
+ "night": "2026-12-28",
+ "job": {
+  "id": "e2e.fold3.planted.CR.heldout",
+  "block": "T2",
+  "kind": "heldout",
+  "tier": 2,
+  "task": "e2e",
+  "fold": "fold3",
+  "variant": "planted",
+  "condition": "CR",
+  "source": "e2e.fold3.planted.CR",
+  "depends": [
+   "e2e.fold3.planted.CR"
+  ]
+ },
+ "gateway": "http://localhost:8100",
+ "after_dev_opening": true,
+ "labeled": "2026-12-29T00:21:16-0600"
+}

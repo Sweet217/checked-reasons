@@ -1,0 +1,15 @@
+{
+ "task": "squad2",
+ "source": "default profile (the spec has no number or spelling note)",
+ "number": {
+  "decimal_mark": ".",
+  "group_marks": [
+   ","
+  ],
+  "group_needs_3_digits": true,
+  "currency_tokens": [],
+  "unit_tokens": [],
+  "drop_trailing": []
+ },
+ "aliases": {}
+}

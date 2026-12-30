@@ -1,0 +1,44 @@
+{
+ "format": "checked-reasons/heldout/1",
+ "run_id": "squad2.fold1.planted.CR-nodisc.heldout",
+ "task": "squad2",
+ "condition": "CR-nodisc",
+ "variant": "planted",
+ "split": "heldout",
+ "items": 250,
+ "items_sha256": "60d271752b9a65bf9a3773ca62799d33a4ea46a4a3c3e8f526126a1ad791f8ca",
+ "subsample": 250,
+ "source": {
+  "run": "squad2.fold1.planted.CR-nodisc",
+  "seal_sha256": "00d3d0467426ae93cd76638a6d00f7e50bda6d465d0902063c2c9794763271ce",
+  "kind": "history",
+  "version": "v0"
+ },
+ "prompt_sha8": "78647e33",
+ "config_sha256": "d4b8c7fb30e28b9909d64f7efc30ff94b19b757486a0d2dfdea22114031159f2",
+ "overrides": {
+  "DISC_TEST": false
+ },
+ "task_model": "qwen2.5:1.5b",
+ "outputs": {
+  "total": {
+   "filled": 246,
+   "empty": 4,
+   "errors": 0,
+   "bad_format": 9
+  },
+  "by_field": {
+   "answer": {
+    "filled": 246,
+    "empty": 4,
+    "errors": 0,
+    "bad_format": 9
+   }
+  }
+ },
+ "errors": 0,
+ "status": "finished",
+ "started": "2026-12-29T01:05:15-0600",
+ "finished": "2026-12-29T01:05:15-0600",
+ "experiment": "squad2.fold1.planted.CR-nodisc.heldout/heldout"
+}

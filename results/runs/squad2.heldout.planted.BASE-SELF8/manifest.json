@@ -1,0 +1,42 @@
+{
+ "format": "checked-reasons/heldout/1",
+ "run_id": "squad2.heldout.planted.BASE-SELF8",
+ "task": "squad2",
+ "condition": "SELF8",
+ "variant": "planted",
+ "split": "heldout",
+ "items": 250,
+ "items_sha256": "60d271752b9a65bf9a3773ca62799d33a4ea46a4a3c3e8f526126a1ad791f8ca",
+ "subsample": 250,
+ "source": {
+  "kind": "fixed",
+  "version": "v0"
+ },
+ "prompt_sha8": "78647e33",
+ "config_sha256": "7d59069ae443f820d3d66fe511f716808b3cc8662e8110211ac1067b61748339",
+ "overrides": {
+  "TASK_MODEL": "qwen3:8b"
+ },
+ "task_model": "qwen3:8b",
+ "outputs": {
+  "total": {
+   "filled": 243,
+   "empty": 7,
+   "errors": 0,
+   "bad_format": 14
+  },
+  "by_field": {
+   "answer": {
+    "filled": 243,
+    "empty": 7,
+    "errors": 0,
+    "bad_format": 14
+   }
+  }
+ },
+ "errors": 0,
+ "status": "finished",
+ "started": "2026-12-29T02:23:29-0600",
+ "finished": "2026-12-29T02:30:14-0600",
+ "experiment": "squad2.heldout.planted.BASE-SELF8/heldout"
+}

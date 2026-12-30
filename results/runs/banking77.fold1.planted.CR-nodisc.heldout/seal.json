@@ -1,0 +1,32 @@
+{
+ "run_id": "banking77.fold1.planted.CR-nodisc.heldout",
+ "sealed_at": "2026-12-29T05:29:58Z",
+ "final_prompt": {
+  "file": "prompt_final.json",
+  "sha256": "5c12909ee0bd175ed49cd1ce0ad1c004a3acb38324dce183f50fe8f36d94cadd"
+ },
+ "config_sha256": "d4b8c7fb30e28b9909d64f7efc30ff94b19b757486a0d2dfdea22114031159f2",
+ "config_source": "manifest",
+ "files": {
+  "manifest.json": "c67b5c239405014d45531e51c2d82664bc820f88b111dd86c17a8248dffbf3b7",
+  "night.json": "1c408bd8add6ecc536254f26186f0bac8faada4d0d0284126699990c07b7d10e",
+  "outputs_heldout.jsonl": "f5a72d322b70567bac41c016a2a5342d92252b6f70fdf2684f982c314b79ad86",
+  "prompt_final.json": "5c12909ee0bd175ed49cd1ce0ad1c004a3acb38324dce183f50fe8f36d94cadd"
+ },
+ "call_log": {
+  "path": "results/calls/night1.jsonl",
+  "present": true,
+  "experiment_prefix": "banking77.fold1.planted.CR-nodisc.heldout",
+  "calls": 0,
+  "first": null,
+  "last": null,
+  "statuses": {},
+  "log_bytes": 52153882,
+  "log_sha256": "83c358bad1a6960780d2e686654551926fe4a39346adf423807d411cb14625d0"
+ },
+ "freezes": {
+  "F1": "52a9d2a2c13967127920803fc2e07822e2c65d58c269cedc90a9804ca3a6e1ad",
+  "F2": "251cfeabf87af4f9b3603a964676caf3cb5abd0f78b819a472565f9d3ea59922",
+  "F3": "90f7c31ec6082330d2680517abc5c5799667698c719860ec2a33b73852c19c70"
+ }
+}

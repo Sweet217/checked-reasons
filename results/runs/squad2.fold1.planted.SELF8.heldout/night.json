@@ -1,0 +1,22 @@
+{
+ "format": "checked-reasons/night/1",
+ "night": "2026-12-28",
+ "job": {
+  "id": "squad2.fold1.planted.SELF8.heldout",
+  "block": "T3",
+  "kind": "heldout",
+  "tier": 3,
+  "task": "squad2",
+  "fold": "fold1",
+  "variant": "planted",
+  "condition": "SELF8",
+  "source": "squad2.fold1.planted.SELF8",
+  "depends": [
+   "squad2.fold1.planted.SELF8"
+  ],
+  "subsample": 250
+ },
+ "gateway": "http://localhost:8100",
+ "after_dev_opening": true,
+ "labeled": "2026-12-29T02:38:19-0600"
+}

@@ -1,0 +1,21 @@
+{
+ "format": "checked-reasons/night/1",
+ "night": "2026-12-28",
+ "job": {
+  "id": "squad2.fold2.planted.REFLECT.heldout",
+  "block": "C",
+  "kind": "heldout",
+  "tier": 1,
+  "task": "squad2",
+  "fold": "fold2",
+  "variant": "planted",
+  "condition": "REFLECT",
+  "source": "squad2.fold2.planted.REFLECT",
+  "depends": [
+   "squad2.fold2.planted.REFLECT"
+  ]
+ },
+ "gateway": "http://localhost:8100",
+ "after_dev_opening": false,
+ "labeled": "2026-12-28T23:02:32-0600"
+}
