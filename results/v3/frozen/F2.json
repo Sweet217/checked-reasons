@@ -1,0 +1,78 @@
+{
+ "layer": "F2",
+ "title": "judge layer",
+ "before": "any critic or second-read call",
+ "created_at": "2026-12-31T21:53:53Z",
+ "code": {
+  "commit": "6c60eaf79a7f5e4a5d5a1734e67dd91cd597ea7c",
+  "dirty": false,
+  "note": "the file hashes below are what the freeze guarantees"
+ },
+ "requires": {
+  "F1": "43a91c294dabe12986f0b559d8a615a25cdba8c7316273b654b7527c0266ac9f"
+ },
+ "groups": {},
+ "amendable": [],
+ "files": {
+  "checked_reasons/critic.py": "7f5ecbdc8ed5f4ff0cbe04fcbfefafdb733e2c1c37a8ab0d0c8aa2da8cfe5021",
+  "checked_reasons/retrieve.py": "f49ef26c0fdcde921e0e7daf118048d4ccc4d604412b11b3fb243549b14e7628",
+  "checked_reasons/second.py": "7e0b65d45d4b05ce5ecfe40a1afaefa7b1a908aec71fc77880ba8d0ce8ae99fb",
+  "checked_reasons/verdicts.py": "b8dc663e72896b675d2af05fab69bdf68c69190adf7ac8bb8ebdc3c6b8ba7a1e",
+  "checked_reasons/witness.py": "fe191779a0d0fc1c474d0612b29998b70210fee6b114e1e9c14e513f00086cdd",
+  "tasks/v3/relations.json": "68d816e81c8283e6177b015f9ce4da0b57111d26f4d94835a2a3c0f51ca96b02"
+ },
+ "files_sha256": "31276208f9fc47d118a8bddab92250bcae09ebeb3fdbfa8e24242048de82ee45",
+ "provenance": {
+  "scripts/run_judges.py": "819f3a3db83873c85994459de0eda025b1f877a0ae5ecb499c456213c59f4d62"
+ },
+ "settings": {
+  "verdict_question_sha256": "e041a012d9057a14f74e1e4ed0c80163521c4490ec7bd1caa49b7e43ca3c760f",
+  "judge_settings": {
+   "WINDOW": 1800,
+   "WINDOW_BEFORE": 900,
+   "WINDOW_AFTER": 1800,
+   "WHOLE_INPUT_MAX_CHARS": 2400,
+   "PRESENCE_SHARE": 0.8,
+   "PRESENCE_MIN_TOKEN_CHARS": 3,
+   "QUOTE_MAX_WORDS": 25,
+   "SAME_JACCARD": 0.6,
+   "PEERS": 8,
+   "PEER_CHARS": 40,
+   "CHUNK_CHARS": 900,
+   "CHUNK_OVERLAP": 300,
+   "PASSAGE_WIDTH": 2400,
+   "RETRIEVE_K": 2,
+   "RETRIEVE_MIN_GAP": 2,
+   "QUERY_PEERS": 12,
+   "QUERY_PEER_TOKENS": 6,
+   "MENU_BY_TYPE": true,
+   "NO_RECOVERY": false,
+   "QUOTE_CHECK": true,
+   "SECOND_ANSWER": true,
+   "SELF_CONSISTENCY": true,
+   "CRITIC_MODEL": "qwen3:8b",
+   "CONFIRM_MODEL": "qwen3:8b",
+   "SECOND_MODEL": "qwen3:8b",
+   "CONTRADICTION_MODEL": "qwen3:8b",
+   "INDUCER_MODEL": "qwen3:8b",
+   "REFLECT_MODEL": "qwen3:8b",
+   "STRONG_CRITIC_MODEL": "qwen3:32b",
+   "CRITIC_MAX_TOKENS": 300,
+   "CONFIRM_MAX_TOKENS": 300,
+   "INDUCER_MAX_TOKENS": 250,
+   "SECOND_MAX_TOKENS": null,
+   "CONTRADICTION_MAX_TOKENS": 120,
+   "REFLECT_FEEDBACK_MAX_TOKENS": 300,
+   "REFLECT_EDIT_MAX_TOKENS": 800,
+   "TASK_MAX_TOKENS": {
+    "squad2": 128,
+    "banking77": 128,
+    "e2e": 256,
+    "cord": 256
+   },
+   "TASK_MAX_TOKENS_DEFAULT": 256
+  }
+ },
+ "settings_sha256": "c5ac796204639cd1f8b37e18def2cf123b56418eba112c28cb6dd6a4db53e862",
+ "environment": null
+}
