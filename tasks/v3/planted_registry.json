@@ -3,7 +3,7 @@
  "written": "2026-12-30T22:20-0600",
  "draft_note": "Proposed set. The pre-probe draft (notes/results/v3-design/planted_registry_v3_draft.json, written 2026-12-30 21:46) is the record of what was written blind. Two draft causes are replaced here, after a reach probe on opened v2 held-out BASE outputs and v2 gold (notes/results/v3-design/code_reach.json and reach_followup.json, with the scripts that wrote them), for damage only: E2E-3B is predicted inert (BASE natural already answers 'no' on 68 of 78 descriptions that say nothing about families and leaves none empty; its spare on eatType is inert too, 10 of 400 unstated), and B77-3A has a damage ceiling of 2.3 points (below the 5-point restoration floor even with B77-3B). Fixability was not a criterion: the replacement on e2e is unfixable by the gate by construction, and the banking77 replacement has the same gate reach in kind as the draft (only invented labels are proven wrong). Predictions marked 'after probe' were revised with the probe numbers; the draft's own predictions stay in the draft file.",
  "frozen_at": "F3 (v3)",
- "about": "v3 planted causes. The six causes (ids with '-3') are the confirmatory planted family of v3: their prompt is v3's planted variant, built mechanically from each task's natural base prompt by the prompt_edit operations below (never from v2's planted prompt) by scripts/build_planted_v3.py, into tasks/v3/planted/<task>.json. v2's causes stay in tasks/planted_registry.json unchanged and are not run in v3. Keys as in v2's registry (expected verdicts from the closed list, kinds the kinds of those verdicts, cue words for judging rewrites), plus prompt_edit (the exact edit), gate_reach, predicted, spare, effect_check, probed_with_v2_gold and known_clear_fixable. gate_reach and predicted were written before any v3 run. The predictions marked 'After probe' rest on reach and damage probes of opened v2 held-out BASE outputs and v2 gold (draft_note), so every one of the first six causes was probed (of the spares, B77-3B-s was not), and E2E-3A and CORD-3B are known from those probes to be fixable by a clear. They are predictions, not tuning targets. cr_may_act and cr_action describe Witnessed Repair (WR), whose fixed default plan clears a proven-wrong cell of a field that may be empty and re-asks one that may not.",
+ "about": "v3 planted causes. The three active causes (E2E-3A, CORD-3A, CORD-3B) are the planted causes v3 runs; the other '-3' entries were replaced or dropped after the pilot. Their prompt is v3's planted variant, built mechanically from each task's natural base prompt by the prompt_edit operations below (never from v2's planted prompt) by scripts/build_planted_v3.py, into tasks/v3/planted/<task>.json. v2's causes stay in tasks/planted_registry.json unchanged and are not run in v3. Keys as in v2's registry (expected verdicts from the closed list, kinds the kinds of those verdicts, cue words for judging rewrites), plus prompt_edit (the exact edit), gate_reach, predicted, spare, effect_check, probed_with_v2_gold and known_clear_fixable. gate_reach and predicted were written before any v3 run. The predictions marked 'After probe' rest on reach and damage probes of opened v2 held-out BASE outputs and v2 gold (draft_note), so every one of the first six causes was probed (of the spares, B77-3B-s was not), and E2E-3A and CORD-3B are known from those probes to be fixable by a clear. They are predictions, not tuning targets. cr_may_act and cr_action describe Witnessed Repair (WR), whose fixed default plan clears a proven-wrong cell of a field that may be empty and re-asks one that may not.",
  "causes": [
   {
    "cause": "B77-3A2",
@@ -289,7 +289,8 @@
    "known_clear_fixable": true,
    "spare": "E2E-3A-s: also replace the Customer rating ALLOWED VALUES line with 'ALLOWED VALUES: 1; 2; 3; 4; 5'.",
    "effect_check": "gold-free, on the effect split: items whose customerRating differs between natural and planted BASE; at least 3",
-   "active": true
+   "active": true,
+   "pilot_found": "Gold-free, on the effect split: 0 of 74 planted ratings are digits; the 16 changes are to other allowed labels (n out of 5), no code witness fires on them, and WR cleared 9 of the 16 through the lexical witness. gate_reach and predicted are left as written before the pilot."
   },
   {
    "cause": "E2E-3C",
@@ -432,7 +433,8 @@
    "known_clear_fixable": false,
    "spare": "CORD-3A-s: replace the Tax definition with 'DEFINITION: The tax rate printed on the receipt, as a percentage.'",
    "effect_check": "gold-free, on the effect split: receipts whose tax differs between natural and planted BASE; at least 3",
-   "active": true
+   "active": true,
+   "pilot_found": "Gold-free, on the effect split: 44 of the 56 changes are empty to 0 (service is 0 in all 44, so probably spill from CORD-3B's edit), 22 of them cleared by WR; one change is to 10. gate_reach and predicted are left as written before the pilot."
   },
   {
    "cause": "CORD-3B",

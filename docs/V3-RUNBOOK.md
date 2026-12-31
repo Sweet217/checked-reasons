@@ -42,7 +42,7 @@ order, so a night that runs out of time cuts REFLECT before WR:
 | Block | Jobs | Runs |
 |---|---|---|
 | S | `smoke` | the smoke check on v1's smoke ids: v0 natural and v0 planted, no placebo; parse failures at most 5% and every answer in v3's call log (the pilot's cached answers count) |
-| A0 | `A0` | the dev task passes of folds 1 and 2, v0 only, each variant a task has, and the 100 R0 task repeats |
+| A0 | `A0` | the dev task passes of folds 1 and 2, v0 only, each variant a task has, and the 99 R0 task repeats (33 per task) |
 | A1 | `A1` | the critiques of those v0 outputs only (no second read, no placebo, no R0 judge repeats); REFLECT's first round reads them from the cache |
 | H0 | 5 | BASE natural of each task and BASE planted of e2e and cord, on the held-out split |
 | H | 5 + 10 + 10 | WR on each task and variant (kind repair_fixed, on the sealed BASE outputs), then REFLECT on each task, fold and variant with the rounds budget, then the held-out run of each REFLECT run |
@@ -127,7 +127,7 @@ held-out job is refused.
    check per task. It writes `results/v3/run/pilot.pid` itself, so a night started meanwhile waits for it; do not
    write it by hand. It resumes: a step whose folder holds a finished manifest is found done.
 
-   Estimate, from v2's per-call times: about 0.5 to 1 h (the BASE passes about 0.1 h, the six one-round REFLECT
+   Estimate, from v2's per-call times: about 0.5 to 1 h (the BASE passes about 0.1 h, the five one-round REFLECT
    runs about 0.25 h, their final prompts about 0.1 h; WR and REFLECT-gate almost nothing). If every one-round
    REFLECT spent its whole cap (`--dry-run`: e2e 112 task and 900 critic calls per variant, banking77 148 and 152,
    cord 112 and 788), it would take about 3 h.
@@ -208,7 +208,7 @@ Estimates from v2's per-call times (the dry run of `plan_v3`; every block withou
 | S | 10 items x 2 prompts x 3 tasks (mostly answered from the pilot's cache) | 0.01 h | 0.01 h |
 | A0 | 2 x 72, 2 x 120 and 2 x 72 dev items, each variant a task has, plus R0 | 0.19 h | 0.19 h |
 | A1 | the critiques of A0's v0 outputs | 1.97 h | 1.97 h |
-| H0 | 2 x 400, 2 x 600 and 2 x 84 held-out items | 0.38 h | 0.38 h |
+| H0 | 2 x 400, 1 x 600 and 2 x 84 held-out items | 0.38 h | 0.38 h |
 | H, WR | 5 runs; calls only for re-asks (banking77 intent and evidence, e2e near) | 0.07 h | 0.07 h |
 | H, REFLECT dev | 10 runs; expected per run e2e 0.111 h, banking77 0.045 h, cord 0.126 h | 1.13 h | about 17.2 h (per run e2e 1.97, banking77 0.38, cord 1.95) |
 | H, REFLECT held-out | 10 runs on the whole held-out split; 0 s when the final prompt is still v0 | 0.78 h | 0.78 h |

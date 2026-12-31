@@ -68,13 +68,13 @@ In priority order:
   (scripts/open_reference.py heldout). v2 has no room gate: every natural arm runs.
 
 Study v3 (CR_STUDY=v3) tests Witnessed Repair (WR) and has a queue of its own (plan_v3), tier 1 only, for one night:
-the tasks of config.STUDY_TASKS (e2e, banking77, cord; no squad2), folds 1 and 2 of data/splits_v3.json, both
-variants (the planted prompt is v3's own, tasks/v3/planted, loaded through studytask.study_task), and no placebo
-and no CR run anywhere. Every path is v3's (results/v3/, results/v3/calls/v3.jsonl, reference/v3/). In priority
+the tasks of config.STUDY_TASKS (e2e, banking77, cord; no squad2), folds 1 and 2 of data/splits_v3.json, each
+variant a task has (config.variants_of: banking77 has no planted one; the planted prompt is v3's own,
+tasks/v3/planted, loaded through studytask.study_task), and no placebo and no CR run anywhere. Every path is v3's (results/v3/, results/v3/calls/v3.jsonl, reference/v3/). In priority
 order:
 
   S    the smoke check, as v2's, on v1's smoke ids with v0 natural and v0 planted only (no placebo pass).
-  A0   the dev task passes of folds 1 and 2, v0 only, both variants, and the R0 task repeats.
+  A0   the dev task passes of folds 1 and 2, v0 only, each variant a task has, and the R0 task repeats.
   A1   the critiques of those v0 outputs (no placebo, no second read, no R0 judge repeats): REFLECT's first round
        reads them from the cache.
   H0   BASE natural and BASE planted on the held-out split, each in a run folder of its own.

@@ -964,8 +964,12 @@ spare that fails too is dropped.
 seeing the pilot.
 
 **Cost, stated because it favors the method under test.** The dropped cause was one WR cannot fix and REFLECT can.
-What is left on planted e2e is the cause WR reaches best, so those rows must be read as WR on a provable error, and
-the paper and README have to say it beside the number. The natural rows, which carry the main claim, do not change.
+The natural rows, which carry the main claim, do not change.
+
+**Corrected before the freezes, same day.** This entry first said that what is left on planted e2e is a provable error.
+The pilot says otherwise: none of the 74 planted ratings is a digit, the 16 changes are to other allowed labels, and WR
+reaches 9 of them through the lexical witness, not through code. So those rows mostly repeat the natural lexical test,
+and the paper and README have to say that beside the number.
 
 ## D31. Both banking77 spares failed too, so v3 has no planted banking77 (2026-12-31)
 

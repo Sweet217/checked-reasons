@@ -3209,3 +3209,11 @@ B77-3B-s 4, but 9 of 110 planted banking77 replies were not JSON (fails). By the
 16 items, no unreadable reply, passes. banking77 lost its planted variant, which needed `PLANTED_TASKS` and
 `variants_of` in `checked_reasons/config.py` and their use in `run_night.py` (`plan_v3`), `run_task_passes.py`,
 `pilot_v3.py`, `freeze.py` and `build_planted_v3.py`. The analysis script did not change.
+
+Fourth run, 15:36, banking77 natural only: every step was found done and no call was made; 1 of 110 replies unreadable,
+so every task passes. (`pilot3.log` ends with FAILED because banking77's failed entry was still in the file.)
+
+A review before the freezes ran the 46-job night end to end on synthetic items with stubbed calls: every job finished,
+restarts after 17 interruptions gave the same outputs, both seals and the analysis worked. It changed no code. It
+corrected statements: what E2E-3A and CORD-3A did in the pilot (pre-registration, section 10), R0 being 99 calls and
+not 100, the keys that read "not run" (section 12), and leftovers of the 54-job plan.

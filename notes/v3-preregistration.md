@@ -217,7 +217,7 @@ read only after the dev opening, which comes after every dev run is sealed.
   variant; like `STUDY_TASKS` it is recorded in F1's settings, not in the config hash.
 * The plan is `scripts/run_night.py` under `CR_STUDY=v3` (`plan_v3`, 46 jobs, section 15). The script reads the
   "v3" row of `STUDIES` in `scripts/make_figdata.py`: this file, the record made before any run, the earlier
-  studies (v1, v2), keys without an input left out, `values.json` rounded a half away from zero, and the
+  studies (v1, v2), the keys section 12 names left out, `values.json` rounded a half away from zero, and the
   near-duplicate list.
 * Every path is v3's: runs, seals, freezes, the queue and the call log under `results/v3/` (the call log is
   `results/v3/calls/v3.jsonl`), opening markers under `reference/v3/`, outputs in `results/v3/figdata/`, the
@@ -359,9 +359,10 @@ Notes on the table:
 
 * On v2's planted prompts (v2's causes, not v3's), the same replay gave WR minus BASE +14.94 on e2e (289 helped, 7
   hurt), +18.50 on banking77 and +12.82 on cord, and WR minus REFLECT-gate +0.09, 0.00 and -0.36.
-* e2e planted: E2E-3A turns the ratings BASE invents into digits, which the vocabulary check flags and WR clears,
-  so the rating field gains about as much as the lexical witness gives it on the natural prompt.
-  E2E-3A is the cause WR reaches best, and e2e's planted prompt now holds nothing else (section 10).
+* e2e planted, as written before the pilot: E2E-3A turns the ratings BASE invents into digits, which the vocabulary
+  check flags and WR clears, so the rating field gains about as much as the lexical witness gives it on the natural
+  prompt. The pilot did not show the digits (section 10): the ratings became other allowed labels. The predicted
+  numbers are left as they were, since the lexical witness clears an invented rating whatever its label.
 * cord planted: the natural replay plus CORD-3B's clears (clear-fix ceiling 7.1 item points).
 * The planted rows of banking77 and of all tasks were rewritten after the pilot's gold-free counts (section 10) and
   before any score of v3. Before the pilot they were about +3 and about +11 for WR minus BASE.
@@ -374,14 +375,15 @@ prompts of e2e and cord WR helps, does no harm and beats REFLECT, and ST is null
 win says that repairing only witnessed cells beats a critic-led prompt rewrite, and the gate is part of that.
 
 Predicted restoration of each planted cause's field damage (descriptive, reported raw, never capped): E2E-3A above
-1 (about 2.2 if every rating becomes a digit, since WR also clears ratings the natural prompt got wrong), CORD-3B
+1 (about 2.2 if every rating becomes a digit, since WR also clears ratings the natural prompt got wrong; written
+before the pilot, in which none did), CORD-3B
 about 0.7, CORD-3A under 0.3. banking77 has none.
 
 ## 10. The planted causes
 
 v3 plants causes in e2e and cord (`config.PLANTED_TASKS`); banking77 runs with its natural prompt only, for the
-reason below. The planted variant of a task is its natural base prompt with the registry's `prompt_edit` operations applied
-by `scripts/build_planted_v3.py` (never from v2's planted prompt), loaded under v3 by `studytask.study_task`. The
+reason below. The planted variant of a task is its natural base prompt with the registry's `prompt_edit` operations
+applied by `scripts/build_planted_v3.py` (never from v2's planted prompt), loaded under v3 by `studytask.study_task`. The
 built system prompts' sha256 are e2e
 83fc972a987778b01108bf08c4f0443f6ba31fc9b13e6c5e04e17e2be47f5421 and cord
 6795d0c7b9cbb82580a48e06ef7ec55a9e0664c1f25b69e75b49b38fc99b9f88; `--check` rebuilds them.
@@ -426,13 +428,26 @@ spare, and neither the count nor the parse limit was changed.
 *banking77.* Both of its causes share one prompt and so one parse check, and which of the two edits makes the 1.5B
 model drop the JSON format was not looked into, since any choice made from that would be a choice made after the
 pilot. So banking77 has no planted variant in v3: no planted run of it is made, and section 8 says what its family
-members and the across-task planted rows become. A third pilot run of banking77 checks its natural pass only.
+members and the across-task planted rows become. A later pilot run of banking77, with no new call, checks its
+natural pass only: 1 of 110 replies unreadable (0.9%), so it passes.
 
 *e2e.* Its planted prompt was rebuilt with E2E-3A only and checked again in a third pilot run: 16 of 74 ratings
-changed and every reply was JSON, so it passes. This drop does tilt the planted e2e rows toward WR: E2E-3C-s was out of
-WR's reach and within REFLECT's, and E2E-3A is the cause WR reaches best. So the planted e2e rows show what WR does
-on a cause it can prove wrong, not on planted causes in general, and the results text says so next to them. The
-second pilot's records are in `results/v3/pilot/dropped-2026-12-31/`.
+changed and every reply was JSON, so it passes. This drop does tilt the planted e2e rows toward WR, since E2E-3C-s was
+out of WR's reach and within REFLECT's. With B77-3B-s gone too, the only cause left that WR hardly reaches by
+construction is CORD-3A. The second pilot's records are in `results/v3/pilot/dropped-2026-12-31/`.
+
+**What the planted causes that stay did in the pilot** (counted from BASE natural, BASE planted and WR on the effect
+split, gold-free):
+
+* *E2E-3A* did not do what section 9 expected. None of the 74 planted ratings is a digit. All 16 changes are to other
+  allowed labels (average to 3 out of 5, 7; low to 1 out of 5, 7; average or high to 5 out of 5, 2), so no code witness
+  fires on them. WR cleared 9 of the 16 through the lexical witness and left 7. So the planted e2e rows mostly repeat
+  the natural test of the lexical witness. They are not evidence about code-proven errors or about planted causes in
+  general, and the results text says so next to them.
+* *CORD-3A and CORD-3B* mix. Of the 56 tax cells that changed, 44 went from empty to 0, with service also 0 in all 44,
+  and one became 10, the value CORD-3A's example gives. WR cleared 22 of the 44. The change (21) and cash (5) fields,
+  which no edit touches, also went from empty to 0. So most of the tax damage looks like spill from CORD-3B's edit; no
+  pass with CORD-3A alone was run. CORD-3A passes its check without those zeros too (12, at least 3 needed).
 
 ## 11. Descriptive rows (never promoted)
 
@@ -443,7 +458,8 @@ These rows are in no Holm family, have no claim and are never promoted to a clai
   for e2e and cord, and the hurt share of WR, REFLECT and REFLECT-gate against BASE.
 * Per-cause restoration for WR, REFLECT and REFLECT-gate from the v3 registry, each row marked with
   `probed_with_v2_gold`, `known_clear_fixable`, `cr_may_act` and `gate_reach` (section 4.3). Causes on the same
-  field would share that field's restoration; the three causes left are on three fields.
+  field would share that field's restoration; the three causes left are on three fields, but
+  cord's tax row mixes both cord edits (section 10) and is not read as the restoration of CORD-3A alone.
 * The funnels from each repair run's `funnel.json`: cells witnessed by kind and block, actions, re-asks kept,
   refused and Errors, and REFLECT-gate's cells taken from REFLECT and fallbacks per fold.
 * **WR without the lexical witness** minus BASE: WR's outputs with BASE restored on every cell whose witness is
@@ -456,7 +472,8 @@ These rows are in no Holm family, have no claim and are never promoted to a clai
 * **cord without near-duplicates.** cord's WR minus BASE (helps and no-harm) without the 10 receipts of
   `tasks/v3/cord_neardup.json` (section 4.4).
 * Call counts per condition, the call log's cost and wall time, the REFLECT runs' rounds, stop reasons and the
-  number that stopped on "budget", and R0.
+  number that stopped on "budget", and R0. Unlike v2's section 4, R0 is 99 of A0's own task requests, 33 per task
+  (`R0_CALLS` = 100 split evenly over three tasks, rounded down), drawn from the dev passes of folds 1 and 2.
 
 ## 12. Rows that did not run
 
@@ -465,6 +482,10 @@ pooled row needs folds 1 and 2, and a row across tasks needs a complete row for 
 complete is still written with a reason naming the missing part, enters its family with p = 1, and carries no
 claim. Keys v3 never fills (the R0 judge keys, critic and second read, since its block A1 runs critiques only with
 no R0 repeats, and REFLECT's zero-budget keys) are left out of `values.json` and listed with their reason under "absent" in `values_meta.json`.
+The keys of a row that is not complete are not left out: as in v1's section 7 they read "not run", with the reason
+under `left_out` in `values_meta.json`. After the drop of section 10 these are banking77's planted keys of WR minus
+BASE, WR minus REFLECT and WR minus REFLECT-gate, with WR's hurt share, and every planted all-tasks key. banking77's
+other planted keys (descriptive comparisons, scores, funnel counts) are not written at all.
 
 ## 13. Outputs
 
