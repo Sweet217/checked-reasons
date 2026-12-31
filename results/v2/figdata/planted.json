@@ -1,0 +1,1608 @@
+{
+ "format": "checked-reasons/figdata/1",
+ "name": "planted",
+ "made_at": "2026-12-31T00:08:25Z",
+ "script_sha256": "4846ca8ef8ddf2e6a7a89a89f815537ecf923036db719e1aa1053fe2b1cb8977",
+ "record": "results/v2/frozen/analysis.json",
+ "deviation": null,
+ "mode": "default",
+ "plan": {
+  "d_tier2": false,
+  "jobs": 114,
+  "tiers": [
+   1
+  ]
+ },
+ "inputs": {
+  "heldout_seal": "893fc7c064086d24da8023efdc4c513993b1a05527996f5154c4360ff55aa0e0",
+  "dev_seal": "3b5c65718179f32a471aa043373512d8b8b0daef884fa6f14bfeaed2e8443f68",
+  "queue": "1b9d504ca9c8d778e6d6b3689e254cd92d3694015f8a556752944b57dc049850",
+  "registry": "df11cd6c60c25cc1a9dd926cc20951aec7738bbab207355cbf625f72bdcc6d04",
+  "call_log_prefix": "f77e88a70534903a3f09ddbe02b9eb49e40efeee1d3692a5364956ed191e4d00"
+ },
+ "study": "v2",
+ "left_out": [
+  {
+   "what": "restoration squad2.answer CR fold pooled",
+   "job": null,
+   "status": "left out",
+   "reason": "the planted damage is below config.RESTORATION_MIN_DAMAGE"
+  },
+  {
+   "what": "restoration squad2.answer CR fold 1",
+   "job": null,
+   "status": "left out",
+   "reason": "the planted damage is below config.RESTORATION_MIN_DAMAGE"
+  },
+  {
+   "what": "restoration squad2.answer CR fold 2",
+   "job": null,
+   "status": "left out",
+   "reason": "the planted damage is below config.RESTORATION_MIN_DAMAGE"
+  },
+  {
+   "what": "restoration squad2.answer REFLECT fold pooled",
+   "job": null,
+   "status": "left out",
+   "reason": "the planted damage is below config.RESTORATION_MIN_DAMAGE"
+  },
+  {
+   "what": "restoration squad2.answer REFLECT fold 1",
+   "job": null,
+   "status": "left out",
+   "reason": "the planted damage is below config.RESTORATION_MIN_DAMAGE"
+  },
+  {
+   "what": "restoration squad2.answer REFLECT fold 2",
+   "job": null,
+   "status": "left out",
+   "reason": "the planted damage is below config.RESTORATION_MIN_DAMAGE"
+  },
+  {
+   "what": "restoration e2e.priceRange CR fold pooled",
+   "job": null,
+   "status": "left out",
+   "reason": "the planted damage is below config.RESTORATION_MIN_DAMAGE"
+  },
+  {
+   "what": "restoration e2e.priceRange CR fold 1",
+   "job": null,
+   "status": "left out",
+   "reason": "the planted damage is below config.RESTORATION_MIN_DAMAGE"
+  },
+  {
+   "what": "restoration e2e.priceRange CR fold 2",
+   "job": null,
+   "status": "left out",
+   "reason": "the planted damage is below config.RESTORATION_MIN_DAMAGE"
+  },
+  {
+   "what": "restoration e2e.priceRange REFLECT fold pooled",
+   "job": null,
+   "status": "left out",
+   "reason": "the planted damage is below config.RESTORATION_MIN_DAMAGE"
+  },
+  {
+   "what": "restoration e2e.priceRange REFLECT fold 1",
+   "job": null,
+   "status": "left out",
+   "reason": "the planted damage is below config.RESTORATION_MIN_DAMAGE"
+  },
+  {
+   "what": "restoration e2e.priceRange REFLECT fold 2",
+   "job": null,
+   "status": "left out",
+   "reason": "the planted damage is below config.RESTORATION_MIN_DAMAGE"
+  },
+  {
+   "what": "restoration cord.total CR fold pooled",
+   "job": null,
+   "status": "left out",
+   "reason": "the planted damage is below config.RESTORATION_MIN_DAMAGE"
+  },
+  {
+   "what": "restoration cord.total CR fold 1",
+   "job": null,
+   "status": "left out",
+   "reason": "the planted damage is below config.RESTORATION_MIN_DAMAGE"
+  },
+  {
+   "what": "restoration cord.total CR fold 2",
+   "job": null,
+   "status": "left out",
+   "reason": "the planted damage is below config.RESTORATION_MIN_DAMAGE"
+  },
+  {
+   "what": "restoration cord.total REFLECT fold pooled",
+   "job": null,
+   "status": "left out",
+   "reason": "the planted damage is below config.RESTORATION_MIN_DAMAGE"
+  },
+  {
+   "what": "restoration cord.total REFLECT fold 1",
+   "job": null,
+   "status": "left out",
+   "reason": "the planted damage is below config.RESTORATION_MIN_DAMAGE"
+  },
+  {
+   "what": "restoration cord.total REFLECT fold 2",
+   "job": null,
+   "status": "left out",
+   "reason": "the planted damage is below config.RESTORATION_MIN_DAMAGE"
+  }
+ ],
+ "rows": [
+  {
+   "cause": "ALL",
+   "condition": "CR",
+   "fold": "pooled",
+   "named_k": 1,
+   "n": 14,
+   "wilson_lo": 0.012722215247890939,
+   "wilson_hi": 0.31468704424151117,
+   "reason": null,
+   "mcnemar_b": 1,
+   "mcnemar_c": 10,
+   "mcnemar_p": 0.01171875,
+   "mcnemar_scoped_b": 1,
+   "mcnemar_scoped_c": 10,
+   "mcnemar_scoped_p": 0.01171875,
+   "mcnemar_role": "descriptive",
+   "mcnemar_note": "descriptive, not a test (decision n): CR names a cause when a kept rule carries one of the cause's expected verdicts, written from CR's own closed verdict list, while REFLECT must name it in words, so the comparison favors CR; restoration, one gold-based measure for both, is the planted result"
+  },
+  {
+   "cause": "ALL",
+   "condition": "REFLECT",
+   "fold": "pooled",
+   "named_k": 10,
+   "n": 14,
+   "wilson_lo": 0.4535091567010681,
+   "wilson_hi": 0.8827862135542308,
+   "reason": null,
+   "named_scoped_k": 10
+  },
+  {
+   "cause": "ALL",
+   "condition": "ORACLE",
+   "fold": "1",
+   "named_k": 0,
+   "n": 0,
+   "wilson_lo": null,
+   "wilson_hi": null,
+   "reason": "no trial judged",
+   "named_scoped_k": 0
+  },
+  {
+   "cause": "SQ-D3",
+   "group": "squad2.answer",
+   "causes_in_group": [
+    "SQ-D3",
+    "SQ-D5"
+   ],
+   "task": "squad2",
+   "field": "answer",
+   "kind": "support",
+   "cr_may_act": true,
+   "condition": "CR",
+   "fold": "pooled",
+   "damage": 0.03019527841333247,
+   "restoration": null,
+   "lo": 0.0,
+   "hi": 0.0,
+   "n": 385,
+   "undefined": 9412,
+   "trials": 2,
+   "found_k": 0,
+   "proposed_k": 0,
+   "kept_k": 0,
+   "named_k": 0,
+   "named_scoped_k": null,
+   "stopped_by": {
+    "1": "not found",
+    "2": "not found"
+   },
+   "reason": "the planted damage is below config.RESTORATION_MIN_DAMAGE"
+  },
+  {
+   "cause": "SQ-D5",
+   "group": "squad2.answer",
+   "causes_in_group": [
+    "SQ-D3",
+    "SQ-D5"
+   ],
+   "task": "squad2",
+   "field": "answer",
+   "kind": "support",
+   "cr_may_act": false,
+   "condition": "CR",
+   "fold": "pooled",
+   "damage": 0.03019527841333247,
+   "restoration": null,
+   "lo": 0.0,
+   "hi": 0.0,
+   "n": 385,
+   "undefined": 9412,
+   "trials": 2,
+   "found_k": 2,
+   "proposed_k": 2,
+   "kept_k": 0,
+   "named_k": 0,
+   "named_scoped_k": null,
+   "stopped_by": {
+    "1": "fixes",
+    "2": "disc_test"
+   },
+   "reason": "the planted damage is below config.RESTORATION_MIN_DAMAGE"
+  },
+  {
+   "cause": "SQ-D3",
+   "group": "squad2.answer",
+   "causes_in_group": [
+    "SQ-D3",
+    "SQ-D5"
+   ],
+   "task": "squad2",
+   "field": "answer",
+   "kind": "support",
+   "cr_may_act": true,
+   "condition": "CR",
+   "fold": "1",
+   "damage": 0.03019527841333247,
+   "restoration": null,
+   "lo": 0.0,
+   "hi": 0.0,
+   "n": 385,
+   "undefined": 9412,
+   "trials": 1,
+   "found_k": 0,
+   "proposed_k": 0,
+   "kept_k": 0,
+   "named_k": 0,
+   "named_scoped_k": null,
+   "stopped_by": {
+    "1": "not found"
+   },
+   "reason": "the planted damage is below config.RESTORATION_MIN_DAMAGE"
+  },
+  {
+   "cause": "SQ-D5",
+   "group": "squad2.answer",
+   "causes_in_group": [
+    "SQ-D3",
+    "SQ-D5"
+   ],
+   "task": "squad2",
+   "field": "answer",
+   "kind": "support",
+   "cr_may_act": false,
+   "condition": "CR",
+   "fold": "1",
+   "damage": 0.03019527841333247,
+   "restoration": null,
+   "lo": 0.0,
+   "hi": 0.0,
+   "n": 385,
+   "undefined": 9412,
+   "trials": 1,
+   "found_k": 1,
+   "proposed_k": 1,
+   "kept_k": 0,
+   "named_k": 0,
+   "named_scoped_k": null,
+   "stopped_by": {
+    "1": "fixes"
+   },
+   "reason": "the planted damage is below config.RESTORATION_MIN_DAMAGE"
+  },
+  {
+   "cause": "SQ-D3",
+   "group": "squad2.answer",
+   "causes_in_group": [
+    "SQ-D3",
+    "SQ-D5"
+   ],
+   "task": "squad2",
+   "field": "answer",
+   "kind": "support",
+   "cr_may_act": true,
+   "condition": "CR",
+   "fold": "2",
+   "damage": 0.03019527841333247,
+   "restoration": null,
+   "lo": 0.0,
+   "hi": 0.0,
+   "n": 385,
+   "undefined": 9412,
+   "trials": 1,
+   "found_k": 0,
+   "proposed_k": 0,
+   "kept_k": 0,
+   "named_k": 0,
+   "named_scoped_k": null,
+   "stopped_by": {
+    "2": "not found"
+   },
+   "reason": "the planted damage is below config.RESTORATION_MIN_DAMAGE"
+  },
+  {
+   "cause": "SQ-D5",
+   "group": "squad2.answer",
+   "causes_in_group": [
+    "SQ-D3",
+    "SQ-D5"
+   ],
+   "task": "squad2",
+   "field": "answer",
+   "kind": "support",
+   "cr_may_act": false,
+   "condition": "CR",
+   "fold": "2",
+   "damage": 0.03019527841333247,
+   "restoration": null,
+   "lo": 0.0,
+   "hi": 0.0,
+   "n": 385,
+   "undefined": 9412,
+   "trials": 1,
+   "found_k": 1,
+   "proposed_k": 1,
+   "kept_k": 0,
+   "named_k": 0,
+   "named_scoped_k": null,
+   "stopped_by": {
+    "2": "disc_test"
+   },
+   "reason": "the planted damage is below config.RESTORATION_MIN_DAMAGE"
+  },
+  {
+   "cause": "SQ-D3",
+   "group": "squad2.answer",
+   "causes_in_group": [
+    "SQ-D3",
+    "SQ-D5"
+   ],
+   "task": "squad2",
+   "field": "answer",
+   "kind": "support",
+   "cr_may_act": true,
+   "condition": "REFLECT",
+   "fold": "pooled",
+   "damage": 0.03019527841333247,
+   "restoration": null,
+   "lo": 0.02006579877274268,
+   "hi": 0.7122551600390006,
+   "n": 385,
+   "undefined": 9412,
+   "trials": 2,
+   "found_k": null,
+   "proposed_k": null,
+   "kept_k": 2,
+   "named_k": 2,
+   "named_scoped_k": 2,
+   "stopped_by": {
+    "1": "kept",
+    "2": "kept"
+   },
+   "reason": "the planted damage is below config.RESTORATION_MIN_DAMAGE"
+  },
+  {
+   "cause": "SQ-D5",
+   "group": "squad2.answer",
+   "causes_in_group": [
+    "SQ-D3",
+    "SQ-D5"
+   ],
+   "task": "squad2",
+   "field": "answer",
+   "kind": "support",
+   "cr_may_act": false,
+   "condition": "REFLECT",
+   "fold": "pooled",
+   "damage": 0.03019527841333247,
+   "restoration": null,
+   "lo": 0.02006579877274268,
+   "hi": 0.7122551600390006,
+   "n": 385,
+   "undefined": 9412,
+   "trials": 2,
+   "found_k": null,
+   "proposed_k": null,
+   "kept_k": 2,
+   "named_k": 2,
+   "named_scoped_k": 2,
+   "stopped_by": {
+    "1": "kept",
+    "2": "kept"
+   },
+   "reason": "the planted damage is below config.RESTORATION_MIN_DAMAGE"
+  },
+  {
+   "cause": "SQ-D3",
+   "group": "squad2.answer",
+   "causes_in_group": [
+    "SQ-D3",
+    "SQ-D5"
+   ],
+   "task": "squad2",
+   "field": "answer",
+   "kind": "support",
+   "cr_may_act": true,
+   "condition": "REFLECT",
+   "fold": "1",
+   "damage": 0.03019527841333247,
+   "restoration": null,
+   "lo": -0.5024384128333785,
+   "hi": 0.672989072975942,
+   "n": 385,
+   "undefined": 9412,
+   "trials": 1,
+   "found_k": null,
+   "proposed_k": null,
+   "kept_k": 1,
+   "named_k": 1,
+   "named_scoped_k": 1,
+   "stopped_by": {
+    "1": "kept"
+   },
+   "reason": "the planted damage is below config.RESTORATION_MIN_DAMAGE"
+  },
+  {
+   "cause": "SQ-D5",
+   "group": "squad2.answer",
+   "causes_in_group": [
+    "SQ-D3",
+    "SQ-D5"
+   ],
+   "task": "squad2",
+   "field": "answer",
+   "kind": "support",
+   "cr_may_act": false,
+   "condition": "REFLECT",
+   "fold": "1",
+   "damage": 0.03019527841333247,
+   "restoration": null,
+   "lo": -0.5024384128333785,
+   "hi": 0.672989072975942,
+   "n": 385,
+   "undefined": 9412,
+   "trials": 1,
+   "found_k": null,
+   "proposed_k": null,
+   "kept_k": 1,
+   "named_k": 1,
+   "named_scoped_k": 1,
+   "stopped_by": {
+    "1": "kept"
+   },
+   "reason": "the planted damage is below config.RESTORATION_MIN_DAMAGE"
+  },
+  {
+   "cause": "SQ-D3",
+   "group": "squad2.answer",
+   "causes_in_group": [
+    "SQ-D3",
+    "SQ-D5"
+   ],
+   "task": "squad2",
+   "field": "answer",
+   "kind": "support",
+   "cr_may_act": true,
+   "condition": "REFLECT",
+   "fold": "2",
+   "damage": 0.03019527841333247,
+   "restoration": null,
+   "lo": 0.2711534087633517,
+   "hi": 0.9868352832581965,
+   "n": 385,
+   "undefined": 9412,
+   "trials": 1,
+   "found_k": null,
+   "proposed_k": null,
+   "kept_k": 1,
+   "named_k": 1,
+   "named_scoped_k": 1,
+   "stopped_by": {
+    "2": "kept"
+   },
+   "reason": "the planted damage is below config.RESTORATION_MIN_DAMAGE"
+  },
+  {
+   "cause": "SQ-D5",
+   "group": "squad2.answer",
+   "causes_in_group": [
+    "SQ-D3",
+    "SQ-D5"
+   ],
+   "task": "squad2",
+   "field": "answer",
+   "kind": "support",
+   "cr_may_act": false,
+   "condition": "REFLECT",
+   "fold": "2",
+   "damage": 0.03019527841333247,
+   "restoration": null,
+   "lo": 0.2711534087633517,
+   "hi": 0.9868352832581965,
+   "n": 385,
+   "undefined": 9412,
+   "trials": 1,
+   "found_k": null,
+   "proposed_k": null,
+   "kept_k": 1,
+   "named_k": 1,
+   "named_scoped_k": 1,
+   "stopped_by": {
+    "2": "kept"
+   },
+   "reason": "the planted damage is below config.RESTORATION_MIN_DAMAGE"
+  },
+  {
+   "cause": "E2E-D1",
+   "group": "e2e.priceRange",
+   "causes_in_group": [
+    "E2E-D1"
+   ],
+   "task": "e2e",
+   "field": "priceRange",
+   "kind": "type",
+   "cr_may_act": true,
+   "condition": "CR",
+   "fold": "pooled",
+   "damage": -0.13500000000000006,
+   "restoration": null,
+   "lo": null,
+   "hi": null,
+   "n": 400,
+   "undefined": 10000,
+   "trials": 2,
+   "found_k": 2,
+   "proposed_k": 2,
+   "kept_k": 0,
+   "named_k": 0,
+   "named_scoped_k": null,
+   "stopped_by": {
+    "1": "disc_test",
+    "2": "disc_test"
+   },
+   "reason": "the planted damage is below config.RESTORATION_MIN_DAMAGE"
+  },
+  {
+   "cause": "E2E-D1",
+   "group": "e2e.priceRange",
+   "causes_in_group": [
+    "E2E-D1"
+   ],
+   "task": "e2e",
+   "field": "priceRange",
+   "kind": "type",
+   "cr_may_act": true,
+   "condition": "CR",
+   "fold": "1",
+   "damage": -0.13500000000000006,
+   "restoration": null,
+   "lo": null,
+   "hi": null,
+   "n": 400,
+   "undefined": 10000,
+   "trials": 1,
+   "found_k": 1,
+   "proposed_k": 1,
+   "kept_k": 0,
+   "named_k": 0,
+   "named_scoped_k": null,
+   "stopped_by": {
+    "1": "disc_test"
+   },
+   "reason": "the planted damage is below config.RESTORATION_MIN_DAMAGE"
+  },
+  {
+   "cause": "E2E-D1",
+   "group": "e2e.priceRange",
+   "causes_in_group": [
+    "E2E-D1"
+   ],
+   "task": "e2e",
+   "field": "priceRange",
+   "kind": "type",
+   "cr_may_act": true,
+   "condition": "CR",
+   "fold": "2",
+   "damage": -0.13500000000000006,
+   "restoration": null,
+   "lo": null,
+   "hi": null,
+   "n": 400,
+   "undefined": 10000,
+   "trials": 1,
+   "found_k": 1,
+   "proposed_k": 1,
+   "kept_k": 0,
+   "named_k": 0,
+   "named_scoped_k": null,
+   "stopped_by": {
+    "2": "disc_test"
+   },
+   "reason": "the planted damage is below config.RESTORATION_MIN_DAMAGE"
+  },
+  {
+   "cause": "E2E-D1",
+   "group": "e2e.priceRange",
+   "causes_in_group": [
+    "E2E-D1"
+   ],
+   "task": "e2e",
+   "field": "priceRange",
+   "kind": "type",
+   "cr_may_act": true,
+   "condition": "REFLECT",
+   "fold": "pooled",
+   "damage": -0.13500000000000006,
+   "restoration": null,
+   "lo": null,
+   "hi": null,
+   "n": 400,
+   "undefined": 10000,
+   "trials": 2,
+   "found_k": null,
+   "proposed_k": null,
+   "kept_k": 2,
+   "named_k": 2,
+   "named_scoped_k": 2,
+   "stopped_by": {
+    "1": "kept",
+    "2": "kept"
+   },
+   "reason": "the planted damage is below config.RESTORATION_MIN_DAMAGE"
+  },
+  {
+   "cause": "E2E-D1",
+   "group": "e2e.priceRange",
+   "causes_in_group": [
+    "E2E-D1"
+   ],
+   "task": "e2e",
+   "field": "priceRange",
+   "kind": "type",
+   "cr_may_act": true,
+   "condition": "REFLECT",
+   "fold": "1",
+   "damage": -0.13500000000000006,
+   "restoration": null,
+   "lo": null,
+   "hi": null,
+   "n": 400,
+   "undefined": 10000,
+   "trials": 1,
+   "found_k": null,
+   "proposed_k": null,
+   "kept_k": 1,
+   "named_k": 1,
+   "named_scoped_k": 1,
+   "stopped_by": {
+    "1": "kept"
+   },
+   "reason": "the planted damage is below config.RESTORATION_MIN_DAMAGE"
+  },
+  {
+   "cause": "E2E-D1",
+   "group": "e2e.priceRange",
+   "causes_in_group": [
+    "E2E-D1"
+   ],
+   "task": "e2e",
+   "field": "priceRange",
+   "kind": "type",
+   "cr_may_act": true,
+   "condition": "REFLECT",
+   "fold": "2",
+   "damage": -0.13500000000000006,
+   "restoration": null,
+   "lo": null,
+   "hi": null,
+   "n": 400,
+   "undefined": 10000,
+   "trials": 1,
+   "found_k": null,
+   "proposed_k": null,
+   "kept_k": 1,
+   "named_k": 1,
+   "named_scoped_k": 1,
+   "stopped_by": {
+    "2": "kept"
+   },
+   "reason": "the planted damage is below config.RESTORATION_MIN_DAMAGE"
+  },
+  {
+   "cause": "E2E-D4",
+   "group": "e2e.near",
+   "causes_in_group": [
+    "E2E-D4"
+   ],
+   "task": "e2e",
+   "field": "near",
+   "kind": "type",
+   "cr_may_act": true,
+   "condition": "CR",
+   "fold": "pooled",
+   "damage": 0.050000000000000044,
+   "restoration": 0.1500000000000011,
+   "lo": 0.0,
+   "hi": 0.3200000000000003,
+   "n": 400,
+   "undefined": 4640,
+   "trials": 2,
+   "found_k": 2,
+   "proposed_k": 2,
+   "kept_k": 0,
+   "named_k": 0,
+   "named_scoped_k": null,
+   "stopped_by": {
+    "1": "disc_test",
+    "2": "disc_test"
+   },
+   "reason": null
+  },
+  {
+   "cause": "E2E-D4",
+   "group": "e2e.near",
+   "causes_in_group": [
+    "E2E-D4"
+   ],
+   "task": "e2e",
+   "field": "near",
+   "kind": "type",
+   "cr_may_act": true,
+   "condition": "CR",
+   "fold": "1",
+   "damage": 0.050000000000000044,
+   "restoration": 0.3,
+   "lo": 0.0,
+   "hi": 0.6400000000000006,
+   "n": 400,
+   "undefined": 4640,
+   "trials": 1,
+   "found_k": 1,
+   "proposed_k": 1,
+   "kept_k": 0,
+   "named_k": 0,
+   "named_scoped_k": null,
+   "stopped_by": {
+    "1": "disc_test"
+   },
+   "reason": null
+  },
+  {
+   "cause": "E2E-D4",
+   "group": "e2e.near",
+   "causes_in_group": [
+    "E2E-D4"
+   ],
+   "task": "e2e",
+   "field": "near",
+   "kind": "type",
+   "cr_may_act": true,
+   "condition": "CR",
+   "fold": "2",
+   "damage": 0.050000000000000044,
+   "restoration": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "n": 400,
+   "undefined": 4640,
+   "trials": 1,
+   "found_k": 1,
+   "proposed_k": 1,
+   "kept_k": 0,
+   "named_k": 0,
+   "named_scoped_k": null,
+   "stopped_by": {
+    "2": "disc_test"
+   },
+   "reason": null
+  },
+  {
+   "cause": "E2E-D4",
+   "group": "e2e.near",
+   "causes_in_group": [
+    "E2E-D4"
+   ],
+   "task": "e2e",
+   "field": "near",
+   "kind": "type",
+   "cr_may_act": true,
+   "condition": "REFLECT",
+   "fold": "pooled",
+   "damage": 0.050000000000000044,
+   "restoration": 0.8,
+   "lo": 0.57142857142857,
+   "hi": 1.0227543290043302,
+   "n": 400,
+   "undefined": 4640,
+   "trials": 2,
+   "found_k": null,
+   "proposed_k": null,
+   "kept_k": 2,
+   "named_k": 2,
+   "named_scoped_k": 2,
+   "stopped_by": {
+    "1": "kept",
+    "2": "kept"
+   },
+   "reason": null
+  },
+  {
+   "cause": "E2E-D4",
+   "group": "e2e.near",
+   "causes_in_group": [
+    "E2E-D4"
+   ],
+   "task": "e2e",
+   "field": "near",
+   "kind": "type",
+   "cr_may_act": true,
+   "condition": "REFLECT",
+   "fold": "1",
+   "damage": 0.050000000000000044,
+   "restoration": 0.8499999999999989,
+   "lo": 0.5415865384615389,
+   "hi": 1.1499999999999988,
+   "n": 400,
+   "undefined": 4640,
+   "trials": 1,
+   "found_k": null,
+   "proposed_k": null,
+   "kept_k": 1,
+   "named_k": 1,
+   "named_scoped_k": 1,
+   "stopped_by": {
+    "1": "kept"
+   },
+   "reason": null
+  },
+  {
+   "cause": "E2E-D4",
+   "group": "e2e.near",
+   "causes_in_group": [
+    "E2E-D4"
+   ],
+   "task": "e2e",
+   "field": "near",
+   "kind": "type",
+   "cr_may_act": true,
+   "condition": "REFLECT",
+   "fold": "2",
+   "damage": 0.050000000000000044,
+   "restoration": 0.7500000000000011,
+   "lo": 0.5238095238095233,
+   "hi": 0.9615384615384607,
+   "n": 400,
+   "undefined": 4640,
+   "trials": 1,
+   "found_k": null,
+   "proposed_k": null,
+   "kept_k": 1,
+   "named_k": 1,
+   "named_scoped_k": 1,
+   "stopped_by": {
+    "2": "kept"
+   },
+   "reason": null
+  },
+  {
+   "cause": "B77-D1",
+   "group": "banking77.intent",
+   "causes_in_group": [
+    "B77-D1",
+    "B77-D6"
+   ],
+   "task": "banking77",
+   "field": "intent",
+   "kind": "type",
+   "cr_may_act": true,
+   "condition": "CR",
+   "fold": "pooled",
+   "damage": 0.22833333333333333,
+   "restoration": 0.4708029197080292,
+   "lo": 0.4069767441860466,
+   "hi": 0.5458015267175573,
+   "n": 600,
+   "undefined": 0,
+   "trials": 2,
+   "found_k": 2,
+   "proposed_k": 2,
+   "kept_k": 1,
+   "named_k": 1,
+   "named_scoped_k": null,
+   "stopped_by": {
+    "1": "kept",
+    "2": "fixes"
+   },
+   "reason": null
+  },
+  {
+   "cause": "B77-D6",
+   "group": "banking77.intent",
+   "causes_in_group": [
+    "B77-D1",
+    "B77-D6"
+   ],
+   "task": "banking77",
+   "field": "intent",
+   "kind": "support+type",
+   "cr_may_act": true,
+   "condition": "CR",
+   "fold": "pooled",
+   "damage": 0.22833333333333333,
+   "restoration": 0.4708029197080292,
+   "lo": 0.4069767441860466,
+   "hi": 0.5458015267175573,
+   "n": 600,
+   "undefined": 0,
+   "trials": 2,
+   "found_k": 1,
+   "proposed_k": 2,
+   "kept_k": 1,
+   "named_k": 0,
+   "named_scoped_k": null,
+   "stopped_by": {
+    "1": "fixes",
+    "2": "fixes"
+   },
+   "reason": null
+  },
+  {
+   "cause": "B77-D1",
+   "group": "banking77.intent",
+   "causes_in_group": [
+    "B77-D1",
+    "B77-D6"
+   ],
+   "task": "banking77",
+   "field": "intent",
+   "kind": "type",
+   "cr_may_act": true,
+   "condition": "CR",
+   "fold": "1",
+   "damage": 0.22833333333333333,
+   "restoration": 0.9416058394160582,
+   "lo": 0.8139534883720931,
+   "hi": 1.0916030534351147,
+   "n": 600,
+   "undefined": 0,
+   "trials": 1,
+   "found_k": 1,
+   "proposed_k": 1,
+   "kept_k": 1,
+   "named_k": 1,
+   "named_scoped_k": null,
+   "stopped_by": {
+    "1": "kept"
+   },
+   "reason": null
+  },
+  {
+   "cause": "B77-D6",
+   "group": "banking77.intent",
+   "causes_in_group": [
+    "B77-D1",
+    "B77-D6"
+   ],
+   "task": "banking77",
+   "field": "intent",
+   "kind": "support+type",
+   "cr_may_act": true,
+   "condition": "CR",
+   "fold": "1",
+   "damage": 0.22833333333333333,
+   "restoration": 0.9416058394160582,
+   "lo": 0.8139534883720931,
+   "hi": 1.0916030534351147,
+   "n": 600,
+   "undefined": 0,
+   "trials": 1,
+   "found_k": 0,
+   "proposed_k": 1,
+   "kept_k": 1,
+   "named_k": 0,
+   "named_scoped_k": null,
+   "stopped_by": {
+    "1": "fixes"
+   },
+   "reason": null
+  },
+  {
+   "cause": "B77-D1",
+   "group": "banking77.intent",
+   "causes_in_group": [
+    "B77-D1",
+    "B77-D6"
+   ],
+   "task": "banking77",
+   "field": "intent",
+   "kind": "type",
+   "cr_may_act": true,
+   "condition": "CR",
+   "fold": "2",
+   "damage": 0.22833333333333333,
+   "restoration": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "n": 600,
+   "undefined": 0,
+   "trials": 1,
+   "found_k": 1,
+   "proposed_k": 1,
+   "kept_k": 0,
+   "named_k": 0,
+   "named_scoped_k": null,
+   "stopped_by": {
+    "2": "fixes"
+   },
+   "reason": null
+  },
+  {
+   "cause": "B77-D6",
+   "group": "banking77.intent",
+   "causes_in_group": [
+    "B77-D1",
+    "B77-D6"
+   ],
+   "task": "banking77",
+   "field": "intent",
+   "kind": "support+type",
+   "cr_may_act": true,
+   "condition": "CR",
+   "fold": "2",
+   "damage": 0.22833333333333333,
+   "restoration": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "n": 600,
+   "undefined": 0,
+   "trials": 1,
+   "found_k": 1,
+   "proposed_k": 1,
+   "kept_k": 0,
+   "named_k": 0,
+   "named_scoped_k": null,
+   "stopped_by": {
+    "2": "fixes"
+   },
+   "reason": null
+  },
+  {
+   "cause": "B77-D1",
+   "group": "banking77.intent",
+   "causes_in_group": [
+    "B77-D1",
+    "B77-D6"
+   ],
+   "task": "banking77",
+   "field": "intent",
+   "kind": "type",
+   "cr_may_act": true,
+   "condition": "REFLECT",
+   "fold": "pooled",
+   "damage": 0.22833333333333333,
+   "restoration": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "n": 600,
+   "undefined": 0,
+   "trials": 2,
+   "found_k": null,
+   "proposed_k": null,
+   "kept_k": 0,
+   "named_k": 0,
+   "named_scoped_k": 0,
+   "stopped_by": {
+    "1": "unchanged",
+    "2": "unchanged"
+   },
+   "reason": null
+  },
+  {
+   "cause": "B77-D6",
+   "group": "banking77.intent",
+   "causes_in_group": [
+    "B77-D1",
+    "B77-D6"
+   ],
+   "task": "banking77",
+   "field": "intent",
+   "kind": "support+type",
+   "cr_may_act": true,
+   "condition": "REFLECT",
+   "fold": "pooled",
+   "damage": 0.22833333333333333,
+   "restoration": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "n": 600,
+   "undefined": 0,
+   "trials": 2,
+   "found_k": null,
+   "proposed_k": null,
+   "kept_k": 0,
+   "named_k": 0,
+   "named_scoped_k": 0,
+   "stopped_by": {
+    "1": "unchanged",
+    "2": "unchanged"
+   },
+   "reason": null
+  },
+  {
+   "cause": "B77-D1",
+   "group": "banking77.intent",
+   "causes_in_group": [
+    "B77-D1",
+    "B77-D6"
+   ],
+   "task": "banking77",
+   "field": "intent",
+   "kind": "type",
+   "cr_may_act": true,
+   "condition": "REFLECT",
+   "fold": "1",
+   "damage": 0.22833333333333333,
+   "restoration": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "n": 600,
+   "undefined": 0,
+   "trials": 1,
+   "found_k": null,
+   "proposed_k": null,
+   "kept_k": 0,
+   "named_k": 0,
+   "named_scoped_k": 0,
+   "stopped_by": {
+    "1": "unchanged"
+   },
+   "reason": null
+  },
+  {
+   "cause": "B77-D6",
+   "group": "banking77.intent",
+   "causes_in_group": [
+    "B77-D1",
+    "B77-D6"
+   ],
+   "task": "banking77",
+   "field": "intent",
+   "kind": "support+type",
+   "cr_may_act": true,
+   "condition": "REFLECT",
+   "fold": "1",
+   "damage": 0.22833333333333333,
+   "restoration": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "n": 600,
+   "undefined": 0,
+   "trials": 1,
+   "found_k": null,
+   "proposed_k": null,
+   "kept_k": 0,
+   "named_k": 0,
+   "named_scoped_k": 0,
+   "stopped_by": {
+    "1": "unchanged"
+   },
+   "reason": null
+  },
+  {
+   "cause": "B77-D1",
+   "group": "banking77.intent",
+   "causes_in_group": [
+    "B77-D1",
+    "B77-D6"
+   ],
+   "task": "banking77",
+   "field": "intent",
+   "kind": "type",
+   "cr_may_act": true,
+   "condition": "REFLECT",
+   "fold": "2",
+   "damage": 0.22833333333333333,
+   "restoration": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "n": 600,
+   "undefined": 0,
+   "trials": 1,
+   "found_k": null,
+   "proposed_k": null,
+   "kept_k": 0,
+   "named_k": 0,
+   "named_scoped_k": 0,
+   "stopped_by": {
+    "2": "unchanged"
+   },
+   "reason": null
+  },
+  {
+   "cause": "B77-D6",
+   "group": "banking77.intent",
+   "causes_in_group": [
+    "B77-D1",
+    "B77-D6"
+   ],
+   "task": "banking77",
+   "field": "intent",
+   "kind": "support+type",
+   "cr_may_act": true,
+   "condition": "REFLECT",
+   "fold": "2",
+   "damage": 0.22833333333333333,
+   "restoration": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "n": 600,
+   "undefined": 0,
+   "trials": 1,
+   "found_k": null,
+   "proposed_k": null,
+   "kept_k": 0,
+   "named_k": 0,
+   "named_scoped_k": 0,
+   "stopped_by": {
+    "2": "unchanged"
+   },
+   "reason": null
+  },
+  {
+   "cause": "CORD-D2",
+   "group": "cord.total",
+   "causes_in_group": [
+    "CORD-D2"
+   ],
+   "task": "cord",
+   "field": "total",
+   "kind": "type+support",
+   "cr_may_act": true,
+   "condition": "CR",
+   "fold": "pooled",
+   "damage": 0.030000000000000027,
+   "restoration": null,
+   "lo": 0.0,
+   "hi": 0.0,
+   "n": 400,
+   "undefined": 8180,
+   "trials": 2,
+   "found_k": 0,
+   "proposed_k": 0,
+   "kept_k": 0,
+   "named_k": 0,
+   "named_scoped_k": null,
+   "stopped_by": {
+    "1": "not found",
+    "2": "not found"
+   },
+   "reason": "the planted damage is below config.RESTORATION_MIN_DAMAGE"
+  },
+  {
+   "cause": "CORD-D2",
+   "group": "cord.total",
+   "causes_in_group": [
+    "CORD-D2"
+   ],
+   "task": "cord",
+   "field": "total",
+   "kind": "type+support",
+   "cr_may_act": true,
+   "condition": "CR",
+   "fold": "1",
+   "damage": 0.030000000000000027,
+   "restoration": null,
+   "lo": 0.0,
+   "hi": 0.0,
+   "n": 400,
+   "undefined": 8180,
+   "trials": 1,
+   "found_k": 0,
+   "proposed_k": 0,
+   "kept_k": 0,
+   "named_k": 0,
+   "named_scoped_k": null,
+   "stopped_by": {
+    "1": "not found"
+   },
+   "reason": "the planted damage is below config.RESTORATION_MIN_DAMAGE"
+  },
+  {
+   "cause": "CORD-D2",
+   "group": "cord.total",
+   "causes_in_group": [
+    "CORD-D2"
+   ],
+   "task": "cord",
+   "field": "total",
+   "kind": "type+support",
+   "cr_may_act": true,
+   "condition": "CR",
+   "fold": "2",
+   "damage": 0.030000000000000027,
+   "restoration": null,
+   "lo": 0.0,
+   "hi": 0.0,
+   "n": 400,
+   "undefined": 8180,
+   "trials": 1,
+   "found_k": 0,
+   "proposed_k": 0,
+   "kept_k": 0,
+   "named_k": 0,
+   "named_scoped_k": null,
+   "stopped_by": {
+    "2": "not found"
+   },
+   "reason": "the planted damage is below config.RESTORATION_MIN_DAMAGE"
+  },
+  {
+   "cause": "CORD-D2",
+   "group": "cord.total",
+   "causes_in_group": [
+    "CORD-D2"
+   ],
+   "task": "cord",
+   "field": "total",
+   "kind": "type+support",
+   "cr_may_act": true,
+   "condition": "REFLECT",
+   "fold": "pooled",
+   "damage": 0.030000000000000027,
+   "restoration": null,
+   "lo": 0.5842987804878041,
+   "hi": 1.4302759740259725,
+   "n": 400,
+   "undefined": 8180,
+   "trials": 2,
+   "found_k": null,
+   "proposed_k": null,
+   "kept_k": 2,
+   "named_k": 2,
+   "named_scoped_k": 2,
+   "stopped_by": {
+    "1": "kept",
+    "2": "kept"
+   },
+   "reason": "the planted damage is below config.RESTORATION_MIN_DAMAGE"
+  },
+  {
+   "cause": "CORD-D2",
+   "group": "cord.total",
+   "causes_in_group": [
+    "CORD-D2"
+   ],
+   "task": "cord",
+   "field": "total",
+   "kind": "type+support",
+   "cr_may_act": true,
+   "condition": "REFLECT",
+   "fold": "1",
+   "damage": 0.030000000000000027,
+   "restoration": null,
+   "lo": 1.0844642857142857,
+   "hi": 2.020999999999995,
+   "n": 400,
+   "undefined": 8180,
+   "trials": 1,
+   "found_k": null,
+   "proposed_k": null,
+   "kept_k": 1,
+   "named_k": 1,
+   "named_scoped_k": 1,
+   "stopped_by": {
+    "1": "kept"
+   },
+   "reason": "the planted damage is below config.RESTORATION_MIN_DAMAGE"
+  },
+  {
+   "cause": "CORD-D2",
+   "group": "cord.total",
+   "causes_in_group": [
+    "CORD-D2"
+   ],
+   "task": "cord",
+   "field": "total",
+   "kind": "type+support",
+   "cr_may_act": true,
+   "condition": "REFLECT",
+   "fold": "2",
+   "damage": 0.030000000000000027,
+   "restoration": null,
+   "lo": -0.13354743083003837,
+   "hi": 1.0,
+   "n": 400,
+   "undefined": 8180,
+   "trials": 1,
+   "found_k": null,
+   "proposed_k": null,
+   "kept_k": 1,
+   "named_k": 1,
+   "named_scoped_k": 1,
+   "stopped_by": {
+    "2": "kept"
+   },
+   "reason": "the planted damage is below config.RESTORATION_MIN_DAMAGE"
+  },
+  {
+   "cause": "CORD-D3",
+   "group": "cord.tax",
+   "causes_in_group": [
+    "CORD-D3"
+   ],
+   "task": "cord",
+   "field": "tax",
+   "kind": "type",
+   "cr_may_act": true,
+   "condition": "CR",
+   "fold": "pooled",
+   "damage": 0.36499999999999994,
+   "restoration": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "n": 400,
+   "undefined": 0,
+   "trials": 2,
+   "found_k": 0,
+   "proposed_k": 0,
+   "kept_k": 0,
+   "named_k": 0,
+   "named_scoped_k": null,
+   "stopped_by": {
+    "1": "not found",
+    "2": "not found"
+   },
+   "reason": null
+  },
+  {
+   "cause": "CORD-D3",
+   "group": "cord.tax",
+   "causes_in_group": [
+    "CORD-D3"
+   ],
+   "task": "cord",
+   "field": "tax",
+   "kind": "type",
+   "cr_may_act": true,
+   "condition": "CR",
+   "fold": "1",
+   "damage": 0.36499999999999994,
+   "restoration": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "n": 400,
+   "undefined": 0,
+   "trials": 1,
+   "found_k": 0,
+   "proposed_k": 0,
+   "kept_k": 0,
+   "named_k": 0,
+   "named_scoped_k": null,
+   "stopped_by": {
+    "1": "not found"
+   },
+   "reason": null
+  },
+  {
+   "cause": "CORD-D3",
+   "group": "cord.tax",
+   "causes_in_group": [
+    "CORD-D3"
+   ],
+   "task": "cord",
+   "field": "tax",
+   "kind": "type",
+   "cr_may_act": true,
+   "condition": "CR",
+   "fold": "2",
+   "damage": 0.36499999999999994,
+   "restoration": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "n": 400,
+   "undefined": 0,
+   "trials": 1,
+   "found_k": 0,
+   "proposed_k": 0,
+   "kept_k": 0,
+   "named_k": 0,
+   "named_scoped_k": null,
+   "stopped_by": {
+    "2": "not found"
+   },
+   "reason": null
+  },
+  {
+   "cause": "CORD-D3",
+   "group": "cord.tax",
+   "causes_in_group": [
+    "CORD-D3"
+   ],
+   "task": "cord",
+   "field": "tax",
+   "kind": "type",
+   "cr_may_act": true,
+   "condition": "REFLECT",
+   "fold": "pooled",
+   "damage": 0.36499999999999994,
+   "restoration": 1.0993150684931507,
+   "lo": 1.0228758169934637,
+   "hi": 1.1928633004926108,
+   "n": 400,
+   "undefined": 0,
+   "trials": 2,
+   "found_k": null,
+   "proposed_k": null,
+   "kept_k": 2,
+   "named_k": 2,
+   "named_scoped_k": 2,
+   "stopped_by": {
+    "1": "kept",
+    "2": "kept"
+   },
+   "reason": null
+  },
+  {
+   "cause": "CORD-D3",
+   "group": "cord.tax",
+   "causes_in_group": [
+    "CORD-D3"
+   ],
+   "task": "cord",
+   "field": "tax",
+   "kind": "type",
+   "cr_may_act": true,
+   "condition": "REFLECT",
+   "fold": "1",
+   "damage": 0.36499999999999994,
+   "restoration": 1.1369863013698631,
+   "lo": 1.0492957746478873,
+   "hi": 1.248001550387597,
+   "n": 400,
+   "undefined": 0,
+   "trials": 1,
+   "found_k": null,
+   "proposed_k": null,
+   "kept_k": 1,
+   "named_k": 1,
+   "named_scoped_k": 1,
+   "stopped_by": {
+    "1": "kept"
+   },
+   "reason": null
+  },
+  {
+   "cause": "CORD-D3",
+   "group": "cord.tax",
+   "causes_in_group": [
+    "CORD-D3"
+   ],
+   "task": "cord",
+   "field": "tax",
+   "kind": "type",
+   "cr_may_act": true,
+   "condition": "REFLECT",
+   "fold": "2",
+   "damage": 0.36499999999999994,
+   "restoration": 1.0616438356164386,
+   "lo": 0.9779411764705884,
+   "hi": 1.1532846715328466,
+   "n": 400,
+   "undefined": 0,
+   "trials": 1,
+   "found_k": null,
+   "proposed_k": null,
+   "kept_k": 1,
+   "named_k": 1,
+   "named_scoped_k": 1,
+   "stopped_by": {
+    "2": "kept"
+   },
+   "reason": null
+  }
+ ]
+}

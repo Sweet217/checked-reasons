@@ -1,0 +1,60 @@
+{
+ "format": "checked-reasons/opening/1",
+ "kind": "dev",
+ "study": "v2",
+ "splits_file": "data/splits_v2.json",
+ "opened_at": "2026-12-31T00:03:05Z",
+ "tasks": {
+  "banking77": {
+   "splits": [
+    "fold1",
+    "fold2"
+   ],
+   "ids": 240,
+   "ids_sha256": "0b82373b78bc7923ed0dfdbb38ec984b591afcb62ea11002d4aa5683e3035f86",
+   "reference_sha256": "e44a06a996bbba602ddb0bde55ca0fd8037bbe50c8b26a4c96ec8476704e0578"
+  },
+  "cord": {
+   "splits": [
+    "fold1",
+    "fold2"
+   ],
+   "ids": 144,
+   "ids_sha256": "6bae36bcd2d57462d0c0e77fc6597eba4037ed28a13543e9c60c26989439e9c5",
+   "reference_sha256": "2ca9b0de9d3401253694d921460c58d2de5cbe2e44199020aa7be8c6d0af11ad"
+  },
+  "e2e": {
+   "splits": [
+    "fold1",
+    "fold2"
+   ],
+   "ids": 144,
+   "ids_sha256": "3fe82b8e974537581f292f588fdb5060777e36dda6c56015b91b3d3291a67411",
+   "reference_sha256": "84e0297131d4edbd3f03811c51f6a9821de60a63d4ea7ae610653c56278add8e"
+  },
+  "squad2": {
+   "splits": [
+    "fold1",
+    "fold2"
+   ],
+   "ids": 180,
+   "ids_sha256": "b8060ca1614c3b71e20eb80829ead6e33bd0e645ba19136c70fa635b978a0ac9",
+   "reference_sha256": "598d06f27b774bfbb2dd3056c061a381d764a84359d66554008e98c7f37f0253"
+  }
+ },
+ "freezes": {
+  "F1": "a584d5785f593bbf9ebd1536611bb0e3584401bc026d8b04e8bfb99b8a41325e",
+  "F2": "124f1ec75661d7655c626c026baf631e7033401b0f92d42cfd97ba6b3ad65cc9",
+  "F3": "cda473451a1189bf572c6fe1709ee8c054b5d30a2f703be0debbf64c7afe8409"
+ },
+ "checks": [
+  "written once",
+  "F1 reference and splits hashes",
+  "reference files present",
+  "dev stage seal verifies"
+ ],
+ "stage_seal": {
+  "file": "dev_seal.json",
+  "sha256": "3b5c65718179f32a471aa043373512d8b8b0daef884fa6f14bfeaed2e8443f68"
+ }
+}

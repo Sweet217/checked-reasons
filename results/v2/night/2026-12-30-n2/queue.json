@@ -1,0 +1,1670 @@
+{
+ "format": "checked-reasons/night/1",
+ "night": "2026-12-30-n2",
+ "started": "2026-12-30T14:35:08-0600",
+ "jobs": {
+  "smoke": {
+   "tier": 1,
+   "block": "S",
+   "kind": "smoke",
+   "status": "done",
+   "note": "found done"
+  },
+  "A0": {
+   "tier": 1,
+   "block": "A0",
+   "kind": "passes",
+   "status": "done",
+   "note": "found done"
+  },
+  "A1": {
+   "tier": 1,
+   "block": "A1",
+   "kind": "judges",
+   "status": "done",
+   "note": "found done"
+  },
+  "squad2.heldout.natural.BASE": {
+   "tier": 1,
+   "block": "H0",
+   "kind": "fixed",
+   "status": "done",
+   "note": "found done"
+  },
+  "squad2.heldout.planted.BASE": {
+   "tier": 1,
+   "block": "H0",
+   "kind": "fixed",
+   "status": "done",
+   "note": "found done"
+  },
+  "squad2.heldout.natural.PLACEBO": {
+   "tier": 1,
+   "block": "H0",
+   "kind": "fixed",
+   "status": "done",
+   "note": "found done"
+  },
+  "e2e.heldout.natural.BASE": {
+   "tier": 1,
+   "block": "H0",
+   "kind": "fixed",
+   "status": "done",
+   "note": "found done"
+  },
+  "e2e.heldout.planted.BASE": {
+   "tier": 1,
+   "block": "H0",
+   "kind": "fixed",
+   "status": "done",
+   "note": "found done"
+  },
+  "e2e.heldout.natural.PLACEBO": {
+   "tier": 1,
+   "block": "H0",
+   "kind": "fixed",
+   "status": "done",
+   "note": "found done"
+  },
+  "banking77.heldout.natural.BASE": {
+   "tier": 1,
+   "block": "H0",
+   "kind": "fixed",
+   "status": "done",
+   "note": "found done"
+  },
+  "banking77.heldout.planted.BASE": {
+   "tier": 1,
+   "block": "H0",
+   "kind": "fixed",
+   "status": "done",
+   "note": "found done"
+  },
+  "banking77.heldout.natural.PLACEBO": {
+   "tier": 1,
+   "block": "H0",
+   "kind": "fixed",
+   "status": "done",
+   "note": "found done"
+  },
+  "cord.heldout.natural.BASE": {
+   "tier": 1,
+   "block": "H0",
+   "kind": "fixed",
+   "status": "done",
+   "note": "found done"
+  },
+  "cord.heldout.planted.BASE": {
+   "tier": 1,
+   "block": "H0",
+   "kind": "fixed",
+   "status": "done",
+   "note": "found done"
+  },
+  "cord.heldout.natural.PLACEBO": {
+   "tier": 1,
+   "block": "H0",
+   "kind": "fixed",
+   "status": "done",
+   "note": "found done"
+  },
+  "squad2.fold1.natural.CR": {
+   "tier": 1,
+   "block": "B",
+   "kind": "loop",
+   "status": "done",
+   "started": "2026-12-30T14:35:08-0600",
+   "rounds": 1,
+   "committed": 0,
+   "stop_reason": "no_commit",
+   "seal": {
+    "final_prompt": "03b59b2d1413",
+    "calls": 231
+   },
+   "finished": "2026-12-30T14:38:14-0600",
+   "seconds": 185.6
+  },
+  "squad2.fold1.planted.CR": {
+   "tier": 1,
+   "block": "B",
+   "kind": "loop",
+   "status": "done",
+   "started": "2026-12-30T14:38:14-0600",
+   "rounds": 1,
+   "committed": 0,
+   "stop_reason": "no_commit",
+   "seal": {
+    "final_prompt": "4f865eb38963",
+    "calls": 234
+   },
+   "finished": "2026-12-30T14:41:31-0600",
+   "seconds": 197.1
+  },
+  "e2e.fold1.natural.CR": {
+   "tier": 1,
+   "block": "B",
+   "kind": "loop",
+   "status": "done",
+   "started": "2026-12-30T14:41:31-0600",
+   "rounds": 1,
+   "committed": 0,
+   "stop_reason": "no_commit",
+   "seal": {
+    "final_prompt": "442f0e156474",
+    "calls": 95
+   },
+   "finished": "2026-12-30T14:43:35-0600",
+   "seconds": 124.4
+  },
+  "e2e.fold1.planted.CR": {
+   "tier": 1,
+   "block": "B",
+   "kind": "loop",
+   "status": "done",
+   "started": "2026-12-30T14:43:35-0600",
+   "rounds": 2,
+   "committed": 1,
+   "stop_reason": "no_candidates",
+   "seal": {
+    "final_prompt": "8b7901e35ae4",
+    "calls": 156
+   },
+   "finished": "2026-12-30T14:47:16-0600",
+   "seconds": 221.3
+  },
+  "banking77.fold1.natural.CR": {
+   "tier": 1,
+   "block": "B",
+   "kind": "loop",
+   "status": "done",
+   "started": "2026-12-30T14:47:16-0600",
+   "rounds": 2,
+   "committed": 1,
+   "stop_reason": "no_commit",
+   "seal": {
+    "final_prompt": "45ab9cf97d1c",
+    "calls": 253
+   },
+   "finished": "2026-12-30T14:51:35-0600",
+   "seconds": 258.7
+  },
+  "banking77.fold1.planted.CR": {
+   "tier": 1,
+   "block": "B",
+   "kind": "loop",
+   "status": "done",
+   "started": "2026-12-30T14:51:35-0600",
+   "rounds": 2,
+   "committed": 1,
+   "stop_reason": "no_commit",
+   "seal": {
+    "final_prompt": "e8ad533c60f4",
+    "calls": 372
+   },
+   "finished": "2026-12-30T14:58:04-0600",
+   "seconds": 388.8
+  },
+  "cord.fold1.natural.CR": {
+   "tier": 1,
+   "block": "B",
+   "kind": "loop",
+   "status": "done",
+   "started": "2026-12-30T14:58:04-0600",
+   "rounds": 1,
+   "committed": 0,
+   "stop_reason": "no_commit",
+   "seal": {
+    "final_prompt": "2950f6e04e98",
+    "calls": 213
+   },
+   "finished": "2026-12-30T15:03:47-0600",
+   "seconds": 342.7
+  },
+  "cord.fold1.planted.CR": {
+   "tier": 1,
+   "block": "B",
+   "kind": "loop",
+   "status": "done",
+   "started": "2026-12-30T15:03:47-0600",
+   "rounds": 1,
+   "committed": 0,
+   "stop_reason": "no_commit",
+   "seal": {
+    "final_prompt": "e639a7257f02",
+    "calls": 179
+   },
+   "finished": "2026-12-30T15:08:37-0600",
+   "seconds": 290.7
+  },
+  "squad2.fold2.natural.CR": {
+   "tier": 1,
+   "block": "B",
+   "kind": "loop",
+   "status": "done",
+   "started": "2026-12-30T15:08:37-0600",
+   "rounds": 1,
+   "committed": 0,
+   "stop_reason": "no_commit",
+   "seal": {
+    "final_prompt": "03b59b2d1413",
+    "calls": 21
+   },
+   "finished": "2026-12-30T15:08:56-0600",
+   "seconds": 18.8
+  },
+  "squad2.fold2.planted.CR": {
+   "tier": 1,
+   "block": "B",
+   "kind": "loop",
+   "status": "done",
+   "started": "2026-12-30T15:08:56-0600",
+   "rounds": 1,
+   "committed": 0,
+   "stop_reason": "no_commit",
+   "seal": {
+    "final_prompt": "4f865eb38963",
+    "calls": 156
+   },
+   "finished": "2026-12-30T15:12:03-0600",
+   "seconds": 186.9
+  },
+  "e2e.fold2.natural.CR": {
+   "tier": 1,
+   "block": "B",
+   "kind": "loop",
+   "status": "done",
+   "started": "2026-12-30T15:12:03-0600",
+   "rounds": 2,
+   "committed": 1,
+   "stop_reason": "no_commit",
+   "seal": {
+    "final_prompt": "41ea8a705d19",
+    "calls": 104
+   },
+   "finished": "2026-12-30T15:14:34-0600",
+   "seconds": 151.1
+  },
+  "e2e.fold2.planted.CR": {
+   "tier": 1,
+   "block": "B",
+   "kind": "loop",
+   "status": "done",
+   "started": "2026-12-30T15:14:34-0600",
+   "rounds": 1,
+   "committed": 0,
+   "stop_reason": "no_commit",
+   "seal": {
+    "final_prompt": "1c1773f9bd2b",
+    "calls": 84
+   },
+   "finished": "2026-12-30T15:16:39-0600",
+   "seconds": 125.2
+  },
+  "banking77.fold2.natural.CR": {
+   "tier": 1,
+   "block": "B",
+   "kind": "loop",
+   "status": "done",
+   "started": "2026-12-30T15:16:39-0600",
+   "rounds": 2,
+   "committed": 1,
+   "stop_reason": "no_commit",
+   "seal": {
+    "final_prompt": "faa35b055227",
+    "calls": 419
+   },
+   "finished": "2026-12-30T15:23:15-0600",
+   "seconds": 395.9
+  },
+  "banking77.fold2.planted.CR": {
+   "tier": 1,
+   "block": "B",
+   "kind": "loop",
+   "status": "done",
+   "started": "2026-12-30T15:23:15-0600",
+   "rounds": 1,
+   "committed": 0,
+   "stop_reason": "no_commit",
+   "seal": {
+    "final_prompt": "5c12909ee0bd",
+    "calls": 503
+   },
+   "finished": "2026-12-30T15:30:34-0600",
+   "seconds": 438.9
+  },
+  "cord.fold2.natural.CR": {
+   "tier": 1,
+   "block": "B",
+   "kind": "loop",
+   "status": "done",
+   "started": "2026-12-30T15:30:34-0600",
+   "rounds": 1,
+   "committed": 0,
+   "stop_reason": "no_commit",
+   "seal": {
+    "final_prompt": "2950f6e04e98",
+    "calls": 162
+   },
+   "finished": "2026-12-30T15:34:39-0600",
+   "seconds": 245.3
+  },
+  "cord.fold2.planted.CR": {
+   "tier": 1,
+   "block": "B",
+   "kind": "loop",
+   "status": "done",
+   "started": "2026-12-30T15:34:39-0600",
+   "rounds": 1,
+   "committed": 0,
+   "stop_reason": "no_commit",
+   "seal": {
+    "final_prompt": "e639a7257f02",
+    "calls": 160
+   },
+   "finished": "2026-12-30T15:38:35-0600",
+   "seconds": 235.9
+  },
+  "squad2.fold1.natural.REFLECT": {
+   "tier": 1,
+   "block": "C",
+   "kind": "reflect",
+   "status": "done",
+   "started": "2026-12-30T15:38:35-0600",
+   "rounds": 1,
+   "seal": {
+    "final_prompt": "add946829e06",
+    "calls": 127
+   },
+   "finished": "2026-12-30T15:40:33-0600",
+   "seconds": 117.6
+  },
+  "squad2.fold1.planted.REFLECT": {
+   "tier": 1,
+   "block": "C",
+   "kind": "reflect",
+   "status": "done",
+   "started": "2026-12-30T15:40:33-0600",
+   "rounds": 1,
+   "seal": {
+    "final_prompt": "a397f8672347",
+    "calls": 125
+   },
+   "finished": "2026-12-30T15:42:24-0600",
+   "seconds": 111.5
+  },
+  "e2e.fold1.natural.REFLECT": {
+   "tier": 1,
+   "block": "C",
+   "kind": "reflect",
+   "status": "done",
+   "started": "2026-12-30T15:42:24-0600",
+   "rounds": 1,
+   "seal": {
+    "final_prompt": "2e02edc4070a",
+    "calls": 28
+   },
+   "finished": "2026-12-30T15:44:04-0600",
+   "seconds": 99.8
+  },
+  "e2e.fold1.planted.REFLECT": {
+   "tier": 1,
+   "block": "C",
+   "kind": "reflect",
+   "status": "done",
+   "started": "2026-12-30T15:44:04-0600",
+   "rounds": 2,
+   "seal": {
+    "final_prompt": "3fbd4386c9f4",
+    "calls": 159
+   },
+   "finished": "2026-12-30T15:49:44-0600",
+   "seconds": 340.1
+  },
+  "banking77.fold1.natural.REFLECT": {
+   "tier": 1,
+   "block": "C",
+   "kind": "reflect",
+   "status": "done",
+   "started": "2026-12-30T15:49:44-0600",
+   "rounds": 2,
+   "seal": {
+    "final_prompt": "067707cf0926",
+    "calls": 210
+   },
+   "finished": "2026-12-30T15:53:33-0600",
+   "seconds": 228.9
+  },
+  "banking77.fold1.planted.REFLECT": {
+   "tier": 1,
+   "block": "C",
+   "kind": "reflect",
+   "status": "done",
+   "started": "2026-12-30T15:53:33-0600",
+   "rounds": 1,
+   "seal": {
+    "final_prompt": "ab38b4395d73",
+    "calls": 54
+   },
+   "finished": "2026-12-30T15:54:35-0600",
+   "seconds": 61.5
+  },
+  "cord.fold1.natural.REFLECT": {
+   "tier": 1,
+   "block": "C",
+   "kind": "reflect",
+   "status": "done",
+   "started": "2026-12-30T15:54:35-0600",
+   "rounds": 2,
+   "seal": {
+    "final_prompt": "8f046530a9dc",
+    "calls": 142
+   },
+   "finished": "2026-12-30T15:59:47-0600",
+   "seconds": 312.2
+  },
+  "cord.fold1.planted.REFLECT": {
+   "tier": 1,
+   "block": "C",
+   "kind": "reflect",
+   "status": "done",
+   "started": "2026-12-30T15:59:47-0600",
+   "rounds": 2,
+   "seal": {
+    "final_prompt": "d3651b93630d",
+    "calls": 182
+   },
+   "finished": "2026-12-30T16:06:28-0600",
+   "seconds": 401.0
+  },
+  "squad2.fold2.natural.REFLECT": {
+   "tier": 1,
+   "block": "C",
+   "kind": "reflect",
+   "status": "done",
+   "started": "2026-12-30T16:06:28-0600",
+   "rounds": 1,
+   "seal": {
+    "final_prompt": "ff4facc4c832",
+    "calls": 31
+   },
+   "finished": "2026-12-30T16:07:41-0600",
+   "seconds": 72.9
+  },
+  "squad2.fold2.planted.REFLECT": {
+   "tier": 1,
+   "block": "C",
+   "kind": "reflect",
+   "status": "done",
+   "started": "2026-12-30T16:07:41-0600",
+   "rounds": 2,
+   "seal": {
+    "final_prompt": "895f79bda3c9",
+    "calls": 152
+   },
+   "finished": "2026-12-30T16:11:08-0600",
+   "seconds": 206.8
+  },
+  "e2e.fold2.natural.REFLECT": {
+   "tier": 1,
+   "block": "C",
+   "kind": "reflect",
+   "status": "done",
+   "started": "2026-12-30T16:11:08-0600",
+   "rounds": 1,
+   "seal": {
+    "final_prompt": "25ec78d99088",
+    "calls": 59
+   },
+   "finished": "2026-12-30T16:13:47-0600",
+   "seconds": 159.3
+  },
+  "e2e.fold2.planted.REFLECT": {
+   "tier": 1,
+   "block": "C",
+   "kind": "reflect",
+   "status": "done",
+   "started": "2026-12-30T16:13:47-0600",
+   "rounds": 1,
+   "seal": {
+    "final_prompt": "ee2b3a9bd1fd",
+    "calls": 36
+   },
+   "finished": "2026-12-30T16:15:54-0600",
+   "seconds": 127.2
+  },
+  "banking77.fold2.natural.REFLECT": {
+   "tier": 1,
+   "block": "C",
+   "kind": "reflect",
+   "status": "done",
+   "started": "2026-12-30T16:15:54-0600",
+   "rounds": 3,
+   "seal": {
+    "final_prompt": "ce482bc63d4f",
+    "calls": 323
+   },
+   "finished": "2026-12-30T16:20:59-0600",
+   "seconds": 304.6
+  },
+  "banking77.fold2.planted.REFLECT": {
+   "tier": 1,
+   "block": "C",
+   "kind": "reflect",
+   "status": "done",
+   "started": "2026-12-30T16:20:59-0600",
+   "rounds": 1,
+   "seal": {
+    "final_prompt": "ab38b4395d73",
+    "calls": 29
+   },
+   "finished": "2026-12-30T16:21:48-0600",
+   "seconds": 49.0
+  },
+  "cord.fold2.natural.REFLECT": {
+   "tier": 1,
+   "block": "C",
+   "kind": "reflect",
+   "status": "done",
+   "started": "2026-12-30T16:21:48-0600",
+   "rounds": 2,
+   "seal": {
+    "final_prompt": "cafa6059bf75",
+    "calls": 141
+   },
+   "finished": "2026-12-30T16:27:03-0600",
+   "seconds": 315.2
+  },
+  "cord.fold2.planted.REFLECT": {
+   "tier": 1,
+   "block": "C",
+   "kind": "reflect",
+   "status": "done",
+   "started": "2026-12-30T16:27:03-0600",
+   "rounds": 2,
+   "seal": {
+    "final_prompt": "5076d5681515",
+    "calls": 194
+   },
+   "finished": "2026-12-30T16:34:12-0600",
+   "seconds": 428.7
+  },
+  "squad2.fold1.natural.CR.heldout": {
+   "tier": 1,
+   "block": "H",
+   "kind": "heldout",
+   "status": "done",
+   "started": "2026-12-30T16:34:12-0600",
+   "seal": {
+    "final_prompt": "03b59b2d1413",
+    "calls": 0
+   },
+   "prompt_changed": false,
+   "finished": "2026-12-30T16:34:12-0600",
+   "seconds": 0.3
+  },
+  "squad2.fold1.planted.CR.heldout": {
+   "tier": 1,
+   "block": "H",
+   "kind": "heldout",
+   "status": "done",
+   "started": "2026-12-30T16:34:12-0600",
+   "seal": {
+    "final_prompt": "4f865eb38963",
+    "calls": 0
+   },
+   "prompt_changed": false,
+   "finished": "2026-12-30T16:34:12-0600",
+   "seconds": 0.3
+  },
+  "e2e.fold1.natural.CR.heldout": {
+   "tier": 1,
+   "block": "H",
+   "kind": "heldout",
+   "status": "done",
+   "started": "2026-12-30T16:34:12-0600",
+   "seal": {
+    "final_prompt": "442f0e156474",
+    "calls": 0
+   },
+   "prompt_changed": false,
+   "finished": "2026-12-30T16:34:13-0600",
+   "seconds": 0.4
+  },
+  "e2e.fold1.planted.CR.heldout": {
+   "tier": 1,
+   "block": "H",
+   "kind": "heldout",
+   "status": "done",
+   "started": "2026-12-30T16:34:13-0600",
+   "seal": {
+    "final_prompt": "8b7901e35ae4",
+    "calls": 399
+   },
+   "prompt_changed": true,
+   "finished": "2026-12-30T16:40:40-0600",
+   "seconds": 387.6
+  },
+  "banking77.fold1.natural.CR.heldout": {
+   "tier": 1,
+   "block": "H",
+   "kind": "heldout",
+   "status": "done",
+   "started": "2026-12-30T16:40:40-0600",
+   "seal": {
+    "final_prompt": "45ab9cf97d1c",
+    "calls": 600
+   },
+   "prompt_changed": true,
+   "finished": "2026-12-30T16:45:18-0600",
+   "seconds": 277.6
+  },
+  "banking77.fold1.planted.CR.heldout": {
+   "tier": 1,
+   "block": "H",
+   "kind": "heldout",
+   "status": "done",
+   "started": "2026-12-30T16:45:18-0600",
+   "seal": {
+    "final_prompt": "e8ad533c60f4",
+    "calls": 600
+   },
+   "prompt_changed": true,
+   "finished": "2026-12-30T16:49:45-0600",
+   "seconds": 267.2
+  },
+  "cord.fold1.natural.CR.heldout": {
+   "tier": 1,
+   "block": "H",
+   "kind": "heldout",
+   "status": "done",
+   "started": "2026-12-30T16:49:45-0600",
+   "seal": {
+    "final_prompt": "2950f6e04e98",
+    "calls": 0
+   },
+   "prompt_changed": false,
+   "finished": "2026-12-30T16:49:45-0600",
+   "seconds": 0.4
+  },
+  "cord.fold1.planted.CR.heldout": {
+   "tier": 1,
+   "block": "H",
+   "kind": "heldout",
+   "status": "done",
+   "started": "2026-12-30T16:49:45-0600",
+   "seal": {
+    "final_prompt": "e639a7257f02",
+    "calls": 0
+   },
+   "prompt_changed": false,
+   "finished": "2026-12-30T16:49:46-0600",
+   "seconds": 0.4
+  },
+  "squad2.fold2.natural.CR.heldout": {
+   "tier": 1,
+   "block": "H",
+   "kind": "heldout",
+   "status": "done",
+   "started": "2026-12-30T16:49:46-0600",
+   "seal": {
+    "final_prompt": "03b59b2d1413",
+    "calls": 0
+   },
+   "prompt_changed": false,
+   "finished": "2026-12-30T16:49:46-0600",
+   "seconds": 0.3
+  },
+  "squad2.fold2.planted.CR.heldout": {
+   "tier": 1,
+   "block": "H",
+   "kind": "heldout",
+   "status": "done",
+   "started": "2026-12-30T16:49:46-0600",
+   "seal": {
+    "final_prompt": "4f865eb38963",
+    "calls": 0
+   },
+   "prompt_changed": false,
+   "finished": "2026-12-30T16:49:46-0600",
+   "seconds": 0.3
+  },
+  "e2e.fold2.natural.CR.heldout": {
+   "tier": 1,
+   "block": "H",
+   "kind": "heldout",
+   "status": "done",
+   "started": "2026-12-30T16:49:46-0600",
+   "seal": {
+    "final_prompt": "41ea8a705d19",
+    "calls": 399
+   },
+   "prompt_changed": true,
+   "finished": "2026-12-30T16:56:11-0600",
+   "seconds": 384.5
+  },
+  "e2e.fold2.planted.CR.heldout": {
+   "tier": 1,
+   "block": "H",
+   "kind": "heldout",
+   "status": "done",
+   "started": "2026-12-30T16:56:11-0600",
+   "seal": {
+    "final_prompt": "1c1773f9bd2b",
+    "calls": 0
+   },
+   "prompt_changed": false,
+   "finished": "2026-12-30T16:56:11-0600",
+   "seconds": 0.4
+  },
+  "banking77.fold2.natural.CR.heldout": {
+   "tier": 1,
+   "block": "H",
+   "kind": "heldout",
+   "status": "done",
+   "started": "2026-12-30T16:56:11-0600",
+   "seal": {
+    "final_prompt": "faa35b055227",
+    "calls": 0
+   },
+   "prompt_changed": true,
+   "finished": "2026-12-30T16:56:12-0600",
+   "seconds": 0.4
+  },
+  "banking77.fold2.planted.CR.heldout": {
+   "tier": 1,
+   "block": "H",
+   "kind": "heldout",
+   "status": "done",
+   "started": "2026-12-30T16:56:12-0600",
+   "seal": {
+    "final_prompt": "5c12909ee0bd",
+    "calls": 0
+   },
+   "prompt_changed": false,
+   "finished": "2026-12-30T16:56:12-0600",
+   "seconds": 0.4
+  },
+  "cord.fold2.natural.CR.heldout": {
+   "tier": 1,
+   "block": "H",
+   "kind": "heldout",
+   "status": "done",
+   "started": "2026-12-30T16:56:12-0600",
+   "seal": {
+    "final_prompt": "2950f6e04e98",
+    "calls": 0
+   },
+   "prompt_changed": false,
+   "finished": "2026-12-30T16:56:13-0600",
+   "seconds": 0.4
+  },
+  "cord.fold2.planted.CR.heldout": {
+   "tier": 1,
+   "block": "H",
+   "kind": "heldout",
+   "status": "done",
+   "started": "2026-12-30T16:56:13-0600",
+   "seal": {
+    "final_prompt": "e639a7257f02",
+    "calls": 0
+   },
+   "prompt_changed": false,
+   "finished": "2026-12-30T16:56:13-0600",
+   "seconds": 0.4
+  },
+  "squad2.fold1.natural.REFLECT.heldout": {
+   "tier": 1,
+   "block": "H",
+   "kind": "heldout",
+   "status": "done",
+   "started": "2026-12-30T16:56:13-0600",
+   "seal": {
+    "final_prompt": "add946829e06",
+    "calls": 385
+   },
+   "prompt_changed": true,
+   "finished": "2026-12-30T16:58:44-0600",
+   "seconds": 151.1
+  },
+  "squad2.fold1.planted.REFLECT.heldout": {
+   "tier": 1,
+   "block": "H",
+   "kind": "heldout",
+   "status": "done",
+   "started": "2026-12-30T16:58:44-0600",
+   "seal": {
+    "final_prompt": "a397f8672347",
+    "calls": 386
+   },
+   "prompt_changed": true,
+   "finished": "2026-12-30T17:01:27-0600",
+   "seconds": 163.4
+  },
+  "e2e.fold1.natural.REFLECT.heldout": {
+   "tier": 1,
+   "block": "H",
+   "kind": "heldout",
+   "status": "done",
+   "started": "2026-12-30T17:01:27-0600",
+   "seal": {
+    "final_prompt": "2e02edc4070a",
+    "calls": 399
+   },
+   "prompt_changed": true,
+   "finished": "2026-12-30T17:07:49-0600",
+   "seconds": 381.4
+  },
+  "e2e.fold1.planted.REFLECT.heldout": {
+   "tier": 1,
+   "block": "H",
+   "kind": "heldout",
+   "status": "done",
+   "started": "2026-12-30T17:07:49-0600",
+   "seal": {
+    "final_prompt": "3fbd4386c9f4",
+    "calls": 399
+   },
+   "prompt_changed": true,
+   "finished": "2026-12-30T17:14:04-0600",
+   "seconds": 375.5
+  },
+  "banking77.fold1.natural.REFLECT.heldout": {
+   "tier": 1,
+   "block": "H",
+   "kind": "heldout",
+   "status": "done",
+   "started": "2026-12-30T17:14:04-0600",
+   "seal": {
+    "final_prompt": "067707cf0926",
+    "calls": 601
+   },
+   "prompt_changed": true,
+   "finished": "2026-12-30T17:18:12-0600",
+   "seconds": 247.4
+  },
+  "banking77.fold1.planted.REFLECT.heldout": {
+   "tier": 1,
+   "block": "H",
+   "kind": "heldout",
+   "status": "done",
+   "started": "2026-12-30T17:18:12-0600",
+   "seal": {
+    "final_prompt": "ab38b4395d73",
+    "calls": 0
+   },
+   "prompt_changed": false,
+   "finished": "2026-12-30T17:18:12-0600",
+   "seconds": 0.4
+  },
+  "cord.fold1.natural.REFLECT.heldout": {
+   "tier": 1,
+   "block": "H",
+   "kind": "heldout",
+   "status": "done",
+   "started": "2026-12-30T17:18:12-0600",
+   "seal": {
+    "final_prompt": "8f046530a9dc",
+    "calls": 395
+   },
+   "prompt_changed": true,
+   "finished": "2026-12-30T17:24:17-0600",
+   "seconds": 364.9
+  },
+  "cord.fold1.planted.REFLECT.heldout": {
+   "tier": 1,
+   "block": "H",
+   "kind": "heldout",
+   "status": "done",
+   "started": "2026-12-30T17:24:17-0600",
+   "seal": {
+    "final_prompt": "d3651b93630d",
+    "calls": 395
+   },
+   "prompt_changed": true,
+   "finished": "2026-12-30T17:30:19-0600",
+   "seconds": 361.4
+  },
+  "squad2.fold2.natural.REFLECT.heldout": {
+   "tier": 1,
+   "block": "H",
+   "kind": "heldout",
+   "status": "done",
+   "started": "2026-12-30T17:30:19-0600",
+   "seal": {
+    "final_prompt": "ff4facc4c832",
+    "calls": 0
+   },
+   "prompt_changed": false,
+   "finished": "2026-12-30T17:30:19-0600",
+   "seconds": 0.4
+  },
+  "squad2.fold2.planted.REFLECT.heldout": {
+   "tier": 1,
+   "block": "H",
+   "kind": "heldout",
+   "status": "done",
+   "started": "2026-12-30T17:30:19-0600",
+   "seal": {
+    "final_prompt": "895f79bda3c9",
+    "calls": 385
+   },
+   "prompt_changed": true,
+   "finished": "2026-12-30T17:33:04-0600",
+   "seconds": 165.3
+  },
+  "e2e.fold2.natural.REFLECT.heldout": {
+   "tier": 1,
+   "block": "H",
+   "kind": "heldout",
+   "status": "done",
+   "started": "2026-12-30T17:33:04-0600",
+   "seal": {
+    "final_prompt": "25ec78d99088",
+    "calls": 399
+   },
+   "prompt_changed": true,
+   "finished": "2026-12-30T17:39:26-0600",
+   "seconds": 382.1
+  },
+  "e2e.fold2.planted.REFLECT.heldout": {
+   "tier": 1,
+   "block": "H",
+   "kind": "heldout",
+   "status": "done",
+   "started": "2026-12-30T17:39:26-0600",
+   "seal": {
+    "final_prompt": "ee2b3a9bd1fd",
+    "calls": 399
+   },
+   "prompt_changed": true,
+   "finished": "2026-12-30T17:45:52-0600",
+   "seconds": 385.9
+  },
+  "banking77.fold2.natural.REFLECT.heldout": {
+   "tier": 1,
+   "block": "H",
+   "kind": "heldout",
+   "status": "done",
+   "started": "2026-12-30T17:45:52-0600",
+   "seal": {
+    "final_prompt": "ce482bc63d4f",
+    "calls": 600
+   },
+   "prompt_changed": true,
+   "finished": "2026-12-30T17:50:11-0600",
+   "seconds": 258.6
+  },
+  "banking77.fold2.planted.REFLECT.heldout": {
+   "tier": 1,
+   "block": "H",
+   "kind": "heldout",
+   "status": "done",
+   "started": "2026-12-30T17:50:11-0600",
+   "seal": {
+    "final_prompt": "ab38b4395d73",
+    "calls": 0
+   },
+   "prompt_changed": false,
+   "finished": "2026-12-30T17:50:11-0600",
+   "seconds": 0.5
+  },
+  "cord.fold2.natural.REFLECT.heldout": {
+   "tier": 1,
+   "block": "H",
+   "kind": "heldout",
+   "status": "done",
+   "started": "2026-12-30T17:50:11-0600",
+   "seal": {
+    "final_prompt": "cafa6059bf75",
+    "calls": 395
+   },
+   "prompt_changed": true,
+   "finished": "2026-12-30T17:56:14-0600",
+   "seconds": 363.1
+  },
+  "cord.fold2.planted.REFLECT.heldout": {
+   "tier": 1,
+   "block": "H",
+   "kind": "heldout",
+   "status": "done",
+   "started": "2026-12-30T17:56:14-0600",
+   "seal": {
+    "final_prompt": "5076d5681515",
+    "calls": 395
+   },
+   "prompt_changed": true,
+   "finished": "2026-12-30T18:02:24-0600",
+   "seconds": 369.6
+  },
+  "squad2.fold1.natural.CR-floorK3": {
+   "tier": 1,
+   "block": "D",
+   "kind": "loop",
+   "status": "done",
+   "started": "2026-12-30T18:02:24-0600",
+   "rounds": 1,
+   "committed": 0,
+   "stop_reason": "no_commit",
+   "seal": {
+    "final_prompt": "03b59b2d1413",
+    "calls": 0
+   },
+   "finished": "2026-12-30T18:02:25-0600",
+   "seconds": 0.5
+  },
+  "squad2.fold1.planted.CR-floorK3": {
+   "tier": 1,
+   "block": "D",
+   "kind": "loop",
+   "status": "done",
+   "started": "2026-12-30T18:02:25-0600",
+   "rounds": 1,
+   "committed": 0,
+   "stop_reason": "no_commit",
+   "seal": {
+    "final_prompt": "4f865eb38963",
+    "calls": 0
+   },
+   "finished": "2026-12-30T18:02:25-0600",
+   "seconds": 0.5
+  },
+  "e2e.fold1.natural.CR-floorK3": {
+   "tier": 1,
+   "block": "D",
+   "kind": "loop",
+   "status": "done",
+   "started": "2026-12-30T18:02:25-0600",
+   "rounds": 1,
+   "committed": 0,
+   "stop_reason": "no_commit",
+   "seal": {
+    "final_prompt": "442f0e156474",
+    "calls": 0
+   },
+   "finished": "2026-12-30T18:02:26-0600",
+   "seconds": 0.5
+  },
+  "e2e.fold1.planted.CR-floorK3": {
+   "tier": 1,
+   "block": "D",
+   "kind": "loop",
+   "status": "done",
+   "started": "2026-12-30T18:02:26-0600",
+   "rounds": 2,
+   "committed": 1,
+   "stop_reason": "no_candidates",
+   "seal": {
+    "final_prompt": "8b7901e35ae4",
+    "calls": 0
+   },
+   "finished": "2026-12-30T18:02:26-0600",
+   "seconds": 0.7
+  },
+  "banking77.fold1.natural.CR-floorK3": {
+   "tier": 1,
+   "block": "D",
+   "kind": "loop",
+   "status": "done",
+   "started": "2026-12-30T18:02:26-0600",
+   "rounds": 2,
+   "committed": 1,
+   "stop_reason": "no_commit",
+   "seal": {
+    "final_prompt": "45ab9cf97d1c",
+    "calls": 0
+   },
+   "finished": "2026-12-30T18:02:27-0600",
+   "seconds": 0.6
+  },
+  "banking77.fold1.planted.CR-floorK3": {
+   "tier": 1,
+   "block": "D",
+   "kind": "loop",
+   "status": "done",
+   "started": "2026-12-30T18:02:27-0600",
+   "rounds": 1,
+   "committed": 0,
+   "stop_reason": "no_commit",
+   "seal": {
+    "final_prompt": "5c12909ee0bd",
+    "calls": 26
+   },
+   "finished": "2026-12-30T18:02:48-0600",
+   "seconds": 21.3
+  },
+  "cord.fold1.natural.CR-floorK3": {
+   "tier": 1,
+   "block": "D",
+   "kind": "loop",
+   "status": "done",
+   "started": "2026-12-30T18:02:48-0600",
+   "rounds": 1,
+   "committed": 0,
+   "stop_reason": "no_commit",
+   "seal": {
+    "final_prompt": "2950f6e04e98",
+    "calls": 0
+   },
+   "finished": "2026-12-30T18:02:49-0600",
+   "seconds": 0.7
+  },
+  "cord.fold1.planted.CR-floorK3": {
+   "tier": 1,
+   "block": "D",
+   "kind": "loop",
+   "status": "done",
+   "started": "2026-12-30T18:02:49-0600",
+   "rounds": 1,
+   "committed": 0,
+   "stop_reason": "no_commit",
+   "seal": {
+    "final_prompt": "e639a7257f02",
+    "calls": 0
+   },
+   "finished": "2026-12-30T18:02:50-0600",
+   "seconds": 0.6
+  },
+  "squad2.fold2.natural.CR-floorK3": {
+   "tier": 1,
+   "block": "D",
+   "kind": "loop",
+   "status": "done",
+   "started": "2026-12-30T18:02:50-0600",
+   "rounds": 1,
+   "committed": 0,
+   "stop_reason": "no_commit",
+   "seal": {
+    "final_prompt": "03b59b2d1413",
+    "calls": 0
+   },
+   "finished": "2026-12-30T18:02:50-0600",
+   "seconds": 0.4
+  },
+  "squad2.fold2.planted.CR-floorK3": {
+   "tier": 1,
+   "block": "D",
+   "kind": "loop",
+   "status": "done",
+   "started": "2026-12-30T18:02:50-0600",
+   "rounds": 1,
+   "committed": 0,
+   "stop_reason": "no_commit",
+   "seal": {
+    "final_prompt": "4f865eb38963",
+    "calls": 0
+   },
+   "finished": "2026-12-30T18:02:51-0600",
+   "seconds": 0.4
+  },
+  "e2e.fold2.natural.CR-floorK3": {
+   "tier": 1,
+   "block": "D",
+   "kind": "loop",
+   "status": "done",
+   "started": "2026-12-30T18:02:51-0600",
+   "rounds": 2,
+   "committed": 1,
+   "stop_reason": "no_commit",
+   "seal": {
+    "final_prompt": "41ea8a705d19",
+    "calls": 0
+   },
+   "finished": "2026-12-30T18:02:51-0600",
+   "seconds": 0.7
+  },
+  "e2e.fold2.planted.CR-floorK3": {
+   "tier": 1,
+   "block": "D",
+   "kind": "loop",
+   "status": "done",
+   "started": "2026-12-30T18:02:51-0600",
+   "rounds": 1,
+   "committed": 0,
+   "stop_reason": "no_commit",
+   "seal": {
+    "final_prompt": "1c1773f9bd2b",
+    "calls": 0
+   },
+   "finished": "2026-12-30T18:02:52-0600",
+   "seconds": 0.6
+  },
+  "banking77.fold2.natural.CR-floorK3": {
+   "tier": 1,
+   "block": "D",
+   "kind": "loop",
+   "status": "done",
+   "started": "2026-12-30T18:02:52-0600",
+   "rounds": 2,
+   "committed": 1,
+   "stop_reason": "no_commit",
+   "seal": {
+    "final_prompt": "faa35b055227",
+    "calls": 0
+   },
+   "finished": "2026-12-30T18:02:52-0600",
+   "seconds": 0.6
+  },
+  "banking77.fold2.planted.CR-floorK3": {
+   "tier": 1,
+   "block": "D",
+   "kind": "loop",
+   "status": "done",
+   "started": "2026-12-30T18:02:52-0600",
+   "rounds": 1,
+   "committed": 0,
+   "stop_reason": "no_commit",
+   "seal": {
+    "final_prompt": "5c12909ee0bd",
+    "calls": 0
+   },
+   "finished": "2026-12-30T18:02:53-0600",
+   "seconds": 0.6
+  },
+  "cord.fold2.natural.CR-floorK3": {
+   "tier": 1,
+   "block": "D",
+   "kind": "loop",
+   "status": "done",
+   "started": "2026-12-30T18:02:53-0600",
+   "rounds": 1,
+   "committed": 0,
+   "stop_reason": "no_commit",
+   "seal": {
+    "final_prompt": "2950f6e04e98",
+    "calls": 0
+   },
+   "finished": "2026-12-30T18:02:54-0600",
+   "seconds": 0.6
+  },
+  "cord.fold2.planted.CR-floorK3": {
+   "tier": 1,
+   "block": "D",
+   "kind": "loop",
+   "status": "done",
+   "started": "2026-12-30T18:02:54-0600",
+   "rounds": 1,
+   "committed": 0,
+   "stop_reason": "no_commit",
+   "seal": {
+    "final_prompt": "e639a7257f02",
+    "calls": 0
+   },
+   "finished": "2026-12-30T18:02:54-0600",
+   "seconds": 0.6
+  },
+  "squad2.fold1.natural.CR-floorK3.heldout": {
+   "tier": 1,
+   "block": "H",
+   "kind": "heldout",
+   "status": "done",
+   "started": "2026-12-30T18:02:54-0600",
+   "seal": {
+    "final_prompt": "03b59b2d1413",
+    "calls": 0
+   },
+   "prompt_changed": false,
+   "finished": "2026-12-30T18:02:55-0600",
+   "seconds": 0.4
+  },
+  "squad2.fold1.planted.CR-floorK3.heldout": {
+   "tier": 1,
+   "block": "H",
+   "kind": "heldout",
+   "status": "done",
+   "started": "2026-12-30T18:02:55-0600",
+   "seal": {
+    "final_prompt": "4f865eb38963",
+    "calls": 0
+   },
+   "prompt_changed": false,
+   "finished": "2026-12-30T18:02:55-0600",
+   "seconds": 0.4
+  },
+  "e2e.fold1.natural.CR-floorK3.heldout": {
+   "tier": 1,
+   "block": "H",
+   "kind": "heldout",
+   "status": "done",
+   "started": "2026-12-30T18:02:55-0600",
+   "seal": {
+    "final_prompt": "442f0e156474",
+    "calls": 0
+   },
+   "prompt_changed": false,
+   "finished": "2026-12-30T18:02:56-0600",
+   "seconds": 0.4
+  },
+  "e2e.fold1.planted.CR-floorK3.heldout": {
+   "tier": 1,
+   "block": "H",
+   "kind": "heldout",
+   "status": "done",
+   "started": "2026-12-30T18:02:56-0600",
+   "seal": {
+    "final_prompt": "8b7901e35ae4",
+    "calls": 0
+   },
+   "prompt_changed": true,
+   "finished": "2026-12-30T18:02:56-0600",
+   "seconds": 0.4
+  },
+  "banking77.fold1.natural.CR-floorK3.heldout": {
+   "tier": 1,
+   "block": "H",
+   "kind": "heldout",
+   "status": "done",
+   "started": "2026-12-30T18:02:56-0600",
+   "seal": {
+    "final_prompt": "45ab9cf97d1c",
+    "calls": 0
+   },
+   "prompt_changed": true,
+   "finished": "2026-12-30T18:02:56-0600",
+   "seconds": 0.5
+  },
+  "banking77.fold1.planted.CR-floorK3.heldout": {
+   "tier": 1,
+   "block": "H",
+   "kind": "heldout",
+   "status": "done",
+   "started": "2026-12-30T18:02:56-0600",
+   "seal": {
+    "final_prompt": "5c12909ee0bd",
+    "calls": 0
+   },
+   "prompt_changed": false,
+   "finished": "2026-12-30T18:02:57-0600",
+   "seconds": 0.5
+  },
+  "cord.fold1.natural.CR-floorK3.heldout": {
+   "tier": 1,
+   "block": "H",
+   "kind": "heldout",
+   "status": "done",
+   "started": "2026-12-30T18:02:57-0600",
+   "seal": {
+    "final_prompt": "2950f6e04e98",
+    "calls": 0
+   },
+   "prompt_changed": false,
+   "finished": "2026-12-30T18:02:57-0600",
+   "seconds": 0.4
+  },
+  "cord.fold1.planted.CR-floorK3.heldout": {
+   "tier": 1,
+   "block": "H",
+   "kind": "heldout",
+   "status": "done",
+   "started": "2026-12-30T18:02:57-0600",
+   "seal": {
+    "final_prompt": "e639a7257f02",
+    "calls": 0
+   },
+   "prompt_changed": false,
+   "finished": "2026-12-30T18:02:58-0600",
+   "seconds": 0.5
+  },
+  "squad2.fold2.natural.CR-floorK3.heldout": {
+   "tier": 1,
+   "block": "H",
+   "kind": "heldout",
+   "status": "done",
+   "started": "2026-12-30T18:02:58-0600",
+   "seal": {
+    "final_prompt": "03b59b2d1413",
+    "calls": 0
+   },
+   "prompt_changed": false,
+   "finished": "2026-12-30T18:02:58-0600",
+   "seconds": 0.4
+  },
+  "squad2.fold2.planted.CR-floorK3.heldout": {
+   "tier": 1,
+   "block": "H",
+   "kind": "heldout",
+   "status": "done",
+   "started": "2026-12-30T18:02:58-0600",
+   "seal": {
+    "final_prompt": "4f865eb38963",
+    "calls": 0
+   },
+   "prompt_changed": false,
+   "finished": "2026-12-30T18:02:59-0600",
+   "seconds": 0.4
+  },
+  "e2e.fold2.natural.CR-floorK3.heldout": {
+   "tier": 1,
+   "block": "H",
+   "kind": "heldout",
+   "status": "done",
+   "started": "2026-12-30T18:02:59-0600",
+   "seal": {
+    "final_prompt": "41ea8a705d19",
+    "calls": 0
+   },
+   "prompt_changed": true,
+   "finished": "2026-12-30T18:02:59-0600",
+   "seconds": 0.5
+  },
+  "e2e.fold2.planted.CR-floorK3.heldout": {
+   "tier": 1,
+   "block": "H",
+   "kind": "heldout",
+   "status": "done",
+   "started": "2026-12-30T18:02:59-0600",
+   "seal": {
+    "final_prompt": "1c1773f9bd2b",
+    "calls": 0
+   },
+   "prompt_changed": false,
+   "finished": "2026-12-30T18:03:00-0600",
+   "seconds": 0.4
+  },
+  "banking77.fold2.natural.CR-floorK3.heldout": {
+   "tier": 1,
+   "block": "H",
+   "kind": "heldout",
+   "status": "done",
+   "started": "2026-12-30T18:03:00-0600",
+   "seal": {
+    "final_prompt": "faa35b055227",
+    "calls": 0
+   },
+   "prompt_changed": true,
+   "finished": "2026-12-30T18:03:00-0600",
+   "seconds": 0.5
+  },
+  "banking77.fold2.planted.CR-floorK3.heldout": {
+   "tier": 1,
+   "block": "H",
+   "kind": "heldout",
+   "status": "done",
+   "started": "2026-12-30T18:03:00-0600",
+   "seal": {
+    "final_prompt": "5c12909ee0bd",
+    "calls": 0
+   },
+   "prompt_changed": false,
+   "finished": "2026-12-30T18:03:01-0600",
+   "seconds": 0.5
+  },
+  "cord.fold2.natural.CR-floorK3.heldout": {
+   "tier": 1,
+   "block": "H",
+   "kind": "heldout",
+   "status": "done",
+   "started": "2026-12-30T18:03:01-0600",
+   "seal": {
+    "final_prompt": "2950f6e04e98",
+    "calls": 0
+   },
+   "prompt_changed": false,
+   "finished": "2026-12-30T18:03:01-0600",
+   "seconds": 0.4
+  },
+  "cord.fold2.planted.CR-floorK3.heldout": {
+   "tier": 1,
+   "block": "H",
+   "kind": "heldout",
+   "status": "done",
+   "started": "2026-12-30T18:03:01-0600",
+   "seal": {
+    "final_prompt": "e639a7257f02",
+    "calls": 0
+   },
+   "prompt_changed": false,
+   "finished": "2026-12-30T18:03:01-0600",
+   "seconds": 0.4
+  },
+  "dev_seal": {
+   "tier": 1,
+   "block": "seal",
+   "kind": "seal_dev",
+   "status": "done",
+   "started": "2026-12-30T18:03:01-0600",
+   "runs": 48,
+   "finished": "2026-12-30T18:03:03-0600",
+   "seconds": 1.9
+  },
+  "dev_opening": {
+   "tier": 1,
+   "block": "seal",
+   "kind": "open_dev",
+   "status": "done",
+   "started": "2026-12-30T18:03:03-0600",
+   "opened_at": "2026-12-31T00:03:05Z",
+   "finished": "2026-12-30T18:03:05-0600",
+   "seconds": 1.8
+  },
+  "heldout_seal": {
+   "tier": 0,
+   "block": "seal",
+   "kind": "seal_heldout",
+   "runs": 60,
+   "expected": 60,
+   "status": "done",
+   "finished": "2026-12-30T18:03:08-0600"
+  }
+ },
+ "order": [
+  "smoke",
+  "A0",
+  "A1",
+  "squad2.heldout.natural.BASE",
+  "squad2.heldout.planted.BASE",
+  "squad2.heldout.natural.PLACEBO",
+  "e2e.heldout.natural.BASE",
+  "e2e.heldout.planted.BASE",
+  "e2e.heldout.natural.PLACEBO",
+  "banking77.heldout.natural.BASE",
+  "banking77.heldout.planted.BASE",
+  "banking77.heldout.natural.PLACEBO",
+  "cord.heldout.natural.BASE",
+  "cord.heldout.planted.BASE",
+  "cord.heldout.natural.PLACEBO",
+  "squad2.fold1.natural.CR",
+  "squad2.fold1.planted.CR",
+  "e2e.fold1.natural.CR",
+  "e2e.fold1.planted.CR",
+  "banking77.fold1.natural.CR",
+  "banking77.fold1.planted.CR",
+  "cord.fold1.natural.CR",
+  "cord.fold1.planted.CR",
+  "squad2.fold2.natural.CR",
+  "squad2.fold2.planted.CR",
+  "e2e.fold2.natural.CR",
+  "e2e.fold2.planted.CR",
+  "banking77.fold2.natural.CR",
+  "banking77.fold2.planted.CR",
+  "cord.fold2.natural.CR",
+  "cord.fold2.planted.CR",
+  "squad2.fold1.natural.REFLECT",
+  "squad2.fold1.planted.REFLECT",
+  "e2e.fold1.natural.REFLECT",
+  "e2e.fold1.planted.REFLECT",
+  "banking77.fold1.natural.REFLECT",
+  "banking77.fold1.planted.REFLECT",
+  "cord.fold1.natural.REFLECT",
+  "cord.fold1.planted.REFLECT",
+  "squad2.fold2.natural.REFLECT",
+  "squad2.fold2.planted.REFLECT",
+  "e2e.fold2.natural.REFLECT",
+  "e2e.fold2.planted.REFLECT",
+  "banking77.fold2.natural.REFLECT",
+  "banking77.fold2.planted.REFLECT",
+  "cord.fold2.natural.REFLECT",
+  "cord.fold2.planted.REFLECT",
+  "squad2.fold1.natural.CR.heldout",
+  "squad2.fold1.planted.CR.heldout",
+  "e2e.fold1.natural.CR.heldout",
+  "e2e.fold1.planted.CR.heldout",
+  "banking77.fold1.natural.CR.heldout",
+  "banking77.fold1.planted.CR.heldout",
+  "cord.fold1.natural.CR.heldout",
+  "cord.fold1.planted.CR.heldout",
+  "squad2.fold2.natural.CR.heldout",
+  "squad2.fold2.planted.CR.heldout",
+  "e2e.fold2.natural.CR.heldout",
+  "e2e.fold2.planted.CR.heldout",
+  "banking77.fold2.natural.CR.heldout",
+  "banking77.fold2.planted.CR.heldout",
+  "cord.fold2.natural.CR.heldout",
+  "cord.fold2.planted.CR.heldout",
+  "squad2.fold1.natural.REFLECT.heldout",
+  "squad2.fold1.planted.REFLECT.heldout",
+  "e2e.fold1.natural.REFLECT.heldout",
+  "e2e.fold1.planted.REFLECT.heldout",
+  "banking77.fold1.natural.REFLECT.heldout",
+  "banking77.fold1.planted.REFLECT.heldout",
+  "cord.fold1.natural.REFLECT.heldout",
+  "cord.fold1.planted.REFLECT.heldout",
+  "squad2.fold2.natural.REFLECT.heldout",
+  "squad2.fold2.planted.REFLECT.heldout",
+  "e2e.fold2.natural.REFLECT.heldout",
+  "e2e.fold2.planted.REFLECT.heldout",
+  "banking77.fold2.natural.REFLECT.heldout",
+  "banking77.fold2.planted.REFLECT.heldout",
+  "cord.fold2.natural.REFLECT.heldout",
+  "cord.fold2.planted.REFLECT.heldout",
+  "squad2.fold1.natural.CR-floorK3",
+  "squad2.fold1.planted.CR-floorK3",
+  "e2e.fold1.natural.CR-floorK3",
+  "e2e.fold1.planted.CR-floorK3",
+  "banking77.fold1.natural.CR-floorK3",
+  "banking77.fold1.planted.CR-floorK3",
+  "cord.fold1.natural.CR-floorK3",
+  "cord.fold1.planted.CR-floorK3",
+  "squad2.fold2.natural.CR-floorK3",
+  "squad2.fold2.planted.CR-floorK3",
+  "e2e.fold2.natural.CR-floorK3",
+  "e2e.fold2.planted.CR-floorK3",
+  "banking77.fold2.natural.CR-floorK3",
+  "banking77.fold2.planted.CR-floorK3",
+  "cord.fold2.natural.CR-floorK3",
+  "cord.fold2.planted.CR-floorK3",
+  "squad2.fold1.natural.CR-floorK3.heldout",
+  "squad2.fold1.planted.CR-floorK3.heldout",
+  "e2e.fold1.natural.CR-floorK3.heldout",
+  "e2e.fold1.planted.CR-floorK3.heldout",
+  "banking77.fold1.natural.CR-floorK3.heldout",
+  "banking77.fold1.planted.CR-floorK3.heldout",
+  "cord.fold1.natural.CR-floorK3.heldout",
+  "cord.fold1.planted.CR-floorK3.heldout",
+  "squad2.fold2.natural.CR-floorK3.heldout",
+  "squad2.fold2.planted.CR-floorK3.heldout",
+  "e2e.fold2.natural.CR-floorK3.heldout",
+  "e2e.fold2.planted.CR-floorK3.heldout",
+  "banking77.fold2.natural.CR-floorK3.heldout",
+  "banking77.fold2.planted.CR-floorK3.heldout",
+  "cord.fold2.natural.CR-floorK3.heldout",
+  "cord.fold2.planted.CR-floorK3.heldout",
+  "dev_seal",
+  "dev_opening",
+  "heldout_seal"
+ ],
+ "resumed": "2026-12-30T14:35:08-0600",
+ "stopped": "2026-12-30T18:03:08-0600",
+ "counts": {
+  "done": 114
+ }
+}

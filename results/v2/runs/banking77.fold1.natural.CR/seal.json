@@ -1,0 +1,53 @@
+{
+ "run_id": "banking77.fold1.natural.CR",
+ "sealed_at": "2026-12-30T20:51:35Z",
+ "final_prompt": {
+  "file": "prompt_final.json",
+  "sha256": "45ab9cf97d1ca023e51532ea29715e7ba9833d60d90317ad77b86f96332718c4"
+ },
+ "config_sha256": "977ceed42cac63c38276390a85587acc8c5a66c4b7c68775e4a625e87f8e4f5e",
+ "config_source": "manifest",
+ "files": {
+  "candidates.jsonl": "ac623e8f4f5905f15ff550dc39a8893e2026766a8c7d5d70cce70ece901cd680",
+  "critiques_round1.jsonl": "9e9f4ce3ce78755264b03cc0df4cb3e71824a04f7e7e8559fb10384967dd1854",
+  "critiques_round2.jsonl": "6188191d070314cd7f49a819bdfebb4bd426eb41177566400360440583090760",
+  "decisions_round1.jsonl": "16d39ceaf33bb16f3a6362094b4cf41a4878daa51143121a9f2fbeefddb0dbfb",
+  "decisions_round2.jsonl": "263a9a8a225906974617a7d47d37cd8368fb93fb1f405b503af466c7e3b3212b",
+  "history.json": "0cf015e765792780a4bf79f0595123c9301616d1407299ae7a478c672de83a94",
+  "manifest.json": "a43bf16eaa166a017f22e5124a705b1900692349e5aaf6cd0a0d5206d508fcf7",
+  "night.json": "c8fbfae9043b64ac0e2b8d02767f7927dcd1d0894393acf57fde7fe498e884f3",
+  "outputs_v0.jsonl": "35f5a1cac6383d388998b252632b55805f3fdbf88178d151c08548d2e9b0423f",
+  "outputs_v2.jsonl": "3ac9ee82bb9b0ddeccad964272bc123dd5542b64eaec58f9f81218e369fa2c2e",
+  "prompt_final.json": "45ab9cf97d1ca023e51532ea29715e7ba9833d60d90317ad77b86f96332718c4",
+  "prompt_v0.json": "e283fabf85ac8c29708beb89d2830f3fd8de4d5860d50bd58c2829d839e1e261",
+  "worklist.jsonl": "cf956f9a0a9c6c3a064a9bed871c9e1438b511b08831104e1ce151b89976ae3c"
+ },
+ "call_log": {
+  "path": "results/v2/calls/v2.jsonl",
+  "present": true,
+  "experiment_prefix": "banking77.fold1.natural.CR",
+  "calls": 253,
+  "first": {
+   "line": 14342,
+   "offset": 49034728,
+   "ts": 1798663637.163878,
+   "call_id": "088591ea83f947bf9c8f2bc4c54cd151"
+  },
+  "last": {
+   "line": 14594,
+   "offset": 50350326,
+   "ts": 1798663893.34759,
+   "call_id": "d061eb8ab4f441ce938b64fe2d03341f"
+  },
+  "statuses": {
+   "200": 253
+  },
+  "log_bytes": 50355994,
+  "log_sha256": "93deb3880a0f0d436991028e5251960817f50d8aa6de887c6b0d170eda2f03b6"
+ },
+ "freezes": {
+  "F1": "a584d5785f593bbf9ebd1536611bb0e3584401bc026d8b04e8bfb99b8a41325e",
+  "F2": "124f1ec75661d7655c626c026baf631e7033401b0f92d42cfd97ba6b3ad65cc9",
+  "F3": "cda473451a1189bf572c6fe1709ee8c054b5d30a2f703be0debbf64c7afe8409"
+ }
+}

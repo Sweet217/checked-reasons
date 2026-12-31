@@ -1,0 +1,70 @@
+{
+ "format": "checked-reasons/figdata/1",
+ "name": "r0",
+ "made_at": "2026-12-31T00:08:25Z",
+ "script_sha256": "4846ca8ef8ddf2e6a7a89a89f815537ecf923036db719e1aa1053fe2b1cb8977",
+ "record": "results/v2/frozen/analysis.json",
+ "deviation": null,
+ "mode": "default",
+ "plan": {
+  "d_tier2": false,
+  "jobs": 114,
+  "tiers": [
+   1
+  ]
+ },
+ "inputs": {
+  "heldout_seal": "893fc7c064086d24da8023efdc4c513993b1a05527996f5154c4360ff55aa0e0",
+  "dev_seal": "3b5c65718179f32a471aa043373512d8b8b0daef884fa6f14bfeaed2e8443f68",
+  "queue": "1b9d504ca9c8d778e6d6b3689e254cd92d3694015f8a556752944b57dc049850",
+  "registry": "df11cd6c60c25cc1a9dd926cc20951aec7738bbab207355cbf625f72bdcc6d04",
+  "call_log_prefix": "f77e88a70534903a3f09ddbe02b9eb49e40efeee1d3692a5364956ed191e4d00"
+ },
+ "study": "v2",
+ "left_out": [],
+ "rows": [
+  {
+   "role": "task",
+   "k": 4,
+   "n": 100,
+   "lo": 0.01566330399154762,
+   "hi": 0.0983707143588792,
+   "errors": 0,
+   "extra": {
+    "first_uncached": 0
+   }
+  },
+  {
+   "role": "task_parsed",
+   "k": 2,
+   "n": 100,
+   "lo": 0.00550196755016235,
+   "hi": 0.07001179072854388,
+   "errors": 0,
+   "extra": {}
+  },
+  {
+   "role": "critic",
+   "k": 0,
+   "n": 100,
+   "lo": 0.0,
+   "hi": 0.03699349820698568,
+   "errors": null,
+   "extra": {
+    "flips_any_field": 0,
+    "call_failed": 0
+   }
+  },
+  {
+   "role": "second",
+   "k": 0,
+   "n": 50,
+   "lo": 0.0,
+   "hi": 0.07134759913335872,
+   "errors": null,
+   "extra": {
+    "call_failed": 0
+   }
+  }
+ ]
+}

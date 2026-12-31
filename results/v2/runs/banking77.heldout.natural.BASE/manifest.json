@@ -1,0 +1,46 @@
+{
+ "format": "checked-reasons/heldout/1",
+ "run_id": "banking77.heldout.natural.BASE",
+ "task": "banking77",
+ "condition": "BASE",
+ "variant": "natural",
+ "split": "heldout",
+ "items": 600,
+ "items_sha256": "e7d31ee19f17ece260174a275969f92b33f9c201e61b6fa32617efa19a940eca",
+ "subsample": 0,
+ "source": {
+  "kind": "fixed",
+  "version": "v0"
+ },
+ "prompt_sha8": "d8c49656",
+ "config_sha256": "977ceed42cac63c38276390a85587acc8c5a66c4b7c68775e4a625e87f8e4f5e",
+ "overrides": {},
+ "task_model": "qwen2.5:1.5b",
+ "outputs": {
+  "total": {
+   "filled": 1200,
+   "empty": 0,
+   "errors": 0,
+   "bad_format": 7
+  },
+  "by_field": {
+   "intent": {
+    "filled": 600,
+    "empty": 0,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "evidence": {
+    "filled": 600,
+    "empty": 0,
+    "errors": 0,
+    "bad_format": 7
+   }
+  }
+ },
+ "errors": 0,
+ "status": "finished",
+ "started": "2026-12-30T14:04:48-0600",
+ "finished": "2026-12-30T14:09:02-0600",
+ "experiment": "banking77.heldout.natural.BASE/heldout"
+}

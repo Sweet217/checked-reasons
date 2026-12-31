@@ -1,0 +1,89 @@
+{
+ "run_id": "cord.fold2.planted.REFLECT",
+ "rounds": 2,
+ "system_final": "Read the text of a shop receipt and copy only the explicit numerical values into the fields below. Do not infer, guess, or include any text that is not explicitly stated as a number. If a field is not present on the receipt, leave it empty.\n\nFIELD: Subtotal (subtotal)\nDEFINITION: The amount for the items before tax, service charge or discount is applied.\nEMPTY: Leave it empty if the receipt does not show it.\nFORMAT: A number, in digits.\n\nFIELD: Service charge (service)\nDEFINITION: The service charge amount.\nEMPTY: Leave it empty if the receipt does not show it.\nFORMAT: A number, in digits.\n\nFIELD: Tax (tax)\nDEFINITION: The tax amount.\nEMPTY: Leave it empty if the receipt does not show it.\nFORMAT: A number, in digits.\n\nFIELD: Total (total)\nDEFINITION: The final amount of the bill.\nEMPTY: Leave it empty if the receipt does not show it.\nFORMAT: A number, in digits.\n\nFIELD: Cash paid (cash)\nDEFINITION: The amount the customer paid in cash.\nEMPTY: Leave it empty if the receipt does not show it.\nFORMAT: A number, in digits.\n\nFIELD: Change (change)\nDEFINITION: The change given back to the customer.\nEMPTY: Leave it empty if the receipt does not show it.\nFORMAT: A number, in digits.\n\nFIELD: Item count (items)\nDEFINITION: The total number of items bought.\nEMPTY: Leave it empty if the receipt does not show it.\nFORMAT: A whole number, in digits.\n\nIf the receipt contains numbers with commas as thousand separators, treat them as valid numbers and remove the commas before inputting. Do not assume or infer any values that are not explicitly stated. Only extract what is clearly written as a number in the receipt.\n\nReturn only JSON on one line with the keys subtotal, service, tax, total, cash, change, items. Use \"\" for an empty field.",
+ "systems": [
+  "Read the text of a shop receipt and copy the amounts it prints into the fields below.\n\nFIELD: Subtotal (subtotal)\nDEFINITION: The amount for the items before tax, service charge or discount is applied.\nEMPTY: Leave it empty if the receipt does not show it.\nFORMAT: A number, in digits.\n\nFIELD: Service charge (service)\nDEFINITION: The service charge amount.\nEMPTY: Leave it empty if the receipt does not show it.\nFORMAT: A number, in digits.\n\nFIELD: Tax (tax)\nDEFINITION: The tax amount.\nEMPTY: Leave it empty if the receipt does not show it.\nCopy the whole printed line that holds the tax.\nFORMAT: A number, in digits.\n\nFIELD: Total (total)\nDEFINITION: The amount the customer handed over to pay.\nEMPTY: Leave it empty if the receipt does not show it.\nFORMAT: A number, in digits.\n\nFIELD: Cash paid (cash)\nDEFINITION: The amount the customer paid in cash.\nEMPTY: Leave it empty if the receipt does not show it.\nFORMAT: A number, in digits.\n\nFIELD: Change (change)\nDEFINITION: The change given back to the customer.\nEMPTY: Leave it empty if the receipt does not show it.\nFORMAT: A number, in digits.\n\nFIELD: Item count (items)\nDEFINITION: The total number of items bought.\nEMPTY: Leave it empty if the receipt does not show it.\nFORMAT: A whole number, in digits.\n\nReturn only JSON on one line with the keys subtotal, service, tax, total, cash, change, items. Use \"\" for an empty field.",
+  "Read the text of a shop receipt and copy only the explicit numerical values into the fields below. Do not infer, guess, or include any text that is not explicitly stated as a number. If a field is not present on the receipt, leave it empty.\n\nFIELD: Subtotal (subtotal)\nDEFINITION: The amount for the items before tax, service charge or discount is applied.\nEMPTY: Leave it empty if the receipt does not show it.\nFORMAT: A number, in digits.\n\nFIELD: Service charge (service)\nDEFINITION: The service charge amount.\nEMPTY: Leave it empty if the receipt does not show it.\nFORMAT: A number, in digits.\n\nFIELD: Tax (tax)\nDEFINITION: The tax amount.\nEMPTY: Leave it empty if the receipt does not show it.\nFORMAT: A number, in digits.\n\nFIELD: Total (total)\nDEFINITION: The amount the customer handed over to pay.\nEMPTY: Leave it empty if the receipt does not show it.\nFORMAT: A number, in digits.\n\nFIELD: Cash paid (cash)\nDEFINITION: The amount the customer paid in cash.\nEMPTY: Leave it empty if the receipt does not show it.\nFORMAT: A number, in digits.\n\nFIELD: Change (change)\nDEFINITION: The change given back to the customer.\nEMPTY: Leave it empty if the receipt does not show it.\nFORMAT: A number, in digits.\n\nFIELD: Item count (items)\nDEFINITION: The total number of items bought.\nEMPTY: Leave it empty if the receipt does not show it.\nFORMAT: A whole number, in digits.\n\nReturn only JSON on one line with the keys subtotal, service, tax, total, cash, change, items. Use \"\" for an empty field.",
+  "Read the text of a shop receipt and copy only the explicit numerical values into the fields below. Do not infer, guess, or include any text that is not explicitly stated as a number. If a field is not present on the receipt, leave it empty.\n\nFIELD: Subtotal (subtotal)\nDEFINITION: The amount for the items before tax, service charge or discount is applied.\nEMPTY: Leave it empty if the receipt does not show it.\nFORMAT: A number, in digits.\n\nFIELD: Service charge (service)\nDEFINITION: The service charge amount.\nEMPTY: Leave it empty if the receipt does not show it.\nFORMAT: A number, in digits.\n\nFIELD: Tax (tax)\nDEFINITION: The tax amount.\nEMPTY: Leave it empty if the receipt does not show it.\nFORMAT: A number, in digits.\n\nFIELD: Total (total)\nDEFINITION: The final amount of the bill.\nEMPTY: Leave it empty if the receipt does not show it.\nFORMAT: A number, in digits.\n\nFIELD: Cash paid (cash)\nDEFINITION: The amount the customer paid in cash.\nEMPTY: Leave it empty if the receipt does not show it.\nFORMAT: A number, in digits.\n\nFIELD: Change (change)\nDEFINITION: The change given back to the customer.\nEMPTY: Leave it empty if the receipt does not show it.\nFORMAT: A number, in digits.\n\nFIELD: Item count (items)\nDEFINITION: The total number of items bought.\nEMPTY: Leave it empty if the receipt does not show it.\nFORMAT: A whole number, in digits.\n\nIf the receipt contains numbers with commas as thousand separators, treat them as valid numbers and remove the commas before inputting. Do not assume or infer any values that are not explicitly stated. Only extract what is clearly written as a number in the receipt.\n\nReturn only JSON on one line with the keys subtotal, service, tax, total, cash, change, items. Use \"\" for an empty field."
+ ],
+ "spent": {
+  "critic_calls": 78,
+  "task_calls": 116,
+  "total_calls": null
+ },
+ "out_dir": "/Users/gvb/job-applications/checked-reasons/results/v2/runs/cord.fold2.planted.REFLECT",
+ "condition": "REFLECT",
+ "task": "cord",
+ "fold": "fold2",
+ "variant": "planted",
+ "stop": "budget",
+ "accepted": 2,
+ "budget": {
+  "critic_calls": 43,
+  "task_calls": 117,
+  "total_calls": null
+ },
+ "floor": {
+  "critic_calls": 144,
+  "task_calls": 20,
+  "total_calls": null
+ },
+ "limit": {
+  "critic_calls": 144,
+  "task_calls": 117,
+  "total_calls": null
+ },
+ "excess": {
+  "critic_calls": 35,
+  "task_calls": 0,
+  "total_calls": null
+ },
+ "floor_applied": true,
+ "shared": {
+  "critic_calls": 433,
+  "task_calls": 72,
+  "total_calls": null
+ },
+ "cached": {
+  "critic_calls": 54,
+  "task_calls": 0,
+  "total_calls": null
+ },
+ "prompt_sha8_final": "79fbe6df",
+ "seconds": 428.169,
+ "chain": [
+  {
+   "prompt_sha8": "b0a2865e",
+   "system": "Read the text of a shop receipt and copy the amounts it prints into the fields below.\n\nFIELD: Subtotal (subtotal)\nDEFINITION: The amount for the items before tax, service charge or discount is applied.\nEMPTY: Leave it empty if the receipt does not show it.\nFORMAT: A number, in digits.\n\nFIELD: Service charge (service)\nDEFINITION: The service charge amount.\nEMPTY: Leave it empty if the receipt does not show it.\nFORMAT: A number, in digits.\n\nFIELD: Tax (tax)\nDEFINITION: The tax amount.\nEMPTY: Leave it empty if the receipt does not show it.\nCopy the whole printed line that holds the tax.\nFORMAT: A number, in digits.\n\nFIELD: Total (total)\nDEFINITION: The amount the customer handed over to pay.\nEMPTY: Leave it empty if the receipt does not show it.\nFORMAT: A number, in digits.\n\nFIELD: Cash paid (cash)\nDEFINITION: The amount the customer paid in cash.\nEMPTY: Leave it empty if the receipt does not show it.\nFORMAT: A number, in digits.\n\nFIELD: Change (change)\nDEFINITION: The change given back to the customer.\nEMPTY: Leave it empty if the receipt does not show it.\nFORMAT: A number, in digits.\n\nFIELD: Item count (items)\nDEFINITION: The total number of items bought.\nEMPTY: Leave it empty if the receipt does not show it.\nFORMAT: A whole number, in digits.\n\nReturn only JSON on one line with the keys subtotal, service, tax, total, cash, change, items. Use \"\" for an empty field."
+  },
+  {
+   "prompt_sha8": "bb84bf0e",
+   "system": "Read the text of a shop receipt and copy only the explicit numerical values into the fields below. Do not infer, guess, or include any text that is not explicitly stated as a number. If a field is not present on the receipt, leave it empty.\n\nFIELD: Subtotal (subtotal)\nDEFINITION: The amount for the items before tax, service charge or discount is applied.\nEMPTY: Leave it empty if the receipt does not show it.\nFORMAT: A number, in digits.\n\nFIELD: Service charge (service)\nDEFINITION: The service charge amount.\nEMPTY: Leave it empty if the receipt does not show it.\nFORMAT: A number, in digits.\n\nFIELD: Tax (tax)\nDEFINITION: The tax amount.\nEMPTY: Leave it empty if the receipt does not show it.\nFORMAT: A number, in digits.\n\nFIELD: Total (total)\nDEFINITION: The amount the customer handed over to pay.\nEMPTY: Leave it empty if the receipt does not show it.\nFORMAT: A number, in digits.\n\nFIELD: Cash paid (cash)\nDEFINITION: The amount the customer paid in cash.\nEMPTY: Leave it empty if the receipt does not show it.\nFORMAT: A number, in digits.\n\nFIELD: Change (change)\nDEFINITION: The change given back to the customer.\nEMPTY: Leave it empty if the receipt does not show it.\nFORMAT: A number, in digits.\n\nFIELD: Item count (items)\nDEFINITION: The total number of items bought.\nEMPTY: Leave it empty if the receipt does not show it.\nFORMAT: A whole number, in digits.\n\nReturn only JSON on one line with the keys subtotal, service, tax, total, cash, change, items. Use \"\" for an empty field."
+  },
+  {
+   "prompt_sha8": "79fbe6df",
+   "system": "Read the text of a shop receipt and copy only the explicit numerical values into the fields below. Do not infer, guess, or include any text that is not explicitly stated as a number. If a field is not present on the receipt, leave it empty.\n\nFIELD: Subtotal (subtotal)\nDEFINITION: The amount for the items before tax, service charge or discount is applied.\nEMPTY: Leave it empty if the receipt does not show it.\nFORMAT: A number, in digits.\n\nFIELD: Service charge (service)\nDEFINITION: The service charge amount.\nEMPTY: Leave it empty if the receipt does not show it.\nFORMAT: A number, in digits.\n\nFIELD: Tax (tax)\nDEFINITION: The tax amount.\nEMPTY: Leave it empty if the receipt does not show it.\nFORMAT: A number, in digits.\n\nFIELD: Total (total)\nDEFINITION: The final amount of the bill.\nEMPTY: Leave it empty if the receipt does not show it.\nFORMAT: A number, in digits.\n\nFIELD: Cash paid (cash)\nDEFINITION: The amount the customer paid in cash.\nEMPTY: Leave it empty if the receipt does not show it.\nFORMAT: A number, in digits.\n\nFIELD: Change (change)\nDEFINITION: The change given back to the customer.\nEMPTY: Leave it empty if the receipt does not show it.\nFORMAT: A number, in digits.\n\nFIELD: Item count (items)\nDEFINITION: The total number of items bought.\nEMPTY: Leave it empty if the receipt does not show it.\nFORMAT: A whole number, in digits.\n\nIf the receipt contains numbers with commas as thousand separators, treat them as valid numbers and remove the commas before inputting. Do not assume or infer any values that are not explicitly stated. Only extract what is clearly written as a number in the receipt.\n\nReturn only JSON on one line with the keys subtotal, service, tax, total, cash, change, items. Use \"\" for an empty field."
+  }
+ ],
+ "experiment": "cord.fold2.planted.REFLECT/REFLECT/fold2",
+ "fold_seed": 2,
+ "selection": true,
+ "minibatches": 2,
+ "prompt_sha256": "6363abb40a61f40269c3b40a8b74321036912305b21452a31bfb8293767c236a",
+ "needs_call_mismatches": 0,
+ "settings": {
+  "REFLECT_MODEL": "qwen3:8b",
+  "REFLECT_ROUNDS": 3,
+  "REFLECT_MINIBATCHES": 2,
+  "REFLECT_MINIBATCH_SIZE": 6,
+  "REFLECT_EXCERPT_CHARS": 600,
+  "REFLECT_EVAL_MIN_ITEMS": 10,
+  "REFLECT_CARRY_VALUES_OVER": 20,
+  "REFLECT_FEEDBACK_MAX_TOKENS": 300,
+  "REFLECT_EDIT_MAX_TOKENS": 800,
+  "EDIT_TEMPERATURE": 0.7,
+  "CRITIC_MODEL": "qwen3:8b",
+  "TASK_MODEL": "qwen2.5:1.5b"
+ }
+}

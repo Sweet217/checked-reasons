@@ -1,0 +1,41 @@
+{
+ "run_id": "e2e.fold2.natural.CR-floorK3",
+ "sealed_at": "2026-12-31T00:02:51Z",
+ "final_prompt": {
+  "file": "prompt_final.json",
+  "sha256": "41ea8a705d19b8136cdd8ab38592f86365eb595102830a3e4c85d4cbe37d0052"
+ },
+ "config_sha256": "3fff0412a29a8432b119dd76473a0dcb03db04a209e0aa2f31d67cd6ffea0005",
+ "config_source": "manifest",
+ "files": {
+  "candidates.jsonl": "897b706b54432917d5786d743358edd0bf173fb07543aaca1998dffb4e4e6fe4",
+  "critiques_round1.jsonl": "f56000974804656bba936f1b0b96550f3775974986564aecb148f16947517967",
+  "critiques_round2.jsonl": "fcfd3d815ec30c591b8262629509404a0e81df70ab223afc12c838cb55861ad0",
+  "decisions_round1.jsonl": "e6b8c52af21a0b197477d056e48dac84faf6c272e83fde4fd9745d2eefa7570f",
+  "decisions_round2.jsonl": "117f3c973e4b02aaa5070b43b380d6db2be0d36c241ee07b65ecfdb5d260ec55",
+  "history.json": "9a87718d82cd17296ecc98912f2331182916b5161200d0589881577389a891ed",
+  "manifest.json": "a1206b791b512f52881e11b3edcb454d8e45973e5276129ce2524dcee8132fce",
+  "night.json": "0a71e263d2594966d28644a04f65acb66edb32eed1c2a153b8ea6dbb2e49a0a3",
+  "outputs_v0.jsonl": "0e672b7077ad38aec1954d1633ea4e2acb3fa17fffedba80ef0d39522c02113f",
+  "outputs_v3.jsonl": "deda8b90c8e5a6932ebe9165c7bb4c1280c618b77c1a80e9874f1da53269665e",
+  "prompt_final.json": "41ea8a705d19b8136cdd8ab38592f86365eb595102830a3e4c85d4cbe37d0052",
+  "prompt_v0.json": "442f0e15647420f5e99c751655ed064dd47b323635bdcf7adbef62c7c447c8a6",
+  "worklist.jsonl": "f4e66c5598f3007b026a2d2f5407190402c3238295d484c308c9e7ecfedfc7c5"
+ },
+ "call_log": {
+  "path": "results/v2/calls/v2.jsonl",
+  "present": true,
+  "experiment_prefix": "e2e.fold2.natural.CR-floorK3",
+  "calls": 0,
+  "first": null,
+  "last": null,
+  "statuses": {},
+  "log_bytes": 94135365,
+  "log_sha256": "f77e88a70534903a3f09ddbe02b9eb49e40efeee1d3692a5364956ed191e4d00"
+ },
+ "freezes": {
+  "F1": "a584d5785f593bbf9ebd1536611bb0e3584401bc026d8b04e8bfb99b8a41325e",
+  "F2": "124f1ec75661d7655c626c026baf631e7033401b0f92d42cfd97ba6b3ad65cc9",
+  "F3": "cda473451a1189bf572c6fe1709ee8c054b5d30a2f703be0debbf64c7afe8409"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "run_id": "e2e.fold2.natural.REFLECT",
+ "task": "e2e",
+ "condition": "REFLECT",
+ "fold": "fold2",
+ "variant": "natural",
+ "status": "finished",
+ "finished": "2026-12-30T16:13:47-0600",
+ "config_sha256": "977ceed42cac63c38276390a85587acc8c5a66c4b7c68775e4a625e87f8e4f5e",
+ "rounds": 1,
+ "spent": {
+  "critic_calls": 19,
+  "task_calls": 40,
+  "total_calls": null
+ },
+ "budget": {
+  "task_calls": 72,
+  "critic_calls": 32,
+  "total": 104,
+  "source": "call_log",
+  "log_lines": 104
+ },
+ "budget_from": "e2e.fold2.natural.CR"
+}

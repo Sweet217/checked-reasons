@@ -1,0 +1,248 @@
+study v2 has no room gate: every natural arm is planned
+night 2026-12-30-n2: 114 jobs, gateway http://localhost:8100, stop at 2026-12-31 07:00
+run  squad2.fold1.natural.CR (B, tier 1)
+squad2.fold1.natural.CR: squad2 fold1 natural CR, 90 items
+squad2.fold1.natural.CR: allowance 14/71 breaks, 4/87 emptied (placebo)
+squad2.fold1.natural.CR round 1: 90 judgments, 3 candidates
+squad2.fold1.natural.CR: stopped (no_commit) after 1 rounds, 0 versions committed
+run  squad2.fold1.planted.CR (B, tier 1)
+squad2.fold1.planted.CR: squad2 fold1 planted CR, 90 items
+squad2.fold1.planted.CR: allowance 11/69 breaks, 4/86 emptied (placebo)
+squad2.fold1.planted.CR round 1: 90 judgments, 3 candidates
+squad2.fold1.planted.CR: stopped (no_commit) after 1 rounds, 0 versions committed
+run  e2e.fold1.natural.CR (B, tier 1)
+e2e.fold1.natural.CR: e2e fold1 natural CR, 72 items
+e2e.fold1.natural.CR: allowance 4/564 breaks, 1/538 emptied (placebo)
+e2e.fold1.natural.CR round 1: 576 judgments, 2 candidates
+e2e.fold1.natural.CR: stopped (no_commit) after 1 rounds, 0 versions committed
+run  e2e.fold1.planted.CR (B, tier 1)
+e2e.fold1.planted.CR: e2e fold1 planted CR, 72 items
+e2e.fold1.planted.CR: allowance 7/532 breaks, 8/541 emptied (placebo)
+e2e.fold1.planted.CR round 1: 576 judgments, 5 candidates
+e2e.fold1.planted.CR round 1: kept not_in_vocabulary-label-01 in area as v4
+e2e.fold1.planted.CR round 2: 576 judgments, 0 candidates
+e2e.fold1.planted.CR: stopped (no_candidates) after 2 rounds, 1 versions committed
+run  banking77.fold1.natural.CR (B, tier 1)
+banking77.fold1.natural.CR: banking77 fold1 natural CR, 120 items
+banking77.fold1.natural.CR: allowance 100/193 breaks, 0/237 emptied (placebo)
+banking77.fold1.natural.CR round 1: 240 judgments, 4 candidates
+banking77.fold1.natural.CR round 1: kept not_in_vocabulary-label-01 in intent as v2
+banking77.fold1.natural.CR round 2: 240 judgments, 2 candidates
+banking77.fold1.natural.CR: stopped (no_commit) after 2 rounds, 1 versions committed
+run  banking77.fold1.planted.CR (B, tier 1)
+banking77.fold1.planted.CR: banking77 fold1 planted CR, 120 items
+banking77.fold1.planted.CR: allowance 21/132 breaks, 0/238 emptied (placebo)
+banking77.fold1.planted.CR round 1: 240 judgments, 2 candidates
+banking77.fold1.planted.CR round 1: kept not_in_vocabulary-label-01 in intent as v1
+banking77.fold1.planted.CR round 2: 240 judgments, 1 candidates
+banking77.fold1.planted.CR: stopped (no_commit) after 2 rounds, 1 versions committed
+run  cord.fold1.natural.CR (B, tier 1)
+cord.fold1.natural.CR: cord fold1 natural CR, 72 items
+cord.fold1.natural.CR: allowance 12/445 breaks, 7/354 emptied (placebo)
+cord.fold1.natural.CR round 1: 504 judgments, 4 candidates
+cord.fold1.natural.CR: stopped (no_commit) after 1 rounds, 0 versions committed
+run  cord.fold1.planted.CR (B, tier 1)
+cord.fold1.planted.CR: cord fold1 planted CR, 72 items
+cord.fold1.planted.CR: allowance 10/419 breaks, 7/372 emptied (placebo)
+cord.fold1.planted.CR round 1: 504 judgments, 5 candidates
+cord.fold1.planted.CR: stopped (no_commit) after 1 rounds, 0 versions committed
+run  squad2.fold2.natural.CR (B, tier 1)
+squad2.fold2.natural.CR: squad2 fold2 natural CR, 90 items
+squad2.fold2.natural.CR: allowance 18/79 breaks, 12/90 emptied (placebo)
+squad2.fold2.natural.CR round 1: 90 judgments, 1 candidates
+squad2.fold2.natural.CR: stopped (no_commit) after 1 rounds, 0 versions committed
+run  squad2.fold2.planted.CR (B, tier 1)
+squad2.fold2.planted.CR: squad2 fold2 planted CR, 90 items
+squad2.fold2.planted.CR: allowance 17/72 breaks, 3/85 emptied (placebo)
+squad2.fold2.planted.CR round 1: 90 judgments, 3 candidates
+squad2.fold2.planted.CR: stopped (no_commit) after 1 rounds, 0 versions committed
+run  e2e.fold2.natural.CR (B, tier 1)
+e2e.fold2.natural.CR: e2e fold2 natural CR, 72 items
+e2e.fold2.natural.CR: allowance 9/563 breaks, 2/533 emptied (placebo)
+e2e.fold2.natural.CR round 1: 576 judgments, 3 candidates
+e2e.fold2.natural.CR round 1: kept not_in_vocabulary-label-01 in priceRange as v3
+e2e.fold2.natural.CR round 2: 576 judgments, 1 candidates
+e2e.fold2.natural.CR: stopped (no_commit) after 2 rounds, 1 versions committed
+run  e2e.fold2.planted.CR (B, tier 1)
+e2e.fold2.planted.CR: e2e fold2 planted CR, 72 items
+e2e.fold2.planted.CR: allowance 4/534 breaks, 4/541 emptied (placebo)
+e2e.fold2.planted.CR round 1: 576 judgments, 3 candidates
+e2e.fold2.planted.CR: stopped (no_commit) after 1 rounds, 0 versions committed
+run  banking77.fold2.natural.CR (B, tier 1)
+banking77.fold2.natural.CR: banking77 fold2 natural CR, 120 items
+banking77.fold2.natural.CR: allowance 88/186 breaks, 0/233 emptied (placebo)
+banking77.fold2.natural.CR round 1: 240 judgments, 4 candidates
+banking77.fold2.natural.CR round 1: kept not_in_vocabulary-label-01 in intent as v4
+banking77.fold2.natural.CR round 2: 240 judgments, 2 candidates
+banking77.fold2.natural.CR: stopped (no_commit) after 2 rounds, 1 versions committed
+run  banking77.fold2.planted.CR (B, tier 1)
+banking77.fold2.planted.CR: banking77 fold2 planted CR, 120 items
+banking77.fold2.planted.CR: allowance 17/113 breaks, 0/233 emptied (placebo)
+banking77.fold2.planted.CR round 1: 238 judgments, 5 candidates
+banking77.fold2.planted.CR: stopped (no_commit) after 1 rounds, 0 versions committed
+run  cord.fold2.natural.CR (B, tier 1)
+cord.fold2.natural.CR: cord fold2 natural CR, 72 items
+cord.fold2.natural.CR: allowance 14/398 breaks, 4/350 emptied (placebo)
+cord.fold2.natural.CR round 1: 504 judgments, 3 candidates
+cord.fold2.natural.CR: stopped (no_commit) after 1 rounds, 0 versions committed
+run  cord.fold2.planted.CR (B, tier 1)
+cord.fold2.planted.CR: cord fold2 planted CR, 72 items
+cord.fold2.planted.CR: allowance 11/418 breaks, 5/380 emptied (placebo)
+cord.fold2.planted.CR round 1: 504 judgments, 5 candidates
+cord.fold2.planted.CR: stopped (no_commit) after 1 rounds, 0 versions committed
+run  squad2.fold1.natural.REFLECT (C, tier 1)
+run  squad2.fold1.planted.REFLECT (C, tier 1)
+run  e2e.fold1.natural.REFLECT (C, tier 1)
+run  e2e.fold1.planted.REFLECT (C, tier 1)
+run  banking77.fold1.natural.REFLECT (C, tier 1)
+run  banking77.fold1.planted.REFLECT (C, tier 1)
+run  cord.fold1.natural.REFLECT (C, tier 1)
+run  cord.fold1.planted.REFLECT (C, tier 1)
+run  squad2.fold2.natural.REFLECT (C, tier 1)
+run  squad2.fold2.planted.REFLECT (C, tier 1)
+run  e2e.fold2.natural.REFLECT (C, tier 1)
+run  e2e.fold2.planted.REFLECT (C, tier 1)
+run  banking77.fold2.natural.REFLECT (C, tier 1)
+run  banking77.fold2.planted.REFLECT (C, tier 1)
+run  cord.fold2.natural.REFLECT (C, tier 1)
+run  cord.fold2.planted.REFLECT (C, tier 1)
+run  squad2.fold1.natural.CR.heldout (H, tier 1)
+run  squad2.fold1.planted.CR.heldout (H, tier 1)
+run  e2e.fold1.natural.CR.heldout (H, tier 1)
+run  e2e.fold1.planted.CR.heldout (H, tier 1)
+run  banking77.fold1.natural.CR.heldout (H, tier 1)
+run  banking77.fold1.planted.CR.heldout (H, tier 1)
+run  cord.fold1.natural.CR.heldout (H, tier 1)
+run  cord.fold1.planted.CR.heldout (H, tier 1)
+run  squad2.fold2.natural.CR.heldout (H, tier 1)
+run  squad2.fold2.planted.CR.heldout (H, tier 1)
+run  e2e.fold2.natural.CR.heldout (H, tier 1)
+run  e2e.fold2.planted.CR.heldout (H, tier 1)
+run  banking77.fold2.natural.CR.heldout (H, tier 1)
+run  banking77.fold2.planted.CR.heldout (H, tier 1)
+run  cord.fold2.natural.CR.heldout (H, tier 1)
+run  cord.fold2.planted.CR.heldout (H, tier 1)
+run  squad2.fold1.natural.REFLECT.heldout (H, tier 1)
+run  squad2.fold1.planted.REFLECT.heldout (H, tier 1)
+run  e2e.fold1.natural.REFLECT.heldout (H, tier 1)
+run  e2e.fold1.planted.REFLECT.heldout (H, tier 1)
+run  banking77.fold1.natural.REFLECT.heldout (H, tier 1)
+run  banking77.fold1.planted.REFLECT.heldout (H, tier 1)
+run  cord.fold1.natural.REFLECT.heldout (H, tier 1)
+run  cord.fold1.planted.REFLECT.heldout (H, tier 1)
+run  squad2.fold2.natural.REFLECT.heldout (H, tier 1)
+run  squad2.fold2.planted.REFLECT.heldout (H, tier 1)
+run  e2e.fold2.natural.REFLECT.heldout (H, tier 1)
+run  e2e.fold2.planted.REFLECT.heldout (H, tier 1)
+run  banking77.fold2.natural.REFLECT.heldout (H, tier 1)
+run  banking77.fold2.planted.REFLECT.heldout (H, tier 1)
+run  cord.fold2.natural.REFLECT.heldout (H, tier 1)
+run  cord.fold2.planted.REFLECT.heldout (H, tier 1)
+run  squad2.fold1.natural.CR-floorK3 (D, tier 1)
+squad2.fold1.natural.CR-floorK3: squad2 fold1 natural CR-floorK3, 90 items
+squad2.fold1.natural.CR-floorK3: allowance 14/71 breaks, 4/87 emptied (placebo)
+squad2.fold1.natural.CR-floorK3 round 1: 90 judgments, 3 candidates
+squad2.fold1.natural.CR-floorK3: stopped (no_commit) after 1 rounds, 0 versions committed
+run  squad2.fold1.planted.CR-floorK3 (D, tier 1)
+squad2.fold1.planted.CR-floorK3: squad2 fold1 planted CR-floorK3, 90 items
+squad2.fold1.planted.CR-floorK3: allowance 11/69 breaks, 4/86 emptied (placebo)
+squad2.fold1.planted.CR-floorK3 round 1: 90 judgments, 3 candidates
+squad2.fold1.planted.CR-floorK3: stopped (no_commit) after 1 rounds, 0 versions committed
+run  e2e.fold1.natural.CR-floorK3 (D, tier 1)
+e2e.fold1.natural.CR-floorK3: e2e fold1 natural CR-floorK3, 72 items
+e2e.fold1.natural.CR-floorK3: allowance 4/564 breaks, 1/538 emptied (placebo)
+e2e.fold1.natural.CR-floorK3 round 1: 576 judgments, 2 candidates
+e2e.fold1.natural.CR-floorK3: stopped (no_commit) after 1 rounds, 0 versions committed
+run  e2e.fold1.planted.CR-floorK3 (D, tier 1)
+e2e.fold1.planted.CR-floorK3: e2e fold1 planted CR-floorK3, 72 items
+e2e.fold1.planted.CR-floorK3: allowance 7/532 breaks, 8/541 emptied (placebo)
+e2e.fold1.planted.CR-floorK3 round 1: 576 judgments, 5 candidates
+e2e.fold1.planted.CR-floorK3 round 1: kept not_in_vocabulary-label-01 in area as v4
+e2e.fold1.planted.CR-floorK3 round 2: 576 judgments, 0 candidates
+e2e.fold1.planted.CR-floorK3: stopped (no_candidates) after 2 rounds, 1 versions committed
+run  banking77.fold1.natural.CR-floorK3 (D, tier 1)
+banking77.fold1.natural.CR-floorK3: banking77 fold1 natural CR-floorK3, 120 items
+banking77.fold1.natural.CR-floorK3: allowance 100/193 breaks, 0/237 emptied (placebo)
+banking77.fold1.natural.CR-floorK3 round 1: 240 judgments, 4 candidates
+banking77.fold1.natural.CR-floorK3 round 1: kept not_in_vocabulary-label-01 in intent as v2
+banking77.fold1.natural.CR-floorK3 round 2: 240 judgments, 2 candidates
+banking77.fold1.natural.CR-floorK3: stopped (no_commit) after 2 rounds, 1 versions committed
+run  banking77.fold1.planted.CR-floorK3 (D, tier 1)
+banking77.fold1.planted.CR-floorK3: banking77 fold1 planted CR-floorK3, 120 items
+banking77.fold1.planted.CR-floorK3: allowance 21/132 breaks, 0/238 emptied (placebo)
+banking77.fold1.planted.CR-floorK3 round 1: 240 judgments, 2 candidates
+banking77.fold1.planted.CR-floorK3: stopped (no_commit) after 1 rounds, 0 versions committed
+run  cord.fold1.natural.CR-floorK3 (D, tier 1)
+cord.fold1.natural.CR-floorK3: cord fold1 natural CR-floorK3, 72 items
+cord.fold1.natural.CR-floorK3: allowance 12/445 breaks, 7/354 emptied (placebo)
+cord.fold1.natural.CR-floorK3 round 1: 504 judgments, 4 candidates
+cord.fold1.natural.CR-floorK3: stopped (no_commit) after 1 rounds, 0 versions committed
+run  cord.fold1.planted.CR-floorK3 (D, tier 1)
+cord.fold1.planted.CR-floorK3: cord fold1 planted CR-floorK3, 72 items
+cord.fold1.planted.CR-floorK3: allowance 10/419 breaks, 7/372 emptied (placebo)
+cord.fold1.planted.CR-floorK3 round 1: 504 judgments, 5 candidates
+cord.fold1.planted.CR-floorK3: stopped (no_commit) after 1 rounds, 0 versions committed
+run  squad2.fold2.natural.CR-floorK3 (D, tier 1)
+squad2.fold2.natural.CR-floorK3: squad2 fold2 natural CR-floorK3, 90 items
+squad2.fold2.natural.CR-floorK3: allowance 18/79 breaks, 12/90 emptied (placebo)
+squad2.fold2.natural.CR-floorK3 round 1: 90 judgments, 1 candidates
+squad2.fold2.natural.CR-floorK3: stopped (no_commit) after 1 rounds, 0 versions committed
+run  squad2.fold2.planted.CR-floorK3 (D, tier 1)
+squad2.fold2.planted.CR-floorK3: squad2 fold2 planted CR-floorK3, 90 items
+squad2.fold2.planted.CR-floorK3: allowance 17/72 breaks, 3/85 emptied (placebo)
+squad2.fold2.planted.CR-floorK3 round 1: 90 judgments, 3 candidates
+squad2.fold2.planted.CR-floorK3: stopped (no_commit) after 1 rounds, 0 versions committed
+run  e2e.fold2.natural.CR-floorK3 (D, tier 1)
+e2e.fold2.natural.CR-floorK3: e2e fold2 natural CR-floorK3, 72 items
+e2e.fold2.natural.CR-floorK3: allowance 9/563 breaks, 2/533 emptied (placebo)
+e2e.fold2.natural.CR-floorK3 round 1: 576 judgments, 3 candidates
+e2e.fold2.natural.CR-floorK3 round 1: kept not_in_vocabulary-label-01 in priceRange as v3
+e2e.fold2.natural.CR-floorK3 round 2: 576 judgments, 1 candidates
+e2e.fold2.natural.CR-floorK3: stopped (no_commit) after 2 rounds, 1 versions committed
+run  e2e.fold2.planted.CR-floorK3 (D, tier 1)
+e2e.fold2.planted.CR-floorK3: e2e fold2 planted CR-floorK3, 72 items
+e2e.fold2.planted.CR-floorK3: allowance 4/534 breaks, 4/541 emptied (placebo)
+e2e.fold2.planted.CR-floorK3 round 1: 576 judgments, 3 candidates
+e2e.fold2.planted.CR-floorK3: stopped (no_commit) after 1 rounds, 0 versions committed
+run  banking77.fold2.natural.CR-floorK3 (D, tier 1)
+banking77.fold2.natural.CR-floorK3: banking77 fold2 natural CR-floorK3, 120 items
+banking77.fold2.natural.CR-floorK3: allowance 88/186 breaks, 0/233 emptied (placebo)
+banking77.fold2.natural.CR-floorK3 round 1: 240 judgments, 4 candidates
+banking77.fold2.natural.CR-floorK3 round 1: kept not_in_vocabulary-label-01 in intent as v4
+banking77.fold2.natural.CR-floorK3 round 2: 240 judgments, 2 candidates
+banking77.fold2.natural.CR-floorK3: stopped (no_commit) after 2 rounds, 1 versions committed
+run  banking77.fold2.planted.CR-floorK3 (D, tier 1)
+banking77.fold2.planted.CR-floorK3: banking77 fold2 planted CR-floorK3, 120 items
+banking77.fold2.planted.CR-floorK3: allowance 17/113 breaks, 0/233 emptied (placebo)
+banking77.fold2.planted.CR-floorK3 round 1: 238 judgments, 5 candidates
+banking77.fold2.planted.CR-floorK3: stopped (no_commit) after 1 rounds, 0 versions committed
+run  cord.fold2.natural.CR-floorK3 (D, tier 1)
+cord.fold2.natural.CR-floorK3: cord fold2 natural CR-floorK3, 72 items
+cord.fold2.natural.CR-floorK3: allowance 14/398 breaks, 4/350 emptied (placebo)
+cord.fold2.natural.CR-floorK3 round 1: 504 judgments, 3 candidates
+cord.fold2.natural.CR-floorK3: stopped (no_commit) after 1 rounds, 0 versions committed
+run  cord.fold2.planted.CR-floorK3 (D, tier 1)
+cord.fold2.planted.CR-floorK3: cord fold2 planted CR-floorK3, 72 items
+cord.fold2.planted.CR-floorK3: allowance 11/418 breaks, 5/380 emptied (placebo)
+cord.fold2.planted.CR-floorK3 round 1: 504 judgments, 5 candidates
+cord.fold2.planted.CR-floorK3: stopped (no_commit) after 1 rounds, 0 versions committed
+run  squad2.fold1.natural.CR-floorK3.heldout (H, tier 1)
+run  squad2.fold1.planted.CR-floorK3.heldout (H, tier 1)
+run  e2e.fold1.natural.CR-floorK3.heldout (H, tier 1)
+run  e2e.fold1.planted.CR-floorK3.heldout (H, tier 1)
+run  banking77.fold1.natural.CR-floorK3.heldout (H, tier 1)
+run  banking77.fold1.planted.CR-floorK3.heldout (H, tier 1)
+run  cord.fold1.natural.CR-floorK3.heldout (H, tier 1)
+run  cord.fold1.planted.CR-floorK3.heldout (H, tier 1)
+run  squad2.fold2.natural.CR-floorK3.heldout (H, tier 1)
+run  squad2.fold2.planted.CR-floorK3.heldout (H, tier 1)
+run  e2e.fold2.natural.CR-floorK3.heldout (H, tier 1)
+run  e2e.fold2.planted.CR-floorK3.heldout (H, tier 1)
+run  banking77.fold2.natural.CR-floorK3.heldout (H, tier 1)
+run  banking77.fold2.planted.CR-floorK3.heldout (H, tier 1)
+run  cord.fold2.natural.CR-floorK3.heldout (H, tier 1)
+run  cord.fold2.planted.CR-floorK3.heldout (H, tier 1)
+run  dev_seal (seal, tier 1)
+run  dev_opening (seal, tier 1)
+held-out seal written: 60 runs, 60 expected
+done: {'done': 114} (state in /Users/gvb/job-applications/checked-reasons/results/v2/night/2026-12-30-n2/queue.json)

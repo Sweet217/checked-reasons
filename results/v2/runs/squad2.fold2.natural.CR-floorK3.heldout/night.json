@@ -1,0 +1,21 @@
+{
+ "format": "checked-reasons/night/1",
+ "night": "2026-12-30-n2",
+ "job": {
+  "id": "squad2.fold2.natural.CR-floorK3.heldout",
+  "block": "H",
+  "kind": "heldout",
+  "tier": 1,
+  "task": "squad2",
+  "fold": "fold2",
+  "variant": "natural",
+  "condition": "CR-floorK3",
+  "source": "squad2.fold2.natural.CR-floorK3",
+  "depends": [
+   "squad2.fold2.natural.CR-floorK3"
+  ]
+ },
+ "gateway": "http://localhost:8100",
+ "after_dev_opening": false,
+ "labeled": "2026-12-30T18:02:58-0600"
+}

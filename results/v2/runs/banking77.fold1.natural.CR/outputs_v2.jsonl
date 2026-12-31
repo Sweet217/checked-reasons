@@ -1,0 +1,114 @@
+{"key": "train-00596::intent", "value": "declined_transfer", "version": "v2", "parent": "v0"}
+{"key": "train-00596::evidence", "value": "extra_charge_on_statement", "version": "v2", "parent": "v0"}
+{"key": "train-00607::intent", "value": "verify_source_of_funds", "version": "v2", "parent": "v0"}
+{"key": "train-00607::evidence", "value": "There is an odd £1 charge that appears as pending on my statement. I haven't purchased anything for a pound.", "version": "v2", "parent": "v0"}
+{"key": "train-00618::intent", "value": "transfer_fee_charged", "version": "v2", "parent": "v0"}
+{"key": "train-00618::evidence", "value": "extra pound was charged", "version": "v2", "parent": "v0"}
+{"key": "train-00673::intent", "value": "pending_card_payment", "version": "v2", "parent": "v0"}
+{"key": "train-00711::evidence", "value": "Is the 1 pound charge going to be reimbursed on my card?", "version": "v2", "parent": "v0"}
+{"key": "train-00747::intent", "value": "pending_card_payment", "version": "v2", "parent": "v0"}
+{"key": "train-00878::evidence", "value": "deposit in the ATM", "version": "v2", "parent": "v0"}
+{"key": "train-01080::evidence", "value": "how much to get my card in 2 days", "version": "v2", "parent": "v0"}
+{"key": "train-01131::evidence", "value": "How low does the balance have to be before the system updates?", "version": "v2", "parent": "v0"}
+{"key": "train-01326::evidence", "value": "my card won't work anymore", "version": "v2", "parent": "v0"}
+{"key": "train-01339::intent", "value": "lost_or_stolen_card", "version": "v2", "parent": "v0"}
+{"key": "train-01390::intent", "value": "exchange_via_app", "version": "v2", "parent": "v0"}
+{"key": "train-01390::evidence", "value": "I want to exchange USD and GBP with the app", "version": "v2", "parent": "v0"}
+{"key": "train-01391::intent", "value": "verify_source_of_funds", "version": "v2", "parent": "v0"}
+{"key": "train-01391::evidence", "value": "How do I change my AUD into GBP?", "version": "v2", "parent": "v0"}
+{"key": "train-01700::intent", "value": "lost_or_stolen_card", "version": "v2", "parent": "v0"}
+{"key": "train-02059::intent", "value": "pending_card_payment", "version": "v2", "parent": "v0"}
+{"key": "train-02168::evidence", "value": "I am trying to revert a transcation I did this morning", "version": "v2", "parent": "v0"}
+{"key": "train-02181::evidence", "value": "I made a transfer in error and need to cancel it", "version": "v2", "parent": "v0"}
+{"key": "train-02421::intent", "value": "verify_source_of_funds", "version": "v2", "parent": "v0"}
+{"key": "train-02499::intent", "value": "wrong_amount_of_cash_received", "version": "v2", "parent": "v0"}
+{"key": "train-02499::evidence", "value": "I got some cash but it wasn't the right amount.", "version": "v2", "parent": "v0"}
+{"key": "train-02614::intent", "value": "verify_source_of_funds", "version": "v2", "parent": "v0"}
+{"key": "train-02614::evidence", "value": "why_verify_identity", "version": "v2", "parent": "v0"}
+{"key": "train-02630::evidence", "value": "never expected to see a fee charged for the transaction", "version": "v2", "parent": "v0"}
+{"key": "train-02689::intent", "value": "verify_source_of_funds", "version": "v2", "parent": "v0"}
+{"key": "train-02689::evidence", "value": "Can you explain why I was charged extra when I used the card?", "version": "v2", "parent": "v0"}
+{"key": "train-02715::evidence", "value": "transaction has been made but not received by the recipient", "version": "v2", "parent": "v0"}
+{"key": "train-02774::intent", "value": "pending_transfer", "version": "v2", "parent": "v0"}
+{"key": "train-02774::evidence", "value": "waiting 2 days for transfer to reach retailer's account", "version": "v2", "parent": "v0"}
+{"key": "train-02999::intent", "value": "get_disposable_virtual_card", "version": "v2", "parent": "v0"}
+{"key": "train-03017::evidence", "value": "my virtual card", "version": "v2", "parent": "v0"}
+{"key": "train-03412::intent", "value": "balance_not_updated_after_cheque_or_cash_deposit", "version": "v2", "parent": "v0"}
+{"key": "train-03412::evidence", "value": "I haven't received the cash from the check I deposited", "version": "v2", "parent": "v0"}
+{"key": "train-03582::intent", "value": "declined_card_payment", "version": "v2", "parent": "v0"}
+{"key": "train-03582::evidence", "value": "disagree with a charge", "version": "v2", "parent": "v0"}
+{"key": "train-03693::intent", "value": "verify_source_of_funds", "version": "v2", "parent": "v0"}
+{"key": "train-03754::intent", "value": "verify_source_of_funds", "version": "v2", "parent": "v0"}
+{"key": "train-04050::intent", "value": "change_pin", "version": "v2", "parent": "v0"}
+{"key": "train-04107::intent", "value": "visa_or_mastercard", "version": "v2", "parent": "v0"}
+{"key": "train-04107::evidence", "value": "Will my card be a MasterCard or a Visa?", "version": "v2", "parent": "v0"}
+{"key": "train-04117::intent", "value": "visa_or_mastercard", "version": "v2", "parent": "v0"}
+{"key": "train-04117::evidence", "value": "I have a Visa and Mastercard", "version": "v2", "parent": "v0"}
+{"key": "train-04283::evidence", "value": "top up by my card", "version": "v2", "parent": "v0"}
+{"key": "train-04339::intent", "value": "supported_cards_and_currencies", "version": "v2", "parent": "v0"}
+{"key": "train-04379::intent", "value": "supported_cards_and_currencies", "version": "v2", "parent": "v0"}
+{"key": "train-04535::intent", "value": "compromised_card", "version": "v2", "parent": "v0"}
+{"key": "train-04564::intent", "value": "atm_support", "version": "v2", "parent": "v0"}
+{"key": "train-04564::evidence", "value": "money withdrawals", "version": "v2", "parent": "v0"}
+{"key": "train-04678::intent", "value": "pending_card_payment", "version": "v2", "parent": "v0"}
+{"key": "train-04678::evidence", "value": "automatic debits on my account that I did not make", "version": "v2", "parent": "v0"}
+{"key": "train-04781::intent", "value": "verify_source_of_funds", "version": "v2", "parent": "v0"}
+{"key": "train-04788::intent", "value": "verify_source_of_funds", "version": "v2", "parent": "v0"}
+{"key": "train-04788::evidence", "value": "direct debit payment_not_recognised", "version": "v2", "parent": "v0"}
+{"key": "train-04900::intent", "value": "verify_source_of_funds", "version": "v2", "parent": "v0"}
+{"key": "train-04900::evidence", "value": "reset the passcode", "version": "v2", "parent": "v0"}
+{"key": "train-04910::intent", "value": "verify_source_of_funds", "version": "v2", "parent": "v0"}
+{"key": "train-04927::intent", "value": "verify_my_identity", "version": "v2", "parent": "v0"}
+{"key": "train-04927::evidence", "value": "I tried to use my card to withdraw money from the ATM in Notting Hill but it didn't work", "version": "v2", "parent": "v0"}
+{"key": "train-05129::intent", "value": "verify_my_identity", "version": "v2", "parent": "v0"}
+{"key": "train-05151::intent", "value": "pending_card_payment", "version": "v2", "parent": "v0"}
+{"key": "train-05167::intent", "value": "verify_source_of_funds", "version": "v2", "parent": "v0"}
+{"key": "train-05167::evidence", "value": "What does a 'pending payment' mean?", "version": "v2", "parent": "v0"}
+{"key": "train-05328::intent", "value": "verify_source_of_funds", "version": "v2", "parent": "v0"}
+{"key": "train-05328::evidence", "value": "stolen phone", "version": "v2", "parent": "v0"}
+{"key": "train-05375::intent", "value": "request_refund", "version": "v2", "parent": "v0"}
+{"key": "train-05375::evidence", "value": "I want to return an item for a refund can I do that?", "version": "v2", "parent": "v0"}
+{"key": "train-05444::intent", "value": "request_refund", "version": "v2", "parent": "v0"}
+{"key": "train-05444::evidence", "value": "Give me a refund", "version": "v2", "parent": "v0"}
+{"key": "train-05681::evidence", "value": "why cant you just refund me instead of a merchant", "version": "v2", "parent": "v0"}
+{"key": "train-05713::intent", "value": "request_refund", "version": "v2", "parent": "v0"}
+{"key": "train-05972::intent", "value": "verify_source_of_funds", "version": "v2", "parent": "v0"}
+{"key": "train-05997::intent", "value": "transfer_timing", "version": "v2", "parent": "v0"}
+{"key": "train-05997::evidence", "value": {"bad_format": "Transfers may show up as pending for up to one day while they are processed by one of our payment processors. Then, they will depart for the beneficiary accounts.", "witness": "29 words, over the limit of 20"}, "version": "v2", "parent": "v0"}
+{"key": "train-06008::intent", "value": "pending_card_payment", "version": "v2", "parent": "v0"}
+{"key": "train-06400::intent", "value": "transfer_fee_charged", "version": "v2", "parent": "v0"}
+{"key": "train-06901::evidence", "value": "can I directly from an ATM?", "version": "v2", "parent": "v0"}
+{"key": "train-06943::intent", "value": "change_pin", "version": "v2", "parent": "v0"}
+{"key": "train-07196::intent", "value": "verify_source_of_funds", "version": "v2", "parent": "v0"}
+{"key": "train-07196::evidence", "value": "I've been using the account frequently for vacation payments in a different country, and now facing high fees.", "version": "v2", "parent": "v0"}
+{"key": "train-07217::evidence", "value": "why_verify_identity", "version": "v2", "parent": "v0"}
+{"key": "train-07363::intent", "value": "verify_source_of_funds", "version": "v2", "parent": "v0"}
+{"key": "train-07602::intent", "value": "transfer_into_account", "version": "v2", "parent": "v0"}
+{"key": "train-07602::evidence", "value": "I want to transfer some of the money to my account here", "version": "v2", "parent": "v0"}
+{"key": "train-07797::evidence", "value": "Help my find the verification code on a top-up", "version": "v2", "parent": "v0"}
+{"key": "train-07834::intent", "value": "supported_cards_and_currencies", "version": "v2", "parent": "v0"}
+{"key": "train-07916::intent", "value": "edit_personal_details", "version": "v2", "parent": "v0"}
+{"key": "train-07994::evidence", "value": "cash", "version": "v2", "parent": "v0"}
+{"key": "train-08056::evidence", "value": "cards delivered to my location", "version": "v2", "parent": "v0"}
+{"key": "train-08123::intent", "value": "supported_cards_and_currencies", "version": "v2", "parent": "v0"}
+{"key": "train-08123::evidence", "value": "physical_card", "version": "v2", "parent": "v0"}
+{"key": "train-08265::intent", "value": "verify_source_of_funds", "version": "v2", "parent": "v0"}
+{"key": "train-08323::intent", "value": "supported_cards_and_currencies", "version": "v2", "parent": "v0"}
+{"key": "train-08333::intent", "value": "supported_cards_and_currencies", "version": "v2", "parent": "v0"}
+{"key": "train-08333::evidence", "value": "exchange_rate", "version": "v2", "parent": "v0"}
+{"key": "train-08343::intent", "value": "declined_cash_withdrawal", "version": "v2", "parent": "v0"}
+{"key": "train-08343::evidence", "value": "wrong_exchange_rate_for_cash_withdrawal", "version": "v2", "parent": "v0"}
+{"key": "train-08434::intent", "value": "supported_cards_and_currencies", "version": "v2", "parent": "v0"}
+{"key": "train-08434::evidence", "value": "get_disposable_virtual_card", "version": "v2", "parent": "v0"}
+{"key": "train-08510::intent", "value": "verify_source_of_funds", "version": "v2", "parent": "v0"}
+{"key": "train-08510::evidence", "value": "I tried to top up but the card didn't work", "version": "v2", "parent": "v0"}
+{"key": "train-08825::intent", "value": "declined_cash_withdrawal", "version": "v2", "parent": "v0"}
+{"key": "train-08850::intent", "value": "verify_source_of_funds", "version": "v2", "parent": "v0"}
+{"key": "train-08850::evidence", "value": "I do not recognise the cash withdrawal", "version": "v2", "parent": "v0"}
+{"key": "train-08866::intent", "value": "declined_cash_withdrawal", "version": "v2", "parent": "v0"}
+{"key": "train-08866::evidence", "value": "cash_withdrawal_not_recognised", "version": "v2", "parent": "v0"}
+{"key": "train-09052::evidence", "value": "exchange_charge", "version": "v2", "parent": "v0"}
+{"key": "train-09069::intent", "value": "supported_cards_and_currencies", "version": "v2", "parent": "v0"}
+{"key": "train-09069::evidence", "value": "US cards", "version": "v2", "parent": "v0"}
+{"key": "train-09414::intent", "value": "verify_source_of_funds", "version": "v2", "parent": "v0"}
+{"key": "train-09414::evidence", "value": "I was charged a fee when withdrawing money.", "version": "v2", "parent": "v0"}

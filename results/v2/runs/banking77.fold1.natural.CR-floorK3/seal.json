@@ -1,0 +1,41 @@
+{
+ "run_id": "banking77.fold1.natural.CR-floorK3",
+ "sealed_at": "2026-12-31T00:02:27Z",
+ "final_prompt": {
+  "file": "prompt_final.json",
+  "sha256": "45ab9cf97d1ca023e51532ea29715e7ba9833d60d90317ad77b86f96332718c4"
+ },
+ "config_sha256": "3fff0412a29a8432b119dd76473a0dcb03db04a209e0aa2f31d67cd6ffea0005",
+ "config_source": "manifest",
+ "files": {
+  "candidates.jsonl": "ac623e8f4f5905f15ff550dc39a8893e2026766a8c7d5d70cce70ece901cd680",
+  "critiques_round1.jsonl": "9e9f4ce3ce78755264b03cc0df4cb3e71824a04f7e7e8559fb10384967dd1854",
+  "critiques_round2.jsonl": "6188191d070314cd7f49a819bdfebb4bd426eb41177566400360440583090760",
+  "decisions_round1.jsonl": "78af9a70452dd248ea9825a94781d447977efeda2b71689bd15dac23182d82f4",
+  "decisions_round2.jsonl": "f9cc0bf157581c6eda93bfb6439b25019bb93482ac1db26e4209e66f9ed1672a",
+  "history.json": "0cf015e765792780a4bf79f0595123c9301616d1407299ae7a478c672de83a94",
+  "manifest.json": "3dbf633141c2de1a0b77fb4374ffa77f154bdb96c4c207fc8f0ded1ca9c33019",
+  "night.json": "db9291026c71d83b53c7956b96b99e9fd89b245c58ba0866376a176b6066bb2a",
+  "outputs_v0.jsonl": "35f5a1cac6383d388998b252632b55805f3fdbf88178d151c08548d2e9b0423f",
+  "outputs_v2.jsonl": "3ac9ee82bb9b0ddeccad964272bc123dd5542b64eaec58f9f81218e369fa2c2e",
+  "prompt_final.json": "45ab9cf97d1ca023e51532ea29715e7ba9833d60d90317ad77b86f96332718c4",
+  "prompt_v0.json": "e283fabf85ac8c29708beb89d2830f3fd8de4d5860d50bd58c2829d839e1e261",
+  "worklist.jsonl": "cf956f9a0a9c6c3a064a9bed871c9e1438b511b08831104e1ce151b89976ae3c"
+ },
+ "call_log": {
+  "path": "results/v2/calls/v2.jsonl",
+  "present": true,
+  "experiment_prefix": "banking77.fold1.natural.CR-floorK3",
+  "calls": 0,
+  "first": null,
+  "last": null,
+  "statuses": {},
+  "log_bytes": 94038859,
+  "log_sha256": "505bdd8b9a0aca0a62ea9e8bb2f879b370103a9dd4aa79576bce72e7b3f8faeb"
+ },
+ "freezes": {
+  "F1": "a584d5785f593bbf9ebd1536611bb0e3584401bc026d8b04e8bfb99b8a41325e",
+  "F2": "124f1ec75661d7655c626c026baf631e7033401b0f92d42cfd97ba6b3ad65cc9",
+  "F3": "cda473451a1189bf572c6fe1709ee8c054b5d30a2f703be0debbf64c7afe8409"
+ }
+}

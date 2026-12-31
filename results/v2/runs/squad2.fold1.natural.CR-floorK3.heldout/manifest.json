@@ -1,0 +1,44 @@
+{
+ "format": "checked-reasons/heldout/1",
+ "run_id": "squad2.fold1.natural.CR-floorK3.heldout",
+ "task": "squad2",
+ "condition": "CR-floorK3",
+ "variant": "natural",
+ "split": "heldout",
+ "items": 385,
+ "items_sha256": "50bbd6e803641fa916cf51664a72fd27c5623e8c3857188e27ae4b8fb24ee4a7",
+ "subsample": 0,
+ "source": {
+  "run": "squad2.fold1.natural.CR-floorK3",
+  "seal_sha256": "2b7768bbb4bd326489a770387e1a7d3cc7e747d64528db26d08c2772a4927d27",
+  "kind": "history",
+  "version": "v0"
+ },
+ "prompt_sha8": "4af0fc72",
+ "config_sha256": "3fff0412a29a8432b119dd76473a0dcb03db04a209e0aa2f31d67cd6ffea0005",
+ "overrides": {
+  "K3_TEST": "floor"
+ },
+ "task_model": "qwen2.5:1.5b",
+ "outputs": {
+  "total": {
+   "filled": 382,
+   "empty": 3,
+   "errors": 0,
+   "bad_format": 12
+  },
+  "by_field": {
+   "answer": {
+    "filled": 382,
+    "empty": 3,
+    "errors": 0,
+    "bad_format": 12
+   }
+  }
+ },
+ "errors": 0,
+ "status": "finished",
+ "started": "2026-12-30T18:02:54-0600",
+ "finished": "2026-12-30T18:02:54-0600",
+ "experiment": "squad2.fold1.natural.CR-floorK3.heldout/heldout"
+}

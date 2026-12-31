@@ -1,0 +1,1028 @@
+{
+ "format": "checked-reasons/run/1",
+ "run_id": "e2e.fold2.planted.CR-floorK3",
+ "task": "e2e",
+ "condition": "CR-floorK3",
+ "fold": "fold2",
+ "fold_seed": 2,
+ "variant": "planted",
+ "items": [
+  "devel-0062",
+  "devel-0086",
+  "devel-0087",
+  "devel-0090",
+  "devel-0163",
+  "devel-0201",
+  "devel-0259",
+  "devel-0270",
+  "devel-0280",
+  "devel-0293",
+  "devel-0391",
+  "devel-0618",
+  "devel-0744",
+  "devel-0982",
+  "devel-1032",
+  "devel-1042",
+  "devel-1050",
+  "devel-1051",
+  "devel-1119",
+  "devel-1190",
+  "devel-1248",
+  "devel-1278",
+  "devel-1404",
+  "devel-1658",
+  "devel-1659",
+  "devel-1661",
+  "devel-1739",
+  "devel-1815",
+  "devel-1817",
+  "devel-1867",
+  "devel-1895",
+  "devel-1909",
+  "devel-1941",
+  "devel-1963",
+  "devel-1976",
+  "devel-1995",
+  "devel-2011",
+  "devel-2078",
+  "devel-2150",
+  "devel-2297",
+  "devel-2369",
+  "devel-2574",
+  "devel-2603",
+  "devel-2727",
+  "devel-2731",
+  "devel-2880",
+  "devel-2893",
+  "devel-2916",
+  "devel-3077",
+  "devel-3103",
+  "devel-3206",
+  "devel-3271",
+  "devel-3302",
+  "devel-3323",
+  "devel-3355",
+  "devel-3406",
+  "devel-3412",
+  "devel-3454",
+  "devel-3461",
+  "devel-3611",
+  "devel-3633",
+  "devel-3703",
+  "devel-3729",
+  "devel-3898",
+  "devel-3956",
+  "devel-4010",
+  "devel-4032",
+  "devel-4048",
+  "devel-4049",
+  "devel-4050",
+  "devel-4121",
+  "devel-4249"
+ ],
+ "status": "finished",
+ "started": "2026-12-30T18:02:51-0600",
+ "experiment": "e2e.fold2.planted.CR-floorK3/CR-floorK3/fold2",
+ "overrides": {
+  "K3_TEST": "floor"
+ },
+ "config_sha256": "3fff0412a29a8432b119dd76473a0dcb03db04a209e0aa2f31d67cd6ffea0005",
+ "config_sha256_excludes": [
+  "RUN_ID",
+  "GATEWAY_URL"
+ ],
+ "settings": {
+  "ACT_ON_SUPPORT": false,
+  "ARCHETYPE_SCOPE": false,
+  "BOOTSTRAP_RESAMPLES": 10000,
+  "BREAK_ALLOWANCE": "placebo",
+  "CALL_LOG_NAME": "v2.jsonl",
+  "CHAT_PATH": "/v1/chat/completions",
+  "CHUNK_CHARS": 900,
+  "CHUNK_OVERLAP": 300,
+  "CLIENT_ID": "checked-reasons",
+  "CONDITIONS_FILE": "conditions_v2.json",
+  "CONFIRM_CLEARS": true,
+  "CONFIRM_MAX_TOKENS": 300,
+  "CONFIRM_MIN_WORDS": 8,
+  "CONFIRM_MODEL": "qwen3:8b",
+  "CONTRADICTION_MAX_TOKENS": 120,
+  "CONTRADICTION_MODEL": "qwen3:8b",
+  "COVERAGE_FLOOR": 0.34,
+  "CRITIC_MAX_TOKENS": 300,
+  "CRITIC_MODEL": "qwen3:8b",
+  "DISC_CONTROLS": 12,
+  "DISC_TARGETS": 12,
+  "DISC_TEST": true,
+  "EDIT_TEMPERATURE": 0.7,
+  "EXPERIMENT_GATEWAY_ENV": {
+   "GATEWISE_PORT": "8100",
+   "GATEWISE_KEY_PREFIX": "cr2",
+   "GATEWISE_SHARED_PREFIX": "gatewise",
+   "GATEWISE_CHAIN": "qwen3:8b",
+   "GATEWISE_DEFAULT_THINK": "false",
+   "GATEWISE_LOG_BODIES": "1",
+   "GATEWISE_DEFAULT_NUM_CTX": "8192",
+   "GATEWISE_NUM_CTX": "{\"qwen3:32b\": 4096}",
+   "GATEWISE_DEFAULT_TIMEOUT_S": "300",
+   "GATEWISE_TIMEOUTS": "{\"qwen3:32b\": 600}",
+   "GATEWISE_MODEL_BUCKETS": "{\"qwen3:8b\": [200000, 4000], \"qwen2.5:1.5b\": [200000, 4000], \"qwen3:32b\": [200000, 4000]}",
+   "GATEWISE_CLIENT_BUCKET": "600,10",
+   "GATEWISE_DEFAULT_MAX_INFLIGHT": "1",
+   "GATEWISE_EXCLUSIVE": "[[\"qwen3:32b\", \"qwen3:8b\"]]"
+  },
+  "EXPERIMENT_GATEWAY_URL": "http://localhost:8100",
+  "FOLD_SEEDS": [
+   1,
+   2
+  ],
+  "GATEWAY_URL": "http://localhost:8100",
+  "HARM_MAX_SHARE": 0.05,
+  "HIT_RATE": 0.6,
+  "INDUCER_ACCEPTED": 12,
+  "INDUCER_MAX_TOKENS": 250,
+  "INDUCER_MODEL": "qwen3:8b",
+  "INDUCER_REJECTED": 12,
+  "INDUCER_VALUE_CHARS": 160,
+  "K1_FIELD_MIN": 3,
+  "K3_ALPHA": 0.05,
+  "K3_TEST": "floor",
+  "LANES": 1,
+  "LENGTH_RETRY_FACTOR": 2,
+  "MARKER_SUBDIR": "v2",
+  "MAX_COLUMN_REVOLT": 0.34,
+  "MAX_FALSE_FIRE": 0.0,
+  "MAX_TRIES": 5,
+  "MENU_BY_TYPE": true,
+  "MIN_SUPPORT": 3,
+  "MODEL_DIGESTS": {
+   "qwen3:8b": "500a1f067a9f",
+   "qwen2.5:1.5b": "65ec06548149",
+   "qwen3:32b": "030ee887880f"
+  },
+  "MODEL_TIMEOUT_DEFAULT_S": 300,
+  "MODEL_TIMEOUT_S": {
+   "qwen3:8b": 300,
+   "qwen2.5:1.5b": 300,
+   "qwen3:32b": 600
+  },
+  "NO_RECOVERY": false,
+  "NO_RETRY_STATUSES": [
+   400,
+   404
+  ],
+  "OLLAMA_VERSION": "0.32.1",
+  "OPENINGS": {
+   "dev": [
+    "fold1",
+    "fold2"
+   ],
+   "heldout": [
+    "heldout"
+   ]
+  },
+  "PARSE_FAIL_MAX": 0.05,
+  "PASSAGE_WIDTH": 2400,
+  "PEERS": 8,
+  "PEER_CHARS": 40,
+  "PLACEBO_RULE_ID": "restate-task-01",
+  "PLANTED_EFFECT_MIN_CHANGED": 3,
+  "PRESENCE_MIN_TOKEN_CHARS": 3,
+  "PRESENCE_SHARE": 0.8,
+  "QUERY_PEERS": 12,
+  "QUERY_PEER_TOKENS": 6,
+  "QUOTE_CHECK": true,
+  "QUOTE_MAX_WORDS": 25,
+  "REFLECT_CARRY_VALUES_OVER": 20,
+  "REFLECT_EDIT_MAX_TOKENS": 800,
+  "REFLECT_EVAL_MIN_ITEMS": 10,
+  "REFLECT_EXCERPT_CHARS": 600,
+  "REFLECT_FEEDBACK_MAX_TOKENS": 300,
+  "REFLECT_MINIBATCHES": 2,
+  "REFLECT_MINIBATCH_SIZE": 6,
+  "REFLECT_MODEL": "qwen3:8b",
+  "REFLECT_ROUNDS": 3,
+  "RESPECT_VENTURE": true,
+  "RESTORATION_MIN_DAMAGE": 0.05,
+  "RESULTS_PLACE": "results/v2",
+  "RETRIEVE_K": 2,
+  "RETRIEVE_MIN_GAP": 2,
+  "RETRY_STATUSES": [
+   429,
+   503
+  ],
+  "REVERIFY": true,
+  "REVOLT_GUARD": true,
+  "ROLES": [
+   "task",
+   "critic",
+   "confirm",
+   "inducer",
+   "second",
+   "contradiction",
+   "reflect_feedback",
+   "reflect_edit"
+  ],
+  "ROOM_GATE": {
+   "squad2": [
+    "items",
+    0.1
+   ],
+   "banking77": [
+    "items",
+    0.1
+   ],
+   "e2e": [
+    "cells",
+    0.03
+   ],
+   "cord": [
+    "cells",
+    0.035
+   ]
+  },
+  "ROOM_SAMPLE": 40,
+  "ROUNDS": 3,
+  "RUN_ID": "e2e.fold2.planted.CR-floorK3",
+  "SAME_JACCARD": 0.6,
+  "SECOND_ANSWER": true,
+  "SECOND_MAX_TOKENS": null,
+  "SECOND_MODEL": "qwen3:8b",
+  "SEED": 0,
+  "SELF_CONSISTENCY": true,
+  "SMOKE_ITEMS": 10,
+  "SPLITS_FILE": "splits_v2.json",
+  "SPLIT_SEED": 2,
+  "STRONG_CRITIC_MODEL": "qwen3:32b",
+  "STUDY": "v2",
+  "TASK_MAX_TOKENS": {
+   "squad2": 128,
+   "banking77": 128,
+   "e2e": 256,
+   "cord": 256
+  },
+  "TASK_MAX_TOKENS_DEFAULT": 256,
+  "TASK_MODEL": "qwen2.5:1.5b",
+  "TEMPERATURE": 0.0,
+  "THINK": false,
+  "WHOLE_INPUT_MAX_CHARS": 2400,
+  "WINDOW": 1800,
+  "WINDOW_AFTER": 1800,
+  "WINDOW_BEFORE": 900
+ },
+ "layout": "joint",
+ "gateway_url": "http://localhost:8100",
+ "models": {
+  "task": "qwen2.5:1.5b",
+  "critic": "qwen3:8b",
+  "confirm": "qwen3:8b",
+  "inducer": "qwen3:8b",
+  "second": "qwen3:8b",
+  "contradiction": "qwen3:8b"
+ },
+ "hashes": {
+  "critic_prompt": "8656736e96c649ddc7234316798545cae57e4b76b6c4214b5470414de115923f",
+  "verdict_questions": "e041a012d9057a14f74e1e4ed0c80163521c4490ec7bd1caa49b7e43ca3c760f",
+  "templates": "b933cd7ac68102baaac9511e98b0258045bc0c48349e126a43cd57c030d8fd98",
+  "contradiction_prompt": "0cd19e2eea20a3953f93a8fb8cd3cb334130411e2462899af0e6c61f8ed0ad04"
+ },
+ "prompt_v0_sha8": "cb1a137b",
+ "flag_filter": false,
+ "moved_aside": null,
+ "rounds": [
+  {
+   "round": 1,
+   "head": "v0",
+   "outputs": {
+    "total": {
+     "filled": 543,
+     "empty": 33,
+     "errors": 0,
+     "bad_format": 2
+    },
+    "by_field": {
+     "name": {
+      "filled": 72,
+      "empty": 0,
+      "errors": 0,
+      "bad_format": 0
+     },
+     "eatType": {
+      "filled": 72,
+      "empty": 0,
+      "errors": 0,
+      "bad_format": 0
+     },
+     "food": {
+      "filled": 58,
+      "empty": 14,
+      "errors": 0,
+      "bad_format": 0
+     },
+     "priceRange": {
+      "filled": 64,
+      "empty": 8,
+      "errors": 0,
+      "bad_format": 0
+     },
+     "customerRating": {
+      "filled": 70,
+      "empty": 2,
+      "errors": 0,
+      "bad_format": 0
+     },
+     "area": {
+      "filled": 70,
+      "empty": 2,
+      "errors": 0,
+      "bad_format": 0
+     },
+     "familyFriendly": {
+      "filled": 72,
+      "empty": 0,
+      "errors": 0,
+      "bad_format": 0
+     },
+     "near": {
+      "filled": 65,
+      "empty": 7,
+      "errors": 0,
+      "bad_format": 2
+     }
+    }
+   },
+   "refreshed": 0,
+   "critiques": {
+    "judged": 576,
+    "status": {
+     "ok": 527,
+     "fault": 49
+    },
+    "settled_by": {
+     "critic": 539,
+     "code": 37
+    },
+    "faults": {
+     "not_in_vocabulary": 34,
+     "wrong_field": 6,
+     "contradicted": 2,
+     "bad_format": 2,
+     "wrong_kind_of_thing": 4,
+     "not_in_input": 1
+    },
+    "acting": {
+     "not_in_vocabulary": 34,
+     "wrong_field": 5,
+     "contradicted": 1,
+     "bad_format": 2,
+     "wrong_kind_of_thing": 4,
+     "not_in_input": 1
+    },
+    "unchecked": {
+     "claim": 2
+    }
+   },
+   "agreement": {
+    "agree": 376,
+    "contested": 21,
+    "only_output": 146,
+    "only_second": 1,
+    "both_empty": 32
+   },
+   "candidates": [
+    {
+     "id": "not_in_vocabulary-label-01",
+     "verdict": "not_in_vocabulary",
+     "archetype": "label",
+     "detail": "",
+     "instruction_kind": "vocabulary",
+     "fields": [
+      "eatType",
+      "food",
+      "priceRange",
+      "area"
+     ],
+     "cluster_size": 34,
+     "pattern": "",
+     "source": "induced"
+    },
+    {
+     "id": "wrong_field-entity_name-01",
+     "verdict": "wrong_field",
+     "archetype": "entity_name",
+     "detail": "name",
+     "instruction_kind": "separate",
+     "fields": [
+      "near"
+     ],
+     "cluster_size": 4,
+     "pattern": "",
+     "source": "induced"
+    },
+    {
+     "id": "wrong_kind_of_thing-entity_name-01",
+     "verdict": "wrong_kind_of_thing",
+     "archetype": "entity_name",
+     "detail": "",
+     "instruction_kind": "redefine",
+     "fields": [
+      "name",
+      "near"
+     ],
+     "cluster_size": 4,
+     "pattern": "",
+     "source": "induced"
+    }
+   ],
+   "stagings": [
+    {
+     "rule": "not_in_vocabulary-label-01",
+     "field": "eatType",
+     "kept": false,
+     "decided_by": "recurrence",
+     "strict_kept": false,
+     "strict_decided_by": "recurrence",
+     "deferred": false,
+     "stopped_at": "pre_checks",
+     "base": "v0",
+     "staged": "v1",
+     "effect": {
+      "flag": 1,
+      "accepted": 70,
+      "protected": 534,
+      "fixed": 0,
+      "unfixed": 0,
+      "broke": 0,
+      "side_broke": 0,
+      "vetoed": 0,
+      "drift": 0,
+      "side_fixed": 0,
+      "filled": 0,
+      "emptied": 0,
+      "flag_emptied": 0,
+      "other_emptied": 0,
+      "changed": 0,
+      "stale": 0,
+      "errors": 0,
+      "sample_targets": 0,
+      "sample_changed": 0,
+      "sample_controls": 0,
+      "sample_control_breaks": 0,
+      "strict_breaks": 0,
+      "net": 0
+     },
+     "checks": {
+      "recurrence": false
+     },
+     "decisions": 1,
+     "calls": 0
+    },
+    {
+     "rule": "not_in_vocabulary-label-01",
+     "field": "food",
+     "kept": false,
+     "decided_by": "recurrence",
+     "strict_kept": false,
+     "strict_decided_by": "recurrence",
+     "deferred": false,
+     "stopped_at": "pre_checks",
+     "base": "v0",
+     "staged": "v2",
+     "effect": {
+      "flag": 1,
+      "accepted": 70,
+      "protected": 534,
+      "fixed": 0,
+      "unfixed": 0,
+      "broke": 0,
+      "side_broke": 0,
+      "vetoed": 0,
+      "drift": 0,
+      "side_fixed": 0,
+      "filled": 0,
+      "emptied": 0,
+      "flag_emptied": 0,
+      "other_emptied": 0,
+      "changed": 0,
+      "stale": 0,
+      "errors": 0,
+      "sample_targets": 0,
+      "sample_changed": 0,
+      "sample_controls": 0,
+      "sample_control_breaks": 0,
+      "strict_breaks": 0,
+      "net": 0
+     },
+     "checks": {
+      "recurrence": false
+     },
+     "decisions": 1,
+     "calls": 0
+    },
+    {
+     "rule": "not_in_vocabulary-label-01",
+     "field": "priceRange",
+     "kept": false,
+     "decided_by": "disc_test",
+     "strict_kept": false,
+     "strict_decided_by": "disc_test",
+     "deferred": false,
+     "stopped_at": "sample",
+     "base": "v0",
+     "staged": "v3",
+     "effect": {
+      "flag": 30,
+      "accepted": 42,
+      "protected": 534,
+      "fixed": 0,
+      "unfixed": 0,
+      "broke": 0,
+      "side_broke": 0,
+      "vetoed": 0,
+      "drift": 0,
+      "side_fixed": 0,
+      "filled": 0,
+      "emptied": 0,
+      "flag_emptied": 0,
+      "other_emptied": 0,
+      "changed": 0,
+      "stale": 0,
+      "errors": 0,
+      "sample_targets": 12,
+      "sample_changed": 11,
+      "sample_controls": 12,
+      "sample_control_breaks": 2,
+      "strict_breaks": 0,
+      "net": 0
+     },
+     "checks": {
+      "recurrence": true,
+      "non_vacuous": true,
+      "disc_test": false
+     },
+     "decisions": 38,
+     "calls": 42
+    },
+    {
+     "rule": "not_in_vocabulary-label-01",
+     "field": "area",
+     "kept": false,
+     "decided_by": "recurrence",
+     "strict_kept": false,
+     "strict_decided_by": "recurrence",
+     "deferred": false,
+     "stopped_at": "pre_checks",
+     "base": "v0",
+     "staged": "v4",
+     "effect": {
+      "flag": 2,
+      "accepted": 70,
+      "protected": 534,
+      "fixed": 0,
+      "unfixed": 0,
+      "broke": 0,
+      "side_broke": 0,
+      "vetoed": 0,
+      "drift": 0,
+      "side_fixed": 0,
+      "filled": 0,
+      "emptied": 0,
+      "flag_emptied": 0,
+      "other_emptied": 0,
+      "changed": 0,
+      "stale": 0,
+      "errors": 0,
+      "sample_targets": 0,
+      "sample_changed": 0,
+      "sample_controls": 0,
+      "sample_control_breaks": 0,
+      "strict_breaks": 0,
+      "net": 0
+     },
+     "checks": {
+      "recurrence": false
+     },
+     "decisions": 2,
+     "calls": 0
+    },
+    {
+     "rule": "wrong_field-entity_name-01",
+     "field": "near",
+     "kept": false,
+     "decided_by": "disc_test",
+     "strict_kept": false,
+     "strict_decided_by": "disc_test",
+     "deferred": false,
+     "stopped_at": "sample",
+     "base": "v0",
+     "staged": "v5",
+     "effect": {
+      "flag": 4,
+      "accepted": 61,
+      "protected": 534,
+      "fixed": 0,
+      "unfixed": 0,
+      "broke": 0,
+      "side_broke": 0,
+      "vetoed": 0,
+      "drift": 0,
+      "side_fixed": 0,
+      "filled": 0,
+      "emptied": 0,
+      "flag_emptied": 0,
+      "other_emptied": 0,
+      "changed": 0,
+      "stale": 0,
+      "errors": 0,
+      "sample_targets": 4,
+      "sample_changed": 0,
+      "sample_controls": 12,
+      "sample_control_breaks": 0,
+      "strict_breaks": 0,
+      "net": 0
+     },
+     "checks": {
+      "recurrence": true,
+      "non_vacuous": true,
+      "disc_test": false
+     },
+     "decisions": 12,
+     "calls": 23
+    },
+    {
+     "rule": "wrong_kind_of_thing-entity_name-01",
+     "field": "name",
+     "kept": false,
+     "decided_by": "recurrence",
+     "strict_kept": false,
+     "strict_decided_by": "recurrence",
+     "deferred": false,
+     "stopped_at": "pre_checks",
+     "base": "v0",
+     "staged": "v6",
+     "effect": {
+      "flag": 1,
+      "accepted": 70,
+      "protected": 534,
+      "fixed": 0,
+      "unfixed": 0,
+      "broke": 0,
+      "side_broke": 0,
+      "vetoed": 0,
+      "drift": 0,
+      "side_fixed": 0,
+      "filled": 0,
+      "emptied": 0,
+      "flag_emptied": 0,
+      "other_emptied": 0,
+      "changed": 0,
+      "stale": 0,
+      "errors": 0,
+      "sample_targets": 0,
+      "sample_changed": 0,
+      "sample_controls": 0,
+      "sample_control_breaks": 0,
+      "strict_breaks": 0,
+      "net": 0
+     },
+     "checks": {
+      "recurrence": false
+     },
+     "decisions": 1,
+     "calls": 0
+    },
+    {
+     "rule": "wrong_kind_of_thing-entity_name-01",
+     "field": "near",
+     "kept": false,
+     "decided_by": "disc_test",
+     "strict_kept": false,
+     "strict_decided_by": "disc_test",
+     "deferred": false,
+     "stopped_at": "sample",
+     "base": "v0",
+     "staged": "v7",
+     "effect": {
+      "flag": 3,
+      "accepted": 61,
+      "protected": 534,
+      "fixed": 0,
+      "unfixed": 0,
+      "broke": 0,
+      "side_broke": 0,
+      "vetoed": 0,
+      "drift": 0,
+      "side_fixed": 0,
+      "filled": 0,
+      "emptied": 0,
+      "flag_emptied": 0,
+      "other_emptied": 0,
+      "changed": 0,
+      "stale": 0,
+      "errors": 0,
+      "sample_targets": 3,
+      "sample_changed": 1,
+      "sample_controls": 12,
+      "sample_control_breaks": 0,
+      "strict_breaks": 0,
+      "net": 0
+     },
+     "checks": {
+      "recurrence": true,
+      "non_vacuous": true,
+      "disc_test": false
+     },
+     "decisions": 11,
+     "calls": 24
+    }
+   ],
+   "committed": []
+  }
+ ],
+ "v0": {
+  "total": {
+   "filled": 543,
+   "empty": 33,
+   "errors": 0,
+   "bad_format": 2
+  },
+  "by_field": {
+   "name": {
+    "filled": 72,
+    "empty": 0,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "eatType": {
+    "filled": 72,
+    "empty": 0,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "food": {
+    "filled": 58,
+    "empty": 14,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "priceRange": {
+    "filled": 64,
+    "empty": 8,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "customerRating": {
+    "filled": 70,
+    "empty": 2,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "area": {
+    "filled": 70,
+    "empty": 2,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "familyFriendly": {
+    "filled": 72,
+    "empty": 0,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "near": {
+    "filled": 65,
+    "empty": 7,
+    "errors": 0,
+    "bad_format": 2
+   }
+  }
+ },
+ "peers": {
+  "name": [
+   "Alimentum",
+   "Aromi",
+   "Browns Cambridge",
+   "Clowns",
+   "Cocum",
+   "Cotto",
+   "Fitzbillies",
+   "Midsummer House",
+   "Taste of Cambridge",
+   "Cambridge Blue",
+   "The Cambridge Blue",
+   "The Cricketers"
+  ],
+  "eatType": [
+   "restaurant",
+   "coffee shop",
+   "restaurant; coffee shop",
+   "pub"
+  ],
+  "food": [
+   "Japanese",
+   "Fast food",
+   "English",
+   "Chinese",
+   "British",
+   "Indian"
+  ],
+  "priceRange": [
+   "high",
+   "low",
+   "average",
+   "£20",
+   "cheap",
+   "moderate",
+   "£20-25",
+   "fairly priced",
+   "more than £30",
+   "between 20 and 25",
+   "less than £20",
+   "affordable"
+  ],
+  "customerRating": [
+   "5 out of 5",
+   "average",
+   "low",
+   "3 out of 5",
+   "1 out of 5",
+   "high"
+  ],
+  "area": [
+   "riverside",
+   "city centre",
+   "near The Portland Arms",
+   "Ranch"
+  ],
+  "familyFriendly": [
+   "yes",
+   "no"
+  ],
+  "near": [
+   "on the riverside",
+   "Burger King",
+   "Burger King on the riverside",
+   "city centre",
+   "Aromi",
+   "Riverside",
+   "Crowne Plaza Hotel, Browns Cambridge",
+   "Clare Hall",
+   "The Portland Arms",
+   "located in the riverside area",
+   "The Bakers",
+   "Crowne Plaza Hotel"
+  ]
+ },
+ "second_read": {
+  "on": true,
+  "given": false,
+  "values": 576
+ },
+ "allowance": {
+  "task": "e2e",
+  "fold": "fold2",
+  "variant": "planted",
+  "protected_v0": 534,
+  "breaks_v0": 4,
+  "filled_v0": 541,
+  "emptied_v0": 4,
+  "mode": "placebo"
+ },
+ "finished": "2026-12-30T18:02:51-0600",
+ "seconds": 0.2,
+ "stop_reason": "no_commit",
+ "rounds_run": 1,
+ "committed": 0,
+ "versions": [
+  "v0"
+ ],
+ "prompt_final_sha8": "cb1a137b",
+ "final": {
+  "total": {
+   "filled": 543,
+   "empty": 33,
+   "errors": 0,
+   "bad_format": 2
+  },
+  "by_field": {
+   "name": {
+    "filled": 72,
+    "empty": 0,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "eatType": {
+    "filled": 72,
+    "empty": 0,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "food": {
+    "filled": 58,
+    "empty": 14,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "priceRange": {
+    "filled": 64,
+    "empty": 8,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "customerRating": {
+    "filled": 70,
+    "empty": 2,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "area": {
+    "filled": 70,
+    "empty": 2,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "familyFriendly": {
+    "filled": 72,
+    "empty": 0,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "near": {
+    "filled": 65,
+    "empty": 7,
+    "errors": 0,
+    "bad_format": 2
+   }
+  }
+ },
+ "worklist": {
+  "needs_emptying": 0,
+  "persists_under_rule": 0,
+  "below_min_support": 5,
+  "unchecked": 2,
+  "refused": 7,
+  "withheld": 0
+ },
+ "refusals": [
+  {
+   "rule_id": "not_in_vocabulary-label-01",
+   "field": "eatType",
+   "check": "recurrence",
+   "base": "v0",
+   "staged": "v1",
+   "round": 1
+  },
+  {
+   "rule_id": "not_in_vocabulary-label-01",
+   "field": "food",
+   "check": "recurrence",
+   "base": "v0",
+   "staged": "v2",
+   "round": 1
+  },
+  {
+   "rule_id": "not_in_vocabulary-label-01",
+   "field": "priceRange",
+   "check": "disc_test",
+   "base": "v0",
+   "staged": "v3",
+   "round": 1
+  },
+  {
+   "rule_id": "not_in_vocabulary-label-01",
+   "field": "area",
+   "check": "recurrence",
+   "base": "v0",
+   "staged": "v4",
+   "round": 1
+  },
+  {
+   "rule_id": "wrong_field-entity_name-01",
+   "field": "near",
+   "check": "disc_test",
+   "base": "v0",
+   "staged": "v5",
+   "round": 1
+  },
+  {
+   "rule_id": "wrong_kind_of_thing-entity_name-01",
+   "field": "name",
+   "check": "recurrence",
+   "base": "v0",
+   "staged": "v6",
+   "round": 1
+  },
+  {
+   "rule_id": "wrong_kind_of_thing-entity_name-01",
+   "field": "near",
+   "check": "disc_test",
+   "base": "v0",
+   "staged": "v7",
+   "round": 1
+  }
+ ],
+ "calls": {
+  "new_cache_entries": 0,
+  "by_model": {}
+ }
+}

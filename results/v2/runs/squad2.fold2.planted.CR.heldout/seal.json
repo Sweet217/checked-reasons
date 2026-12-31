@@ -1,0 +1,32 @@
+{
+ "run_id": "squad2.fold2.planted.CR.heldout",
+ "sealed_at": "2026-12-30T22:49:46Z",
+ "final_prompt": {
+  "file": "prompt_final.json",
+  "sha256": "4f865eb389631302a4a9fe39e4dab0105f8b0949c2ea82b1d45f94d7fd26da31"
+ },
+ "config_sha256": "977ceed42cac63c38276390a85587acc8c5a66c4b7c68775e4a625e87f8e4f5e",
+ "config_source": "manifest",
+ "files": {
+  "manifest.json": "ad80ad986d8cc05fe707b3ae8576e9ddaeb2f07c8ad2ecef2660dfba4c1e0181",
+  "night.json": "fccb8356db6c0c371558ae9ce6a24a10dcebb94079617079631bdbbd3639da5b",
+  "outputs_heldout.jsonl": "8fd2d4f98762cffadde23c9fbc309039041954e5246a972d23d60a362c4fc6c9",
+  "prompt_final.json": "4f865eb389631302a4a9fe39e4dab0105f8b0949c2ea82b1d45f94d7fd26da31"
+ },
+ "call_log": {
+  "path": "results/v2/calls/v2.jsonl",
+  "present": true,
+  "experiment_prefix": "squad2.fold2.planted.CR.heldout",
+  "calls": 0,
+  "first": null,
+  "last": null,
+  "statuses": {},
+  "log_bytes": 74932435,
+  "log_sha256": "650d9b24a8a8307c6c4bf63e68983af03c78830eb6a898f4c2860a84941f3ca3"
+ },
+ "freezes": {
+  "F1": "a584d5785f593bbf9ebd1536611bb0e3584401bc026d8b04e8bfb99b8a41325e",
+  "F2": "124f1ec75661d7655c626c026baf631e7033401b0f92d42cfd97ba6b3ad65cc9",
+  "F3": "cda473451a1189bf572c6fe1709ee8c054b5d30a2f703be0debbf64c7afe8409"
+ }
+}

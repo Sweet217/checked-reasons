@@ -1,0 +1,63 @@
+{
+ "format": "checked-reasons/figdata/1",
+ "name": "cost",
+ "made_at": "2026-12-31T00:08:25Z",
+ "script_sha256": "4846ca8ef8ddf2e6a7a89a89f815537ecf923036db719e1aa1053fe2b1cb8977",
+ "record": "results/v2/frozen/analysis.json",
+ "deviation": null,
+ "mode": "default",
+ "plan": {
+  "d_tier2": false,
+  "jobs": 114,
+  "tiers": [
+   1
+  ]
+ },
+ "inputs": {
+  "heldout_seal": "893fc7c064086d24da8023efdc4c513993b1a05527996f5154c4360ff55aa0e0",
+  "dev_seal": "3b5c65718179f32a471aa043373512d8b8b0daef884fa6f14bfeaed2e8443f68",
+  "queue": "1b9d504ca9c8d778e6d6b3689e254cd92d3694015f8a556752944b57dc049850",
+  "registry": "df11cd6c60c25cc1a9dd926cc20951aec7738bbab207355cbf625f72bdcc6d04",
+  "call_log_prefix": "f77e88a70534903a3f09ddbe02b9eb49e40efeee1d3692a5364956ed191e4d00"
+ },
+ "study": "v2",
+ "left_out": [],
+ "rows": [
+  {
+   "model": "qwen2.5:1.5b",
+   "scope": "night",
+   "calls": 20009,
+   "failed": {},
+   "failed_total": 0,
+   "prompt_tokens": 10779807,
+   "completion_tokens": 869350,
+   "wall_s": 12905.97
+  },
+  {
+   "model": "qwen3:8b",
+   "scope": "night",
+   "calls": 6507,
+   "failed": {},
+   "failed_total": 0,
+   "prompt_tokens": 5154156,
+   "completion_tokens": 280172,
+   "wall_s": 14567.008
+  }
+ ],
+ "night_wall_s": 33641.0,
+ "nights": [
+  {
+   "night": "2026-12-30-n1",
+   "started": "2026-12-30T08:42:09-0600",
+   "stopped": "2026-12-30T14:34:50-0600",
+   "wall_s": 21161.0
+  },
+  {
+   "night": "2026-12-30-n2",
+   "started": "2026-12-30T14:35:08-0600",
+   "stopped": "2026-12-30T18:03:08-0600",
+   "wall_s": 12480.0
+  }
+ ],
+ "note": "gateway calls only: the client's full-request cache logs no hits; night_wall_s is the sum over the study's night queues of each one's started to stopped time"
+}

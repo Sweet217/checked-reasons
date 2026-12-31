@@ -1,0 +1,147 @@
+study v2 has no room gate: every natural arm is planned
+night 2026-12-30-n1: 114 jobs, gateway http://localhost:8100, stop at 2026-12-31 07:00
+run  smoke (S, tier 1)
+squad2.smoke.natural.v0: 10 items, 0 errors, 0 not JSON, 0 cached, 5.43 s
+e2e.smoke.natural.v0: 10 items, 0 errors, 0 not JSON, 0 cached, 8.39 s
+banking77.smoke.natural.v0: 10 items, 0 errors, 0 not JSON, 0 cached, 5.16 s
+cord.smoke.natural.v0: 10 items, 0 errors, 0 not JSON, 0 cached, 7.97 s
+squad2.smoke.planted.v0: 10 items, 0 errors, 0 not JSON, 0 cached, 3.68 s
+e2e.smoke.planted.v0: 10 items, 0 errors, 0 not JSON, 0 cached, 8.38 s
+banking77.smoke.planted.v0: 10 items, 0 errors, 0 not JSON, 0 cached, 4.44 s
+cord.smoke.planted.v0: 10 items, 0 errors, 0 not JSON, 0 cached, 8.33 s
+squad2.smoke.natural.placebo: 10 items, 0 errors, 0 not JSON, 0 cached, 3.23 s
+e2e.smoke.natural.placebo: 10 items, 0 errors, 0 not JSON, 0 cached, 8.2 s
+banking77.smoke.natural.placebo: 10 items, 0 errors, 4 not JSON, 0 cached, 3.65 s PARSE FAILURES OVER LIMIT
+cord.smoke.natural.placebo: 10 items, 0 errors, 0 not JSON, 0 cached, 7.89 s
+squad2: smoke items whose value changed, planted vs natural prompt: {'answer': 4}
+e2e: smoke items whose value changed, planted vs natural prompt: {'name': 0, 'eatType': 0, 'food': 1, 'priceRange': 8, 'customerRating': 3, 'area': 1, 'familyFriendly': 0, 'near': 4}
+banking77: smoke items whose value changed, planted vs natural prompt: {'intent': 7, 'evidence': 2}
+cord: smoke items whose value changed, planted vs natural prompt: {'subtotal': 1, 'service': 1, 'tax': 7, 'total': 1, 'cash': 0, 'change': 2, 'items': 1}
+done: 12 passes in /Users/gvb/job-applications/checked-reasons/results/v2/runs/smoke; parse failures over 5%: ['banking77.smoke.natural.placebo']
+run  A0 (A0, tier 1)
+squad2.fold1.natural.v0: 90 items, 0 errors, 0 not JSON, 0 cached, 32.59 s
+squad2.fold1.natural.placebo: 90 items, 0 errors, 0 not JSON, 0 cached, 32.28 s
+squad2.fold1.planted.v0: 90 items, 0 errors, 0 not JSON, 0 cached, 37.31 s
+squad2.fold1.planted.placebo: 90 items, 0 errors, 0 not JSON, 0 cached, 37.31 s
+e2e.fold1.natural.v0: 72 items, 0 errors, 0 not JSON, 0 cached, 70.38 s
+e2e.fold1.natural.placebo: 72 items, 0 errors, 0 not JSON, 0 cached, 63.62 s
+e2e.fold1.planted.v0: 72 items, 0 errors, 0 not JSON, 0 cached, 58.63 s
+e2e.fold1.planted.placebo: 72 items, 0 errors, 0 not JSON, 0 cached, 57.91 s
+banking77.fold1.natural.v0: 120 items, 0 errors, 0 not JSON, 0 cached, 52.11 s
+banking77.fold1.natural.placebo: 120 items, 0 errors, 38 not JSON, 0 cached, 45.89 s PARSE FAILURES OVER LIMIT
+banking77.fold1.planted.v0: 120 items, 0 errors, 0 not JSON, 0 cached, 50.55 s
+banking77.fold1.planted.placebo: 120 items, 0 errors, 0 not JSON, 0 cached, 52.39 s
+cord.fold1.natural.v0: 72 items, 0 errors, 0 not JSON, 0 cached, 57.17 s
+cord.fold1.natural.placebo: 72 items, 0 errors, 0 not JSON, 0 cached, 57.23 s
+cord.fold1.planted.v0: 72 items, 0 errors, 0 not JSON, 0 cached, 61.12 s
+cord.fold1.planted.placebo: 72 items, 0 errors, 0 not JSON, 0 cached, 58.28 s
+squad2.fold2.natural.v0: 90 items, 0 errors, 0 not JSON, 0 cached, 32.1 s
+squad2.fold2.natural.placebo: 90 items, 0 errors, 0 not JSON, 0 cached, 31.71 s
+squad2.fold2.planted.v0: 90 items, 0 errors, 0 not JSON, 0 cached, 35.53 s
+squad2.fold2.planted.placebo: 90 items, 0 errors, 0 not JSON, 0 cached, 36.61 s
+e2e.fold2.natural.v0: 72 items, 0 errors, 0 not JSON, 0 cached, 58.16 s
+e2e.fold2.natural.placebo: 72 items, 0 errors, 0 not JSON, 0 cached, 59.7 s
+e2e.fold2.planted.v0: 72 items, 0 errors, 0 not JSON, 0 cached, 57.96 s
+e2e.fold2.planted.placebo: 72 items, 0 errors, 0 not JSON, 0 cached, 58.13 s
+banking77.fold2.natural.v0: 120 items, 0 errors, 0 not JSON, 0 cached, 53.15 s
+banking77.fold2.natural.placebo: 120 items, 1 errors, 38 not JSON, 0 cached, 48.7 s PARSE FAILURES OVER LIMIT
+banking77.fold2.planted.v0: 120 items, 1 errors, 0 not JSON, 0 cached, 54.29 s
+banking77.fold2.planted.placebo: 120 items, 0 errors, 0 not JSON, 0 cached, 51.99 s
+cord.fold2.natural.v0: 72 items, 0 errors, 0 not JSON, 0 cached, 56.52 s
+cord.fold2.natural.placebo: 72 items, 0 errors, 0 not JSON, 0 cached, 56.75 s
+cord.fold2.planted.v0: 72 items, 0 errors, 0 not JSON, 0 cached, 60.39 s
+cord.fold2.planted.placebo: 72 items, 0 errors, 0 not JSON, 0 cached, 58.24 s
+r0: 100 repeats, 4 raw flips, 2 parsed flips, 0 errors
+done: 32 passes in /Users/gvb/job-applications/checked-reasons/results/v2/runs/A0; parse failures over 5%: ['banking77.fold1.natural.placebo', 'banking77.fold2.natural.placebo']
+run  A1 (A1, tier 1)
+squad2 fold1 natural: 90 items
+  squad2 fold1 natural: 90/90 critiques
+  squad2 fold1 natural: 38/38 critiques
+squad2 fold1 planted: 90 items
+  squad2 fold1 planted: 90/90 critiques
+  squad2 fold1 planted: 48/48 critiques
+squad2 fold1: second read
+squad2 fold2 natural: 90 items
+  squad2 fold2 natural: 90/90 critiques
+  squad2 fold2 natural: 34/34 critiques
+squad2 fold2 planted: 90 items
+  squad2 fold2 planted: 90/90 critiques
+  squad2 fold2 planted: 41/41 critiques
+squad2 fold2: second read
+e2e fold1 natural: 72 items
+  e2e fold1 natural: 200/576 critiques
+  e2e fold1 natural: 400/576 critiques
+  e2e fold1 natural: 576/576 critiques
+  e2e fold1 natural: 19/19 critiques
+e2e fold1 planted: 72 items
+  e2e fold1 planted: 200/576 critiques
+  e2e fold1 planted: 400/576 critiques
+  e2e fold1 planted: 576/576 critiques
+  e2e fold1 planted: 24/24 critiques
+e2e fold1: second read
+e2e fold2 natural: 72 items
+  e2e fold2 natural: 200/576 critiques
+  e2e fold2 natural: 400/576 critiques
+  e2e fold2 natural: 576/576 critiques
+  e2e fold2 natural: 25/25 critiques
+e2e fold2 planted: 72 items
+  e2e fold2 planted: 200/576 critiques
+  e2e fold2 planted: 400/576 critiques
+  e2e fold2 planted: 576/576 critiques
+  e2e fold2 planted: 22/22 critiques
+e2e fold2: second read
+banking77 fold1 natural: 120 items
+  banking77 fold1 natural: 200/240 critiques
+  banking77 fold1 natural: 240/240 critiques
+  banking77 fold1 natural: 165/165 critiques
+banking77 fold1 planted: 120 items
+  banking77 fold1 planted: 200/240 critiques
+  banking77 fold1 planted: 240/240 critiques
+  banking77 fold1 planted: 87/87 critiques
+banking77 fold1: second read
+banking77 fold2 natural: 120 items
+  banking77 fold2 natural: 200/240 critiques
+  banking77 fold2 natural: 240/240 critiques
+  banking77 fold2 natural: 149/149 critiques
+banking77 fold2 planted: 120 items
+  banking77 fold2 planted: 200/238 critiques
+  banking77 fold2 planted: 238/238 critiques
+  banking77 fold2 planted: 102/102 critiques
+banking77 fold2: second read
+cord fold1 natural: 72 items
+  cord fold1 natural: 200/504 critiques
+  cord fold1 natural: 400/504 critiques
+  cord fold1 natural: 504/504 critiques
+  cord fold1 natural: 34/34 critiques
+cord fold1 planted: 72 items
+  cord fold1 planted: 200/504 critiques
+  cord fold1 planted: 400/504 critiques
+  cord fold1 planted: 504/504 critiques
+  cord fold1 planted: 44/44 critiques
+cord fold1: second read
+cord fold2 natural: 72 items
+  cord fold2 natural: 200/504 critiques
+  cord fold2 natural: 400/504 critiques
+  cord fold2 natural: 504/504 critiques
+  cord fold2 natural: 43/43 critiques
+cord fold2 planted: 72 items
+  cord fold2 planted: 200/504 critiques
+  cord fold2 planted: 400/504 critiques
+  cord fold2 planted: 504/504 critiques
+  cord fold2 planted: 41/41 critiques
+cord fold2: second read
+R0: 100 critic repeats
+R0: 50 second-read repeats
+run  squad2.heldout.natural.BASE (H0, tier 1)
+run  squad2.heldout.planted.BASE (H0, tier 1)
+run  squad2.heldout.natural.PLACEBO (H0, tier 1)
+run  e2e.heldout.natural.BASE (H0, tier 1)
+run  e2e.heldout.planted.BASE (H0, tier 1)
+run  e2e.heldout.natural.PLACEBO (H0, tier 1)
+run  banking77.heldout.natural.BASE (H0, tier 1)
+run  banking77.heldout.planted.BASE (H0, tier 1)
+run  banking77.heldout.natural.PLACEBO (H0, tier 1)
+run  cord.heldout.natural.BASE (H0, tier 1)
+run  cord.heldout.planted.BASE (H0, tier 1)
+run  cord.heldout.natural.PLACEBO (H0, tier 1)
+done: {'done': 15} (state in /Users/gvb/job-applications/checked-reasons/results/v2/night/2026-12-30-n1/queue.json)

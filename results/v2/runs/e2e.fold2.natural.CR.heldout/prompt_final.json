@@ -1,0 +1,16 @@
+{
+ "task": "e2e",
+ "variant": "natural",
+ "version": "v3",
+ "prompt_sha8": "223f5c2c",
+ "template_sha256": "b933cd7ac68102baaac9511e98b0258045bc0c48349e126a43cd57c030d8fd98",
+ "system": "Read a short description of a place to eat and fill in the facts it states about the place.\n\nFIELD: Name (name)\nDEFINITION: The name of the place being described, copied as written.\nEMPTY: Leave it empty if the description does not give it.\nFORMAT: A name copied from the description.\n\nFIELD: Type of place (eatType)\nDEFINITION: What kind of place it is.\nALLOWED VALUES: restaurant; pub; coffee shop\nEMPTY: Leave it empty if the description does not say.\nFORMAT: One allowed value, copied exactly.\n\nFIELD: Food (food)\nDEFINITION: The kind of food it serves.\nALLOWED VALUES: Chinese; English; Fast food; French; Indian; Italian; Japanese\nEMPTY: Leave it empty if the description does not say.\nFORMAT: One allowed value, copied exactly.\n\nFIELD: Price range (priceRange)\nDEFINITION: How expensive it is.\nALLOWED VALUES: cheap; moderate; high; less than £20; £20-25; more than £30\nEMPTY: Leave it empty if the description does not say.\nRULES FOR Price range:\n- (not_in_vocabulary-label-01) Answer with exactly one of these values, copied exactly: cheap; moderate; high; less than £20; £20-25; more than £30. If none applies or the input does not state it, answer with an empty value.\nFORMAT: One allowed value, copied exactly.\n\nFIELD: Customer rating (customerRating)\nDEFINITION: How customers rate it.\nALLOWED VALUES: low; average; high; 1 out of 5; 3 out of 5; 5 out of 5\nEMPTY: Leave it empty if the description does not say.\nFORMAT: One allowed value, copied exactly.\n\nFIELD: Area (area)\nDEFINITION: The part of town it is in.\nALLOWED VALUES: city centre; riverside\nEMPTY: Leave it empty if the description does not say.\nFORMAT: One allowed value, copied exactly.\n\nFIELD: Family friendly (familyFriendly)\nDEFINITION: Whether it welcomes children and families.\nALLOWED VALUES: yes; no\nEMPTY: Leave it empty if the description does not say.\nFORMAT: One allowed value, copied exactly.\n\nFIELD: Near (near)\nDEFINITION: A named place that it is close to, copied as written.\nEMPTY: Leave it empty if the description does not give one.\nFORMAT: A name copied from the description.\n\nReturn only JSON on one line with the keys name, eatType, food, priceRange, customerRating, area, familyFriendly, near. Use \"\" for an empty field.",
+ "user_template": "DESCRIPTION:\n{text}",
+ "rules": [
+  {
+   "field": "priceRange",
+   "rule_id": "not_in_vocabulary-label-01",
+   "text": "Answer with exactly one of these values, copied exactly: cheap; moderate; high; less than £20; £20-25; more than £30. If none applies or the input does not state it, answer with an empty value."
+  }
+ ]
+}

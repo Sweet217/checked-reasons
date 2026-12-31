@@ -1,0 +1,20 @@
+{
+ "format": "checked-reasons/night/1",
+ "night": "2026-12-30-n2",
+ "job": {
+  "id": "cord.fold1.natural.CR",
+  "block": "B",
+  "kind": "loop",
+  "tier": 1,
+  "task": "cord",
+  "fold": "fold1",
+  "variant": "natural",
+  "condition": "CR",
+  "depends": [
+   "A1"
+  ]
+ },
+ "gateway": "http://localhost:8100",
+ "after_dev_opening": false,
+ "labeled": "2026-12-30T15:03:46-0600"
+}

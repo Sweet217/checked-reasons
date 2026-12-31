@@ -1,0 +1,24 @@
+{
+ "run_id": "banking77.fold2.natural.REFLECT",
+ "task": "banking77",
+ "condition": "REFLECT",
+ "fold": "fold2",
+ "variant": "natural",
+ "status": "finished",
+ "finished": "2026-12-30T16:20:59-0600",
+ "config_sha256": "977ceed42cac63c38276390a85587acc8c5a66c4b7c68775e4a625e87f8e4f5e",
+ "rounds": 3,
+ "spent": {
+  "critic_calls": 35,
+  "task_calls": 288,
+  "total_calls": null
+ },
+ "budget": {
+  "task_calls": 324,
+  "critic_calls": 95,
+  "total": 419,
+  "source": "call_log",
+  "log_lines": 419
+ },
+ "budget_from": "banking77.fold2.natural.CR"
+}

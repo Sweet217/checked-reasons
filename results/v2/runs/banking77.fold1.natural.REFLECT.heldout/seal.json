@@ -1,0 +1,44 @@
+{
+ "run_id": "banking77.fold1.natural.REFLECT.heldout",
+ "sealed_at": "2026-12-30T23:18:11Z",
+ "final_prompt": {
+  "file": "prompt_final.json",
+  "sha256": "067707cf0926f5a41fbb534edd58d324ec4b2c378dbfc38a6a761fbb1990ad54"
+ },
+ "config_sha256": "977ceed42cac63c38276390a85587acc8c5a66c4b7c68775e4a625e87f8e4f5e",
+ "config_source": "manifest",
+ "files": {
+  "manifest.json": "f259b820eb33478e3854d1bfaacc46ff2618967d4fb3d7c5f6d6aa3bd43e3367",
+  "night.json": "edea9eb1bef5df4ed2a6ff707865dfa41c05675a6cd46db3bea864a89f352425",
+  "outputs_heldout.jsonl": "1d0be7743198ee78a4a83c0ab04b96b314098588b61b28462b0c83ef392c745f",
+  "prompt_final.json": "067707cf0926f5a41fbb534edd58d324ec4b2c378dbfc38a6a761fbb1990ad54"
+ },
+ "call_log": {
+  "path": "results/v2/calls/v2.jsonl",
+  "present": true,
+  "experiment_prefix": "banking77.fold1.natural.REFLECT.heldout",
+  "calls": 601,
+  "first": {
+   "line": 22527,
+   "offset": 81074548,
+   "ts": 1798672444.885715,
+   "call_id": "d5c304cae6564743b0aac9a65a52d6af"
+  },
+  "last": {
+   "line": 23127,
+   "offset": 83314634,
+   "ts": 1798672691.627769,
+   "call_id": "822ef9fdc33a4f8e81ac002719450739"
+  },
+  "statuses": {
+   "200": 601
+  },
+  "log_bytes": 83318330,
+  "log_sha256": "9c7f60b0482ed87348610d1b18de4c2269e9f68c22e51273edb8b9a887cd65cc"
+ },
+ "freezes": {
+  "F1": "a584d5785f593bbf9ebd1536611bb0e3584401bc026d8b04e8bfb99b8a41325e",
+  "F2": "124f1ec75661d7655c626c026baf631e7033401b0f92d42cfd97ba6b3ad65cc9",
+  "F3": "cda473451a1189bf572c6fe1709ee8c054b5d30a2f703be0debbf64c7afe8409"
+ }
+}

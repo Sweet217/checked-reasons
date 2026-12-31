@@ -1,0 +1,20 @@
+{
+ "format": "checked-reasons/night/1",
+ "night": "2026-12-30-n1",
+ "job": {
+  "id": "cord.heldout.planted.BASE",
+  "block": "H0",
+  "kind": "fixed",
+  "tier": 1,
+  "task": "cord",
+  "variant": "planted",
+  "condition": "BASE",
+  "version": "v0",
+  "depends": [
+   "smoke"
+  ]
+ },
+ "gateway": "http://localhost:8100",
+ "after_dev_opening": false,
+ "labeled": "2026-12-30T14:29:03-0600"
+}

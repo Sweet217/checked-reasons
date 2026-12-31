@@ -1,0 +1,49 @@
+{
+ "format": "checked-reasons/smoke/1",
+ "study": "v2",
+ "run": "smoke",
+ "passed": true,
+ "problems": [],
+ "checked": "2026-12-30T08:43:24-0600",
+ "parse": {
+  "passes": 12,
+  "items": 120,
+  "failed": 4,
+  "share": 0.0333,
+  "max": 0.05
+ },
+ "call_log": {
+  "path": "/Users/gvb/job-applications/checked-reasons/results/v2/calls/v2.jsonl",
+  "answers": 120,
+  "found": 120,
+  "missing_first": []
+ },
+ "smoke_changes": {
+  "squad2": {
+   "answer": 4
+  },
+  "e2e": {
+   "name": 0,
+   "eatType": 0,
+   "food": 1,
+   "priceRange": 8,
+   "customerRating": 3,
+   "area": 1,
+   "familyFriendly": 0,
+   "near": 4
+  },
+  "banking77": {
+   "intent": 7,
+   "evidence": 2
+  },
+  "cord": {
+   "subtotal": 1,
+   "service": 1,
+   "tax": 7,
+   "total": 1,
+   "cash": 0,
+   "change": 2,
+   "items": 1
+  }
+ }
+}

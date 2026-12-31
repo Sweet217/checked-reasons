@@ -1,0 +1,47 @@
+{
+ "format": "checked-reasons/heldout/1",
+ "run_id": "banking77.fold1.natural.REFLECT.heldout",
+ "task": "banking77",
+ "condition": "REFLECT",
+ "variant": "natural",
+ "split": "heldout",
+ "items": 600,
+ "items_sha256": "e7d31ee19f17ece260174a275969f92b33f9c201e61b6fa32617efa19a940eca",
+ "subsample": 0,
+ "source": {
+  "run": "banking77.fold1.natural.REFLECT",
+  "seal_sha256": "b2543cb3a4199a78ad3d3019ec7f8b664cee4fcb90cb90b7fd4b1073a70dca76",
+  "kind": "system"
+ },
+ "prompt_sha8": "b2d483b4",
+ "config_sha256": "977ceed42cac63c38276390a85587acc8c5a66c4b7c68775e4a625e87f8e4f5e",
+ "overrides": {},
+ "task_model": "qwen2.5:1.5b",
+ "outputs": {
+  "total": {
+   "filled": 1198,
+   "empty": 0,
+   "errors": 2,
+   "bad_format": 7
+  },
+  "by_field": {
+   "intent": {
+    "filled": 599,
+    "empty": 0,
+    "errors": 1,
+    "bad_format": 0
+   },
+   "evidence": {
+    "filled": 599,
+    "empty": 0,
+    "errors": 1,
+    "bad_format": 7
+   }
+  }
+ },
+ "errors": 2,
+ "status": "finished",
+ "started": "2026-12-30T17:14:04-0600",
+ "finished": "2026-12-30T17:18:11-0600",
+ "experiment": "banking77.fold1.natural.REFLECT.heldout/heldout"
+}

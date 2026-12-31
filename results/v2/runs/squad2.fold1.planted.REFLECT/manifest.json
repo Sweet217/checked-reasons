@@ -1,0 +1,24 @@
+{
+ "run_id": "squad2.fold1.planted.REFLECT",
+ "task": "squad2",
+ "condition": "REFLECT",
+ "fold": "fold1",
+ "variant": "planted",
+ "status": "finished",
+ "finished": "2026-12-30T15:42:24-0600",
+ "config_sha256": "977ceed42cac63c38276390a85587acc8c5a66c4b7c68775e4a625e87f8e4f5e",
+ "rounds": 1,
+ "spent": {
+  "critic_calls": 10,
+  "task_calls": 114,
+  "total_calls": null
+ },
+ "budget": {
+  "task_calls": 199,
+  "critic_calls": 34,
+  "total": 233,
+  "source": "call_log",
+  "log_lines": 234
+ },
+ "budget_from": "squad2.fold1.planted.CR"
+}

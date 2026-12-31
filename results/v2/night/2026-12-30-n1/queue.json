@@ -1,0 +1,314 @@
+{
+ "format": "checked-reasons/night/1",
+ "night": "2026-12-30-n1",
+ "started": "2026-12-30T08:42:09-0600",
+ "jobs": {
+  "smoke": {
+   "tier": 1,
+   "block": "S",
+   "kind": "smoke",
+   "status": "done",
+   "started": "2026-12-30T08:42:09-0600",
+   "parse_fail_share": 0.0333,
+   "answers_logged": 120,
+   "finished": "2026-12-30T08:43:24-0600",
+   "seconds": 75.0
+  },
+  "A0": {
+   "tier": 1,
+   "block": "A0",
+   "kind": "passes",
+   "status": "done",
+   "started": "2026-12-30T08:43:24-0600",
+   "finished": "2026-12-30T09:11:40-0600",
+   "seconds": 1696.1
+  },
+  "A1": {
+   "tier": 1,
+   "block": "A1",
+   "kind": "judges",
+   "status": "done",
+   "started": "2026-12-30T09:11:40-0600",
+   "manifest_finished": "2026-12-30T13:39:40-0600",
+   "finished": "2026-12-30T13:39:40-0600",
+   "seconds": 10051.3
+  },
+  "squad2.heldout.natural.BASE": {
+   "tier": 1,
+   "block": "H0",
+   "kind": "fixed",
+   "status": "done",
+   "started": "2026-12-30T13:39:40-0600",
+   "seal": {
+    "final_prompt": "03b59b2d1413",
+    "calls": 385
+   },
+   "finished": "2026-12-30T13:42:07-0600",
+   "seconds": 146.9
+  },
+  "squad2.heldout.planted.BASE": {
+   "tier": 1,
+   "block": "H0",
+   "kind": "fixed",
+   "status": "done",
+   "started": "2026-12-30T13:42:07-0600",
+   "seal": {
+    "final_prompt": "4f865eb38963",
+    "calls": 385
+   },
+   "finished": "2026-12-30T13:44:44-0600",
+   "seconds": 157.0
+  },
+  "squad2.heldout.natural.PLACEBO": {
+   "tier": 1,
+   "block": "H0",
+   "kind": "fixed",
+   "status": "done",
+   "started": "2026-12-30T13:44:44-0600",
+   "seal": {
+    "final_prompt": "cdb81af7538d",
+    "calls": 386
+   },
+   "finished": "2026-12-30T13:47:10-0600",
+   "seconds": 146.7
+  },
+  "e2e.heldout.natural.BASE": {
+   "tier": 1,
+   "block": "H0",
+   "kind": "fixed",
+   "status": "done",
+   "started": "2026-12-30T13:47:10-0600",
+   "seal": {
+    "final_prompt": "442f0e156474",
+    "calls": 399
+   },
+   "finished": "2026-12-30T13:53:00-0600",
+   "seconds": 349.6
+  },
+  "e2e.heldout.planted.BASE": {
+   "tier": 1,
+   "block": "H0",
+   "kind": "fixed",
+   "status": "done",
+   "started": "2026-12-30T13:53:00-0600",
+   "seal": {
+    "final_prompt": "1c1773f9bd2b",
+    "calls": 399
+   },
+   "finished": "2026-12-30T13:58:49-0600",
+   "seconds": 349.0
+  },
+  "e2e.heldout.natural.PLACEBO": {
+   "tier": 1,
+   "block": "H0",
+   "kind": "fixed",
+   "status": "done",
+   "started": "2026-12-30T13:58:49-0600",
+   "seal": {
+    "final_prompt": "5064bb7bda81",
+    "calls": 399
+   },
+   "finished": "2026-12-30T14:04:48-0600",
+   "seconds": 358.8
+  },
+  "banking77.heldout.natural.BASE": {
+   "tier": 1,
+   "block": "H0",
+   "kind": "fixed",
+   "status": "done",
+   "started": "2026-12-30T14:04:48-0600",
+   "seal": {
+    "final_prompt": "e283fabf85ac",
+    "calls": 600
+   },
+   "finished": "2026-12-30T14:09:03-0600",
+   "seconds": 254.6
+  },
+  "banking77.heldout.planted.BASE": {
+   "tier": 1,
+   "block": "H0",
+   "kind": "fixed",
+   "status": "done",
+   "started": "2026-12-30T14:09:03-0600",
+   "seal": {
+    "final_prompt": "5c12909ee0bd",
+    "calls": 607
+   },
+   "finished": "2026-12-30T14:13:37-0600",
+   "seconds": 274.6
+  },
+  "banking77.heldout.natural.PLACEBO": {
+   "tier": 1,
+   "block": "H0",
+   "kind": "fixed",
+   "status": "done",
+   "started": "2026-12-30T14:13:37-0600",
+   "seal": {
+    "final_prompt": "a452c5669d62",
+    "calls": 602
+   },
+   "finished": "2026-12-30T14:17:26-0600",
+   "seconds": 229.2
+  },
+  "cord.heldout.natural.BASE": {
+   "tier": 1,
+   "block": "H0",
+   "kind": "fixed",
+   "status": "done",
+   "started": "2026-12-30T14:17:26-0600",
+   "seal": {
+    "final_prompt": "2950f6e04e98",
+    "calls": 395
+   },
+   "finished": "2026-12-30T14:22:53-0600",
+   "seconds": 326.9
+  },
+  "cord.heldout.planted.BASE": {
+   "tier": 1,
+   "block": "H0",
+   "kind": "fixed",
+   "status": "done",
+   "started": "2026-12-30T14:22:53-0600",
+   "seal": {
+    "final_prompt": "e639a7257f02",
+    "calls": 395
+   },
+   "finished": "2026-12-30T14:29:03-0600",
+   "seconds": 369.8
+  },
+  "cord.heldout.natural.PLACEBO": {
+   "tier": 1,
+   "block": "H0",
+   "kind": "fixed",
+   "status": "done",
+   "started": "2026-12-30T14:29:03-0600",
+   "seal": {
+    "final_prompt": "26d0ae55ec65",
+    "calls": 395
+   },
+   "finished": "2026-12-30T14:34:50-0600",
+   "seconds": 346.8
+  }
+ },
+ "order": [
+  "smoke",
+  "A0",
+  "A1",
+  "squad2.heldout.natural.BASE",
+  "squad2.heldout.planted.BASE",
+  "squad2.heldout.natural.PLACEBO",
+  "e2e.heldout.natural.BASE",
+  "e2e.heldout.planted.BASE",
+  "e2e.heldout.natural.PLACEBO",
+  "banking77.heldout.natural.BASE",
+  "banking77.heldout.planted.BASE",
+  "banking77.heldout.natural.PLACEBO",
+  "cord.heldout.natural.BASE",
+  "cord.heldout.planted.BASE",
+  "cord.heldout.natural.PLACEBO",
+  "squad2.fold1.natural.CR",
+  "squad2.fold1.planted.CR",
+  "e2e.fold1.natural.CR",
+  "e2e.fold1.planted.CR",
+  "banking77.fold1.natural.CR",
+  "banking77.fold1.planted.CR",
+  "cord.fold1.natural.CR",
+  "cord.fold1.planted.CR",
+  "squad2.fold2.natural.CR",
+  "squad2.fold2.planted.CR",
+  "e2e.fold2.natural.CR",
+  "e2e.fold2.planted.CR",
+  "banking77.fold2.natural.CR",
+  "banking77.fold2.planted.CR",
+  "cord.fold2.natural.CR",
+  "cord.fold2.planted.CR",
+  "squad2.fold1.natural.REFLECT",
+  "squad2.fold1.planted.REFLECT",
+  "e2e.fold1.natural.REFLECT",
+  "e2e.fold1.planted.REFLECT",
+  "banking77.fold1.natural.REFLECT",
+  "banking77.fold1.planted.REFLECT",
+  "cord.fold1.natural.REFLECT",
+  "cord.fold1.planted.REFLECT",
+  "squad2.fold2.natural.REFLECT",
+  "squad2.fold2.planted.REFLECT",
+  "e2e.fold2.natural.REFLECT",
+  "e2e.fold2.planted.REFLECT",
+  "banking77.fold2.natural.REFLECT",
+  "banking77.fold2.planted.REFLECT",
+  "cord.fold2.natural.REFLECT",
+  "cord.fold2.planted.REFLECT",
+  "squad2.fold1.natural.CR.heldout",
+  "squad2.fold1.planted.CR.heldout",
+  "e2e.fold1.natural.CR.heldout",
+  "e2e.fold1.planted.CR.heldout",
+  "banking77.fold1.natural.CR.heldout",
+  "banking77.fold1.planted.CR.heldout",
+  "cord.fold1.natural.CR.heldout",
+  "cord.fold1.planted.CR.heldout",
+  "squad2.fold2.natural.CR.heldout",
+  "squad2.fold2.planted.CR.heldout",
+  "e2e.fold2.natural.CR.heldout",
+  "e2e.fold2.planted.CR.heldout",
+  "banking77.fold2.natural.CR.heldout",
+  "banking77.fold2.planted.CR.heldout",
+  "cord.fold2.natural.CR.heldout",
+  "cord.fold2.planted.CR.heldout",
+  "squad2.fold1.natural.REFLECT.heldout",
+  "squad2.fold1.planted.REFLECT.heldout",
+  "e2e.fold1.natural.REFLECT.heldout",
+  "e2e.fold1.planted.REFLECT.heldout",
+  "banking77.fold1.natural.REFLECT.heldout",
+  "banking77.fold1.planted.REFLECT.heldout",
+  "cord.fold1.natural.REFLECT.heldout",
+  "cord.fold1.planted.REFLECT.heldout",
+  "squad2.fold2.natural.REFLECT.heldout",
+  "squad2.fold2.planted.REFLECT.heldout",
+  "e2e.fold2.natural.REFLECT.heldout",
+  "e2e.fold2.planted.REFLECT.heldout",
+  "banking77.fold2.natural.REFLECT.heldout",
+  "banking77.fold2.planted.REFLECT.heldout",
+  "cord.fold2.natural.REFLECT.heldout",
+  "cord.fold2.planted.REFLECT.heldout",
+  "squad2.fold1.natural.CR-floorK3",
+  "squad2.fold1.planted.CR-floorK3",
+  "e2e.fold1.natural.CR-floorK3",
+  "e2e.fold1.planted.CR-floorK3",
+  "banking77.fold1.natural.CR-floorK3",
+  "banking77.fold1.planted.CR-floorK3",
+  "cord.fold1.natural.CR-floorK3",
+  "cord.fold1.planted.CR-floorK3",
+  "squad2.fold2.natural.CR-floorK3",
+  "squad2.fold2.planted.CR-floorK3",
+  "e2e.fold2.natural.CR-floorK3",
+  "e2e.fold2.planted.CR-floorK3",
+  "banking77.fold2.natural.CR-floorK3",
+  "banking77.fold2.planted.CR-floorK3",
+  "cord.fold2.natural.CR-floorK3",
+  "cord.fold2.planted.CR-floorK3",
+  "squad2.fold1.natural.CR-floorK3.heldout",
+  "squad2.fold1.planted.CR-floorK3.heldout",
+  "e2e.fold1.natural.CR-floorK3.heldout",
+  "e2e.fold1.planted.CR-floorK3.heldout",
+  "banking77.fold1.natural.CR-floorK3.heldout",
+  "banking77.fold1.planted.CR-floorK3.heldout",
+  "cord.fold1.natural.CR-floorK3.heldout",
+  "cord.fold1.planted.CR-floorK3.heldout",
+  "squad2.fold2.natural.CR-floorK3.heldout",
+  "squad2.fold2.planted.CR-floorK3.heldout",
+  "e2e.fold2.natural.CR-floorK3.heldout",
+  "e2e.fold2.planted.CR-floorK3.heldout",
+  "banking77.fold2.natural.CR-floorK3.heldout",
+  "banking77.fold2.planted.CR-floorK3.heldout",
+  "cord.fold2.natural.CR-floorK3.heldout",
+  "cord.fold2.planted.CR-floorK3.heldout",
+  "dev_seal",
+  "dev_opening",
+  "heldout_seal"
+ ],
+ "resumed": "2026-12-30T08:42:09-0600",
+ "stopped": "2026-12-30T14:34:50-0600",
+ "counts": {
+  "done": 15
+ }
+}

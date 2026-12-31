@@ -1,0 +1,41 @@
+{
+ "format": "checked-reasons/heldout/1",
+ "run_id": "squad2.fold1.planted.REFLECT.heldout",
+ "task": "squad2",
+ "condition": "REFLECT",
+ "variant": "planted",
+ "split": "heldout",
+ "items": 385,
+ "items_sha256": "50bbd6e803641fa916cf51664a72fd27c5623e8c3857188e27ae4b8fb24ee4a7",
+ "subsample": 0,
+ "source": {
+  "run": "squad2.fold1.planted.REFLECT",
+  "seal_sha256": "4b2c537bcae3906bbf2fd58cd897d580a71645d43ffdf0549936d59ab750aac8",
+  "kind": "system"
+ },
+ "prompt_sha8": "203c248b",
+ "config_sha256": "977ceed42cac63c38276390a85587acc8c5a66c4b7c68775e4a625e87f8e4f5e",
+ "overrides": {},
+ "task_model": "qwen2.5:1.5b",
+ "outputs": {
+  "total": {
+   "filled": 365,
+   "empty": 20,
+   "errors": 0,
+   "bad_format": 29
+  },
+  "by_field": {
+   "answer": {
+    "filled": 365,
+    "empty": 20,
+    "errors": 0,
+    "bad_format": 29
+   }
+  }
+ },
+ "errors": 0,
+ "status": "finished",
+ "started": "2026-12-30T16:58:44-0600",
+ "finished": "2026-12-30T17:01:27-0600",
+ "experiment": "squad2.fold1.planted.REFLECT.heldout/heldout"
+}

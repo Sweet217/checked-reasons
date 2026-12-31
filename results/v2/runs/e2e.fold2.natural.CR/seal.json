@@ -1,0 +1,53 @@
+{
+ "run_id": "e2e.fold2.natural.CR",
+ "sealed_at": "2026-12-30T21:14:34Z",
+ "final_prompt": {
+  "file": "prompt_final.json",
+  "sha256": "41ea8a705d19b8136cdd8ab38592f86365eb595102830a3e4c85d4cbe37d0052"
+ },
+ "config_sha256": "977ceed42cac63c38276390a85587acc8c5a66c4b7c68775e4a625e87f8e4f5e",
+ "config_source": "manifest",
+ "files": {
+  "candidates.jsonl": "897b706b54432917d5786d743358edd0bf173fb07543aaca1998dffb4e4e6fe4",
+  "critiques_round1.jsonl": "f56000974804656bba936f1b0b96550f3775974986564aecb148f16947517967",
+  "critiques_round2.jsonl": "fcfd3d815ec30c591b8262629509404a0e81df70ab223afc12c838cb55861ad0",
+  "decisions_round1.jsonl": "78a4a2a202e6808f26b1ec71dd6955f4a904dc98637f0ca90a33f7d288d42bb3",
+  "decisions_round2.jsonl": "b46edbd9515a29dad1b6993b18d3b1b4f6458724a75ddfec7486881b834ede49",
+  "history.json": "9a87718d82cd17296ecc98912f2331182916b5161200d0589881577389a891ed",
+  "manifest.json": "c1e0784c7297e336dbb328ff11f4656589dcd0807e271782718dcb19933b9cc3",
+  "night.json": "1ae90bc435f3b26146401ce81861ac445c81a97379a919e427358eb761cc5e07",
+  "outputs_v0.jsonl": "0e672b7077ad38aec1954d1633ea4e2acb3fa17fffedba80ef0d39522c02113f",
+  "outputs_v3.jsonl": "deda8b90c8e5a6932ebe9165c7bb4c1280c618b77c1a80e9874f1da53269665e",
+  "prompt_final.json": "41ea8a705d19b8136cdd8ab38592f86365eb595102830a3e4c85d4cbe37d0052",
+  "prompt_v0.json": "442f0e15647420f5e99c751655ed064dd47b323635bdcf7adbef62c7c447c8a6",
+  "worklist.jsonl": "f4e66c5598f3007b026a2d2f5407190402c3238295d484c308c9e7ecfedfc7c5"
+ },
+ "call_log": {
+  "path": "results/v2/calls/v2.jsonl",
+  "present": true,
+  "experiment_prefix": "e2e.fold2.natural.CR",
+  "calls": 104,
+  "first": {
+   "line": 15536,
+   "offset": 54176896,
+   "ts": 1798665123.703764,
+   "call_id": "252128132b2e43cfa835c5afcf21fd8d"
+  },
+  "last": {
+   "line": 15639,
+   "offset": 54553725,
+   "ts": 1798665271.993958,
+   "call_id": "9a5b95c480414340bedab0d45e3c23c8"
+  },
+  "statuses": {
+   "200": 104
+  },
+  "log_bytes": 54555880,
+  "log_sha256": "20ab73d10138024698a0293e454ff52050538719137239b5180d55b9b60cd17b"
+ },
+ "freezes": {
+  "F1": "a584d5785f593bbf9ebd1536611bb0e3584401bc026d8b04e8bfb99b8a41325e",
+  "F2": "124f1ec75661d7655c626c026baf631e7033401b0f92d42cfd97ba6b3ad65cc9",
+  "F3": "cda473451a1189bf572c6fe1709ee8c054b5d30a2f703be0debbf64c7afe8409"
+ }
+}

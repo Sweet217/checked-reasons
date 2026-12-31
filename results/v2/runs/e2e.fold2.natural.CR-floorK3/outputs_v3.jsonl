@@ -1,0 +1,36 @@
+{"key": "devel-0062::food", "value": "Japanese", "version": "v3", "parent": "v0"}
+{"key": "devel-0062::customerRating", "value": "5 out of 5", "version": "v3", "parent": "v0"}
+{"key": "devel-0086::food", "value": "Japanese", "version": "v3", "parent": "v0"}
+{"key": "devel-0086::customerRating", "value": "5 out of 5", "version": "v3", "parent": "v0"}
+{"key": "devel-0163::priceRange", "value": "moderate", "version": "v3", "parent": "v0"}
+{"key": "devel-0201::priceRange", "value": "", "version": "v3", "parent": "v0"}
+{"key": "devel-0270::priceRange", "value": "", "version": "v3", "parent": "v0"}
+{"key": "devel-0270::near", "value": "", "version": "v3", "parent": "v0"}
+{"key": "devel-1032::priceRange", "value": "moderate", "version": "v3", "parent": "v0"}
+{"key": "devel-1051::eatType", "value": "coffee shop", "version": "v3", "parent": "v0"}
+{"key": "devel-1119::priceRange", "value": "moderate", "version": "v3", "parent": "v0"}
+{"key": "devel-1278::eatType", "value": "restaurant; pub; coffee shop", "version": "v3", "parent": "v0"}
+{"key": "devel-1278::near", "value": "", "version": "v3", "parent": "v0"}
+{"key": "devel-1658::priceRange", "value": "", "version": "v3", "parent": "v0"}
+{"key": "devel-1658::area", "value": "", "version": "v3", "parent": "v0"}
+{"key": "devel-1659::priceRange", "value": "", "version": "v3", "parent": "v0"}
+{"key": "devel-1659::area", "value": "", "version": "v3", "parent": "v0"}
+{"key": "devel-1661::customerRating", "value": "5 out of 5", "version": "v3", "parent": "v0"}
+{"key": "devel-1963::customerRating", "value": "low", "version": "v3", "parent": "v0"}
+{"key": "devel-2011::priceRange", "value": "more than £30", "version": "v3", "parent": "v0"}
+{"key": "devel-3103::customerRating", "value": "average", "version": "v3", "parent": "v0"}
+{"key": "devel-3302::eatType", "value": "restaurant", "version": "v3", "parent": "v0"}
+{"key": "devel-3302::near", "value": "In the riverside area", "version": "v3", "parent": "v0"}
+{"key": "devel-3323::eatType", "value": "restaurant", "version": "v3", "parent": "v0"}
+{"key": "devel-3323::food", "value": "English", "version": "v3", "parent": "v0"}
+{"key": "devel-3323::priceRange", "value": "", "version": "v3", "parent": "v0"}
+{"key": "devel-3355::priceRange", "value": "", "version": "v3", "parent": "v0"}
+{"key": "devel-3355::customerRating", "value": "low", "version": "v3", "parent": "v0"}
+{"key": "devel-3454::priceRange", "value": "more than £30", "version": "v3", "parent": "v0"}
+{"key": "devel-3611::name", "value": "An English Coffee Shop", "version": "v3", "parent": "v0"}
+{"key": "devel-3611::near", "value": "Café Sicilia, The Punter", "version": "v3", "parent": "v0"}
+{"key": "devel-3898::priceRange", "value": "", "version": "v3", "parent": "v0"}
+{"key": "devel-3898::customerRating", "value": "low", "version": "v3", "parent": "v0"}
+{"key": "devel-3898::area", "value": "", "version": "v3", "parent": "v0"}
+{"key": "devel-4032::priceRange", "value": "less than £20", "version": "v3", "parent": "v0"}
+{"key": "devel-4049::customerRating", "value": "", "version": "v3", "parent": "v0"}
