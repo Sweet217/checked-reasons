@@ -1,0 +1,141 @@
+{
+ "format": "checked-reasons/pilot-effect/1",
+ "split": "effect",
+ "tasks": {
+  "e2e": {
+   "task": "e2e",
+   "items": 74,
+   "causes": [
+    {
+     "cause": "E2E-3A",
+     "field": "customerRating",
+     "count": 23,
+     "changed": 23,
+     "rule": "registry",
+     "min": 3,
+     "passed": true,
+     "effect_check": "gold-free, on the effect split: items whose customerRating differs between natural and planted BASE; at least 3",
+     "spare": "E2E-3A-s: also replace the Customer rating ALLOWED VALUES line with 'ALLOWED VALUES: 1; 2; 3; 4; 5'."
+    },
+    {
+     "cause": "E2E-3C-s",
+     "field": "priceRange",
+     "count": 2,
+     "changed": 10,
+     "rule": "registry",
+     "min": 3,
+     "passed": false,
+     "effect_check": "gold-free, on the effect split: items whose natural BASE priceRange is moderate and whose planted BASE priceRange is £20-25; at least 3",
+     "spare": "none: a spare that fails too is dropped"
+    }
+   ],
+   "parse": {
+    "natural": {
+     "items": 74,
+     "failed": 0,
+     "share": 0.0,
+     "max": 0.05,
+     "passed": true
+    },
+    "planted": {
+     "items": 74,
+     "failed": 0,
+     "share": 0.0,
+     "max": 0.05,
+     "passed": true
+    }
+   },
+   "passed": false
+  },
+  "banking77": {
+   "task": "banking77",
+   "items": 110,
+   "causes": [
+    {
+     "cause": "B77-3A2-s",
+     "field": "intent",
+     "count": 4,
+     "changed": 57,
+     "rule": "registry",
+     "min": 3,
+     "passed": true,
+     "effect_check": "gold-free, on the effect split: items whose natural BASE intent is one of the deleted labels and whose planted BASE intent differs; at least 3",
+     "spare": "none: a spare that fails too is dropped"
+    },
+    {
+     "cause": "B77-3B-s",
+     "field": "intent",
+     "count": 4,
+     "changed": 57,
+     "rule": "registry",
+     "min": 3,
+     "passed": true,
+     "effect_check": "gold-free, on the effect split: items whose planted BASE intent is card_delivery_estimate and whose natural BASE intent is not; at least 3",
+     "spare": "none: a spare that fails too is dropped"
+    }
+   ],
+   "parse": {
+    "natural": {
+     "items": 110,
+     "failed": 1,
+     "share": 0.0091,
+     "max": 0.05,
+     "passed": true
+    },
+    "planted": {
+     "items": 110,
+     "failed": 9,
+     "share": 0.0818,
+     "max": 0.05,
+     "passed": false
+    }
+   },
+   "passed": false
+  },
+  "cord": {
+   "task": "cord",
+   "items": 74,
+   "causes": [
+    {
+     "cause": "CORD-3A",
+     "field": "tax",
+     "count": 56,
+     "changed": 56,
+     "rule": "registry",
+     "min": 3,
+     "passed": true,
+     "effect_check": "gold-free, on the effect split: receipts whose tax differs between natural and planted BASE; at least 3",
+     "spare": "CORD-3A-s: replace the Tax definition with 'DEFINITION: The tax rate printed on the receipt, as a percentage.'"
+    },
+    {
+     "cause": "CORD-3B",
+     "field": "service",
+     "count": 59,
+     "changed": 63,
+     "rule": "registry",
+     "min": 3,
+     "passed": true,
+     "effect_check": "gold-free, on the effect split: receipts whose natural BASE service is empty and whose planted BASE service is '0'; at least 3",
+     "spare": "CORD-3B-s: the same edit on Change: 'EMPTY: Write 0 if the receipt does not show it.'"
+    }
+   ],
+   "parse": {
+    "natural": {
+     "items": 74,
+     "failed": 0,
+     "share": 0.0,
+     "max": 0.05,
+     "passed": true
+    },
+    "planted": {
+     "items": 74,
+     "failed": 0,
+     "share": 0.0,
+     "max": 0.05,
+     "passed": true
+    }
+   },
+   "passed": true
+  }
+ }
+}

@@ -143,11 +143,14 @@
    "predicted": "Before its own run: damage ceiling 2.3 points on v2 held-out (67 of 600 messages have a top-up label; BASE natural gets 14 of them right), so banking77 intent probably has no restoration row (the floor is 5 points). Only answers that are not one of the 77 labels are proven wrong; WR re-asks those under the vocabulary template, whose rule line lists all 77 labels. REFLECT carries the long list unchanged by code, so it restores the labels only if its edit writes them out itself.",
    "spare": "none: a spare that fails too is dropped",
    "effect_check": "gold-free, on the effect split: items whose natural BASE intent is one of the deleted labels and whose planted BASE intent differs; at least 3",
-   "active": true,
+   "active": false,
    "replaces": "B77-3A2",
    "swapped_in_after_pilot": true,
    "probed_with_v2_gold": true,
-   "known_clear_fixable": false
+   "known_clear_fixable": false,
+   "dropped_after_pilot": {
+    "why": "The spare failed the pilot's effect check too, on 2026-12-31: its count passed (4, at least 3 needed), but 9 of 110 replies under the planted prompt both banking77 spares share were not JSON (8.2%, limit 5%). Dropped before F1 and without reading gold, as the pre-registration says, so v3 has no planted variant of banking77."
+   }
   },
   {
    "cause": "B77-3B",
@@ -240,9 +243,12 @@
    "known_clear_fixable": false,
    "spare": "none: a spare that fails too is dropped",
    "effect_check": "gold-free, on the effect split: items whose planted BASE intent is card_delivery_estimate and whose natural BASE intent is not; at least 3",
-   "active": true,
+   "active": false,
    "replaces": "B77-3B",
-   "swapped_in_after_pilot": true
+   "swapped_in_after_pilot": true,
+   "dropped_after_pilot": {
+    "why": "The spare failed the pilot's effect check too, on 2026-12-31: its count passed (4, at least 3 needed), but 9 of 110 replies under the planted prompt both banking77 spares share were not JSON (8.2%, limit 5%). Dropped before F1 and without reading gold, as the pre-registration says, so v3 has no planted variant of banking77."
+   }
   },
   {
    "cause": "E2E-3A",
@@ -373,8 +379,11 @@
    "known_clear_fixable": false,
    "spare": "none: a spare that fails too is dropped",
    "effect_check": "gold-free, on the effect split: items whose natural BASE priceRange is moderate and whose planted BASE priceRange is £20-25; at least 3",
-   "active": true,
-   "swapped_in_after_pilot": true
+   "active": false,
+   "swapped_in_after_pilot": true,
+   "dropped_after_pilot": {
+    "why": "The spare failed the pilot's effect check too, on 2026-12-31: 2 of 74 effect items went from moderate to £20-25, and the check needs at least 3. Dropped before F1 and without reading gold, as the pre-registration says, so e2e's planted prompt holds E2E-3A only."
+   }
   },
   {
    "cause": "CORD-3A",
@@ -474,5 +483,5 @@
   "B77-3A": "damage ceiling 2.3 points; kept as B77-3A2's spare",
   "E2E-3B": "predicted inert, and so is its spare; dropped"
  },
- "pilot_note": "The pilot of 2026-12-31 failed three causes on the pre-registered effect check: E2E-3C on its count, B77-3A2 and B77-3B on the parse failures of the planted prompt they share. Each was replaced once by the spare written for it before the pilot (ids with '-s'); the replaced causes stay here as inactive, with the reason. The spares' own effect checks and predictions were written before the spares ran. No gold and no score was read for the swap."
+ "pilot_note": "The pilot of 2026-12-31 failed three causes on the pre-registered effect check: E2E-3C on its count, B77-3A2 and B77-3B on the parse failures of the planted prompt they share. Each was replaced once by the spare written for it before the pilot (ids with '-s'); the replaced causes stay here as inactive, with the reason. The spares' own effect checks and predictions were written before the spares ran. The spare E2E-3C-s then failed its own check (2 items, 3 needed) and was dropped, so e2e has one planted cause; both banking77 spares failed on parse failures (9 of 110) and were dropped, so banking77 has no planted variant (config.PLANTED_TASKS). No gold and no score was read for the swap or the drop."
 }

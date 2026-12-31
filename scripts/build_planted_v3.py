@@ -16,6 +16,9 @@ names a field block (its FIELD line up to the next blank line) and one operation
 * replace_line: replace the one line equal to `old` with `new`;
 * insert_after: insert `line` right after the one line equal to `after`.
 
+The tasks with an active cause must be v3's PLANTED_TASKS (checked_reasons/config.py): a task whose causes were all
+dropped has no planted file and no planted variant.
+
 `--check` rebuilds in memory and compares with the files on disk (exit 1 on any difference, and nothing written).
 
     python3 -I -B scripts/build_planted_v3.py            # write tasks/v3/planted/ and tasks/v3/PLANTED.sha256
@@ -147,6 +150,10 @@ def build(tasks_dir: Path | None = None) -> dict[str, str]:
         by_task.setdefault(c["task"], []).append(c)
     if not by_task:
         raise ValueError(f"{registry_file.name} has no active cause")
+    want = set(config.study_settings(STUDY)["PLANTED_TASKS"])
+    if set(by_task) != want:
+        raise ValueError(f"{registry_file.name} has active causes for {', '.join(sorted(by_task))}, and v3 plants "
+                         f"{', '.join(sorted(want))} (config PLANTED_TASKS)")
     list_dir = planted_dir.parent
     out: dict[str, str] = {}
     lines = [HEADER]

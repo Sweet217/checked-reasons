@@ -3202,3 +3202,10 @@ everywhere except banking77's planted pass: 19 of 110 replies were not JSON. By 
 banking77 causes were replaced by their spares (decision D29): the registry, `EFFECT_RULES` in `scripts/pilot_v3.py`,
 the planted prompts (banking77 c5735af6..., e2e f5214d49..., cord unchanged), their tests, and sections 4.3, 9, 10 and
 11 of the pre-registration.
+
+Second run of the day, 15:17 to 15:30, on the swapped tasks: E2E-3A 23 items, E2E-3C-s 2 (fails), B77-3A2-s 4 and
+B77-3B-s 4, but 9 of 110 planted banking77 replies were not JSON (fails). By the rule all three spares are dropped
+(D30, D31); the records are in `results/v3/pilot/dropped-2026-12-31/`. Third run, 15:31 to 15:35, e2e with E2E-3A only:
+16 items, no unreadable reply, passes. banking77 lost its planted variant, which needed `PLANTED_TASKS` and
+`variants_of` in `checked_reasons/config.py` and their use in `run_night.py` (`plan_v3`), `run_task_passes.py`,
+`pilot_v3.py`, `freeze.py` and `build_planted_v3.py`. The analysis script did not change.

@@ -81,19 +81,21 @@ def test_planted_judgments_read_the_registry_of_the_study(tmp_path, monkeypatch)
     before: v3 reads tasks/v3/planted_registry.json, v1 and v2 tasks/planted_registry.json."""
     monkeypatch.setattr(config, "TASKS_DIR", REPO / "tasks")
     monkeypatch.setattr(planted, "judge_run", lambda rd, c, *, registry, condition: {"cause": c["cause"]})
-    rd = tmp_path / "banking77.heldout.natural.WR"
+    rd = tmp_path / "cord.heldout.natural.WR"
     rd.mkdir()
-    (rd / "manifest.json").write_text(json.dumps({"task": "banking77", "condition": "WR"}), encoding="utf-8")
-    for study, before, causes in (("v3", "planted_registry.json", ["B77-3A2-s", "B77-3B-s"]),
-                                  ("v1", "v3/planted_registry.json", ["B77-D1", "B77-D6"]),
-                                  ("v2", "v3/planted_registry.json", ["B77-D1", "B77-D6"])):
+    (rd / "manifest.json").write_text(json.dumps({"task": "cord", "condition": "WR"}), encoding="utf-8")
+    old = [c["cause"] for c in json.loads((REPO / "tasks" / "planted_registry.json").read_text(encoding="utf-8"))["causes"]
+           if c["task"] == "cord" and c.get("active", True)]
+    assert old and not set(old) & {"CORD-3A", "CORD-3B"}
+    for study, before, causes in (("v3", "planted_registry.json", ["CORD-3A", "CORD-3B"]),
+                                  ("v1", "v3/planted_registry.json", old), ("v2", "v3/planted_registry.json", old)):
         use_study(monkeypatch, study)
         monkeypatch.setattr(planted, "REGISTRY_FILE", before)     # another study's registry, as left by a read
         assert [r["cause"] for r in score_all.judge_runs([rd])] == causes, study
         assert planted.REGISTRY_FILE == config.PLANTED_REGISTRY, study
         monkeypatch.setattr(planted, "REGISTRY_FILE", before)
         if study == "v3":
-            assert score_all.judge_runs([rd], cause="B77-3A2-s") == [{"cause": "B77-3A2-s"}]
+            assert score_all.judge_runs([rd], cause="CORD-3A") == [{"cause": "CORD-3A"}]
         else:
-            with pytest.raises(KeyError, match="no active planted cause 'B77-3A2-s'"):
-                score_all.judge_runs([rd], cause="B77-3A2-s")
+            with pytest.raises(KeyError, match="no active planted cause 'CORD-3A'"):
+                score_all.judge_runs([rd], cause="CORD-3A")

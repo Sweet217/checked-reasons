@@ -1,0 +1,79 @@
+{
+ "format": "checked-reasons/repair-plan/1",
+ "task": "banking77",
+ "variant": "planted",
+ "plan": "default",
+ "source": "reflect",
+ "blocks": [
+  {
+   "field": "intent",
+   "verdict": "bad_format",
+   "case": "reply",
+   "kind": "code",
+   "action": "SOURCE",
+   "cells": 9,
+   "reflect": 9,
+   "fallback": 0
+  },
+  {
+   "field": "intent",
+   "verdict": "not_in_vocabulary",
+   "case": "",
+   "kind": "code",
+   "action": "SOURCE",
+   "cells": 7,
+   "reflect": 6,
+   "fallback": 1
+  },
+  {
+   "field": "evidence",
+   "verdict": "bad_format",
+   "case": "length",
+   "kind": "code",
+   "action": "SOURCE",
+   "cells": 1,
+   "reflect": 0,
+   "fallback": 1
+  },
+  {
+   "field": "evidence",
+   "verdict": "bad_format",
+   "case": "reply",
+   "kind": "code",
+   "action": "SOURCE",
+   "cells": 9,
+   "reflect": 8,
+   "fallback": 1
+  },
+  {
+   "field": "evidence",
+   "verdict": "not_in_input",
+   "case": "",
+   "kind": "code",
+   "action": "SOURCE",
+   "cells": 22,
+   "reflect": 9,
+   "fallback": 13
+  }
+ ],
+ "sources": {
+  "base": {
+   "run": "banking77.effect.planted.BASE",
+   "path": "results/v3/pilot/banking77.effect.planted.BASE/outputs_heldout.jsonl",
+   "sha256": "8b9a50202e296b95002a1d672e894cb5ef285fa77e0018a25572cea912bf5c5b",
+   "seal_sha256": null
+  },
+  "wr": {
+   "run": "banking77.effect.planted.WR",
+   "path": "results/v3/pilot/banking77.effect.planted.WR/outputs_heldout.jsonl",
+   "sha256": "19b2d19560fb3543ce08891e90f8a7f1bbab1fb9c62c4a83ef7416df43bf2733",
+   "seal_sha256": null
+  },
+  "reflect": {
+   "run": "banking77.effect.planted.REFLECT.apply",
+   "path": "results/v3/pilot/banking77.effect.planted.REFLECT.apply/outputs_heldout.jsonl",
+   "sha256": "74c919e0543126cdb5a35c303a1020484d851aeec5bc277897f2a2b859c6568a",
+   "seal_sha256": null
+  }
+ }
+}

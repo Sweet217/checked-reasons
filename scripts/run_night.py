@@ -561,7 +561,8 @@ def plan_v3(conds: Mapping[str, conditions.Condition], *, tasks: Sequence[str] |
     only, and only the tasks of config.STUDY_TASKS (a task outside them is refused). No job runs a placebo pass
     or a second read, and no job runs CR: REFLECT's budget is its own (the "rounds" budget), so it waits for A1
     only, and no REFLECT job waits for a WR job. WR waits for the BASE run of its variant, whose sealed
-    outputs it repairs; REFLECT-gate waits for its REFLECT held-out run, WR and BASE. `natural_arm` closes
+    outputs it repairs; REFLECT-gate waits for its REFLECT held-out run, WR and BASE. A task
+    outside config.PLANTED_TASKS has no planted job (config.variants_of). `natural_arm` closes
     natural arms as in plan() (v3 has no room gate, so main() passes None)."""
     known = study_tasks()
     tasks = list(known if tasks is None else tasks)
@@ -595,11 +596,11 @@ def plan_v3(conds: Mapping[str, conditions.Condition], *, tasks: Sequence[str] |
         jobs.append(Job("A1", "A1", "judges", 1, tasks=tuple(tasks), depends=("A0",), no_placebo=True,
                         no_second=True, note="critiques of v0 only, read by REFLECT's first round"))
         for task in tasks:
-            for variant in VARIANTS:
+            for variant in config.variants_of(task):
                 jobs.append(Job(fixed_run_id(task, variant, "BASE"), "H0", "fixed", 1, task=task, variant=variant,
                                 condition="BASE", version=base_c.version, depends=(SMOKE_JOB,), after=base_c.after))
         for task in tasks:
-            for variant in VARIANTS:
+            for variant in config.variants_of(task):
                 base = fixed_run_id(task, variant, "BASE")
                 jobs.append(Job(fixed_run_id(task, variant, WR), "H", "repair_fixed", 1, task=task, variant=variant,
                                 condition=WR, source=base, depends=(base,), after=wr_c.after,
@@ -607,7 +608,7 @@ def plan_v3(conds: Mapping[str, conditions.Condition], *, tasks: Sequence[str] |
         reflect_dev: list[Job] = []
         for fold in MAIN_FOLDS:
             for task in tasks:
-                for variant in VARIANTS:
+                for variant in config.variants_of(task):
                     reflect_dev.append(Job(dev_run_id(task, fold, variant, "REFLECT"), "H", "reflect", 1, task=task,
                                            fold=fold, variant=variant, condition="REFLECT",
                                            depends=(judges_job_id(fold),), after=refl_c.after,

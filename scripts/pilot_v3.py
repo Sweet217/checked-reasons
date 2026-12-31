@@ -5,7 +5,7 @@
     CR_STUDY=v3 uv run python -I scripts/pilot_v3.py                  # the pilot (about 1 h)
     CR_STUDY=v3 uv run python -I scripts/pilot_v3.py --tasks cord     # one task
 
-For each task of config.STUDY_TASKS and each variant (natural, then planted), in this order:
+For each task of config.STUDY_TASKS and each variant it has (config.variants_of: natural, then planted), in order:
 
   BASE           v0 on the effect split (task calls)
   WR             checked_reasons/repair.py with the fixed default plan on BASE's effect outputs (its re-asks are
@@ -80,7 +80,6 @@ PILOT_ROUNDS = 1                  # REFLECT's rounds in the pilot
 PILOT_FORMAT = "checked-reasons/pilot/1"
 EFFECT_FORMAT = "checked-reasons/pilot-effect/1"
 PID_FILE = "pilot.pid"            # in <results>/run/: the night waits for a live pilot
-VARIANTS = ("natural", "planted")
 STEPS = ("BASE", "WR", "REFLECT", "REFLECT-gate")
 NOT_JSON = "reply is not JSON"    # run_task_passes.NOT_JSON
 
@@ -326,11 +325,18 @@ EFFECT_RULES: dict[str, Callable[[Mapping[str, Any], Any, Any, bool], bool]] = {
 }
 
 
-def effect_check(task: JsonTask, items: Sequence[Item], natural: Outputs, planted: Outputs, *,
+def effect_check(task: JsonTask, items: Sequence[Item], natural: Outputs, planted: Outputs | None, *,
                  causes: Sequence[Mapping[str, Any]] | None = None) -> dict[str, Any]:
     """The gold-free planted effect check of one task on the effect items (the module docstring). An Error on
-    either side, or a BadFormat on the natural side, counts for no cause."""
+    either side, or a BadFormat on the natural side, counts for no cause. `planted` is None for a task with no
+    planted variant (config.variants_of): only its natural parse failures are checked."""
     causes = registry_causes(task.name) if causes is None else list(causes)
+    if planted is None:
+        if causes:
+            raise PilotError(f"{task.name} has active planted causes and no planted variant (config.PLANTED_TASKS)")
+        parse = {"natural": parse_failures(task, items, natural)}
+        return {"task": task.name, "items": len(items), "causes": [], "parse": parse,
+                "planted_variant": False, "passed": parse["natural"]["passed"]}
     rows = []
     for c in causes:
         spec = task.field(str(c["field"]))
@@ -356,7 +362,7 @@ def effect_check(task: JsonTask, items: Sequence[Item], natural: Outputs, plante
 
 def plan(tasks: Sequence[str]) -> list[tuple[str, str, str]]:
     """(task, variant, step) in run order."""
-    return [(t, v, s) for t in tasks for v in VARIANTS for s in STEPS]
+    return [(t, v, s) for t in tasks for v in config.variants_of(t) for s in STEPS]
 
 
 def run_pilot(tasks: Sequence[JsonTask], conds: Mapping[str, conditions.Condition], *, split: str = PILOT_SPLIT,
@@ -381,7 +387,7 @@ def run_pilot(tasks: Sequence[JsonTask], conds: Mapping[str, conditions.Conditio
         items = task.items(split)
         info: dict[str, Any] = {"items": len(items), "steps": {}}
         bases: dict[str, Outputs] = {}
-        for variant in VARIANTS:
+        for variant in config.variants_of(task.name):
             base_path = run_base(task, variant, items, conds, log=log)
             bases[variant] = repair.read_outputs(base_path)
             wr_path = run_wr(task, variant, items, conds, base_path, log=log)
@@ -389,7 +395,7 @@ def run_pilot(tasks: Sequence[JsonTask], conds: Mapping[str, conditions.Conditio
             gate_path = run_gate(task, variant, items, conds, base_path, wr_path, reflect_path, log=log)
             info["steps"][variant] = {name: p.parent.name for name, p in (
                 ("BASE", base_path), ("WR", wr_path), ("REFLECT", reflect_path), ("REFLECT-gate", gate_path))}
-        checks["tasks"][task.name] = effect_check(task, items, bases["natural"], bases["planted"])
+        checks["tasks"][task.name] = effect_check(task, items, bases["natural"], bases.get("planted"))
         summary["tasks"][task.name] = info
         _write_json(out / "effect_check.json", checks)
     summary["effect_check_passed"] = all(t["passed"] for t in checks["tasks"].values())

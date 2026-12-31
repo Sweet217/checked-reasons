@@ -1,0 +1,160 @@
+{
+ "format": "checked-reasons/repair-funnel/1",
+ "task": "e2e",
+ "source": "template",
+ "items": 74,
+ "cells": 592,
+ "witnessed": 125,
+ "by_kind": {
+  "code": 9,
+  "lexical": 116
+ },
+ "actions": {
+  "CLEAR": 124,
+  "REASK": 1
+ },
+ "outcomes": {
+  "cleared": 124,
+  "fails_code": 1
+ },
+ "calls": 1,
+ "changed": 124,
+ "errors_in_outputs": 0,
+ "blocks": [
+  {
+   "field": "eatType",
+   "verdict": "bad_format",
+   "case": "reply",
+   "kind": "code",
+   "action": "CLEAR",
+   "cells": 1,
+   "outcomes": {
+    "cleared": 1
+   }
+  },
+  {
+   "field": "eatType",
+   "verdict": "not_in_vocabulary",
+   "case": "",
+   "kind": "code",
+   "action": "CLEAR",
+   "cells": 1,
+   "outcomes": {
+    "cleared": 1
+   }
+  },
+  {
+   "field": "eatType",
+   "verdict": "unanchored_label",
+   "case": "",
+   "kind": "lexical",
+   "action": "CLEAR",
+   "cells": 14,
+   "outcomes": {
+    "cleared": 14
+   }
+  },
+  {
+   "field": "food",
+   "verdict": "not_in_vocabulary",
+   "case": "",
+   "kind": "code",
+   "action": "CLEAR",
+   "cells": 2,
+   "outcomes": {
+    "cleared": 2
+   }
+  },
+  {
+   "field": "food",
+   "verdict": "unanchored_label",
+   "case": "",
+   "kind": "lexical",
+   "action": "CLEAR",
+   "cells": 17,
+   "outcomes": {
+    "cleared": 17
+   }
+  },
+  {
+   "field": "priceRange",
+   "verdict": "not_in_vocabulary",
+   "case": "",
+   "kind": "code",
+   "action": "CLEAR",
+   "cells": 3,
+   "outcomes": {
+    "cleared": 3
+   }
+  },
+  {
+   "field": "priceRange",
+   "verdict": "unanchored_label",
+   "case": "",
+   "kind": "lexical",
+   "action": "CLEAR",
+   "cells": 36,
+   "outcomes": {
+    "cleared": 36
+   }
+  },
+  {
+   "field": "customerRating",
+   "verdict": "unanchored_label",
+   "case": "",
+   "kind": "lexical",
+   "action": "CLEAR",
+   "cells": 16,
+   "outcomes": {
+    "cleared": 16
+   }
+  },
+  {
+   "field": "area",
+   "verdict": "not_in_vocabulary",
+   "case": "",
+   "kind": "code",
+   "action": "CLEAR",
+   "cells": 1,
+   "outcomes": {
+    "cleared": 1
+   }
+  },
+  {
+   "field": "area",
+   "verdict": "unanchored_label",
+   "case": "",
+   "kind": "lexical",
+   "action": "CLEAR",
+   "cells": 10,
+   "outcomes": {
+    "cleared": 10
+   }
+  },
+  {
+   "field": "familyFriendly",
+   "verdict": "unanchored_label",
+   "case": "",
+   "kind": "lexical",
+   "action": "CLEAR",
+   "cells": 23,
+   "outcomes": {
+    "cleared": 23
+   }
+  },
+  {
+   "field": "near",
+   "verdict": "bad_format",
+   "case": "length",
+   "kind": "code",
+   "action": "REASK",
+   "cells": 1,
+   "rule_id": "bad_format-entity_name-01",
+   "instruction": "Answer in at most 6 words.",
+   "prompt_sha8": "5040f251",
+   "outcomes": {
+    "fails_code": 1
+   }
+  }
+ ]
+}

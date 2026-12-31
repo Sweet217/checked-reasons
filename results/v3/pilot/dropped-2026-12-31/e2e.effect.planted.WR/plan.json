@@ -1,0 +1,116 @@
+{
+ "format": "checked-reasons/repair-plan/1",
+ "task": "e2e",
+ "variant": "planted",
+ "plan": "default",
+ "source": "template",
+ "blocks": [
+  {
+   "field": "eatType",
+   "verdict": "bad_format",
+   "case": "reply",
+   "kind": "code",
+   "action": "CLEAR",
+   "cells": 1
+  },
+  {
+   "field": "eatType",
+   "verdict": "not_in_vocabulary",
+   "case": "",
+   "kind": "code",
+   "action": "CLEAR",
+   "cells": 1
+  },
+  {
+   "field": "eatType",
+   "verdict": "unanchored_label",
+   "case": "",
+   "kind": "lexical",
+   "action": "CLEAR",
+   "cells": 14
+  },
+  {
+   "field": "food",
+   "verdict": "not_in_vocabulary",
+   "case": "",
+   "kind": "code",
+   "action": "CLEAR",
+   "cells": 2
+  },
+  {
+   "field": "food",
+   "verdict": "unanchored_label",
+   "case": "",
+   "kind": "lexical",
+   "action": "CLEAR",
+   "cells": 17
+  },
+  {
+   "field": "priceRange",
+   "verdict": "not_in_vocabulary",
+   "case": "",
+   "kind": "code",
+   "action": "CLEAR",
+   "cells": 3
+  },
+  {
+   "field": "priceRange",
+   "verdict": "unanchored_label",
+   "case": "",
+   "kind": "lexical",
+   "action": "CLEAR",
+   "cells": 36
+  },
+  {
+   "field": "customerRating",
+   "verdict": "unanchored_label",
+   "case": "",
+   "kind": "lexical",
+   "action": "CLEAR",
+   "cells": 16
+  },
+  {
+   "field": "area",
+   "verdict": "not_in_vocabulary",
+   "case": "",
+   "kind": "code",
+   "action": "CLEAR",
+   "cells": 1
+  },
+  {
+   "field": "area",
+   "verdict": "unanchored_label",
+   "case": "",
+   "kind": "lexical",
+   "action": "CLEAR",
+   "cells": 10
+  },
+  {
+   "field": "familyFriendly",
+   "verdict": "unanchored_label",
+   "case": "",
+   "kind": "lexical",
+   "action": "CLEAR",
+   "cells": 23
+  },
+  {
+   "field": "near",
+   "verdict": "bad_format",
+   "case": "length",
+   "kind": "code",
+   "action": "REASK",
+   "cells": 1,
+   "rule_id": "bad_format-entity_name-01",
+   "instruction": "Answer in at most 6 words.",
+   "prompt_sha8": "5040f251"
+  }
+ ],
+ "sources": {
+  "base": {
+   "run": "e2e.effect.planted.BASE",
+   "path": "results/v3/pilot/e2e.effect.planted.BASE/outputs_heldout.jsonl",
+   "sha256": "b96f6386463a0e9bea993c6b0ebbd0dd92456cacdb7831119b48c84f38ef8f31",
+   "seal_sha256": null
+  }
+ }
+}

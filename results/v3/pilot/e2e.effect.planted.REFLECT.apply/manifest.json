@@ -1,0 +1,30 @@
+{
+ "format": "checked-reasons/pilot/1",
+ "run_id": "e2e.effect.planted.REFLECT.apply",
+ "task": "e2e",
+ "condition": "REFLECT",
+ "variant": "planted",
+ "split": "effect",
+ "pilot": true,
+ "items": 74,
+ "items_sha256": "6bed56e1ebbe4ef3a8b28f26d6daec0601d182033cff217b44d35a7f971491ec",
+ "config_sha256": "843a89bb9d11f2e29bfe24b78e75b75afaa9b802fcfec5ce5f3f744be60e7b29",
+ "task_model": "qwen2.5:1.5b",
+ "errors": 0,
+ "parse": {
+  "items": 74,
+  "failed": 0,
+  "share": 0.0,
+  "max": 0.05,
+  "passed": true
+ },
+ "source": {
+  "run": "e2e.effect.planted.REFLECT",
+  "kind": "system"
+ },
+ "prompt_changed": true,
+ "status": "finished",
+ "started": "2026-12-31T15:33:46-0600",
+ "finished": "2026-12-31T15:34:28-0600",
+ "experiment": "pilot/e2e.effect.planted.REFLECT.apply"
+}

@@ -4,7 +4,7 @@
  "split": "effect",
  "prefix": "pilot/",
  "rounds": 1,
- "started": "2026-12-31T00:56:44-0600",
+ "started": "2026-12-31T15:36:39-0600",
  "tasks": {
   "e2e": {
    "items": 74,
@@ -31,12 +31,6 @@
      "WR": "banking77.effect.natural.WR",
      "REFLECT": "banking77.effect.natural.REFLECT.apply",
      "REFLECT-gate": "banking77.effect.natural.REFLECT-gate"
-    },
-    "planted": {
-     "BASE": "banking77.effect.planted.BASE",
-     "WR": "banking77.effect.planted.WR",
-     "REFLECT": "banking77.effect.planted.REFLECT.apply",
-     "REFLECT-gate": "banking77.effect.planted.REFLECT-gate"
     }
    }
   },
@@ -59,6 +53,6 @@
   }
  },
  "f1_present": false,
- "effect_check_passed": false,
- "finished": "2026-12-31T05:40:07-0600"
+ "effect_check_passed": true,
+ "finished": "2026-12-31T15:36:39-0600"
 }

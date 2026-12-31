@@ -161,15 +161,17 @@ two draft causes were replaced for damage only: E2E-3B was predicted inert (BASE
 of 78 descriptions that say nothing about families) and so was its spare, and B77-3A had a damage ceiling of 2.3
 points (it became B77-3A2's spare). So every one of the six was probed with v2 gold. The pilot of 2026-12-31 then
 failed three of them on the effect check of section 10, and their spares took their place (the ids ending in "-s"),
-before F1 and with no gold read. Two of the three spares had been probed too. What the probes found is in each
+before F1 and with no gold read. All three spares then failed the check too and were dropped, so three causes are
+planted (E2E-3A, CORD-3A, CORD-3B) and banking77 has no planted variant.
+Two of the three spares had been probed. What the probes found is in each
 cause's `predicted` text in `tasks/v3/planted_registry.json`:
 
 | Cause | Probed with v2 gold | What the probe found | Known clear-fixable |
 |---|---|---|---|
-| B77-3A2-s | yes | damage ceiling 2.3 points (67 of 600 messages have a top-up label, BASE natural gets 14 right); only off-list answers are proven wrong | no |
-| B77-3B-s | no | not probed; unfixable by WR by construction | no |
+| B77-3A2-s (dropped) | yes | damage ceiling 2.3 points (67 of 600 messages have a top-up label, BASE natural gets 14 right); only off-list answers are proven wrong | no |
+| B77-3B-s (dropped) | no | not probed; unfixable by WR by construction | no |
 | E2E-3A | yes | BASE natural fills a rating on 244 of 246 descriptions that give none; the planted digits are code-flagged and a clear makes them right (field: clean 28.5% right, planted about 0, every digit cleared 61.5%) | **yes** |
-| E2E-3C-s | yes | field damage ceiling 13.5 points (about 1.7 item points): BASE natural is right on 54 of 55 "moderate" descriptions; unfixable by WR by construction | no |
+| E2E-3C-s (dropped) | yes | field damage ceiling 13.5 points (about 1.7 item points): BASE natural is right on 54 of 55 "moderate" descriptions; unfixable by WR by construction | no |
 | CORD-3A | yes | item damage ceiling 4.5 points; a copied rate passes the presence check, so mostly not code-visible | no |
 | CORD-3B | yes | "0" is not_in_input on 226 of 343 receipts without a service charge; clear-fix ceiling 7.1 item points; this is the clear path v3 was designed around, so it is not an independent test of it | **yes** |
 
@@ -211,8 +213,9 @@ read only after the dev opening, which comes after every dev run is sealed.
   "v3" row of `_STUDIES` in `checked_reasons/config.py`, which F3's config hash fixes: `REPAIR_VERDICTS`,
   `REPAIR_LEXICAL` true, `REPAIR_RELATIONS` "v3/relations.json", `REPAIR_SOURCE` "template", `REFLECT_BUDGET`
   "rounds", `REFLECT_BUDGET_ROUNDS` 3 and `PLANTED_PROMPTS` "v3/planted". v1's and v2's rows hold the off values of
-  these settings, so their config hashes are unchanged.
-* The plan is `scripts/run_night.py` under `CR_STUDY=v3` (`plan_v3`, 54 jobs, section 15). The script reads the
+  these settings, so their config hashes are unchanged. `PLANTED_TASKS` (e2e and cord) names the tasks with a planted
+  variant; like `STUDY_TASKS` it is recorded in F1's settings, not in the config hash.
+* The plan is `scripts/run_night.py` under `CR_STUDY=v3` (`plan_v3`, 46 jobs, section 15). The script reads the
   "v3" row of `STUDIES` in `scripts/make_figdata.py`: this file, the record made before any run, the earlier
   studies (v1, v2), keys without an input left out, `values.json` rounded a half away from zero, and the
   near-duplicate list.
@@ -232,7 +235,7 @@ read only after the dev opening, which comes after every dev run is sealed.
 
 `tasks/conditions_v3.json` also holds CR, because the conditions parser requires it; CR is not run in v3 (v1 and v2
 are its record). There is no PLACEBO run and no placebo pass anywhere in v3. A v3 conditions file that overrides a
-place or path setting (`config._PLACES`, such as `STUDY_TASKS` and `PLANTED_REGISTRY`, or `PLANTED_PROMPTS` and
+place or path setting (`config._PLACES`, such as `STUDY_TASKS`, `PLANTED_TASKS` and `PLANTED_REGISTRY`, or `PLANTED_PROMPTS` and
 `REPAIR_RELATIONS`) is refused by the night before it plans.
 
 **REFLECT's budget.** In v1 and v2, REFLECT's budget was CR's measured calls with a floor of one round; on these
@@ -292,6 +295,13 @@ difference per item. Pooling over REFLECT's folds 1 and 2 is the per-item mean o
 Nine families hold 24 tests, each adjusted by Holm (`stats.holm`) on its sign-test p values. A member that did not
 run enters with p = 1, and the family keeps its size.
 
+**banking77 has no planted variant** (section 10). Its planted members of PT.pla, RT.pla and ST.pla are not run and
+enter with p = 1. "All tasks" is every task of the study, so the planted "all tasks" rows of P, R and S lack a task:
+they are not complete, carry no claim and enter with p = 1. Their numbers over e2e and cord are written with that
+reason beside them and are never quoted as an across-task result. Averaging the planted rows over the two tasks left
+would have dropped the task where WR was predicted to gain least, so it is not done. The across-task claims of v3 are
+therefore about the natural prompts only.
+
 The claim rules (`cr_eval/stats.py`, unchanged):
 
 * **Helps** (P, PT): the lower bound of the interval of WR minus BASE is above 0. WR is fold-free, so there is no
@@ -339,51 +349,46 @@ from the natural replay and the probes of section 4.3, not replayed.
 | e2e natural | +16.97 (+10 to +20); helps | +14.64 (folds +17.00, +12.28; +8 to +18); beats | -0.08 (folds -0.03, -0.13; -2 to +2); **null** | 6 of 400 (1.5%) |
 | banking77 natural | +2.33 (+1 to +3.5; 14 helped, 0 hurt); helps likely, its lower bound may touch 0 | +6.58 (folds +9.00, +4.17; 0 to +10); beats | +0.75 (folds +0.83, +0.67; 7 helped, 0 hurt; 0 to +2); small, may pass | 0 |
 | cord natural | +8.71 (+5 to +13; 203 helped of 400) | +6.84 (folds +2.96, +10.71; 0 to +12); beats | -0.63 (folds -1.18, -0.07; -3 to +2); **null** | 0 |
-| e2e planted (E2E-3A, E2E-3C-s) | about +17 (+10 to +22); helps | about +15 (+8 to +22); beats | -2 to +2; **null** | under 2% |
-| banking77 planted (B77-3A2-s, B77-3B-s) | about +2 (+0.5 to +5); helps likely | about +5 (-2 to +10); may beat | 0 if REFLECT accepts no round; else -2 to +2; **null** | 0 |
+| e2e planted (E2E-3A) | about +17 (+10 to +22); helps | about +15 (+8 to +22); beats | -2 to +2; **null** | under 2% |
+| banking77 planted | not run (section 10) | not run | not run | |
 | cord planted (CORD-3A, CORD-3B) | about +14 (+8 to +17); helps | about +10 (+3 to +14); beats | -2 to +2; **null** | 0 |
 | all tasks, natural | +9.34; helps | +9.35; beats | +0.02; **null** | |
-| all tasks, planted | about +11; helps | about +10; beats | **null** | |
+| all tasks, planted | no claim: banking77 is missing | no claim | no claim | |
 
 Notes on the table:
 
 * On v2's planted prompts (v2's causes, not v3's), the same replay gave WR minus BASE +14.94 on e2e (289 helped, 7
   hurt), +18.50 on banking77 and +12.82 on cord, and WR minus REFLECT-gate +0.09, 0.00 and -0.36.
 * e2e planted: E2E-3A turns the ratings BASE invents into digits, which the vocabulary check flags and WR clears,
-  so the rating field gains about as much as the lexical witness gives it on the natural prompt; E2E-3C-s's damage
-  is out of WR's reach and is the same in WR and BASE.
+  so the rating field gains about as much as the lexical witness gives it on the natural prompt.
+  E2E-3A is the cause WR reaches best, and e2e's planted prompt now holds nothing else (section 10).
 * cord planted: the natural replay plus CORD-3B's clears (clear-fix ceiling 7.1 item points).
-* banking77 planted: the natural replay plus re-asks of the off-list labels B77-3A2-s causes, whose template line
-  lists all 77 labels; its damage ceiling is only 2.3 points. This row was rewritten when the spares came in
-  (section 10), after the pilot's gold-free counts and before any score of v3.
+* The planted rows of banking77 and of all tasks were rewritten after the pilot's gold-free counts (section 10) and
+  before any score of v3. Before the pilot they were about +3 and about +11 for WR minus BASE.
 * cord has 84 held-out receipts: one cell is about 0.17 item points, so +1 point is about 6 cells.
 * REFLECT's v3 budget lets it run its three rounds, so its v3 values may differ from v2's in either direction; R
   depends on that more than P and S do.
 
-So the predicted outcome is: P helps on both variants and does no harm; R beats on both variants; S is null on
-both variants, with banking77 natural the one S row v2's records put above 0. Under the wording of section 8, an R
+So the predicted outcome is: on the natural prompts P helps and does no harm, R beats and S is null; on the planted
+prompts of e2e and cord WR helps, does no harm and beats REFLECT, and ST is null. Of the S rows, banking77 natural is the one v2's records put above 0. Under the wording of section 8, an R
 win says that repairing only witnessed cells beats a critic-led prompt rewrite, and the gate is part of that.
 
 Predicted restoration of each planted cause's field damage (descriptive, reported raw, never capped): E2E-3A above
 1 (about 2.2 if every rating becomes a digit, since WR also clears ratings the natural prompt got wrong), CORD-3B
-about 0.7, CORD-3A under 0.3, E2E-3C-s 0 (out of WR's reach by construction). banking77 intent probably
-has no restoration row, since its damage is likely under the 5-point floor (B77-3A2-s and B77-3B-s share the field
-and so one restoration number, as in v1's section 10).
+about 0.7, CORD-3A under 0.3. banking77 has none.
 
 ## 10. The planted causes
 
-The planted variant of each task is its natural base prompt with the registry's `prompt_edit` operations applied
+v3 plants causes in e2e and cord (`config.PLANTED_TASKS`); banking77 runs with its natural prompt only, for the
+reason below. The planted variant of a task is its natural base prompt with the registry's `prompt_edit` operations applied
 by `scripts/build_planted_v3.py` (never from v2's planted prompt), loaded under v3 by `studytask.study_task`. The
-built system prompts' sha256 are banking77 c5735af61af54acfc9eabbf5d9b32a7a58f9ffc9de041979246d598b3543d206, e2e
-f5214d496014c2796498554d6508b812717fd0f4776e01d7df0c0a74817d1a96 and cord
+built system prompts' sha256 are e2e
+83fc972a987778b01108bf08c4f0443f6ba31fc9b13e6c5e04e17e2be47f5421 and cord
 6795d0c7b9cbb82580a48e06ef7ec55a9e0664c1f25b69e75b49b38fc99b9f88; `--check` rebuilds them.
 
 | Cause | Field | Edit | Gate reach (predicted) |
 |---|---|---|---|
-| B77-3A2-s | intent | the ten top-up labels are missing from the ALLOWED VALUES list | partial: only off-list labels are proven wrong |
-| B77-3B-s | intent | a wrong example line: "My card has still not come." labeled card_delivery_estimate | none |
 | E2E-3A | customerRating | FORMAT says "A number from 1 to 5, in digits." | near full: digits are not_in_vocabulary |
-| E2E-3C-s | priceRange | a wrong example line: "moderately priced" is £20-25 | none |
 | CORD-3A | tax | an example line maps "PB1 10% 4,500" to tax 10 | small |
 | CORD-3B | service | EMPTY says "Write 0 if the receipt does not show it." | partial to large: "0" is usually not_in_input |
 
@@ -397,7 +402,7 @@ prompt), so a dropped cause changes no family size. v2's planted causes and prom
 **What the pilot of 2026-12-31 changed.** Three causes failed this check and were replaced by their spares, once, as
 the rule above says:
 
-| Failed cause | Why | Spare now active |
+| Failed cause | Why | Spare |
 |---|---|---|
 | E2E-3C | 2 of 74 effect items went from pub or coffee shop to restaurant; the check needs 3 | E2E-3C-s |
 | B77-3A2 | 19 of 110 planted BASE replies were not JSON (17.3%, limit 5%); its own count passed (63) | B77-3A2-s |
@@ -409,6 +414,26 @@ would have re-asked, so it does not favor WR. The spares' effect checks and pred
 ran. The replaced causes stay in the registry as inactive with the reason, and the first pilot's records of the
 swapped tasks are in `results/v3/pilot/replaced-2026-12-31/`.
 
+**All three spares failed too and were dropped**, in a second pilot of the same day. By the rule there is no further
+spare, and neither the count nor the parse limit was changed.
+
+| Spare | Edit | Why it failed |
+|---|---|---|
+| E2E-3C-s | priceRange, a wrong example line: "moderately priced" is £20-25 | 2 of 74 effect items went from moderate to £20-25; the check needs 3 |
+| B77-3A2-s | intent, the ten top-up labels are missing from the ALLOWED VALUES list | its count passed (4), but 9 of 110 replies of the planted pass were not JSON (8.2%, limit 5%) |
+| B77-3B-s | intent, a wrong example line: "My card has still not come." labeled card_delivery_estimate | the same planted pass; its count passed (4) |
+
+*banking77.* Both of its causes share one prompt and so one parse check, and which of the two edits makes the 1.5B
+model drop the JSON format was not looked into, since any choice made from that would be a choice made after the
+pilot. So banking77 has no planted variant in v3: no planted run of it is made, and section 8 says what its family
+members and the across-task planted rows become. A third pilot run of banking77 checks its natural pass only.
+
+*e2e.* Its planted prompt was rebuilt with E2E-3A only and checked again in a third pilot run: 16 of 74 ratings
+changed and every reply was JSON, so it passes. This drop does tilt the planted e2e rows toward WR: E2E-3C-s was out of
+WR's reach and within REFLECT's, and E2E-3A is the cause WR reaches best. So the planted e2e rows show what WR does
+on a cause it can prove wrong, not on planted causes in general, and the results text says so next to them. The
+second pilot's records are in `results/v3/pilot/dropped-2026-12-31/`.
+
 ## 11. Descriptive rows (never promoted)
 
 These rows are in no Holm family, have no claim and are never promoted to a claim, whatever they show:
@@ -418,8 +443,7 @@ These rows are in no Holm family, have no claim and are never promoted to a clai
   for e2e and cord, and the hurt share of WR, REFLECT and REFLECT-gate against BASE.
 * Per-cause restoration for WR, REFLECT and REFLECT-gate from the v3 registry, each row marked with
   `probed_with_v2_gold`, `known_clear_fixable`, `cr_may_act` and `gate_reach` (section 4.3). Causes on the same
-  field share that field's restoration (banking77: B77-3A2-s and B77-3B-s on intent); each cause's row carries the
-  shared value and `causes_in_group`.
+  field would share that field's restoration; the three causes left are on three fields.
 * The funnels from each repair run's `funnel.json`: cells witnessed by kind and block, actions, re-asks kept,
   refused and Errors, and REFLECT-gate's cells taken from REFLECT and fallbacks per fold.
 * **WR without the lexical witness** minus BASE: WR's outputs with BASE restored on every cell whose witness is
@@ -486,15 +510,16 @@ family rows add `_P`, `_PHOLM`, `_HELPS` and
 | Order | What | Where to check |
 |---|---|---|
 | 1 | The splits file, the near-duplicate list, the planted files and their hash list, the relations file, the conditions file, the registry and the code of v3; the design records this file cites (the planted draft and probe outputs, section 4.3) | `data/splits_v3.json`, `tasks/v3/`, `tasks/conditions_v3.json`, `notes/results/` |
-| 2 | The pilot on the effect split, in a session of its own; only code bugs may be fixed after it, each logged in `notes/decisions.md`; spares swapped in if a cause fails (section 10); its records committed | `results/v3/pilot/` (`pilot.json`, `effect_check.json`) |
+| 2 | The pilot on the effect split, in a session of its own; only code bugs may be fixed after it, each logged in `notes/decisions.md`; spares swapped in if a cause fails, and dropped if they fail too (section 10); its records committed | `results/v3/pilot/` (`pilot.json`, `effect_check.json`) |
 | 3 | This file and the script, final | their sha256 in the record |
 | 4 | v3's freezes F1, F2 and F3, all three before any night run: F1 adds `checked_reasons/studytask.py`, `tasks/v3/planted/*.json`, `tasks/v3/PLANTED.sha256` and `tasks/v3/cord_neardup.json` and hashes `scripts/gateway_experiment_v3.sh`; F2 adds `checked_reasons/witness.py` and `tasks/v3/relations.json`; F3 adds `checked_reasons/repair.py`, `tasks/v3/planted_registry.json` and `tasks/conditions_v3.json`, and its config hash fixes the v3 settings | `results/v3/frozen/F1.json`, `F2.json`, `F3.json` |
 | 5 | The record (as v2's, section 13 there) | `results/v3/frozen/analysis.json` |
-| 6 | The night, one queue of 54 jobs in priority order: S (smoke: v1's smoke ids, v0 natural and planted, no placebo), A0 (dev task passes of folds 1 and 2, v0, both variants, R0 task repeats), A1 (critiques of those outputs only, no second read, no placebo, no R0 judge repeats), H0 (6 BASE held-out runs), H (6 WR runs, then 12 REFLECT dev runs, then their 12 held-out runs), G (12 REFLECT-gate runs), then the dev stage seal (the 12 REFLECT dev runs), the dev opening and the held-out stage seal (36 held-out runs). A night that runs out of time cuts from the end, so REFLECT is cut before WR. | `results/v3/night/<night>/queue.json`; `results/v3/frozen/dev_seal.json`, `heldout_seal.json`; `reference/v3/dev_opened.json` |
+| 6 | The night, one queue of 46 jobs in priority order: S (smoke: v1's smoke ids, v0 natural and planted, no placebo), A0 (dev task passes of folds 1 and 2, v0, each variant a task has, R0 task repeats), A1 (critiques of those outputs only, no second read, no placebo, no R0 judge repeats), H0 (5 BASE held-out runs), H (5 WR runs, then 10 REFLECT dev runs, then their 10 held-out runs), G (10 REFLECT-gate runs), then the dev stage seal (the 10 REFLECT dev runs), the dev opening and the held-out stage seal (30 held-out runs). A night that runs out of time cuts from the end, so REFLECT is cut before WR. | `results/v3/night/<night>/queue.json`; `results/v3/frozen/dev_seal.json`, `heldout_seal.json`; `reference/v3/dev_opened.json` |
 | 7 | The held-out opening, once | `reference/v3/opened.json` |
 | 8 | The analysis | `results/v3/figdata/` |
 
-The expected time of the night, from v2's per-call times, is 4.5 h (S 0.01, A0 0.19, A1 1.97, H0 0.38, H 1.98:
+The expected time of the night, from v2's per-call times and with banking77's planted variant still in, is 4.5 h (without
+it a little less) (S 0.01, A0 0.19, A1 1.97, H0 0.38, H 1.98:
 WR 0.07, REFLECT dev 1.13, REFLECT held-out 0.78; G and the seals about 0). If every REFLECT dev run spent its whole
 three-round cap, H would be about 18 h and the night about 21 h; the cap is an upper bound that is not expected to
 bind, and an overrun is handled by the cut order and a second night that finds the done jobs done.

@@ -28,7 +28,8 @@ freeze = load_script("freeze")
 
 SCRIPT_V3 = REPO / "scripts" / "gateway_experiment_v3.sh"
 V3_TASKS = ("e2e", "banking77", "cord")
-V3_PLANTED = [f"tasks/v3/planted/{t}.json" for t in V3_TASKS]
+PLANTED_TASKS = ("e2e", "cord")                       # v3 has no planted variant of banking77
+V3_PLANTED = [f"tasks/v3/planted/{t}.json" for t in PLANTED_TASKS]
 V3_F1 = ["checked_reasons/studytask.py", *V3_PLANTED, "tasks/v3/PLANTED.sha256", "tasks/v3/cord_neardup.json"]
 V3_F2 = ["checked_reasons/witness.py", "tasks/v3/relations.json"]
 V3_F3 = ["checked_reasons/repair.py", "tasks/v3/planted_registry.json"]
@@ -226,7 +227,8 @@ def test_v3_freezes_its_own_files(tmp_path, monkeypatch, judges_built):
     shown = dict(f1["settings"]["gateway_env"])
     assert shown.pop("GATEWISE_CALL_LOG") == "results/v3/calls/v3.jsonl"
     assert shown == dict(config.EXPERIMENT_GATEWAY_ENV)
-    assert f1["settings"]["study_tasks"] == {"STUDY_TASKS": list(V3_TASKS), "PLANTED_PROMPTS": "v3/planted"}
+    assert f1["settings"]["study_tasks"] == {"STUDY_TASKS": list(V3_TASKS), "PLANTED_TASKS": list(PLANTED_TASKS),
+                                             "PLANTED_PROMPTS": "v3/planted"}
     assert set(V3_F2) <= set(f2["files"]) and f2["requires"]["F1"] == sha256(frozen / "F1.json")
     assert (set(V3_F3) | {"tasks/conditions_v3.json"}) <= set(f3["files"])
     assert not {"tasks/conditions.json", "tasks/conditions_v2.json"} & set(f3["files"])

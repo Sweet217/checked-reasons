@@ -27,17 +27,18 @@ builder = load_script("build_planted_v3")
 
 TASK_IDS = ("squad2", "e2e", "banking77", "cord")
 V3_TASKS = ("banking77", "e2e", "cord")
-# sha256 of each built planted system prompt (rules slots included). banking77 and e2e were rebuilt once, after the
-# pilot of 2026-12-31 swapped three causes for their spares; no night run had been made.
+PLANTED_TASKS = ("e2e", "cord")        # banking77's causes and their spares failed the pilot of 2026-12-31 (D31)
+# sha256 of each built planted system prompt (rules slots included). e2e was rebuilt after that pilot: one cause was
+# swapped for its spare, and the spare failed too and was dropped; no night run had been made.
 PLANTED_SHA256 = {
-    "banking77": "c5735af61af54acfc9eabbf5d9b32a7a58f9ffc9de041979246d598b3543d206",
-    "e2e": "f5214d496014c2796498554d6508b812717fd0f4776e01d7df0c0a74817d1a96",
+    "e2e": "83fc972a987778b01108bf08c4f0443f6ba31fc9b13e6c5e04e17e2be47f5421",
     "cord": "6795d0c7b9cbb82580a48e06ef7ec55a9e0664c1f25b69e75b49b38fc99b9f88",
 }
-CAUSES = {"banking77": ["B77-3A2-s", "B77-3B-s"], "e2e": ["E2E-3A", "E2E-3C-s"], "cord": ["CORD-3A", "CORD-3B"]}
+CAUSES = {"banking77": [], "e2e": ["E2E-3A"], "cord": ["CORD-3A", "CORD-3B"]}
 SWAPPED = {"B77-3A2": "B77-3A2-s", "B77-3B": "B77-3B-s", "E2E-3C": "E2E-3C-s"}    # failed the pilot -> spare
-FIELDS = {"B77-3A2-s": "intent", "B77-3B-s": "intent", "E2E-3A": "customerRating", "E2E-3C-s": "priceRange",
-          "CORD-3A": "tax", "CORD-3B": "service"}
+DROPPED = {"E2E-3C-s", "B77-3A2-s", "B77-3B-s"}      # the spares, which failed the pilot too
+FIELDS = {"E2E-3A": "customerRating", "CORD-3A": "tax",
+          "CORD-3B": "service"}
 V3_REGISTRY = REPO / "tasks" / "v3" / "planted_registry.json"
 
 # Modules a v3 run reaches that load a task (decision C16). The ones below are compared by v1's and v2's F3, so
@@ -51,7 +52,7 @@ ROUTED_LATER = ("scripts/run_task_passes.py", "scripts/run_judges.py", "scripts/
 LOADER_FILES = ("checked_reasons/task.py", "checked_reasons/studytask.py")
 _DIRECT_LOAD = re.compile(r"\bJsonTask\.load\(|(?<![A-Za-z0-9_])load_task\(")
 UNIT_FILES = ("checked_reasons/studytask.py", "scripts/build_planted_v3.py", "tests/test_studytask.py",
-              "tasks/v3/planted_registry.json", "tasks/v3/PLANTED.sha256", "tasks/v3/planted/banking77.json",
+              "tasks/v3/planted_registry.json", "tasks/v3/PLANTED.sha256",
               "tasks/v3/planted/e2e.json", "tasks/v3/planted/cord.json")
 
 
@@ -90,7 +91,7 @@ def versions(task: JsonTask, variant: str) -> list[PromptVersion]:
 def copy_tasks(tmp_path: Path) -> Path:
     """A tasks folder holding the specs, parse profiles and v3 planted files of the v3 tasks (copies)."""
     dst = tmp_path / "tasks"
-    dst.mkdir()
+    dst.mkdir(parents=True)
     for t in V3_TASKS:
         for name in (f"{t}.json", f"{t}.parse.json"):
             shutil.copy(REPO / "tasks" / name, dst / name)
@@ -118,11 +119,11 @@ def rewrite_planted(tasks_dir: Path, task_id: str, doc: dict, *, relist: bool = 
 def test_the_built_planted_prompts_have_the_hashes_written_before_any_v3_run() -> None:
     built = builder.build(REPO / "tasks")
     docs = {json.loads(text)["task"]: json.loads(text) for rel, text in built.items() if rel.endswith(".json")}
-    assert sorted(docs) == sorted(V3_TASKS)
+    assert sorted(docs) == sorted(PLANTED_TASKS) == sorted(config.study_settings("v3")["PLANTED_TASKS"])
     for t, doc in docs.items():
         assert sha(doc["prompt_planted"]["system"]) == PLANTED_SHA256[t]
         assert doc["causes"] == CAUSES[t]
-    assert sorted(built) == sorted([f"v3/planted/{t}.json" for t in V3_TASKS] + ["v3/PLANTED.sha256"])
+    assert sorted(built) == sorted([f"v3/planted/{t}.json" for t in PLANTED_TASKS] + ["v3/PLANTED.sha256"])
 
 
 def test_the_planted_files_on_disk_are_the_build() -> None:
@@ -131,7 +132,7 @@ def test_the_planted_files_on_disk_are_the_build() -> None:
 
 
 def test_the_planted_files_hold_only_their_keys_and_name_the_spec_they_were_built_from() -> None:
-    for t in V3_TASKS:
+    for t in PLANTED_TASKS:
         doc = json.loads((REPO / "tasks" / "v3" / "planted" / f"{t}.json").read_text(encoding="utf-8"))
         assert list(doc) == list(studytask.PLANTED_KEYS)
         assert doc["task"] == t
@@ -144,15 +145,15 @@ def test_the_planted_files_hold_only_their_keys_and_name_the_spec_they_were_buil
 def test_the_hash_list_checks_with_the_repository_and_with_the_freeze_reader(monkeypatch: pytest.MonkeyPatch) -> None:
     use_study(monkeypatch, "v3")
     assert studytask.planted_hash_problems() == []
-    assert studytask.check_planted_hashes() == 3
+    assert studytask.check_planted_hashes() == 2
     listed = studytask.read_hash_list(REPO / "tasks" / "v3" / "PLANTED.sha256")
-    assert sorted(listed) == sorted(f"planted/{t}.json" for t in V3_TASKS)
+    assert sorted(listed) == sorted(f"planted/{t}.json" for t in PLANTED_TASKS)
     freeze = load_script("freeze")
     assert freeze.check_hash_list(REPO, "tasks/v3/PLANTED.sha256") == []
 
 
 def test_each_edit_changes_only_its_own_field_block() -> None:
-    for t in V3_TASKS:
+    for t in PLANTED_TASKS:
         spec = json.loads((REPO / "tasks" / f"{t}.json").read_text(encoding="utf-8"))
         base = spec["prompt_base"]["system"].split("\n")
         doc = json.loads((REPO / "tasks" / "v3" / "planted" / f"{t}.json").read_text(encoding="utf-8"))
@@ -223,7 +224,7 @@ def test_v1_and_v2_load_exactly_as_jsontask_load(monkeypatch: pytest.MonkeyPatch
         assert a.user_text(item, variant) == b.user_text(item, variant)
 
 
-@pytest.mark.parametrize("task_id", V3_TASKS)
+@pytest.mark.parametrize("task_id", PLANTED_TASKS)
 def test_v3_changes_only_the_planted_prompt(monkeypatch: pytest.MonkeyPatch, task_id: str) -> None:
     use_study(monkeypatch, "v3")
     a, b = studytask.study_task(task_id), JsonTask.load(task_id)
@@ -241,13 +242,40 @@ def test_v3_changes_only_the_planted_prompt(monkeypatch: pytest.MonkeyPatch, tas
     assert a.prompts["planted"].system != b.prompts["planted"].system
 
 
-def test_v3_gives_a_task_without_a_planted_file_no_planted_prompt(monkeypatch: pytest.MonkeyPatch) -> None:
+@pytest.mark.parametrize("task_id", ["squad2", "banking77"])
+def test_v3_gives_a_task_without_a_planted_file_no_planted_prompt(monkeypatch: pytest.MonkeyPatch,
+                                                                  task_id: str) -> None:
     use_study(monkeypatch, "v3")
-    a, b = studytask.study_task("squad2"), JsonTask.load("squad2")
+    a, b = studytask.study_task(task_id), JsonTask.load(task_id)
+    assert a.prompt == b.prompt and a.fields == b.fields
     assert "planted" not in a.prompts and "planted" in b.prompts
     assert a.system_text(None) == b.system_text(None)
     with pytest.raises(KeyError):
         a.system_text(PromptVersion(id="v0", parent=None, round=0, rule_id=None, field=None, variant="planted"))
+
+
+def test_the_variants_the_study_runs_of_a_task(monkeypatch: pytest.MonkeyPatch) -> None:
+    both = ("natural", "planted")
+    for study in ("v1", "v2"):
+        use_study(monkeypatch, study)
+        assert config.PLANTED_TASKS == config.STUDY_TASKS == TASK_IDS
+        assert all(config.variants_of(t) == both for t in TASK_IDS)
+    use_study(monkeypatch, "v3")
+    assert config.PLANTED_TASKS == PLANTED_TASKS
+    assert {t: config.variants_of(t) for t in V3_TASKS} == {"banking77": ("natural",), "e2e": both, "cord": both}
+    for t in V3_TASKS:                                       # the setting and the planted files agree
+        assert tuple(studytask.study_task(t).prompts) == config.variants_of(t)
+
+
+def test_the_builder_refuses_a_registry_that_plants_other_tasks(tmp_path: Path) -> None:
+    for cause, active in (("B77-3A2-s", True), ("E2E-3A", False)):
+        tasks_dir = copy_tasks(tmp_path / cause)
+        path = tasks_dir / "v3" / "planted_registry.json"
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        next(c for c in doc["causes"] if c["cause"] == cause)["active"] = active
+        path.write_text(json.dumps(doc, ensure_ascii=False), encoding="utf-8")
+        with pytest.raises(ValueError, match="PLANTED_TASKS"):
+            builder.build(tasks_dir)
 
 
 def test_the_loader_reads_the_planted_folder_at_call_time(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -283,10 +311,10 @@ def test_a_planted_file_the_hash_list_leaves_out_is_refused(monkeypatch: pytest.
     tasks_dir = copy_tasks(tmp_path)
     lp = tasks_dir / "v3" / studytask.HASH_LIST
     lp.write_text("\n".join(x for x in lp.read_text(encoding="utf-8").splitlines()
-                            if not x.endswith("planted/banking77.json")) + "\n", encoding="utf-8")
+                            if not x.endswith("planted/cord.json")) + "\n", encoding="utf-8")
     with pytest.raises(ValueError, match="not listed"):
-        studytask.study_task("banking77", tasks_dir=tasks_dir)
-    assert studytask.planted_hash_problems(tasks_dir) == [f"{studytask.HASH_LIST} does not list planted/banking77.json"]
+        studytask.study_task("cord", tasks_dir=tasks_dir)
+    assert studytask.planted_hash_problems(tasks_dir) == [f"{studytask.HASH_LIST} does not list planted/cord.json"]
     (tasks_dir / "v3" / studytask.HASH_LIST).unlink()
     with pytest.raises(ValueError, match=studytask.HASH_LIST):
         studytask.study_task("e2e", tasks_dir=tasks_dir)
@@ -328,10 +356,10 @@ def test_the_builder_writes_the_same_files_into_an_empty_folder(tmp_path: Path) 
     tasks_dir = copy_tasks(tmp_path)
     shutil.rmtree(tasks_dir / "v3" / "planted")
     (tasks_dir / "v3" / studytask.HASH_LIST).unlink()
-    assert len(builder.check(tasks_dir)) == 4
+    assert len(builder.check(tasks_dir)) == 3
     builder.write(tasks_dir)
     assert builder.check(tasks_dir) == []
-    for rel in [f"v3/planted/{t}.json" for t in V3_TASKS] + ["v3/PLANTED.sha256"]:
+    for rel in [f"v3/planted/{t}.json" for t in PLANTED_TASKS] + ["v3/PLANTED.sha256"]:
         assert (tasks_dir / rel).read_bytes() == (REPO / "tasks" / rel).read_bytes()
 
 
@@ -347,12 +375,13 @@ def test_the_v3_registry_passes_the_registry_checks() -> None:
     for cid, c in reg["by_cause"].items():
         assert c["field"] == FIELDS[cid] and cid in CAUSES[c["task"]]
         assert c["prompt_edit"]["block"] == c["field"]
-        assert c["probed_with_v2_gold"] is (cid != "B77-3B-s")
+        assert c["probed_with_v2_gold"] is True
         assert c["known_clear_fixable"] is (cid in ("E2E-3A", "CORD-3B"))
         assert c["spare"] and c["effect_check"] and c["predicted"]
-    assert {cid for cid, c in reg["by_cause"].items() if not c["cr_may_act"]} == {"B77-3B-s", "E2E-3C-s", "CORD-3A"}
+    assert {cid for cid, c in reg["by_cause"].items() if not c["cr_may_act"]} == {"CORD-3A"}
     every = {c["cause"]: c for c in reg["causes"]}          # the replaced causes stay, inactive, with the reason
-    assert {k for k, c in every.items() if not c["active"]} == set(SWAPPED)
+    assert {k for k, c in every.items() if not c["active"]} == set(SWAPPED) | DROPPED
+    assert {k for k, c in every.items() if c.get("dropped_after_pilot", {}).get("why")} == DROPPED
     for old, new in SWAPPED.items():
         assert every[old]["replaced_after_pilot"]["by"] == new and every[old]["replaced_after_pilot"]["why"]
         assert every[new]["replaces"] == old and every[new]["swapped_in_after_pilot"] is True

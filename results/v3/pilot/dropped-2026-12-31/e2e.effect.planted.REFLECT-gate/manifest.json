@@ -1,0 +1,111 @@
+{
+ "format": "checked-reasons/heldout/1",
+ "run_id": "e2e.effect.planted.REFLECT-gate",
+ "task": "e2e",
+ "condition": "REFLECT-gate",
+ "variant": "planted",
+ "split": "effect",
+ "items": 74,
+ "items_sha256": "6bed56e1ebbe4ef3a8b28f26d6daec0601d182033cff217b44d35a7f971491ec",
+ "source": {
+  "kind": "repair",
+  "repair_source": "reflect",
+  "base": {
+   "run": "e2e.effect.planted.BASE",
+   "path": "results/v3/pilot/e2e.effect.planted.BASE/outputs_heldout.jsonl",
+   "sha256": "b96f6386463a0e9bea993c6b0ebbd0dd92456cacdb7831119b48c84f38ef8f31",
+   "seal_sha256": null
+  },
+  "wr": {
+   "run": "e2e.effect.planted.WR",
+   "path": "results/v3/pilot/e2e.effect.planted.WR/outputs_heldout.jsonl",
+   "sha256": "c21c885a8b34f6024fdb0daf2f26df941fd7188b2fa506c6d38f467783b24d9d",
+   "seal_sha256": null
+  },
+  "reflect": {
+   "run": "e2e.effect.planted.REFLECT.apply",
+   "path": "results/v3/pilot/e2e.effect.planted.REFLECT.apply/outputs_heldout.jsonl",
+   "sha256": "54992531208e38da736cfdb346a3c4f26d0e8907af4dc6cd7d4ee997df05b990",
+   "seal_sha256": null
+  }
+ },
+ "base": {
+  "run": "e2e.effect.planted.BASE",
+  "path": "results/v3/pilot/e2e.effect.planted.BASE/outputs_heldout.jsonl",
+  "sha256": "b96f6386463a0e9bea993c6b0ebbd0dd92456cacdb7831119b48c84f38ef8f31",
+  "seal_sha256": null
+ },
+ "prompt_sha8": "0e6766c2",
+ "config_sha256": "23c3ca83cad3b847b7dd26a020a3c8809bc14c9a90a98f147fbbc5cd33a439b2",
+ "task_model": "qwen2.5:1.5b",
+ "outputs": {
+  "total": {
+   "filled": 425,
+   "empty": 167,
+   "errors": 0,
+   "bad_format": 1
+  },
+  "by_field": {
+   "name": {
+    "filled": 74,
+    "empty": 0,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "eatType": {
+    "filled": 58,
+    "empty": 16,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "food": {
+    "filled": 43,
+    "empty": 31,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "priceRange": {
+    "filled": 35,
+    "empty": 39,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "customerRating": {
+    "filled": 61,
+    "empty": 13,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "area": {
+    "filled": 60,
+    "empty": 14,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "familyFriendly": {
+    "filled": 51,
+    "empty": 23,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "near": {
+    "filled": 43,
+    "empty": 31,
+    "errors": 0,
+    "bad_format": 1
+   }
+  }
+ },
+ "errors": 0,
+ "repair": {
+  "witnessed": 125,
+  "changed": 124,
+  "calls": 0,
+  "base_equal": true
+ },
+ "status": "finished",
+ "started": "2026-12-31T15:25:03-0600",
+ "finished": "2026-12-31T15:25:03-0600",
+ "experiment": "",
+ "pilot": true
+}

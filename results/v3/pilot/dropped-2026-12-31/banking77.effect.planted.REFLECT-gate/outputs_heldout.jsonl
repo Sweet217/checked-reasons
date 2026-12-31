@@ -1,0 +1,220 @@
+{"key": "train-00031::intent", "value": "card_delivery_estimate"}
+{"key": "train-00031::evidence", "value": "track the card"}
+{"key": "train-00083::intent", "value": "card_delivery_estimate"}
+{"key": "train-00083::evidence", "value": "Can I track the card"}
+{"key": "train-00164::intent", "value": "card_linking"}
+{"key": "train-00164::evidence", "value": "Can I link it back into the app?"}
+{"key": "train-00270::intent", "value": "card_linking"}
+{"key": "train-00270::evidence", "value": "get_physical_card"}
+{"key": "train-00293::intent", "value": "verify_source_of_funds"}
+{"key": "train-00293::evidence", "value": "Will my money be of equal value when I travel abroad?"}
+{"key": "train-00308::intent", "value": "card_delivery_estimate"}
+{"key": "train-00308::evidence", "value": "What's the process for exchanges?"}
+{"key": "train-00388::intent", "value": "supported_cards_and_currencies"}
+{"key": "train-00388::evidence", "value": "what are your exchange rates at"}
+{"key": "train-00421::intent", "value": "wrong_exchange_rate_for_cash_withdrawal"}
+{"key": "train-00421::evidence", "value": "The exchange rate was incorrect after purchasing an item."}
+{"key": "train-00477::intent", "value": "wrong_amount_of_cash_received"}
+{"key": "train-00477::evidence", "value": "I changed Russian Ruble into UK pounds but have been charged entirely too much!"}
+{"key": "train-00496::intent", "value": "verify_source_of_funds"}
+{"key": "train-00496::evidence", "value": "the exchange rate is wrong from something I got in another country"}
+{"key": "train-00501::intent", "value": "verify_source_of_funds"}
+{"key": "train-00501::evidence", "value": "The exchange rate you are using is really bad."}
+{"key": "train-00547::intent", "value": "transfer_fee_charged"}
+{"key": "train-00547::evidence", "value": "The exchange rate is incorrect for something I bought"}
+{"key": "train-00569::intent", "value": "wrong_exchange_rate_for_cash_withdrawal"}
+{"key": "train-00569::evidence", "value": "The exchange rate is wrong"}
+{"key": "train-00652::intent", "value": "transaction_charged_twice"}
+{"key": "train-00652::evidence", "value": "I have not purchased anything worth £1."}
+{"key": "train-00690::intent", "value": "transaction_charged_twice"}
+{"key": "train-00690::evidence", "value": "I was charged an additional $1."}
+{"key": "train-00724::intent", "value": "request_refund"}
+{"key": "train-00724::evidence", "value": "statement is showing an extra £1 charge"}
+{"key": "train-00814::intent", "value": "transfer_timing"}
+{"key": "train-00814::evidence", "value": "pending_transfer"}
+{"key": "train-00885::intent", "value": "get_disposable_virtual_card"}
+{"key": "train-00885::evidence", "value": "Can I have money in more than one currency in my account?"}
+{"key": "train-00915::intent", "value": "get_disposable_virtual_card"}
+{"key": "train-00915::evidence", "value": "currencies"}
+{"key": "train-00978::intent", "value": "get_disposable_virtual_card"}
+{"key": "train-00978::evidence", "value": "different currencies"}
+{"key": "train-00983::intent", "value": "supported_cards_and_currencies"}
+{"key": "train-00983::evidence", "value": "fiat_currency_support"}
+{"key": "train-01007::intent", "value": "card_delivery_estimate"}
+{"key": "train-01007::evidence", "value": "quickly"}
+{"key": "train-01510::intent", "value": "card_swallowed"}
+{"key": "train-01510::evidence", "value": "My card is stolen"}
+{"key": "train-01584::intent", "value": "age_limit"}
+{"key": "train-01584::evidence", "value": "What is the appropriate age for my child to be able to open an account?"}
+{"key": "train-01651::intent", "value": "age_limit"}
+{"key": "train-01651::evidence", "value": "What are the age limits for your service?"}
+{"key": "train-01663::intent", "value": "activate_my_card"}
+{"key": "train-01663::evidence", "value": "Can I make an account for my daughter?"}
+{"key": "train-01760::intent", "value": "card_swallowed"}
+{"key": "train-01760::evidence", "value": "Is there a number to call to get my pin unblocked?"}
+{"key": "train-01909::intent", "value": "balance_not_updated_after_bank_transfer"}
+{"key": "train-01909::evidence", "value": "Do I pay a fee for SEPA transfers?"}
+{"key": "train-02073::intent", "value": "card_payment_not_recognised"}
+{"key": "train-02073::evidence", "value": "I tried adding money to the card about 30 minutes ago and it is still pending."}
+{"key": "train-02118::intent", "value": "cancel_transfer"}
+{"key": "train-02118::evidence", "value": "can I cancel a transfer"}
+{"key": "train-02162::intent", "value": "cancel_transfer"}
+{"key": "train-02162::evidence", "value": "I realized I sent my payment to the wrong account number and made a typo"}
+{"key": "train-02248::intent", "value": "card_payment_fee_charged"}
+{"key": "train-02248::evidence", "value": "What is the greatest number of times that I can top-up?"}
+{"key": "train-02344::intent", "value": "request_refund"}
+{"key": "train-02344::evidence", "value": "didn't get all the cash I asked for"}
+{"key": "train-02374::intent", "value": "request_refund"}
+{"key": "train-02374::evidence", "value": "wrong_amount_of_cash_received"}
+{"key": "train-02455::intent", "value": "card_delivery_estimate"}
+{"key": "train-02455::evidence", "value": "ATM didn't give me what I asked for but my balance says it did"}
+{"key": "train-02675::intent", "value": "transfer_fee_charged"}
+{"key": "train-02675::evidence", "value": "I got charged for with a fee for paying with my card."}
+{"key": "train-02681::intent", "value": "transfer_fee_charged"}
+{"key": "train-02681::evidence", "value": "I don't usually have additional fees applied to my payments."}
+{"key": "train-02959::intent", "value": "card_acceptance"}
+{"key": "train-02959::evidence", "value": "What kinds of cards can I use to top up?"}
+{"key": "train-03020::intent", "value": "get_physical_card"}
+{"key": "train-03020::evidence", "value": "order_physical_card"}
+{"key": "train-03168::intent", "value": "request_refund"}
+{"key": "train-03168::evidence", "value": "top-up was returned"}
+{"key": "train-03248::intent", "value": "request_refund"}
+{"key": "train-03248::evidence", "value": "My top-up has been returned to my account."}
+{"key": "train-03312::intent", "value": "balance_not_updated_after_cheque_or_cash_deposit"}
+{"key": "train-03312::evidence", "value": "My balance has not changed, despite depositing a cheque."}
+{"key": "train-03420::intent", "value": "balance_not_updated_after_cheque_or_cash_deposit"}
+{"key": "train-03420::evidence", "value": "Can you tell me why a cheque deposit isn't showing in my balance?"}
+{"key": "train-03623::intent", "value": "verify_my_identity"}
+{"key": "train-03623::evidence", "value": "There is a payment done with my card which I definitely did not do."}
+{"key": "train-03635::intent", "value": "request_refund"}
+{"key": "train-03635::evidence", "value": "I have a confusing payment appear on my statement and I don't recognise it!"}
+{"key": "train-03724::intent", "value": "change_pin"}
+{"key": "train-03724::evidence", "value": "moved and need to change address"}
+{"key": "train-03783::intent", "value": "verify_my_identity"}
+{"key": "train-03783::evidence", "value": "Why is my identification required?"}
+{"key": "train-03915::intent", "value": "verify_my_identity"}
+{"key": "train-03915::evidence", "value": "I am not able to prove my identity"}
+{"key": "train-04019::intent", "value": "card_linking"}
+{"key": "train-04019::evidence", "value": "get_physical_card"}
+{"key": "train-04071::intent", "value": "card_linking"}
+{"key": "train-04071::evidence", "value": "Will my pin number be sent with my card?"}
+{"key": "train-04185::intent", "value": "supported_cards_and_currencies"}
+{"key": "train-04185::evidence", "value": "Do you take both Visa and Mastercard?"}
+{"key": "train-04544::intent", "value": "verify_my_identity"}
+{"key": "train-04544::evidence", "value": "I didn't make these transactions"}
+{"key": "train-04625::intent", "value": "card_delivery_estimate"}
+{"key": "train-04625::evidence", "value": "Where can I find an ATM?"}
+{"key": "train-04689::intent", "value": "request_refund"}
+{"key": "train-04689::evidence", "value": "disposable_card_limits"}
+{"key": "train-04739::intent", "value": "request_refund"}
+{"key": "train-04739::evidence", "value": "dispute a direct debit"}
+{"key": "train-04777::intent", "value": "Refund_not_showing_up"}
+{"key": "train-04777::evidence", "value": "unauthorized direct debit payment"}
+{"key": "train-04811::intent", "value": "cancel_transfer"}
+{"key": "train-04811::evidence", "value": "There is a payment showing in the app"}
+{"key": "train-04839::intent", "value": "request_refund"}
+{"key": "train-04839::evidence", "value": "reset my passcode"}
+{"key": "train-04888::intent", "value": "unable_to_verify_identity"}
+{"key": "train-04888::evidence", "value": "I can't access my account."}
+{"key": "train-04965::intent", "value": "card_payment_not_recognised"}
+{"key": "train-04965::evidence", "value": "withdrawal requested cancelled by the ATM"}
+{"key": "train-05048::intent", "value": "request_refund"}
+{"key": "train-05048::evidence", "value": "I tried to withdraw cash at an ATM and was denied."}
+{"key": "train-05080::intent", "value": "cash_withdrawal_not_recognised"}
+{"key": "train-05080::evidence", "value": "I can't get the ATM to give me any cash"}
+{"key": "train-05252::intent", "value": "lost_or_stolen_phone"}
+{"key": "train-05252::evidence", "value": "My phone was stolen"}
+{"key": "train-05337::intent", "value": "lost_or_stolen_phone"}
+{"key": "train-05337::evidence", "value": "Yesterday my phone was stolen from me :("}
+{"key": "train-05520::intent", "value": "request_refund"}
+{"key": "train-05520::evidence", "value": "I ordered an item but have not received it yet, wanting to cancel the order and receive a refund"}
+{"key": "train-05767::intent", "value": "request_refund"}
+{"key": "train-05767::evidence", "value": "I requested a refund from a seller a while ago, but when I check my statements it doesn't show up."}
+{"key": "train-05824::intent", "value": "Refund_not_showing_up"}
+{"key": "train-05824::evidence", "value": "Where is the refund on my statement?"}
+{"key": "train-05857::intent", "value": "card_payment_not_recognised"}
+{"key": "train-05857::evidence", "value": "I need help with my card, it keeps getting declined"}
+{"key": "train-05970::intent", "value": "card_payment_not_recognised"}
+{"key": "train-05970::evidence", "value": {"bad_format": "I tried several times to use my new card to pay for my gas at the Shell station in my neighborhood.", "witness": "21 words, over the limit of 20"}}
+{"key": "train-06097::intent", "value": "transfer_not_received_by_recipient"}
+{"key": "train-06097::evidence", "value": "I don't see a money transfer yet"}
+{"key": "train-06121::intent", "value": "transfer_not_received_by_recipient"}
+{"key": "train-06121::evidence", "value": "I already made it"}
+{"key": "train-06125::intent", "value": "transfer_not_received_by_recipient"}
+{"key": "train-06125::evidence", "value": "The seller of the items I bought online the other day hasn't received the EU transfer yet."}
+{"key": "train-06135::intent", "value": "transaction_charged_twice"}
+{"key": "train-06135::evidence", "value": "I'm still waiting for a money transfer to show"}
+{"key": "train-06161::intent", "value": "terminate_account"}
+{"key": "train-06161::evidence", "value": "I want to cancel my account."}
+{"key": "train-06183::intent", "value": "terminate_account"}
+{"key": "train-06183::evidence", "value": "I am not happy with your service"}
+{"key": "train-06418::intent", "value": "transaction_charged_twice"}
+{"key": "train-06418::evidence", "value": "I got double charged from something"}
+{"key": "train-06514::intent", "value": "request_refund"}
+{"key": "train-06514::evidence", "value": "Can you tell me how I would go about learning where my funds came from?"}
+{"key": "train-06539::intent", "value": "verify_my_identity"}
+{"key": "train-06539::evidence", "value": "need to verify source of funds"}
+{"key": "train-06718::intent", "value": "transfer_timing"}
+{"key": "train-06718::evidence", "value": "How long does transfer from the US take?"}
+{"key": "train-06829::intent", "value": "transfer_not_received_by_recipient"}
+{"key": "train-06829::evidence", "value": "received a returned payment that I made"}
+{"key": "train-06957::intent", "value": "change_pin"}
+{"key": "train-06957::evidence", "value": "can I change my PIN"}
+{"key": "train-07049::intent", "value": "transfer_not_received_by_recipient"}
+{"key": "train-07049::evidence", "value": "My account transfer was not cleared"}
+{"key": "train-07094::intent", "value": "transfer_into_account"}
+{"key": "train-07094::evidence", "value": "the transfer to an account wasn't allowed"}
+{"key": "train-07258::intent", "value": "request_refund"}
+{"key": "train-07258::evidence", "value": "I've used my account frequently over the last month and noticed an increase in fees."}
+{"key": "train-07335::intent", "value": "request_refund"}
+{"key": "train-07335::evidence", "value": "Salary in GBP has been received"}
+{"key": "train-07343::intent", "value": "request_refund"}
+{"key": "train-07343::evidence", "value": "Can i receive transfers from my employer to this account?"}
+{"key": "train-07371::intent", "value": "supported_cards_and_currencies"}
+{"key": "train-07371::evidence", "value": "Can I receive money in a different countries money?"}
+{"key": "train-07390::intent", "value": "change_pin"}
+{"key": "train-07390::evidence", "value": "GBP for my salary deposits"}
+{"key": "train-07443::intent", "value": "transfer_not_received_by_recipient"}
+{"key": "train-07443::evidence", "value": "Transfer has failed."}
+{"key": "train-07613::intent", "value": "transfer_into_account"}
+{"key": "train-07613::evidence", "value": {"bad_format": "intent\nevidence\ntransfer_into_account", "witness": "reply is not JSON"}}
+{"key": "train-07745::intent", "value": "verify_my_identity"}
+{"key": "train-07745::evidence", "value": "I have to verify my top-up card"}
+{"key": "train-07784::intent", "value": "verify_my_identity"}
+{"key": "train-07784::evidence", "value": "Verifying top-up cards necessary?"}
+{"key": "train-07790::intent", "value": "verify_my_identity"}
+{"key": "train-07790::evidence", "value": "Why is top-up verified?"}
+{"key": "train-08067::intent", "value": "get_physical_card"}
+{"key": "train-08067::evidence", "value": "physical card"}
+{"key": "train-08151::intent", "value": "get_physical_card"}
+{"key": "train-08151::evidence", "value": "cards available to order"}
+{"key": "train-08281::intent", "value": "card_payment_wrong_exchange_rate"}
+{"key": "train-08281::evidence", "value": "I wasn't applied the correct exchange rate when getting cash"}
+{"key": "train-08361::intent", "value": "wrong_exchange_rate_for_cash_withdrawal"}
+{"key": "train-08361::evidence", "value": "The exchange rate for foreign ATM currency is wrong."}
+{"key": "train-08417::intent", "value": "card_linking"}
+{"key": "train-08417::evidence", "value": "Please explain how I use the disposable cards?"}
+{"key": "train-08597::intent", "value": "cancel_transfer"}
+{"key": "train-08597::evidence", "value": "Looks like my top-up has been cancelled"}
+{"key": "train-08673::intent", "value": "balance_not_updated_after_bank_transfer"}
+{"key": "train-08673::evidence", "value": "I made a transfer but my balance hasn't been updated"}
+{"key": "train-08734::intent", "value": "transfer_not_received_by_recipient"}
+{"key": "train-08734::evidence", "value": "Why am I still waiting for a transfer?"}
+{"key": "train-08855::intent", "value": "request_refund"}
+{"key": "train-08855::evidence", "value": "I saw a cash withdrawal on my account that I didn't make."}
+{"key": "train-08909::intent", "value": "request_refund"}
+{"key": "train-08909::evidence", "value": "there's a cash withdrawal on my account that I didn't make"}
+{"key": "train-08992::intent", "value": "verify_source_of_funds"}
+{"key": "train-08992::evidence", "value": "wrong_amount_of_cash_received"}
+{"key": "train-09075::intent", "value": "card_payment_fee_charged"}
+{"key": "train-09075::evidence", "value": "If I use an international card to top up my account, do I have to pay extra?"}
+{"key": "train-09163::intent", "value": "card_payment_fee_charged"}
+{"key": "train-09163::evidence", "value": "What are the top up fees for using an European bank card?"}
+{"key": "train-09221::intent", "value": "activate_my_card"}
+{"key": "train-09221::evidence", "value": "Can I activate my card with the app?"}
+{"key": "train-09405::intent", "value": "transfer_fee_charged"}
+{"key": "train-09405::evidence", "value": "I got charged a fee that shouldn't be there from my cash"}
+{"key": "train-09897::intent", "value": "supported_cards_and_currencies"}
+{"key": "train-09897::evidence", "value": "Can you tell me the countries you operate in?"}
+{"key": "train-09969::intent", "value": "get_physical_card"}
+{"key": "train-09969::evidence", "value": "i want to get a card but i live in the US"}

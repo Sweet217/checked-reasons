@@ -416,6 +416,31 @@ def test_an_all_row_with_a_task_missing_neither_helps_nor_does_no_harm(v3, quiet
     assert whole["complete"] is True and (whole["helps"], whole["no_harm"]) == (True, True)
 
 
+def test_the_real_plan_has_no_planted_banking77_and_the_families_keep_their_size(v3, quiet):
+    """run_night's own v3 plan (config.PLANTED_TASKS: no planted banking77): 24 members in 9 families, the planted
+    members of banking77 and of all tasks enter with p = 1 and carry no claim, every other member is complete."""
+    conds = night.load_study_conditions(REPO / "tasks" / "conditions_v3.json")
+    jobs = [j for j in night.plan(conds) if j.condition]
+    ctx = make_ctx(jobs)
+    H = FakeHeldout(ctx, world_scores(jobs))
+    declared, vals = mf.Values(), mf.Values()
+    mf.declare_skeleton_v3(ctx, declared, "not run")
+    doc, _ = mf.compute_pairs_v3(ctx, H, vals)
+    fams = doc["families"]
+    assert list(fams) == FAMILY_ORDER and [len(fams[f]) for f in FAMILY_ORDER] == [2, 3, 3] * 3
+    gone = {(f, e["task"], e["variant"]) for f, es in fams.items() for e in es if e["missing"]}
+    assert gone == {(x, "ALL", "planted") for x in "PRS"} | {(f"{x}T.pla", "banking77", "planted") for x in "PRS"}
+    for f, es in fams.items():
+        assert [e["p_holm"] for e in es] == stats.holm([e["p"] for e in es])
+        for e in es:
+            assert (e["p"] == 1.0 and e["line"] is None) if e["missing"] else e["line"], (f, e["task"])
+    row = row_of(doc, "ALL", "planted", "pooled", "WR", "BASE")
+    assert row["n"] == N_ITEMS["e2e"] + N_ITEMS["cord"] and row["helps"] is False and row["no_harm"] is False
+    assert "banking77: not planned" in row["reason"]
+    assert vals.raw["R_BANKING77_PLA_WR_BASE_DIFF"] is None and vals.raw["R_ALL_PLA_WR_BASE_DIFF"] is None
+    assert vals.raw["R_ALL_NAT_WR_BASE_HELPS"] is True and set(vals.raw) <= set(declared.raw)
+
+
 # --------------------------------------------------------------------------- C6: the BASE-equality gate
 
 E2E_ITEMS = [{"id": "syn-0001", "split": "syn",
@@ -792,6 +817,8 @@ class FieldHeldout(FakeHeldout):
 def test_restoration_per_cause_from_the_v3_registry(v3):
     planted.REGISTRY_FILE = config.PLANTED_REGISTRY
     reg = planted.load_registry()
+    # the dropped spares back in: a second e2e cause whose field has no scores, and two causes of one field
+    reg["by_cause"].update({c["cause"]: c for c in reg["causes"] if c["cause"] in ("E2E-3C-s", "B77-3A2-s", "B77-3B-s")})
     jobs = v3_jobs(("e2e",))
     ctx = make_ctx(jobs, registry=reg)
     ids = ["e1", "e2", "e3", "e4"]

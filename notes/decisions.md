@@ -952,3 +952,37 @@ its natural row and it will probably have no restoration number.
 
 **What was not looked at.** No gold and no score. The spares' effect checks and predictions were written before they
 ran. The first pilot's planted records of e2e and banking77 are kept in `results/v3/pilot/replaced-2026-12-31/`.
+
+## D30. The spare E2E-3C-s failed too and is dropped (2026-12-31)
+
+**Decision.** e2e's planted prompt holds one cause, E2E-3A. No new cause was written for it.
+
+**Why.** The second pilot changed 2 of 74 items from moderate to £20-25, and the check needs 3. Section 10 says a
+spare that fails too is dropped.
+
+**Alternatives.** Writing a third cause now, or lowering the count to 2: rejected, both would be choices made after
+seeing the pilot.
+
+**Cost, stated because it favors the method under test.** The dropped cause was one WR cannot fix and REFLECT can.
+What is left on planted e2e is the cause WR reaches best, so those rows must be read as WR on a provable error, and
+the paper and README have to say it beside the number. The natural rows, which carry the main claim, do not change.
+
+## D31. Both banking77 spares failed too, so v3 has no planted banking77 (2026-12-31)
+
+**Decision.** B77-3A2-s and B77-3B-s are dropped. banking77 keeps its natural prompt and has no planted variant:
+`PLANTED_TASKS` in `checked_reasons/config.py` is e2e and cord. The queue goes from 54 to 46 jobs, the held-out seal
+from 36 to 30 runs and the dev seal from 12 to 10.
+
+**Why.** Their counts passed (4 each), but the planted prompt they share made 9 of 110 replies unreadable (8.2%, limit
+5%). A cause passes only with both checks, and a spare that fails too is dropped.
+
+**What it does to the analysis.** Nothing in the script changes. The 9 families keep their 24 members; banking77's
+planted ones enter with p = 1. The planted "all tasks" rows lack a task, so they carry no claim.
+
+**Alternatives.** Averaging the planted rows over e2e and cord and keeping their claims: rejected, since that would
+drop the task with the smallest predicted gain and raise the average. Finding which of the two edits breaks the JSON
+and keeping the other: rejected, a choice made after seeing the pilot. Raising the parse limit: rejected for the same
+reason, and because WR re-asks unreadable replies.
+
+**Checked.** A test compares `PLANTED_TASKS` with the planted files, the builder refuses a registry whose active causes
+name other tasks, F1 records the setting, and the queue, the task passes, the pilot and the freezes read it.

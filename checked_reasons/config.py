@@ -54,6 +54,7 @@ _STUDIES: dict[str, dict[str, Any]] = {
         "REFLECT_BUDGET_ROUNDS": 0,                 # off
         "PLANTED_PROMPTS": "",                      # "": the planted prompt of tasks/<task>.json
         "STUDY_TASKS": ("squad2", "e2e", "banking77", "cord"),
+        "PLANTED_TASKS": ("squad2", "e2e", "banking77", "cord"),
         "PLANTED_REGISTRY": "planted_registry.json",
     },
     "v2": {
@@ -76,6 +77,7 @@ _STUDIES: dict[str, dict[str, Any]] = {
         "REFLECT_BUDGET_ROUNDS": 0,
         "PLANTED_PROMPTS": "",
         "STUDY_TASKS": ("squad2", "e2e", "banking77", "cord"),
+        "PLANTED_TASKS": ("squad2", "e2e", "banking77", "cord"),
         "PLANTED_REGISTRY": "planted_registry.json",
     },
     "v3": {
@@ -98,12 +100,13 @@ _STUDIES: dict[str, dict[str, Any]] = {
         "REFLECT_BUDGET_ROUNDS": 3,
         "PLANTED_PROMPTS": "v3/planted",
         "STUDY_TASKS": ("e2e", "banking77", "cord"),
+        "PLANTED_TASKS": ("e2e", "cord"),           # banking77's planted causes failed the pilot (D31)
         "PLANTED_REGISTRY": "v3/planted_registry.json",
     },
 }
 # Settings that say where a study's files are, like the paths: never in the config hash, never overridden.
 _PLACES: tuple[str, ...] = ("RESULTS_PLACE", "CALL_LOG_NAME", "SPLITS_FILE", "CONDITIONS_FILE", "MARKER_SUBDIR",
-                             "STUDY_TASKS", "PLANTED_REGISTRY")
+                             "STUDY_TASKS", "PLANTED_TASKS", "PLANTED_REGISTRY")
 # Settings added after v1 ran: hashed only when they differ from v1's value, so v1's config hash is still the one
 # its freezes and seals recorded.
 _SINCE_V1: tuple[str, ...] = ("STUDY", "OPENINGS", "SPLIT_SEED", "K1_FIELD_MIN", "K3_TEST", "K3_ALPHA",
@@ -130,6 +133,7 @@ SPLITS_FILE: str = _ROW["SPLITS_FILE"]              # data/splits.json (v1) or d
 CONDITIONS_FILE: str = _ROW["CONDITIONS_FILE"]      # tasks/conditions.json or tasks/conditions_v2.json
 MARKER_SUBDIR: str = _ROW["MARKER_SUBDIR"]          # markers in reference/ (v1) or reference/v2/ (v2)
 STUDY_TASKS: tuple[str, ...] = tuple(_ROW["STUDY_TASKS"])   # the tasks the study runs (v3: no squad2)
+PLANTED_TASKS: tuple[str, ...] = tuple(_ROW["PLANTED_TASKS"])   # those with a planted variant: variants_of()
 PLANTED_REGISTRY: str = _ROW["PLANTED_REGISTRY"]    # the planted causes' registry in TASKS_DIR
 PLANTED_PROMPTS: str = _ROW["PLANTED_PROMPTS"]      # "": tasks/<task>.json's planted prompt; else the folder in
                                                     # TASKS_DIR whose <task>.json replaces it (v3: v3/planted)
@@ -332,6 +336,12 @@ def _v1_value(name: str) -> Any:
         return "v1"
     v = _STUDIES["v1"][name]
     return {k: tuple(x) for k, x in v.items()} if isinstance(v, dict) else v
+
+
+def variants_of(task: str) -> tuple[str, ...]:
+    """The variants the study runs of a task: natural and planted, or natural alone for a task of the study with
+    no planted variant (in STUDY_TASKS, not in PLANTED_TASKS)."""
+    return ("natural",) if task in STUDY_TASKS and task not in PLANTED_TASKS else ("natural", "planted")
 
 
 def studies() -> tuple[str, ...]:

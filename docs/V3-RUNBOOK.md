@@ -36,18 +36,21 @@ settings (`REPAIR_VERDICTS`, `REPAIR_LEXICAL`, `REPAIR_RELATIONS`, `REPAIR_SOURC
 
 ## The queue
 
-`CR_STUDY=v3 uv run python -I scripts/run_night.py --plan` prints it: 54 jobs, one night, tier 1 only. In priority
+`CR_STUDY=v3 uv run python -I scripts/run_night.py --plan` prints it: 46 jobs, one night, tier 1 only. In priority
 order, so a night that runs out of time cuts REFLECT before WR:
 
 | Block | Jobs | Runs |
 |---|---|---|
 | S | `smoke` | the smoke check on v1's smoke ids: v0 natural and v0 planted, no placebo; parse failures at most 5% and every answer in v3's call log (the pilot's cached answers count) |
-| A0 | `A0` | the dev task passes of folds 1 and 2, v0 only, both variants, and the 100 R0 task repeats |
+| A0 | `A0` | the dev task passes of folds 1 and 2, v0 only, each variant a task has, and the 100 R0 task repeats |
 | A1 | `A1` | the critiques of those v0 outputs only (no second read, no placebo, no R0 judge repeats); REFLECT's first round reads them from the cache |
-| H0 | 6 | BASE natural and BASE planted on the held-out split, per task |
-| H | 6 + 12 + 12 | WR on each task and variant (kind repair_fixed, on the sealed BASE outputs), then REFLECT on each task, fold and variant with the rounds budget, then the held-out run of each REFLECT run |
-| G | 12 | REFLECT-gate (kind reflectgate, derived, no call) on each task, fold and variant |
-| seal | 3 | the dev stage seal (the 12 REFLECT dev runs), the dev opening, and last the held-out stage seal (36 held-out runs) |
+| H0 | 5 | BASE natural of each task and BASE planted of e2e and cord, on the held-out split |
+| H | 5 + 10 + 10 | WR on each task and variant (kind repair_fixed, on the sealed BASE outputs), then REFLECT on each task, fold and variant with the rounds budget, then the held-out run of each REFLECT run |
+| G | 10 | REFLECT-gate (kind reflectgate, derived, no call) on each task, fold and variant |
+| seal | 3 | the dev stage seal (the 10 REFLECT dev runs), the dev opening, and last the held-out stage seal (30 held-out runs) |
+
+banking77 has no planted variant: its planted causes and their spares failed the pilot (pre-registration, section
+10; `PLANTED_TASKS` in `checked_reasons/config.py`).
 
 Every job waits for what it reads: A0 and H0 for the smoke, A1 for A0, WR for its BASE run, REFLECT for A1 (not
 for WR), a REFLECT held-out run for its dev run, REFLECT-gate for its REFLECT held-out run, WR and BASE. A failed
@@ -62,7 +65,7 @@ held-out job is refused.
    ```
    PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -B -m pytest -q -p no:cacheprovider
    CR_STUDY=v3 PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -B -m pytest -q -p no:cacheprovider
-   CR_STUDY=v3 uv run python -I scripts/run_night.py --plan    # 54 jobs; the held-out seal expects 36 runs
+   CR_STUDY=v3 uv run python -I scripts/run_night.py --plan    # 46 jobs; the held-out seal expects 30 runs
    CR_STUDY=v2 python3 -I -B scripts/freeze.py check           # F1 ok, F2 ok, F3 ok
    CR_STUDY=v1 python3 -I -B scripts/freeze.py check           # only the known failures
    ```
@@ -79,10 +82,10 @@ held-out job is refused.
    CR_STUDY=v3 uv run python -I scripts/make_splits.py --check   # data/splits_v3.json: reproduced exactly
    CR_STUDY=v2 uv run python -I scripts/make_splits.py --check   # v2's file is unchanged
    uv run python -I scripts/neardup_v3.py --check                # tasks/v3/cord_neardup.json (10 receipts)
-   python3 -I -B scripts/build_planted_v3.py --check             # planted prompts: ok, with the three sha256
+   python3 -I -B scripts/build_planted_v3.py --check             # planted prompts: ok, with the two sha256
    ```
 
-   The planted system prompts' sha256 must be banking77 c5735af6..., e2e f5214d49... and cord 6795d0c7...
+   The planted system prompts' sha256 must be e2e 83fc972a... and cord 6795d0c7...
    (full values in the pre-registration, section 10).
 
 3. **The design records the pre-registration cites are committed** under `notes/results/`: the blind draft of the
@@ -133,7 +136,9 @@ held-out job is refused.
    replaced by its spare once, by hand: write the spare's `prompt_edit` into the registry and make it the active
    cause, add a rule for its own effect check to `EFFECT_RULES` in `scripts/pilot_v3.py`, rebuild with
    `python3 -I -B scripts/build_planted_v3.py` and check it with `--check`, move that task's planted pilot folders
-   aside (rename, never delete) and run the pilot again with `--tasks <task>`. A spare that fails too is dropped.
+   aside (rename, never delete) and run the pilot again with `--tasks <task>`. A spare that fails too is dropped: set
+   it inactive in the registry, and take a task left with no cause out of `PLANTED_TASKS` in
+   `checked_reasons/config.py`.
    Either way the pre-registration (sections 9 and 10) names the change before the record. Then the pilot's
    records are committed.
 
@@ -181,7 +186,8 @@ held-out job is refused.
 
 ## The night
 
-Start it by 21:00. The runner stops starting jobs at 07:00 (`--stop-at HH:MM`, or `none`), and a job that is
+Keep the laptop's lid open and the power in: `caffeinate -i`, which the runner starts, does not stop the sleep of a
+closed lid (the first pilot lost four hours to it). Start it by 21:00. The runner stops starting jobs at 07:00 (`--stop-at HH:MM`, or `none`), and a job that is
 running is never cut.
 
 ```
@@ -200,14 +206,16 @@ Estimates from v2's per-call times (the dry run of `plan_v3`; every block withou
 | Block | Work | Expected | If every REFLECT dev run spent its whole cap |
 |---|---|---|---|
 | S | 10 items x 2 prompts x 3 tasks (mostly answered from the pilot's cache) | 0.01 h | 0.01 h |
-| A0 | 2 x 72, 2 x 120 and 2 x 72 dev items, both variants, plus R0 | 0.19 h | 0.19 h |
+| A0 | 2 x 72, 2 x 120 and 2 x 72 dev items, each variant a task has, plus R0 | 0.19 h | 0.19 h |
 | A1 | the critiques of A0's v0 outputs | 1.97 h | 1.97 h |
 | H0 | 2 x 400, 2 x 600 and 2 x 84 held-out items | 0.38 h | 0.38 h |
-| H, WR | 6 runs; calls only for re-asks (banking77 intent and evidence, e2e near) | 0.07 h | 0.07 h |
-| H, REFLECT dev | 12 runs; expected per run e2e 0.111 h, banking77 0.045 h, cord 0.126 h | 1.13 h | about 17.2 h (per run e2e 1.97, banking77 0.38, cord 1.95) |
-| H, REFLECT held-out | 12 runs on the whole held-out split; 0 s when the final prompt is still v0 | 0.78 h | 0.78 h |
+| H, WR | 5 runs; calls only for re-asks (banking77 intent and evidence, e2e near) | 0.07 h | 0.07 h |
+| H, REFLECT dev | 10 runs; expected per run e2e 0.111 h, banking77 0.045 h, cord 0.126 h | 1.13 h | about 17.2 h (per run e2e 1.97, banking77 0.38, cord 1.95) |
+| H, REFLECT held-out | 10 runs on the whole held-out split; 0 s when the final prompt is still v0 | 0.78 h | 0.78 h |
 | G and the seals | derived, no call; the dev opening | under 1 min | under 1 min |
 | **the night** | | **about 4.5 h** | **about 21 h** |
+
+The hours were estimated with banking77's planted variant still in the plan, so the night should take a little less.
 
 REFLECT's caps for three rounds at v3's dev sizes are 330 task and 2,652 critic calls on e2e, 474 and 486 on
 banking77, 330 and 2,322 on cord. They are a hard upper bound that is not expected to bind; if the night reaches
@@ -249,7 +257,7 @@ than one night, it reads every night queue of v3.
 * **The night refused for want of the record** ("no analysis record"): step 8 was skipped. The night refused before
   any call and wrote no queue, so make the record as in step 8 and start the night again.
 * **The night refused the conditions file** (it overrides a place or path setting, such as `STUDY_TASKS`,
-  `PLANTED_REGISTRY`, `PLANTED_PROMPTS` or `REPAIR_RELATIONS`): the file is not the frozen one. Restore it; F3's
+  `PLANTED_TASKS`, `PLANTED_REGISTRY`, `PLANTED_PROMPTS` or `REPAIR_RELATIONS`): the file is not the frozen one. Restore it; F3's
   check reports the change.
 * **The smoke check failed.** Nothing after it ran. Read `results/v3/runs/smoke/smoke_check.json`. On parse
   failures, the parser files are the only ones a freeze lets change (`CR_STUDY=v3 uv run python scripts/freeze.py

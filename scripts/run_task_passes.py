@@ -75,7 +75,8 @@ class Pass:
 
 
 def plan(blocks: Sequence[str], tasks: Sequence[str], folds: Sequence[int], *, placebo: bool = True) -> list[Pass]:
-    """The passes of the chosen blocks, in run order (r0 adds no pass). Without `placebo`, no placebo pass."""
+    """The passes of the chosen blocks, in run order (r0 adds no pass). Without `placebo`, no placebo pass. A task
+    of the study with no planted variant gets no planted pass (config.variants_of)."""
     out: list[Pass] = []
     for block in blocks:
         if block not in BLOCKS:
@@ -85,13 +86,13 @@ def plan(blocks: Sequence[str], tasks: Sequence[str], folds: Sequence[int], *, p
             for variant, version in (("natural", "v0"), ("planted", "v0"), ("natural", "placebo")):
                 if version == "placebo" and not placebo:
                     continue
-                out += [Pass(t, split, variant, version, block) for t in tasks]
+                out += [Pass(t, split, variant, version, block) for t in tasks if variant in config.variants_of(t)]
         elif block == "room":
             out += [Pass(t, "room", "natural", "v0", block) for t in tasks]
         elif block == "dev":
             for fold in folds:
                 for t in tasks:
-                    for variant in ("natural", "planted"):
+                    for variant in config.variants_of(t):
                         for version in ("v0", "placebo") if placebo else ("v0",):
                             out.append(Pass(t, f"fold{fold}", variant, version, block))
     return out

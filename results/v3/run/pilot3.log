@@ -1,0 +1,6 @@
+e2e.effect.planted.BASE: done
+e2e.effect.planted.WR: 131 witnessed, 130 changed, 1 re-ask calls
+e2e.effect.planted.REFLECT: 1 round(s), stop rounds, spent 19 task and 11 critic calls
+e2e.effect.planted.REFLECT.apply: done
+e2e.effect.planted.REFLECT-gate: 131 witnessed, 130 changed
+done: results/v3/pilot/pilot.json; planted effect check FAILED (see effect_check.json)

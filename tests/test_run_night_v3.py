@@ -35,6 +35,8 @@ pilot = load_script("pilot_v3")
 
 TASKS = ("e2e", "banking77", "cord")
 VARIANTS = ("natural", "planted")
+PLANTED_TASKS = ("e2e", "cord")           # banking77 has no planted variant in v3 (config.PLANTED_TASKS)
+TV = [(t, v) for t in ("e2e", "banking77", "cord") for v in VARIANTS if v == "natural" or t in PLANTED_TASKS]
 FOLDS = ("fold1", "fold2")
 DEV_SIZES = {"e2e": 72, "banking77": 120, "cord": 72}
 RECEIPT = "NASI GORENG 1 45,000\nSUBTOTAL 45,000\nTOTAL 45,000\nCASH 50,000\nCHANGE 5,000"
@@ -86,9 +88,10 @@ def test_v3_queue_blocks_order_and_dependencies(v3):
     jobs = night_mod.plan(v3)
     ids = [j.id for j in jobs]
     by_id = {j.id: j for j in jobs}
-    assert len(ids) == len(set(ids)) == 3 + 6 + 6 + 12 + 12 + 12 + 3
+    assert len(ids) == len(set(ids)) == 3 + 5 + 5 + 10 + 10 + 10 + 3 == 46
+    assert not any("banking77" in i and "planted" in i for i in ids)
     assert ids[:3] == ["smoke", "A0", "A1"] and ids[-3:] == ["dev_seal", "dev_opening", "heldout_seal"]
-    assert [j.block for j in jobs] == (["S", "A0", "A1"] + ["H0"] * 6 + ["H"] * 30 + ["G"] * 12 + ["seal"] * 3)
+    assert [j.block for j in jobs] == (["S", "A0", "A1"] + ["H0"] * 5 + ["H"] * 25 + ["G"] * 10 + ["seal"] * 3)
     assert not any("squad2" in i or "PLACEBO" in i or ".CR" in i for i in ids)
     assert {j.kind for j in jobs} == {"smoke", "passes", "judges", "fixed", "repair_fixed", "reflect", "heldout",
                                       "reflectgate", "seal_dev", "open_dev", "seal_heldout"}
@@ -99,25 +102,24 @@ def test_v3_queue_blocks_order_and_dependencies(v3):
     assert a1.kind == "judges" and a1.depends == ("A0",) and a1.no_placebo and a1.no_second
     assert s.tasks == a0.tasks == a1.tasks == TASKS
     # H0: BASE natural and planted per task, held-out, after the smoke
-    base = jobs[3:9]
-    assert [j.id for j in base] == [f"{t}.heldout.{v}.BASE" for t in TASKS for v in VARIANTS]
+    base = jobs[3:8]
+    assert [j.id for j in base] == [f"{t}.heldout.{v}.BASE" for t, v in TV]
     assert all(j.kind == "fixed" and j.condition == "BASE" and j.depends == ("smoke",) for j in base)
     # H: WR first (fold-free, on its BASE run), then REFLECT on each dev fold (after A1), then its held-out runs
-    wr = jobs[9:15]
-    assert [j.id for j in wr] == [f"{t}.heldout.{v}.WR" for t in TASKS for v in VARIANTS]
+    wr = jobs[8:13]
+    assert [j.id for j in wr] == [f"{t}.heldout.{v}.WR" for t, v in TV]
     assert all(j.kind == "repair_fixed" and j.condition == "WR" and not j.fold for j in wr)
     assert all(j.source == j.id.replace(".WR", ".BASE") and j.depends == (j.source,) for j in wr)
-    dev = jobs[15:27]
-    assert [j.id for j in dev] == [f"{t}.{f}.{v}.REFLECT" for f in FOLDS for t in TASKS for v in VARIANTS]
+    dev = jobs[13:23]
+    assert [j.id for j in dev] == [f"{t}.{f}.{v}.REFLECT" for f in FOLDS for t, v in TV]
     assert all(j.kind == "reflect" and j.depends == ("A1",) and not j.source for j in dev)
-    held = jobs[27:39]
+    held = jobs[23:33]
     assert [j.id for j in held] == [j.id + ".heldout" for j in dev]
     assert all(j.kind == "heldout" and j.source == j.id.removesuffix(".heldout") and j.depends == (j.source,)
                for j in held)
     # G: REFLECT-gate, derived from the REFLECT held-out run, WR and BASE of the same task and variant
-    gate = jobs[39:51]
-    assert [j.id for j in gate] == [f"{t}.{f}.{v}.REFLECT-gate.heldout" for f in FOLDS for t in TASKS
-                                    for v in VARIANTS]
+    gate = jobs[33:43]
+    assert [j.id for j in gate] == [f"{t}.{f}.{v}.REFLECT-gate.heldout" for f in FOLDS for t, v in TV]
     for g in gate:
         t, f, v = g.id.split(".")[:3]
         assert g.kind == "reflectgate" and g.fold == f and g.source == f"{t}.{f}.{v}.REFLECT.heldout"
@@ -131,14 +133,13 @@ def test_v3_queue_blocks_order_and_dependencies(v3):
 def test_v3_seal_lists_and_the_plan_printout(v3):
     pre = night_mod.preregistered(v3)
     expect = night_mod.expected_heldout(pre)
-    assert len(expect) == 36 and not any("squad2" in r for r in expect)
-    assert sum(r.endswith(".WR") for r in expect) == 6 and sum(".REFLECT-gate." in r for r in expect) == 12
-    assert sum(r.endswith(".BASE") for r in expect) == 6 and sum(r.endswith(".REFLECT.heldout") for r in expect) == 12
-    assert night_mod.main_tier_dev_runs(pre) == [f"{t}.{f}.{v}.REFLECT" for f in FOLDS for t in TASKS
-                                                 for v in VARIANTS]
+    assert len(expect) == 30 and not any("squad2" in r for r in expect)
+    assert sum(r.endswith(".WR") for r in expect) == 5 and sum(".REFLECT-gate." in r for r in expect) == 10
+    assert sum(r.endswith(".BASE") for r in expect) == 5 and sum(r.endswith(".REFLECT.heldout") for r in expect) == 10
+    assert night_mod.main_tier_dev_runs(pre) == [f"{t}.{f}.{v}.REFLECT" for f in FOLDS for t, v in TV]
     lines: list[str] = []
     assert night_mod.main(["--plan"], log=lines.append) == 0
-    assert any("54 jobs" in line and "expects 36" in line and "waits for 12" in line for line in lines), lines
+    assert any("46 jobs" in line and "expects 30" in line and "waits for 10" in line for line in lines), lines
     assert any("budget of 3 rounds" in line for line in lines)
     assert any("repairs cord.heldout.planted.BASE" in line for line in lines)
 
@@ -184,7 +185,7 @@ def test_v1_and_v2_queues_are_unchanged(monkeypatch):
 
 def test_a_synthetic_three_task_queue_reaches_both_seals(v3, monkeypatch):
     """Every run of the v3 queue as a finished, sealed run folder (stubbed runners, no call): the dev seal holds
-    the 12 REFLECT dev runs and the held-out seal the 36 held-out runs of e2e, banking77 and cord."""
+    the 10 REFLECT dev runs and the held-out seal the 30 held-out runs of e2e, banking77 and cord."""
     jobs = night_mod.plan(v3)
     pre = night_mod.preregistered(v3)
     nt = night(v3, expect_heldout=night_mod.expected_heldout(pre), main_dev=night_mod.main_tier_dev_runs(pre))
@@ -213,14 +214,14 @@ def test_a_synthetic_three_task_queue_reaches_both_seals(v3, monkeypatch):
     monkeypatch.setattr(night_mod, "RUNNERS", runners)
     monkeypatch.setattr(night_mod, "STAGE_RUNNERS", {**night_mod.STAGE_RUNNERS, "open_dev": no_run})
     state = night_mod.run_queue(jobs, nt)
-    assert state["counts"] == {"done": 54}, state["counts"]
+    assert state["counts"] == {"done": 46}, state["counts"]
     assert ran == [j.id for j in jobs if j.kind not in ("seal_dev", "seal_heldout")]
     dev = json.loads(seal_mod.stage_path("dev").read_text(encoding="utf-8"))
     held = json.loads(seal_mod.stage_path("heldout").read_text(encoding="utf-8"))
     dev_runs = [r if isinstance(r, str) else r.get("run_id") for r in dev["runs"]]
     held_runs = [r if isinstance(r, str) else r.get("run_id") for r in held["runs"]]
-    assert sorted(dev_runs) == sorted(nt.main_dev) and len(dev_runs) == 12
-    assert sorted(held_runs) == sorted(nt.expect_heldout) and len(held_runs) == 36
+    assert sorted(dev_runs) == sorted(nt.main_dev) and len(dev_runs) == 10
+    assert sorted(held_runs) == sorted(nt.expect_heldout) and len(held_runs) == 30
     assert {r.split(".")[0] for r in held_runs} == set(TASKS)
 
 
@@ -232,8 +233,10 @@ def test_no_placebo_pass_and_no_second_read_in_v3(v3, monkeypatch):
         got = night_mod._task_passes(jobs[jid])
         assert got and not any(p.version == "placebo" for p in got), jid
     assert {p.split for p in night_mod._task_passes(jobs["A0"])} == {"fold1", "fold2"}
-    assert len(passes_mod.plan(["dev"], list(TASKS), [1, 2])) == 24                 # v1 and v2 keep theirs
-    assert len(passes_mod.plan(["dev"], list(TASKS), [1, 2], placebo=False)) == 12
+    for block, folds in (("smoke", []), ("dev", [1, 2]), ("heldout", [])):           # no planted pass of banking77
+        got = {(p.task, p.variant) for p in passes_mod.plan([block], list(TASKS), folds, placebo=False)}
+        assert got == set(TV), block
+    assert len(passes_mod.plan(["dev"], list(TASKS), [1, 2], placebo=False)) == 10
     seen: list[list[str]] = []
     monkeypatch.setattr(passes_mod, "main", lambda argv, log=None: seen.append(list(argv)) or 0)
     monkeypatch.setattr(night_mod, "stale_passes", lambda job, nt_: [])
@@ -247,6 +250,8 @@ def test_no_placebo_pass_and_no_second_read_in_v3(v3, monkeypatch):
     assert calls[0]["r0_critic_n"] == 0 and calls[0]["r0_second_n"] == 0
     # v2's A1 passes neither setting, so its judges run as before
     use_study(monkeypatch, "v2")
+    assert len(passes_mod.plan(["dev"], list(TASKS), [1, 2])) == 24                 # and so do its task passes
+    assert len(passes_mod.plan(["dev"], list(TASKS), [1, 2], placebo=False)) == 12
     a1 = next(j for j in night_mod.plan(conditions.load_conditions(REPO / "tasks" / "conditions_v2.json"))
               if j.id == "A1")
     calls.clear()
@@ -570,7 +575,7 @@ def test_the_pilot_refuses_any_split_but_effect_and_any_study_but_v3(v3, monkeyp
     assert "squad2" in lines[0]
     lines = []
     assert pilot.main(["--dry-run"], log=lines.append) == 0
-    assert len(lines) == 4 and "24 steps" in lines[-1] and "pilot/" in lines[-1]
+    assert len(lines) == 4 and "20 steps" in lines[-1] and "pilot/" in lines[-1]
     assert not (Path(config.RESULTS_DIR) / "pilot").exists()
     use_study(monkeypatch, "v2")
     lines = []
@@ -655,14 +660,13 @@ def test_a_pilot_rerun_of_some_tasks_keeps_the_other_tasks_records(v3, monkeypat
     reals = {t: studytask.study_task(t) for t in TASKS}
     tasks = {t: Synthetic(r, {"effect": synthetic_items(r, 4, prefix=t[0], text=PILOT_TEXTS[t])})
              for t, r in reals.items()}
-    planted_sys = {t: r.system_text(prompts.v0(r, "planted")) for t, r in reals.items()}
+    planted_sys = {t: reals[t].system_text(prompts.v0(reals[t], "planted")) for t in PLANTED_TASKS}
     natural = {"e2e": {"name": "The Eagle", "priceRange": "moderate", "customerRating": "high"},
                "banking77": {"intent": "top_up_failed", "evidence": "the top up of my card failed"},
                "cord": {"subtotal": "45000", "total": "45000", "cash": "50000", "change": "5000", "items": "1"}}
     planted_values = {"e2e": {"priceRange": "£20-25", "customerRating": "average"},
-                      "banking77": {"intent": "card_delivery_estimate"},
                       "cord": {"tax": "10", "service": "0"}}
-    effect = {"e2e": False, "banking77": True, "cord": True}    # e2e's planted prompt changes nothing at first
+    effect = {"e2e": False, "cord": True}    # e2e's planted prompt changes nothing at first
     experiments: list[str] = []
 
     def chat(role, messages, *, model, max_tokens, temperature=None, seed=None, prompt_version="",
@@ -671,7 +675,7 @@ def test_a_pilot_rerun_of_some_tasks_keeps_the_other_tasks_records(v3, monkeypat
         experiments.append(experiment)
         name = next(t for t, text in PILOT_TEXTS.items() if text in messages[-1]["content"])
         values = dict(natural[name])
-        if messages[0]["content"] == planted_sys[name] and effect[name]:
+        if messages[0]["content"] == planted_sys.get(name) and effect[name]:
             values.update(planted_values[name])
         return json.dumps({f.name: values.get(f.name, "") for f in reals[name].fields}), CallMeta(
             role=role, model=model, call_id=f"c{len(experiments)}")
@@ -697,6 +701,12 @@ def test_a_pilot_rerun_of_some_tasks_keeps_the_other_tasks_records(v3, monkeypat
     assert list(checks["tasks"]) == list(summary["tasks"]) == list(TASKS)
     assert {t: c["passed"] for t, c in checks["tasks"].items()} == {"e2e": False, "banking77": True, "cord": True}
     assert not first["effect_check_passed"] and not summary["effect_check_passed"]
+    # banking77 has no planted variant: natural steps only, and only its natural parse failures are checked
+    b = checks["tasks"]["banking77"]
+    assert b["causes"] == [] and b["planted_variant"] is False and set(b["parse"]) == {"natural"}
+    assert set(summary["tasks"]["banking77"]["steps"]) == {"natural"}
+    assert set(summary["tasks"]["e2e"]["steps"]) == set(VARIANTS)
+    assert not [p.name for p in out.iterdir() if p.name.startswith("banking77.effect.planted")]
     # cord alone again: its steps are found done, and e2e's failed check still fails the pilot
     experiments.clear()
     again = pilot.run_pilot([tasks["cord"]], v3, log=lambda s: None)
@@ -716,7 +726,7 @@ def test_a_pilot_rerun_of_some_tasks_keeps_the_other_tasks_records(v3, monkeypat
     assert set(checks3["tasks"]) == set(summary3["tasks"]) == set(TASKS)
     assert all(checks3["tasks"][t] == checks["tasks"][t] and summary3["tasks"][t] == summary["tasks"][t]
                for t in ("banking77", "cord"))
-    assert {r["cause"]: r["count"] for r in checks3["tasks"]["e2e"]["causes"]} == {"E2E-3A": 4, "E2E-3C-s": 4}
+    assert {r["cause"]: r["count"] for r in checks3["tasks"]["e2e"]["causes"]} == {"E2E-3A": 4}
     assert checks3["tasks"]["e2e"]["passed"] and last["effect_check_passed"] and summary3["effect_check_passed"]
     # records of another split or format are not kept
     doc = json.loads((out / "effect_check.json").read_text(encoding="utf-8"))
@@ -736,17 +746,22 @@ def test_the_planted_effect_rules_count_what_the_registry_says(v3):
     for i, (a, b) in zip(its, (("moderate", "£20-25"), ("moderate", "£20-25"), ("£20-25", "moderate"),
                                ("moderate", "£20-25"))):
         nat[(i.id, "priceRange")], pla[(i.id, "priceRange")] = a, b
-    got = pilot.effect_check(e2e, its, nat, pla)
+    reg = json.loads(Path(config.TASKS_DIR, *config.PLANTED_REGISTRY.split("/")).read_text(encoding="utf-8"))
+    both = [c for c in reg["causes"] if c["cause"] in ("E2E-3A", "E2E-3C-s")]      # the dropped spare's rule stays
+    got = pilot.effect_check(e2e, its, nat, pla, causes=both)
     rows = {r["cause"]: r for r in got["causes"]}
     assert rows["E2E-3C-s"]["count"] == 3 and rows["E2E-3C-s"]["changed"] == 4 and rows["E2E-3C-s"]["passed"]
     assert rows["E2E-3A"]["count"] == 0 and not rows["E2E-3A"]["passed"] and not got["passed"]
-    causes = pilot.registry_causes("banking77")
+    assert pilot.registry_causes("banking77") == []
+    causes = [c for c in reg["causes"] if c["cause"] in ("B77-3A2-s", "B77-3B-s")]        # the dropped spares' rules
     cut = sorted(pilot.cut_lines(next(c for c in causes if c["cause"] == "B77-3A2-s")))
     assert len(cut) == 10
     its = synthetic_items(b77, 3)
     nat = {(i.id, "intent"): cut[k] for k, i in enumerate(its)}
     pla = {(i.id, "intent"): "card_delivery_estimate" for i in its}
-    rows = {r["cause"]: r for r in pilot.effect_check(b77, its, nat, pla)["causes"]}
+    rows = {r["cause"]: r for r in pilot.effect_check(b77, its, nat, pla, causes=causes)["causes"]}
+    with pytest.raises(pilot.PilotError, match="no planted variant"):
+        pilot.effect_check(b77, its, nat, None, causes=causes)
     assert rows["B77-3A2-s"]["count"] == 3 and rows["B77-3B-s"]["count"] == 3
     assert {r["rule"] for r in rows.values()} == {"registry"}
 

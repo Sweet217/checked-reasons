@@ -187,7 +187,7 @@ def study_code(layer_id: str, study: str | None = None) -> list[str]:
 def study_extra_files(layer_id: str, study: str | None = None) -> list[str]:
     """The files a study after v2 adds to a layer (repository-relative, every one required), from the study's own
     settings; [] for v1 and v2, whose layers stay as they were frozen. F1: the task loader, the planted spec of
-    every task the study runs (tasks/<PLANTED_PROMPTS>/<task>.json) and their hash list next to the planted
+    every task with a planted variant (PLANTED_TASKS: tasks/<PLANTED_PROMPTS>/<task>.json) and their hash list next to the planted
     folder (tasks/v3/PLANTED.sha256 for v3) and, when the study runs cord, its near-duplicate list beside it
     (tasks/v3/cord_neardup.json, fix C12); F2: the witnesses and the relations file (tasks/<REPAIR_RELATIONS>);
     F3: the repair code and the study's planted registry (tasks/<PLANTED_REGISTRY>). F3 already takes the study's
@@ -199,7 +199,7 @@ def study_extra_files(layer_id: str, study: str | None = None) -> list[str]:
     row = config.study_settings(study)
     if layer_id == "F1" and row["PLANTED_PROMPTS"]:
         planted = PurePosixPath("tasks", row["PLANTED_PROMPTS"])
-        out += [f"{planted}/{t}.json" for t in row["STUDY_TASKS"]] + [f"{planted.parent}/{PLANTED_LIST}"]
+        out += [f"{planted}/{t}.json" for t in row["PLANTED_TASKS"]] + [f"{planted.parent}/{PLANTED_LIST}"]
         if "cord" in row["STUDY_TASKS"]:
             out.append(f"{planted.parent}/cord_neardup.json")   # fix C12: the near-duplicate cord list, gold-free
     if layer_id == "F2" and row["REPAIR_RELATIONS"]:
@@ -559,9 +559,10 @@ def _f1_settings(root: Path, extra: Mapping[str, Any]) -> dict[str, Any]:
         "pinned": {"ollama_version": config.OLLAMA_VERSION, "model_digests": dict(config.MODEL_DIGESTS)},
     }
     if _later_than(config.STUDY, "v2"):
-        # the tasks the study runs and the folder its planted prompts come from, which the task passes read
+        # the tasks the study runs, those with a planted variant and the folder its planted prompts come from, which the task passes read
         # before F3 records the config hash
-        out["study_tasks"] = {"STUDY_TASKS": list(config.STUDY_TASKS), "PLANTED_PROMPTS": config.PLANTED_PROMPTS}
+        out["study_tasks"] = {"STUDY_TASKS": list(config.STUDY_TASKS), "PLANTED_TASKS": list(config.PLANTED_TASKS),
+                              "PLANTED_PROMPTS": config.PLANTED_PROMPTS}
     return out
 
 
