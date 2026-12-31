@@ -3,7 +3,7 @@
 Read values as `config.NAME` at call time (never `from checked_reasons.config import NAME`): conditions and tests
 override these module attributes, and `override()` restores them. No value here was tuned on the data of this
 repository: v1's values were fixed before any of it was read, and v2's row (below) was chosen from v1's records
-before any v2 item was read.
+before any v2 item was read, and v3's row was chosen from v1's and v2's records before any v3 item was read.
 
 The study. `STUDY` (the environment variable CR_STUDY, default "v1") names the study a process runs. v1 is the
 finished study (tag v1), and its settings are exactly the ones it ran with. v2 changes three things, each chosen
@@ -14,6 +14,11 @@ instead of one). Every setting that differs between the studies is one row of `_
 of STUDY, and `study_settings()` gives any study's row with its paths under any repository folder. Each study writes
 its records under its own results folder and its opening markers under its own folder of `reference/`; the gold
 files are shared, and an opening releases only the ids of its own study's splits.
+
+v3 tests a different method, Witnessed Repair (WR): it changes only the cells a code witness proves wrong and
+keeps every other cell of the starting prompt's output. Its row adds the witness and repair settings, REFLECT's
+rounds budget, the v3 planted prompts and the study's tasks (no squad2). v1 and v2 hold the "off" value of each of
+these, so their config hashes are the ones their freezes and seals recorded.
 """
 from __future__ import annotations
 
@@ -25,7 +30,7 @@ from pathlib import Path, PurePosixPath
 from typing import Any, Iterator, Mapping
 
 # --------------------------------------------------------------------------- the study
-STUDY = os.environ.get("CR_STUDY", "v1")            # "v1" (the finished study, tag v1) or "v2"
+STUDY = os.environ.get("CR_STUDY", "v1")            # "v1" (the finished study, tag v1), "v2" or "v3"
 
 # Every setting that differs between the studies. Names starting with "_" are not settings (names() skips them).
 _STUDIES: dict[str, dict[str, Any]] = {
@@ -41,6 +46,15 @@ _STUDIES: dict[str, dict[str, Any]] = {
         "K1_FIELD_MIN": 1,
         "K3_TEST": "floor",
         "K3_ALPHA": 0.05,
+        "REPAIR_VERDICTS": (),                      # off: no code witness (v3's repair settings)
+        "REPAIR_LEXICAL": False,
+        "REPAIR_RELATIONS": "",
+        "REPAIR_SOURCE": "template",
+        "REFLECT_BUDGET": "matched",                # REFLECT's budget: CR's measured calls
+        "REFLECT_BUDGET_ROUNDS": 0,                 # off
+        "PLANTED_PROMPTS": "",                      # "": the planted prompt of tasks/<task>.json
+        "STUDY_TASKS": ("squad2", "e2e", "banking77", "cord"),
+        "PLANTED_REGISTRY": "planted_registry.json",
     },
     "v2": {
         "RESULTS_PLACE": "results/v2",
@@ -54,13 +68,47 @@ _STUDIES: dict[str, dict[str, Any]] = {
         "K1_FIELD_MIN": 3,                          # MIN_SUPPORT (a test checks that the two agree)
         "K3_TEST": "binomial",
         "K3_ALPHA": 0.05,
+        "REPAIR_VERDICTS": (),
+        "REPAIR_LEXICAL": False,
+        "REPAIR_RELATIONS": "",
+        "REPAIR_SOURCE": "template",
+        "REFLECT_BUDGET": "matched",
+        "REFLECT_BUDGET_ROUNDS": 0,
+        "PLANTED_PROMPTS": "",
+        "STUDY_TASKS": ("squad2", "e2e", "banking77", "cord"),
+        "PLANTED_REGISTRY": "planted_registry.json",
+    },
+    "v3": {
+        "RESULTS_PLACE": "results/v3",
+        "CALL_LOG_NAME": "v3.jsonl",
+        "SPLITS_FILE": "splits_v3.json",
+        "CONDITIONS_FILE": "conditions_v3.json",
+        "MARKER_SUBDIR": "v3",
+        "OPENINGS": {"dev": ("fold1", "fold2"), "heldout": ("heldout",)},
+        "FOLD_SEEDS": (1, 2),
+        "SPLIT_SEED": 3,
+        "K1_FIELD_MIN": 3,
+        "K3_TEST": "binomial",
+        "K3_ALPHA": 0.05,
+        "REPAIR_VERDICTS": ("not_in_input", "not_in_vocabulary", "bad_format"),
+        "REPAIR_LEXICAL": True,
+        "REPAIR_RELATIONS": "v3/relations.json",
+        "REPAIR_SOURCE": "template",
+        "REFLECT_BUDGET": "rounds",
+        "REFLECT_BUDGET_ROUNDS": 3,
+        "PLANTED_PROMPTS": "v3/planted",
+        "STUDY_TASKS": ("e2e", "banking77", "cord"),
+        "PLANTED_REGISTRY": "v3/planted_registry.json",
     },
 }
 # Settings that say where a study's files are, like the paths: never in the config hash, never overridden.
-_PLACES: tuple[str, ...] = ("RESULTS_PLACE", "CALL_LOG_NAME", "SPLITS_FILE", "CONDITIONS_FILE", "MARKER_SUBDIR")
+_PLACES: tuple[str, ...] = ("RESULTS_PLACE", "CALL_LOG_NAME", "SPLITS_FILE", "CONDITIONS_FILE", "MARKER_SUBDIR",
+                             "STUDY_TASKS", "PLANTED_REGISTRY")
 # Settings added after v1 ran: hashed only when they differ from v1's value, so v1's config hash is still the one
 # its freezes and seals recorded.
-_SINCE_V1: tuple[str, ...] = ("STUDY", "OPENINGS", "SPLIT_SEED", "K1_FIELD_MIN", "K3_TEST", "K3_ALPHA")
+_SINCE_V1: tuple[str, ...] = ("STUDY", "OPENINGS", "SPLIT_SEED", "K1_FIELD_MIN", "K3_TEST", "K3_ALPHA",
+                               "REPAIR_VERDICTS", "REPAIR_LEXICAL", "REPAIR_RELATIONS", "REPAIR_SOURCE",
+                               "REFLECT_BUDGET", "REFLECT_BUDGET_ROUNDS", "PLANTED_PROMPTS")
 if STUDY not in _STUDIES:
     raise ValueError(f"CR_STUDY must be one of {', '.join(_STUDIES)}, not {STUDY!r}")
 _ROW = _STUDIES[STUDY]
@@ -81,6 +129,10 @@ CALL_LOG = CALLS_DIR / CALL_LOG_NAME                # GATEWISE_CALL_LOG of the e
 SPLITS_FILE: str = _ROW["SPLITS_FILE"]              # data/splits.json (v1) or data/splits_v2.json (v2): splits_path()
 CONDITIONS_FILE: str = _ROW["CONDITIONS_FILE"]      # tasks/conditions.json or tasks/conditions_v2.json
 MARKER_SUBDIR: str = _ROW["MARKER_SUBDIR"]          # markers in reference/ (v1) or reference/v2/ (v2)
+STUDY_TASKS: tuple[str, ...] = tuple(_ROW["STUDY_TASKS"])   # the tasks the study runs (v3: no squad2)
+PLANTED_REGISTRY: str = _ROW["PLANTED_REGISTRY"]    # the planted causes' registry in TASKS_DIR
+PLANTED_PROMPTS: str = _ROW["PLANTED_PROMPTS"]      # "": tasks/<task>.json's planted prompt; else the folder in
+                                                    # TASKS_DIR whose <task>.json replaces it (v3: v3/planted)
 
 # --------------------------------------------------------------------------- run identity and seeds
 SEED = 0                                            # every seeded choice and every request's seed
@@ -214,6 +266,17 @@ REFLECT_MINIBATCH_SIZE = 6       # failures per minibatch
 REFLECT_EXCERPT_CHARS = 600      # input excerpt cap per failure
 REFLECT_EVAL_MIN_ITEMS = 10      # evaluation minibatch: failures plus as many unflagged items, at least this many
 REFLECT_CARRY_VALUES_OVER = 20   # an allowed-values block longer than this is carried over by code
+REFLECT_BUDGET: str = _ROW["REFLECT_BUDGET"]    # "matched" (CR's measured calls, v1 and v2) or "rounds" (v3)
+REFLECT_BUDGET_ROUNDS: int = _ROW["REFLECT_BUDGET_ROUNDS"]   # "rounds": the limit is this many rounds' worst case
+
+# --------------------------------------------------------------------------- Witnessed Repair (v3)
+# A witness is a reason, computed by code from the item and the outputs only, why one cell is wrong. The v1 and v2
+# rows hold the off values (no witness, no relation), so nothing below acts in those studies.
+REPAIR_VERDICTS: tuple[str, ...] = tuple(_ROW["REPAIR_VERDICTS"])   # the code verdicts that are witnesses
+REPAIR_LEXICAL: bool = _ROW["REPAIR_LEXICAL"]       # the lexical witness (unanchored_label, e2e) on or off
+REPAIR_RELATIONS: str = _ROW["REPAIR_RELATIONS"]    # the relations file in TASKS_DIR ("": none)
+REPAIR_SOURCE: str = _ROW["REPAIR_SOURCE"]          # a witnessed cell's repair: "template" (the default actions)
+                                                    # or "reflect" (REFLECT's held-out value, REFLECT-gate)
 
 # --------------------------------------------------------------------------- evaluation (read by cr_eval only)
 ROOM_GATE = {                    # pre-registered: (unit, minimum base error share) on the 40-item room sample

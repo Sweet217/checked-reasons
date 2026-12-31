@@ -10,9 +10,11 @@ import pytest
 from checked_reasons import config, records
 from checked_reasons.task import JsonTask
 from checked_reasons.types import BadFormat, Error
+from cr_eval import planted
 
 from conftest import STUB_GOLD
-from eval_tree import load_script, tree  # noqa: F401  (tree is a fixture)
+from eval_tree import REPO, load_script, tree  # noqa: F401  (tree is a fixture)
+from test_study_v2 import use_study
 
 opening = load_script("open_reference")
 score_all = load_script("score_all")
@@ -72,3 +74,26 @@ def test_default_score_names(tmp_path):
         "e2e.heldout.natural.BASE"
     assert score_all.default_name(tmp_path / "A0" / "passes" / "e2e.heldout.natural.v0.jsonl") == \
         "e2e.heldout.natural.v0"
+
+
+def test_planted_judgments_read_the_registry_of_the_study(tmp_path, monkeypatch):
+    """judge_runs points cr_eval.planted at the study's registry before it loads it, whatever the module held
+    before: v3 reads tasks/v3/planted_registry.json, v1 and v2 tasks/planted_registry.json."""
+    monkeypatch.setattr(config, "TASKS_DIR", REPO / "tasks")
+    monkeypatch.setattr(planted, "judge_run", lambda rd, c, *, registry, condition: {"cause": c["cause"]})
+    rd = tmp_path / "banking77.heldout.natural.WR"
+    rd.mkdir()
+    (rd / "manifest.json").write_text(json.dumps({"task": "banking77", "condition": "WR"}), encoding="utf-8")
+    for study, before, causes in (("v3", "planted_registry.json", ["B77-3A2", "B77-3B"]),
+                                  ("v1", "v3/planted_registry.json", ["B77-D1", "B77-D6"]),
+                                  ("v2", "v3/planted_registry.json", ["B77-D1", "B77-D6"])):
+        use_study(monkeypatch, study)
+        monkeypatch.setattr(planted, "REGISTRY_FILE", before)     # another study's registry, as left by a read
+        assert [r["cause"] for r in score_all.judge_runs([rd])] == causes, study
+        assert planted.REGISTRY_FILE == config.PLANTED_REGISTRY, study
+        monkeypatch.setattr(planted, "REGISTRY_FILE", before)
+        if study == "v3":
+            assert score_all.judge_runs([rd], cause="B77-3A2") == [{"cause": "B77-3A2"}]
+        else:
+            with pytest.raises(KeyError, match="no active planted cause 'B77-3A2'"):
+                score_all.judge_runs([rd], cause="B77-3A2")

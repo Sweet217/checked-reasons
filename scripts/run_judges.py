@@ -6,6 +6,10 @@
                                                      # A0's smoke block has no planted placebo pass
     uv run python -I scripts/run_judges.py --r0-critic 100 --r0-second 50    # with the R0 judge repeats
     uv run python -I scripts/run_judges.py --dry-run                         # list the passes
+    CR_STUDY=v3 uv run python -I scripts/run_judges.py --no-placebo --no-second   # v3's A1: critiques only
+
+The tasks default to the study's (config.STUDY_TASKS), each loaded through studytask.study_task, so a study with
+planted prompts of its own (v3) judges the outputs of those prompts.
 
 For each task, split and prompt variant (natural, planted):
 
@@ -55,8 +59,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping, Sequence
 
-from checked_reasons import cache, config, critic, evidence, llm, prompts, second, verdicts
-from checked_reasons.task import JsonTask
+from checked_reasons import cache, config, critic, evidence, llm, prompts, second, studytask, verdicts
 from checked_reasons.types import (
     VARIANTS,
     Critique,
@@ -71,7 +74,7 @@ from checked_reasons.types import (
     to_jsonable,
 )
 
-TASKS = ("squad2", "e2e", "banking77", "cord")
+TASKS = ("squad2", "e2e", "banking77", "cord")       # v1's and v2's; the default is config.STUDY_TASKS
 MAIN_SPLITS = ("fold1", "fold2")
 DEFAULT_RUN_ID = "A1"
 LIVE_PORT = 8000
@@ -460,7 +463,7 @@ def is_live(url: str) -> bool:
 
 def main(argv: Sequence[str] | None = None, *, log: Callable[[str], None] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--tasks", nargs="*", default=list(TASKS))
+    ap.add_argument("--tasks", nargs="*", default=list(config.STUDY_TASKS))
     ap.add_argument("--splits", nargs="*", default=list(MAIN_SPLITS), help="split names (default: fold1 fold2)")
     ap.add_argument("--variants", nargs="*", default=list(VARIANTS), choices=list(VARIANTS))
     ap.add_argument("--run-id", default=DEFAULT_RUN_ID)
@@ -480,7 +483,7 @@ def main(argv: Sequence[str] | None = None, *, log: Callable[[str], None] | None
     args = ap.parse_args(argv)
     say = log or (lambda s: print(s, file=sys.stderr, flush=True))
 
-    tasks = [JsonTask.load(t, tasks_dir=args.tasks_dir, data_dir=args.data_dir) for t in args.tasks]
+    tasks = [studytask.study_task(t, tasks_dir=args.tasks_dir, data_dir=args.data_dir) for t in args.tasks]
     todo = plan(tasks, args.splits, args.variants)
     if args.dry_run:
         for task, split, items, vs in todo:

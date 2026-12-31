@@ -1,0 +1,16 @@
+{
+ "format": "checked-reasons/relations/1",
+ "note": "Study v3's declared arithmetic relations, read by checked_reasons/witness.py when config.REPAIR_RELATIONS names this file. A relation of kind difference derives target := left - right. It fires when left, target and right are filled and pass every code check, abs(left - target - right) > tolerance and abs(target - left) < tolerance, and it acts only when the derived value (evidence.format_number) passes every code check. Frozen at v3's F2.",
+ "relations": [
+  {
+   "id": "cord.total_from_change",
+   "task": "cord",
+   "kind": "difference",
+   "target": "total",
+   "left": "cash",
+   "right": "change",
+   "tolerance": 0.5,
+   "note": "When the cash amount was copied into total, the total is cash minus change."
+  }
+ ]
+}

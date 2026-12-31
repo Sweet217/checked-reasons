@@ -67,6 +67,32 @@ In priority order:
   and, at the end, the held-out stage seal (every H0 and H run). The held-out opening is made by hand
   (scripts/open_reference.py heldout). v2 has no room gate: every natural arm runs.
 
+Study v3 (CR_STUDY=v3) tests Witnessed Repair (WR) and has a queue of its own (plan_v3), tier 1 only, for one night:
+the tasks of config.STUDY_TASKS (e2e, banking77, cord; no squad2), folds 1 and 2 of data/splits_v3.json, both
+variants (the planted prompt is v3's own, tasks/v3/planted, loaded through studytask.study_task), and no placebo
+and no CR run anywhere. Every path is v3's (results/v3/, results/v3/calls/v3.jsonl, reference/v3/). In priority
+order:
+
+  S    the smoke check, as v2's, on v1's smoke ids with v0 natural and v0 planted only (no placebo pass).
+  A0   the dev task passes of folds 1 and 2, v0 only, both variants, and the R0 task repeats.
+  A1   the critiques of those v0 outputs (no placebo, no second read, no R0 judge repeats): REFLECT's first round
+       reads them from the cache.
+  H0   BASE natural and BASE planted on the held-out split, each in a run folder of its own.
+  H    WR's held-out run of every (task, variant) first (kind repair_fixed, fold-free, run id
+       <task>.heldout.<variant>.WR: checked_reasons/repair.py on the sealed BASE run's outputs_heldout.jsonl,
+       whose sha256 and seal it records), then REFLECT on every (task, fold, variant) with the "rounds" budget
+       (config.REFLECT_BUDGET_ROUNDS times the worst case of one round, reflect_rounds_budget; no CR source),
+       then the held-out run of every REFLECT run. REFLECT comes last, so an overrun cuts REFLECT, not WR.
+  G    REFLECT-gate (kind reflectgate, derived, no call) on every (task, fold, variant): WR's witnessed cells
+       take the REFLECT held-out run's value when it passes code and the witness no longer fires, else WR's;
+       every other cell is BASE's. It reads the sealed REFLECT held-out, WR and BASE outputs.
+  then the dev stage seal (every REFLECT dev run), the dev opening and the held-out stage seal (every H0, H and G
+  held-out run). A held-out run of v3 is refused once the held-out stage is sealed or its gold is open. The v3
+  conditions file may not override a place setting (config._PLACES, such as STUDY_TASKS and PLANTED_REGISTRY)
+  or a path setting (PLANTED_PROMPTS, REPAIR_RELATIONS): the night refuses before it plans. Every check v2 makes
+  before a call (the gateway's start record, here results/v3/run/gateway8100.json from
+  scripts/gateway_experiment_v3.sh, and the analysis record) and every refusal of v1's options holds for v3 too.
+
 --blocks runs only the jobs of some blocks (night 1 of docs/V2-RUNBOOK.md is --blocks S A0 A1 H0; night 2 runs the
 whole queue and finds night 1's jobs done, so its queue holds every job's status); --blocks with no block name is
 refused, and under v2 so is --only with no job id (each would run the whole queue, held-out seal included). --tiers
@@ -133,7 +159,7 @@ SCRIPTS = Path(__file__).resolve().parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from checked_reasons import apply, config, conditions, llm, loop, prompts, records, reflect  # noqa: E402
+from checked_reasons import apply, config, conditions, llm, loop, prompts, records, reflect, studytask  # noqa: E402
 from checked_reasons.task import JsonTask  # noqa: E402
 from checked_reasons.types import Error, Item, Outputs, encode_value, is_empty, key_str  # noqa: E402
 
@@ -173,9 +199,11 @@ HELDOUT_FORMAT = "checked-reasons/heldout/1"
 LABEL_FILE = "night.json"
 NO_ROOM = "no room at this model size (the room gate closed the natural arm)"
 
-RUN_KINDS = ("fixed", "loop", "reflect", "oracle", "heldout")
+RUN_KINDS = ("fixed", "loop", "reflect", "oracle", "heldout", "repair_fixed", "reflectgate")
 NEEDS = {"passes": "F1", "fixed": "F1", "judges": "F2", "loop": "F3", "reflect": "F3", "oracle": "F3",
-         "heldout": "F3", "smoke": "F1"}
+         "heldout": "F3", "smoke": "F1", "repair_fixed": "F3", "reflectgate": "F3"}
+DEV_KINDS = ("loop", "reflect", "oracle")                                   # the dev seal waits for these runs
+HELDOUT_KINDS = ("heldout", "fixed", "repair_fixed", "reflectgate")         # the held-out seal expects these
 
 # Study v2 (plan_v2)
 V2_STUDIES = ("v2",)              # the studies whose queue is plan_v2's (tier 1 only, no room gate)
@@ -185,6 +213,15 @@ SMOKE_JOB = "smoke"               # the smoke check's job and run id
 SMOKE_CHECK_FILE = "smoke_check.json"
 SMOKE_FORMAT = "checked-reasons/smoke/1"
 FLOOR_K3 = "CR-floorK3"           # v2 with K3's v1 floor rule (tasks/conditions_v2.json)
+
+# Study v3 (plan_v3)
+V3_STUDIES = ("v3",)              # the studies whose queue is plan_v3's (Witnessed Repair, one night)
+V3_BLOCKS = ("S", "A0", "A1", "H0", "H", "G", "seal")
+WR = "WR"                         # Witnessed Repair, the fixed default plan (kind repair_fixed, fold-free)
+REFLECT_GATE = "REFLECT-gate"     # derived from REFLECT's and WR's held-out outputs (kind reflectgate)
+# Path-like method settings of v3 that no condition may override (beside config._PLACES and the settings
+# conditions.NOT_OVERRIDABLE already refuses): each names a file or folder of the study.
+V3_FIXED_SETTINGS = ("PLANTED_PROMPTS", "REPAIR_RELATIONS")
 
 
 class JobError(Exception):
@@ -214,6 +251,8 @@ class Job:
                                  # the R0 repeats (empty: v1's rule, see _pass_blocks)
     note: str = ""
     skip: str = ""               # why the job is planned but never run (a natural arm the room gate closed)
+    no_placebo: bool = False     # passes, smoke, judges (v3): no placebo pass or critique
+    no_second: bool = False      # judges (v3): critiques only (no second read, no R0 judge repeats)
 
     def to_dict(self) -> dict[str, Any]:
         d = dataclasses.asdict(self)
@@ -249,6 +288,52 @@ def is_v2() -> bool:
     return config.STUDY in V2_STUDIES
 
 
+def is_v3() -> bool:
+    """Whether the current study (config.STUDY, read at call time) is planned by plan_v3."""
+    return config.STUDY in V3_STUDIES
+
+
+def after_v1() -> bool:
+    """Whether the current study came after v1 (v2, v3): its night checks the gateway's start record and the
+    analysis record, plans tier 1 only and reads its own call log. Plan dispatch reads is_v2() and is_v3()."""
+    return config.STUDY != "v1"
+
+
+def study_tasks() -> tuple[str, ...]:
+    """The study's tasks: TASKS for v1 and v2 (config.STUDY_TASKS holds the same four), config.STUDY_TASKS for
+    v3 (no squad2), read at call time."""
+    return tuple(config.STUDY_TASKS) if is_v3() else TASKS
+
+
+def runbook() -> str:
+    """The study's run book, named in the refusals (docs/V2-RUNBOOK.md for v1 and v2)."""
+    return f"docs/{config.STUDY.upper()}-RUNBOOK.md" if is_v3() else "docs/V2-RUNBOOK.md"
+
+
+def place_override_problems(conds: Mapping[str, conditions.Condition]) -> list[str]:
+    """Conditions that override a place setting (config._PLACES), a path setting (a config value that is a
+    Path) or one of V3_FIXED_SETTINGS. conditions.NOT_OVERRIDABLE (a frozen file) predates STUDY_TASKS and
+    PLANTED_REGISTRY, so a v3 night refuses them here, when it loads the conditions file (C13)."""
+    fixed = set(config._PLACES) | set(V3_FIXED_SETTINGS)
+    out = []
+    for cid, c in conds.items():
+        for name in c.overrides:
+            if name in fixed or isinstance(getattr(config, name, None), Path):
+                out.append(f"{cid} overrides {name}, which says where the study's files are")
+    return out
+
+
+def load_study_conditions(path: Path | None = None) -> dict[str, conditions.Condition]:
+    """The study's conditions (conditions.load_conditions); under v3 a condition that overrides a place or path
+    setting is refused (place_override_problems)."""
+    conds = conditions.load_conditions(path)
+    if is_v3():
+        problems = place_override_problems(conds)
+        if problems:
+            raise conditions.ConditionError("; ".join(problems))
+    return conds
+
+
 def plan(conds: Mapping[str, conditions.Condition], *, tasks: Sequence[str] | None = None,
          tiers: Sequence[int] = (1, 2, 3), d_tier2: bool = False,
          natural_arm: Mapping[str, bool] | None = None) -> list[Job]:
@@ -259,7 +344,10 @@ def plan(conds: Mapping[str, conditions.Condition], *, tasks: Sequence[str] | No
     seal expects it). Its fixed-prompt held-out runs stay: BASE natural is the clean reference of the planted
     causes, and they are answered from A0's cache.
 
-    Under study v2 the queue is plan_v2's (d_tier2 and tiers 2 and 3 add nothing to it)."""
+    Under study v2 the queue is plan_v2's and under v3 plan_v3's (d_tier2 and tiers 2 and 3 add nothing to
+    either)."""
+    if is_v3():
+        return plan_v3(conds, tasks=tasks, tiers=tiers, natural_arm=natural_arm)
     if is_v2():
         return plan_v2(conds, tasks=tasks, tiers=tiers, natural_arm=natural_arm)
     tasks = list(TASKS if tasks is None else tasks)
@@ -464,21 +552,106 @@ def plan_v2(conds: Mapping[str, conditions.Condition], *, tasks: Sequence[str] |
     return jobs
 
 
+def plan_v3(conds: Mapping[str, conditions.Condition], *, tasks: Sequence[str] | None = None,
+            tiers: Sequence[int] = V2_TIERS, natural_arm: Mapping[str, bool] | None = None) -> list[Job]:
+    """Study v3's queue in priority order (the module docstring): S, A0, A1, H0, then H (WR's held-out run of every
+    (task, variant), REFLECT on every (task, fold, variant), the held-out run of every REFLECT run), then G
+    (REFLECT-gate on every (task, fold, variant)), then the dev seal, the dev opening and the held-out seal. An
+    overrun cuts from the end: REFLECT-gate first, then REFLECT's held-out and dev runs, never WR or BASE. Tier 1
+    only, and only the tasks of config.STUDY_TASKS (a task outside them is refused). No job runs a placebo pass
+    or a second read, and no job runs CR: REFLECT's budget is its own (the "rounds" budget), so it waits for A1
+    only, and no REFLECT job waits for a WR job. WR waits for the BASE run of its variant, whose sealed
+    outputs it repairs; REFLECT-gate waits for its REFLECT held-out run, WR and BASE. `natural_arm` closes
+    natural arms as in plan() (v3 has no room gate, so main() passes None)."""
+    known = study_tasks()
+    tasks = list(known if tasks is None else tasks)
+    others = [t for t in tasks if t not in known]
+    if others:
+        raise ValueError(f"study {config.STUDY} runs no {', '.join(others)} (config.STUDY_TASKS: {', '.join(known)})")
+    jobs: list[Job] = []
+
+    def need(cid: str) -> conditions.Condition:
+        if cid not in conds:
+            raise KeyError(f"condition {cid} is not in {config.CONDITIONS_FILE}")
+        return conds[cid]
+
+    def closed(task: str, variant: str) -> str:
+        if variant == "natural" and natural_arm is not None and not natural_arm.get(task, True):
+            return NO_ROOM
+        return ""
+
+    base_c, refl_c, wr_c, gate_c = need("BASE"), need("REFLECT"), need(WR), need(REFLECT_GATE)
+    if base_c.loop != "none" or refl_c.loop != "reflect":
+        raise ValueError("v3's BASE must be a fixed-prompt condition and REFLECT a reflect condition")
+    if wr_c.loop != "test_time" or dict(wr_c.overrides).get("REPAIR_SOURCE", "template") != "template":
+        raise ValueError(f"{WR} must be a test_time condition with the template repair source")
+    if gate_c.loop != "test_time" or dict(gate_c.overrides).get("REPAIR_SOURCE") != "reflect":
+        raise ValueError(f"{REFLECT_GATE} must be a test_time condition with REPAIR_SOURCE 'reflect'")
+    if 1 in set(tiers):
+        jobs.append(Job(SMOKE_JOB, "S", "smoke", 1, tasks=tuple(tasks), passes=("smoke",), no_placebo=True,
+                        note="smoke split, v0 natural and v0 planted (no placebo); parse failures and the call log"))
+        jobs.append(Job("A0", "A0", "passes", 1, tasks=tuple(tasks), passes=("dev", "r0"), depends=(SMOKE_JOB,),
+                        no_placebo=True, note="task passes of v0, dev folds 1 and 2, R0"))
+        jobs.append(Job("A1", "A1", "judges", 1, tasks=tuple(tasks), depends=("A0",), no_placebo=True,
+                        no_second=True, note="critiques of v0 only, read by REFLECT's first round"))
+        for task in tasks:
+            for variant in VARIANTS:
+                jobs.append(Job(fixed_run_id(task, variant, "BASE"), "H0", "fixed", 1, task=task, variant=variant,
+                                condition="BASE", version=base_c.version, depends=(SMOKE_JOB,), after=base_c.after))
+        for task in tasks:
+            for variant in VARIANTS:
+                base = fixed_run_id(task, variant, "BASE")
+                jobs.append(Job(fixed_run_id(task, variant, WR), "H", "repair_fixed", 1, task=task, variant=variant,
+                                condition=WR, source=base, depends=(base,), after=wr_c.after,
+                                skip=closed(task, variant)))
+        reflect_dev: list[Job] = []
+        for fold in MAIN_FOLDS:
+            for task in tasks:
+                for variant in VARIANTS:
+                    reflect_dev.append(Job(dev_run_id(task, fold, variant, "REFLECT"), "H", "reflect", 1, task=task,
+                                           fold=fold, variant=variant, condition="REFLECT",
+                                           depends=(judges_job_id(fold),), after=refl_c.after,
+                                           skip=closed(task, variant)))
+        jobs.extend(reflect_dev)
+        jobs.extend(Job(j.id + ".heldout", "H", "heldout", 1, task=j.task, fold=j.fold, variant=j.variant,
+                        condition="REFLECT", source=j.id, depends=(j.id,), after=j.after, skip=j.skip)
+                    for j in reflect_dev)
+        for j in reflect_dev:
+            refl = j.id + ".heldout"
+            wr = fixed_run_id(j.task, j.variant, WR)
+            base = fixed_run_id(j.task, j.variant, "BASE")
+            jobs.append(Job(dev_run_id(j.task, j.fold, j.variant, REFLECT_GATE) + ".heldout", "G", "reflectgate", 1,
+                            task=j.task, fold=j.fold, variant=j.variant, condition=REFLECT_GATE, source=refl,
+                            depends=(refl, wr, base), after=gate_c.after, skip=j.skip))
+        jobs.append(Job("dev_seal", "seal", "seal_dev", 1, note="dev stage seal"))
+        jobs.append(Job("dev_opening", "seal", "open_dev", 1, depends=("dev_seal",), note="dev gold opens"))
+    jobs.append(Job("heldout_seal", "seal", "seal_heldout", 0, note="held-out stage seal"))
+    ids = [j.id for j in jobs]
+    dup = sorted({i for i in ids if ids.count(i) > 1})
+    if dup:
+        raise ValueError(f"duplicate job ids: {dup}")
+    return jobs
+
+
 def expected_heldout(jobs: Sequence[Job]) -> list[str]:
-    """The pre-registered held-out runs: every tier-1 held-out run of the plan that is meant to run."""
-    return [j.id for j in jobs if j.tier == 1 and j.kind in ("heldout", "fixed") and not j.skip]
+    """The pre-registered held-out runs: every tier-1 held-out run of the plan that is meant to run (BASE and the
+    other fixed-prompt runs, the held-out runs of dev runs, and v3's WR and REFLECT-gate runs)."""
+    return [j.id for j in jobs if j.tier == 1 and j.kind in HELDOUT_KINDS and not j.skip]
 
 
 def main_tier_dev_runs(jobs: Sequence[Job]) -> list[str]:
-    """The main tier's dev runs (tier-1 correction and reflection runs meant to run): the dev seal waits for them."""
-    return [j.id for j in jobs if j.tier == 1 and j.kind in ("loop", "reflect", "oracle") and not j.skip]
+    """The main tier's dev runs (tier-1 correction and reflection runs meant to run): the dev seal waits for them.
+    v3's WR and REFLECT-gate are held-out runs and make no dev run."""
+    return [j.id for j in jobs if j.tier == 1 and j.kind in DEV_KINDS and not j.skip]
 
 
 def preregistered(conds: Mapping[str, conditions.Condition], *, tasks: Sequence[str] = (), d_tier2: bool = False,
                   natural_arm: Mapping[str, bool] | None = None) -> list[Job]:
-    """The main tier as pre-registered: tier 1 over every task of TASKS (plus any other task named), whatever
-    part of the queue this invocation runs, so a narrowed queue can never seal a stage on part of it."""
-    names = list(TASKS) + [t for t in tasks if t not in TASKS]
+    """The main tier as pre-registered: tier 1 over every task of the study (study_tasks(): TASKS for v1 and v2,
+    config.STUDY_TASKS for v3) plus any other task named, whatever part of the queue this invocation runs, so a
+    narrowed queue can never seal a stage on part of it."""
+    known = study_tasks()
+    names = list(known) + [t for t in tasks if t not in known]
     return plan(conds, tasks=names, tiers=(1,), d_tier2=d_tier2, natural_arm=natural_arm)
 
 
@@ -543,7 +716,7 @@ class Night:
 
     def task(self, name: str) -> JsonTask:
         if name not in self._tasks:
-            self._tasks[name] = JsonTask.load(name, tasks_dir=self.tasks_dir, data_dir=self.data_dir)
+            self._tasks[name] = studytask.study_task(name, tasks_dir=self.tasks_dir, data_dir=self.data_dir)
         return self._tasks[name]
 
     def log_path(self) -> Path | None:
@@ -588,6 +761,16 @@ def _pass_blocks(job: Job) -> tuple[list[str], list[int]]:
     return ["heldout", "dev"], folds
 
 
+def _task_passes(job: Job) -> list[Any]:
+    """The run_task_passes passes of a task-pass or smoke job (r0 adds none), without placebo passes when the job
+    runs none (v3)."""
+    mod = _script("run_task_passes")
+    blocks, folds = _pass_blocks(job)
+    if job.no_placebo:
+        return mod.plan(blocks, list(job.tasks), folds, placebo=False)
+    return mod.plan(blocks, list(job.tasks), folds)
+
+
 def _wants_r0(job: Job) -> bool:
     """Whether a task-pass job makes the R0 task repeats: r0 among its blocks (v2), else A0 (no fold)."""
     return "r0" in job.passes if job.passes else not job.fold
@@ -606,8 +789,7 @@ def stale_passes(job: Job, night: Night) -> list[str]:
     done = {s.get("id"): s for s in m.get("passes") or () if isinstance(s, dict)}
     mod = _script("run_task_passes")
     out = []
-    blocks, folds = _pass_blocks(job)
-    for p in mod.plan(blocks, list(job.tasks), folds):
+    for p in _task_passes(job):
         s = done.get(p.id)
         if s is None:
             out.append(f"{p.id} (not run)")
@@ -751,6 +933,8 @@ def run_passes(job: Job, night: Night) -> dict[str, Any]:
         blocks = blocks + ["r0"]
     argv = ["--blocks", *blocks, "--tasks", *job.tasks, "--folds", *(str(n) for n in folds), "--run-id",
             job.id, "--gateway", night.gateway, "--no-health-check"]
+    if job.no_placebo:
+        argv.append("--no-placebo")
     if night.allow_live:
         argv.append("--allow-live-gateway")
     if night.tasks_dir is not None:
@@ -773,9 +957,7 @@ def smoke_check(job: Job, night: Night) -> dict[str, Any]:
     a line of the call log answered by a model (status 200)."""
     rd = night.runs_dir / job.id
     m = _read_json(rd / "manifest.json") or {}
-    mod = _script("run_task_passes")
-    blocks, folds = _pass_blocks(job)
-    want = [p.id for p in mod.plan(blocks, list(job.tasks), folds)]
+    want = [p.id for p in _task_passes(job)]
     by_id = {s.get("id"): s for s in m.get("passes") or () if isinstance(s, dict)}
     problems: list[str] = []
     missing_passes = [pid for pid in want if pid not in by_id]
@@ -810,7 +992,7 @@ def smoke_check(job: Job, night: Night) -> dict[str, Any]:
         problems.append("no smoke answer to look up in the call log")
     elif missing:
         problems.append(f"{len(missing)} of {len(answers)} smoke answers are not in the call log {log} (start the "
-                        f"experiment gateway with CR_STUDY={config.STUDY}; see docs/V2-RUNBOOK.md)")
+                        f"experiment gateway with CR_STUDY={config.STUDY}; see {runbook()})")
     return {"format": SMOKE_FORMAT, "study": config.STUDY, "run": job.id, "passed": not problems,
             "problems": problems, "checked": _now(),
             "parse": {"passes": len(done), "items": items, "failed": failed,
@@ -835,11 +1017,16 @@ def run_judge_block(job: Job, night: Night) -> dict[str, Any]:
     """Block A1, or the judge passes of one more fold (A1.fold3, in its own run folder, without R0 repeats)."""
     mod = _script("run_judges")
     tasks = [night.task(t) for t in job.tasks]
-    r0 = (0, 0) if job.fold else (R0_CRITIC_CALLS, R0_SECOND_CALLS)
+    r0 = (0, 0) if job.fold or job.no_second else (R0_CRITIC_CALLS, R0_SECOND_CALLS)
+    scope: dict[str, Any] = {}
+    if job.no_placebo:
+        scope["placebo"] = False            # v3 runs no placebo pass, so A0 made no placebo outputs to judge
+    if job.no_second:
+        scope["second_reads"] = False       # v3's A1: critiques only
     with config.override({"RUN_ID": job.id}):
         try:
             manifest = mod.run(tasks, splits=_judge_splits(job), run_id=job.id, task_calls="cached",
-                               r0_critic_n=r0[0], r0_second_n=r0[1], log=night.log)
+                               r0_critic_n=r0[0], r0_second_n=r0[1], log=night.log, **scope)
         except mod.MissingTaskCalls as e:
             raise JobError(f"task calls missing from the cache (run {passes_job_id(job.fold or MAIN_FOLDS[0])} "
                            f"first): {e}") from None
@@ -984,18 +1171,74 @@ def _finish_free_run(job: Job, night: Night, task: JsonTask, res: Any, extra: Ma
     return info
 
 
+def reflect_round_calls(task: JsonTask, n_items: int, *, selection: bool = True,
+                        minibatches: int | None = None) -> reflect.Budget:
+    """The most calls one REFLECT round can spend on a fold of `n_items`, as reflect.Reflector spends them:
+
+    * refresh (rounds after the first): the stale items, every item outside the last accepted evaluation
+      minibatch (at least min(REFLECT_EVAL_MIN_ITEMS, n) items ran there; without selection, none did), each
+      run again (calls_per_item task calls) and every judged field re-judged (one critic call each);
+    * one feedback and one edit call per candidate (REFLECT_MINIBATCHES candidates);
+    * with selection, every candidate run on the evaluation minibatch and its changed outputs re-judged. The
+      minibatch holds the items of the failures shown (at most REFLECT_MINIBATCHES x REFLECT_MINIBATCH_SIZE) and
+      as many unflagged items, at least REFLECT_EVAL_MIN_ITEMS, at most n (Reflector.eval_order)."""
+    n = int(n_items)
+    if minibatches is None:
+        minibatches = config.REFLECT_MINIBATCHES if selection else 1      # as Reflector chooses them
+    mb = int(minibatches)
+    cpi, judged = reflect.calls_per_item(task), reflect.judged_fields(task)
+    if not selection:
+        return reflect.Budget(critic_calls=n * judged + 2 * mb, task_calls=n * cpi)
+    least = min(int(config.REFLECT_EVAL_MIN_ITEMS), n)
+    shown = min(n, mb * int(config.REFLECT_MINIBATCH_SIZE))
+    evals = min(n, max(int(config.REFLECT_EVAL_MIN_ITEMS), 2 * shown))
+    stale = n - least
+    return reflect.Budget(critic_calls=stale * judged + 2 * mb + mb * evals * judged,
+                          task_calls=(stale + mb * evals) * cpi)
+
+
+def reflect_rounds_budget(task: JsonTask, n_items: int, *, rounds: int | None = None, selection: bool = True,
+                          minibatches: int | None = None) -> reflect.Budget:
+    """REFLECT's "rounds" budget (config.REFLECT_BUDGET "rounds", v3): config.REFLECT_BUDGET_ROUNDS times the worst
+    case of one round (reflect_round_calls), so a run of that many rounds never stops for want of budget. It
+    reads no other run, so REFLECT needs no CR run before it."""
+    r = int(config.REFLECT_BUDGET_ROUNDS if rounds is None else rounds)
+    if r <= 0:
+        raise JobError(f"REFLECT_BUDGET_ROUNDS is {r}: the rounds budget needs at least one round")
+    one = reflect_round_calls(task, n_items, selection=selection, minibatches=minibatches)
+    return reflect.Budget(critic_calls=r * one.critic_calls, task_calls=r * one.task_calls)
+
+
 def run_reflect_job(job: Job, night: Night) -> dict[str, Any]:
+    """REFLECT on one dev fold. Its budget (config.REFLECT_BUDGET): "matched" (v1, v2) reads the calls of its CR
+    run (job.source) from the call log; "rounds" (v3) is reflect_rounds_budget, recorded with its caps and
+    budget_from "rounds" in the manifest and night.json."""
     task = night.task(job.task)
     cond = night.conds[job.condition]
-    calls = cr_budget(night, job.source)
-    budget = reflect.Budget(critic_calls=calls["critic_calls"], task_calls=calls["task_calls"])
+    mode = str(config.REFLECT_BUDGET)
+    if mode == "rounds":
+        items = task.items(job.fold)
+        selection = bool(cond.settings.get("selection", True))
+        budget = reflect_rounds_budget(task, len(items), selection=selection)
+        one = reflect_round_calls(task, len(items), selection=selection)
+        calls: dict[str, Any] = {"task_calls": budget.task_calls, "critic_calls": budget.critic_calls,
+                                 "total": budget.total, "source": "rounds",
+                                 "rounds": int(config.REFLECT_BUDGET_ROUNDS), "items": len(items),
+                                 "per_round": {"task_calls": one.task_calls, "critic_calls": one.critic_calls}}
+        budget_from = "rounds"
+    elif mode == "matched":
+        calls = cr_budget(night, job.source)
+        budget = reflect.Budget(critic_calls=calls["critic_calls"], task_calls=calls["task_calls"])
+        budget_from = job.source
+    else:
+        raise JobError(f"unknown REFLECT_BUDGET {mode!r} (matched or rounds)")
     out_dir = _fresh_dir(job, night)
     with conditions.applied(cond), config.override({"RUN_ID": job.id}):
         res = _call_with_settings(reflect.run_reflect, dict(
             task=task, items=task.items(job.fold), fold=job.fold, fold_seed=fold_seed(job.fold),
             variant=job.variant, budget=budget, run_id=job.id, out_dir=out_dir, call_log=night.log_path()),
             cond.settings, "run_reflect")
-        return _finish_free_run(job, night, task, res, {"budget": calls, "budget_from": job.source})
+        return _finish_free_run(job, night, task, res, {"budget": calls, "budget_from": budget_from})
 
 
 def run_oracle_job(job: Job, night: Night) -> dict[str, Any]:
@@ -1070,13 +1313,98 @@ def run_heldout(job: Job, night: Night) -> dict[str, Any]:
     return {**_seal(job, night), "prompt_changed": changed}
 
 
+def heldout_closed() -> str:
+    """Why no held-out run may be made now (empty when one may): the held-out stage is sealed, so the run could
+    never be in the seal, or the held-out gold is open. Under v3 the queue refuses every held-out kind then."""
+    if seal.stage_path("heldout").is_file():
+        return "the held-out stage is sealed"
+    from cr_eval import reference
+    if reference.opened("heldout"):
+        return "the held-out gold is open"
+    return ""
+
+
+def _sealed_outputs_path(night: Night, run_id: str, what: str) -> Path:
+    """The outputs_heldout.jsonl of a sealed run of this night's runs folder (C6: a repair reads nothing else)."""
+    run_dir = night.runs_dir / run_id
+    if not (run_dir / seal.SEAL_FILE).is_file():
+        raise JobError(f"the {what} run {run_id} is not sealed")
+    return run_dir / "outputs_heldout.jsonl"
+
+
+def _repair_info(manifest: Mapping[str, Any]) -> dict[str, Any]:
+    rep = manifest.get("repair") or {}
+    base = manifest.get("base") or {}
+    return {"witnessed": rep.get("witnessed"), "changed": rep.get("changed"), "calls": rep.get("calls"),
+            "base_sha256": str(base.get("sha256") or "")[:12]}
+
+
+def run_repair_fixed_job(job: Job, night: Night) -> dict[str, Any]:
+    """WR on the held-out split (fold-free): checked_reasons/repair.py with the fixed default plan on the sealed
+    BASE run's outputs_heldout.jsonl (job.source), whose sha256 and seal hash the manifest records. Its re-asks
+    are task calls under the experiment <run id>/heldout. A broken BASE equality raises before anything is
+    written, so the run is never sealed."""
+    from checked_reasons import repair
+    closed = heldout_closed()
+    if closed:
+        raise JobError(f"{job.id} refused: {closed}")
+    task = night.task(job.task)
+    cond = night.conds[job.condition]
+    base_path = _sealed_outputs_path(night, job.source, "BASE")
+    started = _now()
+    with conditions.applied(cond), config.override({"RUN_ID": job.id}):
+        if config.REPAIR_SOURCE != "template":
+            raise JobError(f"{job.condition} runs with REPAIR_SOURCE {config.REPAIR_SOURCE!r}, not 'template'")
+        items = subsample_items(task, task.items("heldout"), job.subsample)
+        out_dir = _fresh_dir(job, night)
+        try:
+            manifest = repair.run_heldout(task, job.variant, base_path=base_path, out_dir=out_dir, run_id=job.id,
+                                          condition=job.condition, items=items, experiment=f"{job.id}/heldout",
+                                          extra={"overrides": dict(cond.overrides), "subsample": job.subsample,
+                                                 "night_started": started})
+        except repair.RepairError as e:
+            raise JobError(f"{job.id}: {e}") from None
+    return {**_repair_info(manifest), **_seal(job, night)}
+
+
+def run_reflectgate_job(job: Job, night: Night) -> dict[str, Any]:
+    """REFLECT-gate on the held-out split: no call. On every cell WR witnesses on BASE, the value of the REFLECT
+    held-out run (job.source) when it passes code and the witness no longer fires, else WR's; every other cell
+    BASE's. Reads only sealed outputs: the REFLECT held-out run's, WR's and BASE's of the same variant."""
+    from checked_reasons import repair
+    closed = heldout_closed()
+    if closed:
+        raise JobError(f"{job.id} refused: {closed}")
+    task = night.task(job.task)
+    cond = night.conds[job.condition]
+    base_path = _sealed_outputs_path(night, fixed_run_id(job.task, job.variant, "BASE"), "BASE")
+    wr_path = _sealed_outputs_path(night, fixed_run_id(job.task, job.variant, WR), WR)
+    reflect_path = _sealed_outputs_path(night, job.source, "REFLECT held-out")
+    started = _now()
+    with conditions.applied(cond), config.override({"RUN_ID": job.id}):
+        if config.REPAIR_SOURCE != "reflect":
+            raise JobError(f"{job.condition} runs with REPAIR_SOURCE {config.REPAIR_SOURCE!r}, not 'reflect'")
+        items = subsample_items(task, task.items("heldout"), job.subsample)
+        out_dir = _fresh_dir(job, night)
+        try:
+            manifest = repair.run_heldout(task, job.variant, base_path=base_path, out_dir=out_dir, run_id=job.id,
+                                          condition=job.condition, items=items, wr_path=wr_path,
+                                          reflect_path=reflect_path,
+                                          extra={"overrides": dict(cond.overrides), "fold": job.fold,
+                                                 "reflect_run": job.source, "subsample": job.subsample,
+                                                 "night_started": started})
+        except repair.RepairError as e:
+            raise JobError(f"{job.id}: {e}") from None
+    return {**_repair_info(manifest), **_seal(job, night)}
+
+
 def _dev_runs(jobs: Sequence[Job], night: Night, upto: str) -> list[str]:
     """Sealed dev runs of the jobs before `upto` in the queue."""
     out = []
     for j in jobs:
         if j.id == upto:
             break
-        if j.kind in ("loop", "reflect", "oracle") and (night.runs_dir / j.id / seal.SEAL_FILE).is_file():
+        if j.kind in DEV_KINDS and (night.runs_dir / j.id / seal.SEAL_FILE).is_file():
             out.append(j.id)
     return out
 
@@ -1126,7 +1454,7 @@ def study_prefix() -> str:
 
 def run_seal_heldout(job: Job, night: Night, jobs: Sequence[Job]) -> dict[str, Any]:
     expect = night.expect_heldout if night.expect_heldout is not None else expected_heldout(jobs)
-    runs = [j.id for j in jobs if j.kind in ("heldout", "fixed")
+    runs = [j.id for j in jobs if j.kind in HELDOUT_KINDS
             and (night.runs_dir / j.id / seal.SEAL_FILE).is_file()]
     _write_json(night.night_dir / "heldout_expect.json", expect)
     try:
@@ -1141,6 +1469,7 @@ def run_seal_heldout(job: Job, night: Night, jobs: Sequence[Job]) -> dict[str, A
 RUNNERS: dict[str, Callable[[Job, Night], dict[str, Any]]] = {
     "passes": run_passes, "judges": run_judge_block, "fixed": run_fixed, "loop": run_loop_job,
     "reflect": run_reflect_job, "oracle": run_oracle_job, "heldout": run_heldout, "smoke": run_smoke,
+    "repair_fixed": run_repair_fixed_job, "reflectgate": run_reflectgate_job,
 }
 STAGE_RUNNERS = {"seal_dev": run_seal_dev, "open_dev": run_open_dev, "seal_heldout": run_seal_heldout}
 
@@ -1234,6 +1563,12 @@ def run_queue(jobs: Sequence[Job], night: Night, *, stop_at: _dt.datetime | None
             continue
         if job.kind == "test_time":
             st.update(status="skipped", reason=job.note or "no runner")
+            save_state(night, state)
+            continue
+        closed = heldout_closed() if is_v3() and job.kind in HELDOUT_KINDS else ""
+        if closed:
+            st.update(status="failed", error=f"refused: {closed}; a held-out run made now could not be in the seal")
+            night.log(f"fail {job.id}: {closed}")
             save_state(night, state)
             continue
         layer = NEEDS.get(job.kind)
@@ -1426,8 +1761,8 @@ def gateway_log_problems(gateway: str, *, run_dir: Path | None = None) -> list[s
     d = Path(run_dir) if run_dir is not None else Path(config.RESULTS_DIR) / RUNNER_PID_DIR
     path = d / GATEWAY_RECORD
     shown = f"{config.RESULTS_PLACE}/{RUNNER_PID_DIR}/{GATEWAY_RECORD}"
-    start = (f"start it with CR_STUDY={config.STUDY} sh scripts/gateway_experiment.sh (docs/V2-RUNBOOK.md, "
-             "step 4)")
+    start = (f"start it with CR_STUDY={config.STUDY} sh {freeze.gateway_script()} ({runbook()}"
+             + (")" if is_v3() else ", step 4)"))
     if not path.is_file():
         return [f"no start record of the experiment gateway ({shown}): {start}"]
     rec = _read_json(path)
@@ -1480,7 +1815,7 @@ def analysis_record_problem() -> str | None:
     if isinstance(rec, dict) and rec.get("study") == config.STUDY and isinstance(rec.get("freeze_contents"), dict):
         return None
     return (f"no analysis record ({config.RESULTS_PLACE}/frozen/{ANALYSIS_RECORD}): make it before any run "
-            "(docs/V2-RUNBOOK.md, step 3)")
+            f"({runbook()}" + (")" if is_v3() else ", step 3)"))
 
 
 def live_log_path() -> Path:
@@ -1503,7 +1838,7 @@ def preflight(night: Night, *, ollama_url: str = freeze.OLLAMA_URL, live_log: Pa
     checks.append(("experiment gateway not live", not is_live(night.gateway) or night.allow_live,
                    night.gateway))
     checks.append(("experiment gateway healthy", healthy(night.gateway), night.gateway.rstrip("/") + "/healthz"))
-    if is_v2():
+    if after_v1():
         problems = gateway_log_problems(night.gateway, run_dir=pid_dir)
         checks.append(("experiment gateway writes this study's call log", not problems,
                        "; ".join(problems) or f"{config.RESULTS_PLACE}/{RUNNER_PID_DIR}/{GATEWAY_RECORD}: "
@@ -1541,7 +1876,7 @@ def preflight(night: Night, *, ollama_url: str = freeze.OLLAMA_URL, live_log: Pa
             problems = [f"{type(e).__name__}: {e}"]
         checks.append((f"{layer} checks" + (" (with the environment: digests match F1)" if layer == "F1" else ""),
                        not problems, "; ".join(problems[:6]) + (" ..." if len(problems) > 6 else "")))
-    if is_v2():
+    if after_v1():
         problem = analysis_record_problem()
         checks.append(("the analysis record exists", problem is None,
                        problem or f"{config.RESULTS_PLACE}/frozen/{ANALYSIS_RECORD}"))
@@ -1578,6 +1913,12 @@ def _plan_lines(jobs: Sequence[Job], night: Night) -> list[str]:
             extra.append(f"prompt of {j.source}")
         if j.source and j.kind in ("reflect", "oracle"):
             extra.append(f"budget of {j.source}")
+        if j.kind == "reflect" and not j.source and config.REFLECT_BUDGET == "rounds":
+            extra.append(f"budget of {config.REFLECT_BUDGET_ROUNDS} rounds")
+        if j.source and j.kind == "repair_fixed":
+            extra.append(f"repairs {j.source}")
+        if j.source and j.kind == "reflectgate":
+            extra.append(f"values of {j.source}")
         if j.note:
             extra.append(j.note)
         if j.skip:
@@ -1593,11 +1934,12 @@ def main(argv: Sequence[str] | None = None, *, log: Callable[[str], None] | None
     ap.add_argument("--preflight", action="store_true", help="run the night's checks; run nothing")
     ap.add_argument("--tiers", nargs="*", type=int, default=None, choices=[1, 2, 3],
                     help="default 1 2 3 (v1); study v2 plans tier 1 only")
-    ap.add_argument("--tasks", nargs="*", default=list(TASKS))
+    ap.add_argument("--tasks", nargs="*", default=None, help="default the study's tasks (study_tasks())")
     ap.add_argument("--d-tier2", action="store_true", help="block D opens tier 2 instead of ending the main tier")
     ap.add_argument("--only", nargs="*", default=None, help="run only these job ids (dependencies must be done)")
     ap.add_argument("--blocks", nargs="*", default=None,
-                    help="run only the jobs of these blocks (v2: S A0 A1 H0 B C D H seal), with any --only ids")
+                    help="run only the jobs of these blocks (v2: S A0 A1 H0 B C D H seal; v3: S A0 A1 H0 H G "
+                         "seal), with any --only ids")
     ap.add_argument("--max-jobs", type=int, default=None, help="stop after this many jobs ran")
     ap.add_argument("--stop-at", default=STOP_AT, help="local HH:MM after which no job starts, or none")
     ap.add_argument("--night", default="", help="the night's name (default: today's date)")
@@ -1612,12 +1954,12 @@ def main(argv: Sequence[str] | None = None, *, log: Callable[[str], None] | None
     ap.add_argument("--call-log", type=Path, default=None, help=f"default {config.CALL_LOG}")
     ap.add_argument("--conditions", type=Path, default=None,
                     help="default the study's conditions file (tasks/conditions.json for v1, tasks/conditions_v2.json "
-                         "for v2)")
+                         "for v2, tasks/conditions_v3.json for v3)")
     ap.add_argument("--tasks-dir", type=Path, default=None)
     ap.add_argument("--data-dir", type=Path, default=None)
     args = ap.parse_args(argv)
     say = log or (lambda s: print(s, file=sys.stderr, flush=True))
-    if is_v2():
+    if after_v1():
         if args.d_tier2 or (args.tiers is not None and set(args.tiers) - set(V2_TIERS)):
             say(f"refused: study {config.STUDY} plans tier 1 only (no --d-tier2, no --tiers 2 or 3)")
             return 2
@@ -1631,18 +1973,30 @@ def main(argv: Sequence[str] | None = None, *, log: Callable[[str], None] | None
     if args.blocks is not None and not args.blocks:
         say("refused: --blocks names no block")
         return 2
-    tiers = list(args.tiers) if args.tiers is not None else (list(V2_TIERS) if is_v2() else [1, 2, 3])
+    tiers = list(args.tiers) if args.tiers is not None else (list(V2_TIERS) if after_v1() else [1, 2, 3])
+    if args.tasks is None:
+        args.tasks = list(study_tasks())
 
-    conds = conditions.load_conditions(args.conditions)
+    try:
+        conds = load_study_conditions(args.conditions)
+    except conditions.ConditionError as e:
+        say(f"refused: {e}")
+        return 2
     gateway = args.gateway or config.EXPERIMENT_GATEWAY_URL
-    natural = None if is_v2() else read_natural_arm()     # v2 has no room gate: every natural arm is planned
+    natural = None if after_v1() else read_natural_arm()   # v2 and v3 have no room gate: every natural arm runs
     if natural is None and "room" not in config.OPENINGS:
         say(f"study {config.STUDY} has no room gate: every natural arm is planned")
     elif natural is None:
         say("no room gate result yet: every natural arm is planned (F3 needs the result)")
     elif any(not v for v in natural.values()):
         say(f"room gate: natural arm closed for {', '.join(sorted(t for t, v in natural.items() if not v))}")
-    prereg = preregistered(conds, tasks=args.tasks, d_tier2=args.d_tier2, natural_arm=natural)
+    try:
+        prereg = preregistered(conds, tasks=args.tasks, d_tier2=args.d_tier2, natural_arm=natural)
+    except ValueError as e:
+        if not is_v3():
+            raise
+        say(f"refused: {e}")             # a task outside config.STUDY_TASKS, or a condition v3 cannot run
+        return 2
     night = Night(night_id=args.night or time.strftime("%Y-%m-%d"), gateway=gateway, conds=conds,
                   tasks_dir=args.tasks_dir, data_dir=args.data_dir, call_log=args.call_log,
                   allow_live=args.allow_live_gateway, log=say, expect_heldout=expected_heldout(prereg),
@@ -1698,12 +2052,12 @@ def _run_night(args: argparse.Namespace, night: Night, jobs: list[Job], gateway:
     if not args.no_health_check and not healthy(gateway):
         say(f"refused: {gateway}/healthz does not answer")
         return 2
-    if is_v2() and not args.no_health_check:
+    if after_v1() and not args.no_health_check:
         problems = gateway_log_problems(gateway)
         if problems:
             say("refused: " + "; ".join(problems))
             return 2
-    if is_v2():
+    if after_v1():
         problem = analysis_record_problem()
         if problem:
             say(f"refused: {problem}")

@@ -10,8 +10,8 @@ raw/
 
 # derived data: by default only ids, build scripts and raw hashes are committed (the Data paragraph of decision D2)
 data/*/
-# the gold stays local; the opening markers (hashes and times, no gold) are committed, v1's in reference/ and v2's
-# in reference/v2/
+# the gold stays local; the opening markers (hashes and times, no gold) are committed, v1's in reference/, v2's
+# in reference/v2/ and v3's in reference/v3/
 reference/*
 !reference/room_opened.json
 !reference/dev_opened.json
@@ -20,14 +20,20 @@ reference/*
 reference/v2/*
 !reference/v2/dev_opened.json
 !reference/v2/opened.json
+!reference/v3/
+reference/v3/*
+!reference/v3/dev_opened.json
+!reference/v3/opened.json
 
 # the full-request response cache (every prompt and reply; large, rebuilt from the call log), per study
 results/cache/
 results/v2/cache/
+results/v3/cache/
 
 # gateway call logs: only the compressed copy is committed, per study
 results/calls/*.jsonl
 results/v2/calls/*.jsonl
+results/v3/calls/*.jsonl
 
 # process ids of runs on this machine
 *.pid

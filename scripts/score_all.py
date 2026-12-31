@@ -19,6 +19,9 @@ name; the same file given twice is refused. Without --label, a result is named a
 folder for an outputs_heldout.jsonl (every held-out run has one), so one held-out score never replaces another.
 `planted` reads each run's task and condition from manifest.json (a loop run) or reflect.json and the prompt
 files (a REFLECT or ORACLE run, which writes no manifest).
+
+Every task is loaded through studytask.study_task, so a study with planted prompts of its own (v3) scores with the
+spec it ran (the scorer reads the spec's fields, which the planted file never changes).
 """
 from __future__ import annotations
 
@@ -33,8 +36,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from checked_reasons import config  # noqa: E402
-from checked_reasons.task import JsonTask  # noqa: E402
+from checked_reasons import config, studytask  # noqa: E402
 from cr_eval import audit, planted, reference, room_gate, score, stats  # noqa: E402
 
 
@@ -67,7 +69,7 @@ def read_outputs(path: Path) -> dict[str, dict[str, Any]]:
 
 def score_file(task_id: str, kind: str, path: Path) -> dict[str, Any]:
     """score.score_run of one outputs file against the opened gold of its ids."""
-    task = JsonTask.load(task_id)
+    task = studytask.study_task(task_id)
     outputs = read_outputs(path)
     gold = reference.load_reference(task_id, outputs, kind=kind)
     items = None
@@ -96,7 +98,7 @@ def compare_files(task_id: str, kind: str, base: Path, others: Sequence[Path], *
                   resamples: int | None = None) -> dict[str, Any]:
     """Each other file against the base, item by item (item scores, or one field's scores with `field`), and the
     pooled per-item mean difference over the other files when there are two or more."""
-    task = JsonTask.load(task_id)
+    task = studytask.study_task(task_id)
 
     def item_scores(path: Path) -> dict[str, float]:
         outputs = read_outputs(path)
@@ -127,9 +129,10 @@ def compare_files(task_id: str, kind: str, base: Path, others: Sequence[Path], *
 
 def audit_run(run_dir: Path, task_id: str | None = None, *, resamples: int | None = None) -> dict[str, Any]:
     """Flag precision, the funnel and the dev accounting of one dev run (dev gold, after the dev opening)."""
-    task = audit.task_of(run_dir, JsonTask.load(task_id) if task_id else None)
     mp = Path(run_dir) / "manifest.json"
     manifest = json.loads(mp.read_text(encoding="utf-8")) if mp.is_file() else {}
+    name = task_id or manifest.get("task")      # audit.task_of's rule: --task, else the manifest's task
+    task = audit.task_of(run_dir, studytask.study_task(str(name)) if name else None)
     ids = {str(i) for i in manifest.get("items") or []}           # the fold's items (decisions may name any)
     ids |= {r["item_id"] for r in audit.critique_rows(run_dir, 1)}
     gold = reference.load_reference(task.name, sorted(ids), kind="dev")
@@ -141,6 +144,7 @@ def audit_run(run_dir: Path, task_id: str | None = None, *, resamples: int | Non
 def judge_runs(run_dirs: Sequence[Path], cause: str | None = None) -> list[dict[str, Any]]:
     """The automatic judgment of every active cause of each run's task (or of one cause). A run whose task and
     condition cannot be read is refused rather than judged as having nothing to find."""
+    planted.REGISTRY_FILE = config.PLANTED_REGISTRY     # the study's registry (v3: tasks/v3/), as make_figdata does
     reg = planted.load_registry()
     out = []
     for rd in run_dirs:

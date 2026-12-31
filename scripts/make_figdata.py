@@ -92,11 +92,11 @@ SCRIPTS = Path(__file__).resolve().parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from checked_reasons import conditions, config, evidence, loop, reflect  # noqa: E402
+from checked_reasons import conditions, config, evidence, loop, reflect, repair, studytask  # noqa: E402
 from checked_reasons import second as second_mod  # noqa: E402
 from checked_reasons.records import read_jsonl  # noqa: E402
 from checked_reasons.task import JsonTask  # noqa: E402
-from checked_reasons.types import WORK_KINDS, Allowance, Effect  # noqa: E402
+from checked_reasons.types import WORK_KINDS, Allowance, Effect, encode_value, key_str  # noqa: E402
 from cr_eval import audit, planted, reference, score, stats  # noqa: E402
 
 
@@ -133,6 +133,9 @@ STUDIES: dict[str, dict[str, Any]] = {
     "v2": {"night": None, "prereg": "notes/v2-preregistration.md", "record_before": "runs",
            "plans": (((1,), False),), "prior": "v1", "omit_unplanned": True, "half_up": True,
            "freeze_deviations": True},
+    "v3": {"night": None, "prereg": "notes/v3-preregistration.md", "record_before": "runs",
+           "plans": (((1,), False),), "prior": "v2", "priors": ("v1", "v2"), "omit_unplanned": True,
+           "half_up": True, "freeze_deviations": True, "neardup": "v3/cord_neardup.json"},
 }
 assert set(STUDIES) == set(config.studies())
 
@@ -149,7 +152,7 @@ VARIANTS = ("natural", "planted")
 VTOK = {"natural": "NAT", "planted": "PLA"}
 VSHORT = {"natural": "nat", "planted": "pla"}
 MAIN_FOLDS = ("1", "2")
-FIXED_CONDITIONS = ("BASE", "PLACEBO", "BASE-SELF8")
+FIXED_CONDITIONS = ("BASE", "PLACEBO", "BASE-SELF8", "WR")   # WR: v3's Witnessed Repair, fold-free
 CLUSTER_TASKS = ("squad2", "e2e")
 CLUSTER_COMPS = ("CR_BASE", "CR_REFLECT", "REFLECT_BASE")
 FIELD_ROW_TASKS = ("e2e", "cord")           # per-field score rows and the held-out attribution by field
@@ -375,7 +378,9 @@ def seal_log() -> Path | None:
 
 
 def tasks() -> tuple[str, ...]:
-    return tuple(night.TASKS)
+    """The study's tasks in their fixed order (config.STUDY_TASKS: v1's and v2's are run_night.TASKS, v3 has no
+    squad2)."""
+    return tuple(config.STUDY_TASKS)
 
 
 def fold_name(f: str) -> str:
@@ -574,8 +579,9 @@ class Ctx:
         self.by_id = {j.id: j for j in self.jobs}
 
     def task(self, name: str) -> JsonTask:
+        """The study's task (studytask.study_task: v1's and v2's spec as it is, v3's with its planted prompt)."""
         if name not in self._tasks:
-            self._tasks[name] = JsonTask.load(name)
+            self._tasks[name] = studytask.study_task(name)
         return self._tasks[name]
 
     def planned(self, jid: str) -> bool:
@@ -630,7 +636,8 @@ def rebuild_plan(conds: Mapping[str, Any], queue: Mapping[str, Any]
     tier-1 queue (scripts/run_night.py refuses --tiers 2 or 3 and --d-tier2 under v2)."""
     order = list(queue.get("order") or [])
     try:
-        natural = None if night.is_v2() else night.read_natural_arm()   # v2 has no room gate, as its runner
+        # only a study with a room opening (v1) has a room gate; v2 and v3 read none, as their runner
+        natural = night.read_natural_arm() if "room" in config.OPENINGS else None
     except Exception as e:  # a room gate file that does not read
         raise Refused(f"the room gate result does not read: {e}") from None
     plans = tuple((tuple(t), bool(d)) for t, d in study_row()["plans"])
@@ -646,6 +653,7 @@ def rebuild_plan(conds: Mapping[str, Any], queue: Mapping[str, Any]
 
 def load_context(*, gold: bool, night_id: str, deviation: str | None = None,
                  record_problems: Sequence[str] = (), deviations: Sequence[Mapping[str, Any]] = ()) -> Ctx:
+    planted.REGISTRY_FILE = config.PLANTED_REGISTRY     # the study's registry (v3: tasks/v3/), before any read
     q = read_json(queue_path(night_id))
     if not isinstance(q, dict) or not isinstance(q.get("jobs"), dict):
         raise Refused(f"{queue_path(night_id).name} of night {night_id} does not read")
@@ -712,6 +720,9 @@ def frozen_problems(groups: Sequence[str] = ("files", "provenance")) -> list[str
         now = config.sha256(exclude=tuple(s3.get("config_sha256_excludes") or ()))
         if now != s3["config_sha256"]:
             probs.append("the settings differ from the config hash F3 froze")
+    if "planted_registry" in s3 and s3["planted_registry"] != config.PLANTED_REGISTRY:
+        probs.append(f"config.PLANTED_REGISTRY is {config.PLANTED_REGISTRY!r}, not the registry F3 froze "
+                     f"({s3['planted_registry']!r})")
     return probs
 
 
@@ -1035,7 +1046,7 @@ def _run_problem(ctx: Ctx, job: Any, hs_runs: Mapping[str, str]) -> str | None:
     if probs:
         return "; ".join(probs[:3])
     sp = runs_dir() / job.id / seal.SEAL_FILE
-    if job.kind in ("heldout", "fixed"):
+    if job.kind in ("heldout", "fixed") + REPAIR_KINDS:
         if job.id not in hs_runs:
             return "not in the held-out stage seal"
         if hs_runs[job.id] != sha256_file(sp):
@@ -1050,6 +1061,17 @@ def _run_problem(ctx: Ctx, job: Any, hs_runs: Mapping[str, str]) -> str | None:
         dp = ctx.verify(job.source)
         if dp:
             return f"its dev run {job.source} does not check: {dp[0]}"
+        if is_v3():                                 # prereg section 7: the dev run is in the dev stage seal
+            ds = dev_seal_problem(ctx, job.source)
+            if ds:
+                return f"its dev run {ds}"
+    if job.kind in REPAIR_KINDS:                    # C3: every run it was made from checks as a held-out run
+        for src_id in repair_sources(job):
+            if src_id not in ctx.by_id:
+                return f"its source run {src_id} is not in the plan"
+            sp_ = _run_problem(ctx, ctx.by_id[src_id], hs_runs)
+            if sp_:
+                return f"its source run {src_id} does not check: {sp_}"
     return None
 
 
@@ -1070,7 +1092,7 @@ def coverage_status(ctx: Ctx) -> None:
             status, reason = "skipped", j.note or "no runner in this repository"
         problem, usable = None, False
         if status == "done":
-            if j.kind in night.RUN_KINDS:
+            if j.kind in night.RUN_KINDS or j.kind in REPAIR_KINDS:
                 problem = _run_problem(ctx, j, hs_runs)
                 usable = problem is None
             else:
@@ -1195,7 +1217,9 @@ class Comp:
 
 
 def comparisons(ctx: Ctx) -> list[Comp]:
-    """Every pair of section 3.3, a minus b."""
+    """Every pair of section 3.3, a minus b (v3: comparisons_v3)."""
+    if is_v3():
+        return comparisons_v3(ctx)
     out = [Comp("CR_BASE", "CR", "BASE", "folds", VARIANTS),
            Comp("REFLECT_BASE", "REFLECT", "BASE", "folds", VARIANTS),
            Comp("CR_REFLECT", "CR", "REFLECT", "folds", VARIANTS),
@@ -1393,7 +1417,7 @@ def task_comparison(ctx: Ctx, H: Heldout, comp: Comp, task: str, variant: str) -
                         "sign_p": stats.sign_test(cnt["helped"], cnt["hurt"]),
                         "fold_means": [summ[f]["mean_diff"] if f in summ else None for f in folds],
                         "reason": _join(*missing), "complete": not missing})
-            if label == "pooled":
+            if label == "pooled" and not is_v3():
                 # a fold that is missing fails every claim: helps and no_harm read it as None and n = 0, and
                 # beats, whose rule reads only the pooled bound, is not taken from one fold either
                 if comp.token in ("CR_BASE", "REFLECT_BASE"):
@@ -1404,6 +1428,8 @@ def task_comparison(ctx: Ctx, H: Heldout, comp: Comp, task: str, variant: str) -
                     row["beats"] = stats.claim_beats(lo) if not missing else False
             diffs[label] = pooled
             rows[label] = row
+    if is_v3() and "pooled" in rows:
+        set_claims_v3(comp, rows["pooled"], _cases(rows, ("pooled",)))
     return {"rows": rows, "diffs": diffs, "summ": summ, "closed": closed, "planned": planned}
 
 
@@ -1424,6 +1450,8 @@ def all_comparison(ctx: Ctx, comp: Comp, variant: str, per: Mapping[str, Mapping
         notes = [f"{t}: {(per[t]['rows'].get(row_label) or {}).get('reason') or 'not planned'}"
                  for t in open_tasks if t not in groups or not complete_test(per[t]["rows"].get(row_label))]
         notes += [f"{t}: the room gate closed its natural arm" for t in closed]
+        absent = [t for t in tasks() if t not in per] if is_v3() else []
+        notes += [f"{t}: not planned" for t in absent]          # v3: "all tasks" is every task of the study
         row["reason"] = _join(*notes)
         row["runs"] = [x for t in groups for x in per[t]["rows"][row_label]["runs"]]
         if groups:
@@ -1436,13 +1464,18 @@ def all_comparison(ctx: Ctx, comp: Comp, variant: str, per: Mapping[str, Mapping
                         "only_other": sum(r["only_other"] or 0 for r in trows),
                         "sign_p": stats.sign_test(helped, hurt),
                         # an equal-weight mean over some of the open tasks is not the across-task estimate
-                        "complete": all(complete_test(per[t]["rows"].get(row_label)) for t in open_tasks)})
+                        "complete": not absent and all(complete_test(per[t]["rows"].get(row_label))
+                                                       for t in open_tasks)})
             if row_label == "pooled" and comp.shape == "folds":
                 fm = []
                 for f in MAIN_FOLDS:
                     ms = [(per[t]["rows"].get(f) or {}).get("mean_diff") for t in open_tasks]
                     fm.append(None if not ms or any(m is None for m in ms) else sum(ms) / len(ms))
                 row["fold_means"] = fm
+            if is_v3() and row_label == "pooled":
+                cases = [c for t in open_tasks for c in _cases(per[t]["rows"], ("pooled",))]
+                set_claims_v3(comp, row, cases + [{"helped": 0, "hurt": 0, "n": 0} for _ in absent])
+            elif row_label == "pooled" and comp.shape == "folds":
                 if comp.token in ("CR_BASE", "REFLECT_BASE"):
                     row["helps"] = stats.claim_helps(lo, fm)
                 if comp.token == "CR_BASE":
@@ -1778,7 +1811,10 @@ SCORE_KEY_CONDITIONS = ("BASE", "PLACEBO", "CR", "REFLECT", "ORACLE", FLOOR_K3) 
 
 
 def pooled_conditions(ctx: Ctx) -> tuple[str, ...]:
-    """The conditions whose scores are pooled over folds 1 and 2: CR and REFLECT, and in v2 CR-floorK3."""
+    """The conditions whose scores are pooled over folds 1 and 2: CR and REFLECT, and in v2 CR-floorK3 (v3:
+    REFLECT and REFLECT-gate)."""
+    if is_v3():
+        return V3_POOLED_CONDITIONS
     return ("CR", "REFLECT") + ((FLOOR_K3,) if FLOOR_K3 in ctx.conds else ())
 
 
@@ -1831,17 +1867,19 @@ def compute_scores(ctx: Ctx, H: Heldout, vals: Values) -> dict[str, Any]:
                     subset=subset)
         return main
 
+    kinds = ("fixed", "heldout") + (REPAIR_KINDS if is_v3() else ())
     for task in tasks():
         for variant in VARIANTS:
-            jobs = [j for j in ctx.jobs if j.task == task and j.variant == variant and j.kind in ("fixed", "heldout")]
+            jobs = [j for j in ctx.jobs if j.task == task and j.variant == variant and j.kind in kinds]
             for j in jobs:
-                if j.kind == "fixed":
+                if j.kind in ("fixed", "repair_fixed"):
                     cond = j.id.split(".", 3)[3]          # BASE, PLACEBO, BASE-SELF8 (the job's own condition is SELF8)
                     main = score_set(task, variant, "pooled", cond, {"pooled": j.id}, True)
                     keyrows.setdefault((task, variant, cond), main)
                 else:
                     f = j.fold.removeprefix("fold")
-                    main = score_set(task, variant, f, j.condition, {f: j.id}, False)
+                    cond = j.condition or (REFLECT_GATE if j.kind == "reflectgate" else "")
+                    main = score_set(task, variant, f, cond, {f: j.id}, False)
                     if j.condition == "ORACLE" and f == "1":
                         keyrows[(task, variant, "ORACLE")] = main
                     elif j.condition == FLOOR_K3 and f == "1" and floor_comp(ctx).shape == "fold1":
@@ -1853,8 +1891,9 @@ def compute_scores(ctx: Ctx, H: Heldout, vals: Values) -> dict[str, Any]:
                     continue                # a fold-1 condition: its fold row above is its score
                 if runs:
                     keyrows[(task, variant, cond)] = score_set(task, variant, "pooled", cond, runs, False)
+    keyed = V3_SCORE_CONDITIONS if is_v3() else SCORE_KEY_CONDITIONS
     for (task, variant, cond), r in keyrows.items():
-        if cond in SCORE_KEY_CONDITIONS:
+        if cond in keyed:
             vals.put(f"R_{task_tok(task)}_{VTOK[variant]}_{cond_tok(cond)}_SCORE",
                      r["score"] if r["complete"] else None, "points", r["reason"] or "no item")
     left = [{"what": f"scores {r['task']} {r['variant']} fold {r['fold']} {r['condition']}", "job": None,
@@ -2075,7 +2114,10 @@ def dev_seal_problem(ctx: Ctx, jid: str) -> str | None:
     funnel, flag precision, protected outputs, dev accounting, the strict reading's won and lost) must be listed
     in the dev stage seal; else it is left out of that analysis with this reason. The default mode has already
     checked that every listed run's seal still has the digest the dev seal records (seal.verify_stage). Later
-    tiers ran after the dev opening, so no dev seal can list them; they are not checked here."""
+    tiers ran after the dev opening, so no dev seal can list them; they are not checked here. v3 (C3): its only
+    dev runs are REFLECT's (kind reflect). WR and REFLECT-gate (REPAIR_KINDS) are held-out runs with no dev run,
+    so no dev seal lists them: _run_problem checks them and their sources (repair_sources) against the held-out
+    stage seal."""
     j = ctx.by_id.get(jid)
     if j is None or j.kind not in ("loop", "reflect", "oracle") or j.tier != 1 or j.fold not in night.MAIN_FOLDS:
         return None
@@ -2819,7 +2861,13 @@ def reflect_budget(ctx: Ctx, vals: Values, run_rows: Sequence[Mapping[str, Any]]
     R_REFLECT_* keys count the REFLECT condition's runs. 14c.10 (decision w): over_total compares the two totals,
     task and critic calls together, since over_budget counts a run whose one part went over; total_excess is
     spent total minus budget total when positive. 14c.11 (decision x): zero_budget marks a run whose CR budget
-    is 0 calls (CR made no call of its own), where only the floor of one round set REFLECT's limit."""
+    is 0 calls (CR made no call of its own), where only the floor of one round set REFLECT's limit.
+
+    v3 (C5): REFLECT's budget is config.REFLECT_BUDGET_ROUNDS rounds' worst case, not CR's calls, and night.json
+    records budget_from "rounds" with those caps as its budget (or as "caps"). A run whose night.json names
+    another budget is left out of these rows with that reason. Each row also holds the run's rounds and stop
+    reason, and R_REFLECT_BUDGET_STOPS_N counts the runs that stopped on "budget" (the cap was meant never to
+    bind). The over-budget keys compare the spent calls with the caps."""
     by_run = {r["run"]: r for r in run_rows}
     rows, left = [], []
     for j in [j for j in ctx.jobs if j.kind == "reflect"]:
@@ -2829,11 +2877,20 @@ def reflect_budget(ctx: Ctx, vals: Values, run_rows: Sequence[Mapping[str, Any]]
                                "floor_applied": None, "over_budget": None, "over_total": None,
                                "total_excess": None, "zero_budget": None, "budget_agrees": None,
                                "calls_log": None, "reason": ctx.why(j.id)}
+        if is_v3():
+            row.update(rounds=None, stop=None, stopped_on_budget=None)
         if row["reason"] is None:
             rd = runs_dir() / j.id
             nj, rj = read_json(rd / "night.json") or {}, read_json(rd / "reflect.json") or {}
             budget, spent = _budget(nj.get("budget")), _budget(rj.get("spent"))
-            if budget is None:
+            if is_v3():
+                if nj.get("budget_from") == "rounds" and budget is None:
+                    budget = _budget(nj.get("caps"))
+                row.update(rounds=rj.get("rounds"), stop=rj.get("stop"), stopped_on_budget=rj.get("stop") == "budget")
+            if is_v3() and config.REFLECT_BUDGET == "rounds" and nj.get("budget_from") != "rounds":
+                row["reason"] = (f"{j.id}: its night.json records budget_from {nj.get('budget_from')!r}, not the "
+                                 f"rounds budget of study {config.STUDY}")
+            elif budget is None:
                 row["reason"] = f"{j.id}: its night.json records no budget"
             elif spent is None:
                 row["reason"] = f"{j.id}: its reflect.json records no spent calls"
@@ -2876,6 +2933,9 @@ def reflect_budget(ctx: Ctx, vals: Values, run_rows: Sequence[Mapping[str, Any]]
         vals.put(f"{prefix}_ZERO_BUDGET_N", len(zero) if rs else None, "count", w)
         vals.put(f"{prefix}_ZERO_BUDGET_EXCESS_CALLS", sum(r["excess"]["total"] for r in zero) if rs else None,
                  "count", w)
+        if is_v3():
+            vals.put(f"{prefix}_BUDGET_STOPS_N", sum(bool(r["stopped_on_budget"]) for r in rs) if rs else None,
+                     "count", w)
         return None if not rs else {
             "runs": len(rs), "over_budget": over, "excess_calls": sum(r["excess"]["total"] for r in rs),
             "over_total": tot, "total_excess_calls": sum(r["total_excess"] for r in rs),
@@ -3535,7 +3595,11 @@ def room_values(ctx: Ctx, vals: Values) -> None:
 # --------------------------------------------------------------------------- the skeleton of values.json
 
 def declare_skeleton(ctx: Ctx, vals: Values, why: str) -> None:
-    """Every key the analysis writes, declared "not run" until a section fills it (section 13)."""
+    """Every key the analysis writes, declared "not run" until a section fills it (section 13; v3:
+    declare_skeleton_v3)."""
+    if is_v3():
+        declare_skeleton_v3(ctx, vals, why)
+        return
     for comp in comparisons(ctx):
         if not comp.keys:
             continue
@@ -3771,6 +3835,12 @@ def unplanned_keys(ctx: Ctx) -> list[tuple[re.Pattern[str], str]]:
         cid, tier = getattr(c, "id", None), getattr(c, "tier", None)
         if cid and tier in (2, 3) and gone(cid):
             out.append((re.compile(rf"^R_{cond_tok(cid)}_(KEPT|TASKS_K)$"), why(cid)))
+    if is_v3():
+        out.append((re.compile(r"^R_R0_(SECOND|CRITIC)_"),
+                    f"study {s} makes no second read and no R0 judge repeats (its block A1 runs critiques only)"))
+        out.append((re.compile(r"^R_REFLECT(_MAIN)?_ZERO_BUDGET_"),
+                    f"study {s}'s REFLECT budget is {config.REFLECT_BUDGET_ROUNDS} rounds' worst case, not CR's calls, "
+                    f"so no REFLECT budget is zero"))
     return out
 
 
@@ -3781,6 +3851,784 @@ def omit_unplanned(ctx: Ctx, vals: Values) -> None:
         why = next((w for pat, w in fams if pat.search(key)), None)
         if why is not None:
             vals.omit(key, why)
+
+
+# --------------------------------------------------------------------------- study v3: Witnessed Repair (WR)
+
+V3_STUDIES = ("v3",)                        # the studies analysed by analyse_v3
+WR = "WR"                                   # Witnessed Repair, fold-free (run_night kind "repair_fixed")
+REFLECT_GATE = "REFLECT-gate"               # REFLECT's values on WR's witnessed cells, no call (kind "reflectgate")
+REPAIR_KINDS = ("repair_fixed", "reflectgate")   # v3's held-out run kinds besides "fixed" and "heldout"
+V3_FAMILIES = (("WR_BASE", "P", "PT"), ("WR_REFLECT", "R", "RT"), ("WR_REFLECTGATE", "S", "ST"))
+V3_CLAIMS = {"WR_BASE": ("helps", "no_harm"), "WR_REFLECT": ("beats",), "WR_REFLECTGATE": ("beats",)}
+V3_BEATS_LINE = {"WR_REFLECT": ("repairing only witnessed cells beats a critic-led prompt rewrite; the gate is part "
+                                "of the method, so this does not say the repaired values are better"),
+                 "WR_REFLECTGATE": "the repaired values beat REFLECT's values on the same cells"}
+V3_HELPS_LINE = "Witnessed Repair helps"
+V3_HARM_LINES = ("it does no harm", "it does not pass the no-harm rule")
+NULL_LINE = "no difference detected"        # the wording of a null (fixes section B)
+V3_SCORE_CONDITIONS = ("BASE", WR, "REFLECT", REFLECT_GATE)     # R_<T>_<V>_<C>_SCORE
+V3_POOLED_CONDITIONS = ("REFLECT", REFLECT_GATE)               # their scores pool folds 1 and 2
+V3_HURT_COMPS = ("WR_BASE", "REFLECT_BASE", "REFLECTGATE_BASE")   # R_<T>_<V>_<A>_HURT_K, _N and _PCT
+V3_CALL_CONDITIONS = ("BASE", WR, "REFLECT", REFLECT_GATE)      # R_<C>_CALLS
+V3_OUTPUTS = ("coverage", "paired", "scores", "planted", "funnel", "runs", "cost", "r0")
+V3_GOLD_FREE_OUTPUTS = ("coverage", "funnel", "runs", "cost", "r0")
+NOLEX_TOKEN = "WRNOLEX_BASE"                # WR without the lexical witness minus BASE, descriptive
+NOLEX_LABEL = "WR without the lexical witness"
+NEAR_TASK = "cord"                          # C12: the cord rows without the near-duplicate receipts
+NEAR_TOKEN = "NONEAR"
+REST_PLAN_V3 = ((WR, ("pooled",)), ("REFLECT", MAIN_FOLDS), (REFLECT_GATE, MAIN_FOLDS))
+FUNNEL_COUNTS = (("WITNESSED", "witnessed"), ("CHANGED", "changed"), ("CALLS", "calls"),
+                 ("ERRORS", "errors_in_outputs"))
+FUNNEL_KINDS = ("code", "lexical", "relation")
+FUNNEL_OUTCOMES = (("CLEARED", ("cleared",)), ("DERIVED", ("derived",)), ("LEFT", ("left",)), ("KEPT", ("kept",)),
+                   ("REFUSED", ("error", "fails_code", "still_fires")), ("UNRENDERABLE", ("unrenderable",)))
+GATE_NOTE = ("a repair run is part of the method being tested, so --deviation does not let it through")
+
+
+def is_v3() -> bool:
+    """Whether the current study (config.STUDY, read at call time) is analysed as study v3 (Witnessed Repair)."""
+    return config.STUDY in V3_STUDIES
+
+
+def repair_sources(job: Any) -> list[str]:
+    """The held-out runs a WR or REFLECT-gate run was made from (C3, C6): the BASE run of its variant for WR; BASE,
+    WR and REFLECT's held-out run of its fold for REFLECT-gate."""
+    base = night.fixed_run_id(job.task, job.variant, "BASE")
+    if job.kind == "repair_fixed":
+        return [base]
+    return [base, night.fixed_run_id(job.task, job.variant, WR),
+            run_id_of("REFLECT", job.task, job.variant, str(job.fold).removeprefix("fold"))]
+
+
+def comparisons_v3(ctx: Ctx) -> list[Comp]:
+    """v3's pairs, a minus b (fixes sections B and E): the three of the families, WR minus BASE (fold-free, P), WR
+    minus REFLECT (R) and WR minus REFLECT-gate (S), the last two with REFLECT's folds 1 and 2 pooled and WR as the
+    fold-free a of both folds; then the descriptive ones, REFLECT minus BASE and REFLECT-gate minus BASE (folds
+    pooled) and BASE planted minus BASE natural. In no family, with no claim: every row but the first three."""
+    return [Comp("WR_BASE", WR, "BASE", "free", VARIANTS),
+            Comp("WR_REFLECT", WR, "REFLECT", "folds", VARIANTS),
+            Comp("WR_REFLECTGATE", WR, REFLECT_GATE, "folds", VARIANTS),
+            Comp("REFLECT_BASE", "REFLECT", "BASE", "folds", VARIANTS),
+            Comp("REFLECTGATE_BASE", REFLECT_GATE, "BASE", "folds", VARIANTS),
+            Comp("BASE_PLA_NAT", "BASE", "BASE", "free", ("planted",), b_variant="natural")]
+
+
+def set_claims_v3(comp: Comp, row: dict[str, Any], cases: Sequence[Mapping[str, int]]) -> None:
+    """The claim rules of fixes section B on the pooled row of a family comparison, with cr_eval.stats unchanged;
+    a descriptive comparison and a row without numbers get none. WR minus BASE is fold-free: "helps" is its lower
+    bound above 0 (stats.claim_beats, the lower-bound rule alone, since there are no folds), "does no harm" is
+    stats.claim_no_harm over `cases`, one per task (hurt no more than helped and at most config.HARM_MAX_SHARE of
+    the task's items; a task without numbers enters with n = 0, which fails it). WR minus REFLECT and WR minus
+    REFLECT-gate "beat" when the pooled lower bound is above 0 and each fold's mean difference is above 0
+    (stats.claim_helps); a row with a fold or a task missing does not beat."""
+    if comp.token not in V3_CLAIMS or not row.get("n"):
+        return
+    if comp.token == "WR_BASE":
+        row["helps"] = stats.claim_beats(row["lo"]) if row["complete"] else False
+        row["no_harm"] = stats.claim_no_harm(cases) if row["complete"] else False
+    else:
+        row["beats"] = stats.claim_helps(row["lo"], row["fold_means"] or []) if row["complete"] else False
+
+
+def wording_v3(token: str, row: Mapping[str, Any]) -> str | None:
+    """The claim line of a family row under the wording rule of fixes section B; None for a row that is not
+    complete, which carries no claim."""
+    if token not in V3_CLAIMS or not complete_test(row):
+        return None
+    if token == "WR_BASE":
+        return (f"{V3_HELPS_LINE if row['helps'] else NULL_LINE}; "
+                f"{V3_HARM_LINES[0] if row['no_harm'] else V3_HARM_LINES[1]}")
+    return V3_BEATS_LINE[token] if row["beats"] else NULL_LINE
+
+
+def apply_families_v3(ctx: Ctx, data: dict[tuple[str, str, str], dict[str, Any]]
+                      ) -> tuple[dict[str, list[dict[str, Any]]], list[dict[str, Any]]]:
+    """The Holm families of fixes section B without G (section E): 9 families and 24 tests, each in its fixed
+    input order. P: WR minus BASE across tasks, natural then planted; PT.nat and PT.pla: per task (e2e, banking77,
+    cord, config.STUDY_TASKS's order); R, RT.nat, RT.pla: WR minus REFLECT; S, ST.nat, ST.pla: WR minus
+    REFLECT-gate. Every member is listed: one the plan does not run gets an empty row, and a member without a
+    complete row enters its family with p = 1. Each member's row gets its family, its Holm p and its claim line.
+    Returns each family's listing and the claim lines, in family order."""
+    comps = {c.token: c for c in comparisons_v3(ctx)}
+    fam: dict[str, list[tuple[str, str, str]]] = {}
+    for token, letter, tfam in V3_FAMILIES:
+        fam[letter] = [(token, "ALL", v) for v in VARIANTS]
+        for v in VARIANTS:
+            fam[f"{tfam}.{VSHORT[v]}"] = [(token, t, v) for t in tasks()]
+    for keys in fam.values():
+        for k in keys:
+            if k not in data:
+                comp = comps[k[0]]
+                data[k] = {"rows": {"pooled": empty_row(k[1], k[2], "pooled", comp, reason="not planned",
+                                                        fold_free=comp.shape == "free")},
+                           "diffs": {}, "closed": False}
+    listing: dict[str, list[dict[str, Any]]] = {}
+    claims: list[dict[str, Any]] = []
+    for name, keys in fam.items():
+        rows = [data[k]["rows"]["pooled"] for k in keys]
+        ps = [float(r["sign_p"]) if complete_test(r) else 1.0 for r in rows]
+        listing[name] = []
+        for k, r, p, a in zip(keys, rows, ps, stats.holm(ps)):
+            missing = not complete_test(r)
+            r["family"] = name
+            r["p_holm"] = None if missing else a
+            if missing:
+                r["reason"] = _join(r["reason"], f"enters family {name} with p = 1")
+            r["claim_line"] = wording_v3(k[0], r)
+            got = {c: (None if missing else r.get(c)) for c in V3_CLAIMS[k[0]]}
+            entry = {"task": r["task"], "variant": r["variant"], "a": r["a"], "b": r["b"], "fold": r["fold"],
+                     "p": p, "p_holm": a, "missing": missing, "claims": got, "line": r["claim_line"]}
+            listing[name].append(entry)
+            claims.append({"family": name, **{x: entry[x] for x in ("task", "variant", "a", "b", "claims", "line")},
+                           "reason": r["reason"] if missing else None})
+    return listing, claims
+
+
+def pair_values_v3(ctx: Ctx, vals: Values, comps: Sequence[Comp], data: Mapping) -> None:
+    """v3's paired keys from each comparison's pooled row: R_<T>_<V>_<COMP>_DIFF, _LO, _HI, _HELPED, _HURT and _N;
+    for a family comparison also _P, _PHOLM, its claims (_HELPS and _NOHARM, or _BEATS) and _LINE, its claim line,
+    for every task and variant, as its family lists every member; and the share of hurt items of WR, REFLECT and
+    REFLECT-gate against BASE, R_<T>_<V>_<A>_HURT_K, _N and _PCT. Only a complete row fills a key."""
+    for comp in comps:
+        fam = comp.token in V3_CLAIMS
+        combos = ([(t, v) for v in comp.variants for t in list(tasks()) + ["ALL"]] if fam
+                  else pair_key_combos(ctx, comp))
+        for t, v in combos:
+            row = ((data.get((comp.token, t, v)) or {}).get("rows") or {}).get(comp.key_label)
+            why = (row or {}).get("reason") or "not planned"
+            have = complete_test(row)
+            base = f"R_{task_tok(t)}_{VTOK[v]}_{comp.token}"
+            for suf, k in (("DIFF", "mean_diff"), ("LO", "lo"), ("HI", "hi")):
+                vals.put(f"{base}_{suf}", row[k] if have else None, "points", why)
+            for suf, k in (("HELPED", "helped"), ("HURT", "hurt"), ("N", "n")):
+                vals.put(f"{base}_{suf}", row[k] if have else None, "count", why)
+            if fam:
+                vals.put(f"{base}_P", row["sign_p"] if have else None, "p", why)
+                vals.put(f"{base}_PHOLM", row["p_holm"] if have else None, "p", why)
+                for c in V3_CLAIMS[comp.token]:
+                    vals.put(f"{base}_{tok(c).replace('_', '')}", row.get(c) if have else None, "claim", why)
+                vals.put(f"{base}_LINE", row.get("claim_line") if have else None, "text", why)
+            if comp.token in V3_HURT_COMPS:
+                hb = f"R_{task_tok(t)}_{VTOK[v]}_{cond_tok(comp.a)}_HURT"
+                vals.k_of_n(hb, row["hurt"] if have else None, row["n"] if have else None, None if have else why)
+
+
+def _comparison_data(ctx: Ctx, H: Any, comp: Comp, data: dict[tuple[str, str, str], dict[str, Any]],
+                     per_task: Callable[[str, str], dict[str, Any] | None] | None = None) -> None:
+    """task_comparison of every task and variant of `comp` (or `per_task`'s row data), and the across-task row of
+    each variant with any task, into `data`."""
+    for v in comp.variants:
+        per = {}
+        for t in tasks():
+            d = per_task(t, v) if per_task is not None else task_comparison(ctx, H, comp, t, v)
+            if d is not None:
+                data[(comp.token, t, v)] = per[t] = d
+        if per:
+            data[(comp.token, "ALL", v)] = all_comparison(ctx, comp, v, per)
+
+
+def compute_pairs_v3(ctx: Ctx, H: Heldout, vals: Values) -> tuple[dict[str, Any], dict]:
+    """paired.json of study v3: every comparison's rows (comparisons_v3), the 9 families in their order with each
+    member's claim line, and the descriptive rows of fixes section B: WR without the lexical witness minus BASE,
+    the e2e rows without items whose meaning representation is in a v1 or v2 split (C9) and the cord rows without
+    the near-duplicate receipts (C12)."""
+    data: dict[tuple[str, str, str], dict[str, Any]] = {}
+    comps = comparisons_v3(ctx)
+    for comp in comps:
+        _comparison_data(ctx, H, comp, data)
+    families, claims = apply_families_v3(ctx, data)
+    out_rows = [r for d in data.values() for r in d["rows"].values()]
+    pair_values_v3(ctx, vals, comps, data)
+    left = [{"what": f"paired {r['task']} {r['variant']} fold {r['fold']} {r['a']} - {r['b']}", "job": None,
+             "status": "left out", "reason": r["reason"]} for r in out_rows if not r["n"]]
+    doc = {"rows": out_rows, "left_out": left, "families": families, "claims": claims,
+           "wr_without_lexical": wr_without_lexical(ctx, H, vals),
+           "mr_sensitivity": mr_sensitivity_v3(ctx, H, vals, data),
+           "cord_neardup": neardup_sensitivity(ctx, H, vals, data)}
+    return doc, data
+
+
+class WithoutLexical:
+    """Held-out item scores in which each WR run reads as WR without the lexical witness (repair.without_lexical:
+    BASE restored on every cell whose witness on BASE is lexical; no call), scored as the runs are (cr_eval.score
+    on the same gold). Every other run reads as Heldout reads it."""
+
+    def __init__(self, ctx: Ctx, H: Heldout) -> None:
+        self.ctx, self.H = ctx, H
+        self.scores: dict[str, dict[str, float]] = {}
+        self.restored: dict[str, int] = {}
+
+    def derive(self, rid: str) -> str | None:
+        """Derive and score WR run `rid` without its lexical cells; None when that worked, else why not."""
+        j = self.ctx.by_id[rid]
+        base_id = night.fixed_run_id(j.task, j.variant, "BASE")
+        try:
+            task = self.ctx.task(j.task)
+            base = repair.read_outputs(runs_dir() / base_id / score_all.HELDOUT_OUTPUTS)
+            wr = repair.read_outputs(runs_dir() / rid / score_all.HELDOUT_OUTPUTS)
+            items = [task.item(i) for i in dict.fromkeys(k[0] for k in base)]
+            out = repair.without_lexical(task, items, base, wr)
+            gold = self.H.gold(rid)
+            if gold is None:
+                return self.ctx.why(rid) or f"{rid}: its held-out outputs do not read"
+            outputs = score.read_rows({"key": key_str(k), "value": encode_value(v)} for k, v in out.items())
+            self.scores[rid] = dict(score.score_run(task, outputs, gold)["items"])
+        except (repair.RepairError, KeyError, ValueError, OSError) as e:
+            return f"{rid}: {NOLEX_LABEL} does not derive: {type(e).__name__}: {e}"
+        self.restored[rid] = sum(json.dumps(encode_value(out[k]), sort_keys=True)
+                                 != json.dumps(encode_value(wr[k]), sort_keys=True) for k in out)
+        return None
+
+    def items(self, rid: str) -> dict[str, float] | None:
+        return self.scores[rid] if rid in self.scores else self.H.items(rid)
+
+
+def wr_without_lexical(ctx: Ctx, H: Heldout, vals: Values) -> dict[str, Any]:
+    """Descriptive (fixes section B): WR without the lexical witness minus BASE, per task and variant and across
+    tasks, derived from WR's sealed outputs with no call (WithoutLexical). Keys: R_<T>_<V>_WRNOLEX_BASE_DIFF, _LO,
+    _HI, _HELPED, _HURT, _N. Each row names the cells the derivation restored to BASE."""
+    comp = Comp(NOLEX_TOKEN, WR, "BASE", "free", VARIANTS)
+    D = WithoutLexical(ctx, H)
+
+    def per_task(t: str, v: str) -> dict[str, Any] | None:
+        a, b = comp.runs(t, v, "pooled")
+        if not (ctx.planned(a) and ctx.planned(b)):
+            return None
+        why = D.derive(a) if ctx.why(a) is None and ctx.why(b) is None else None
+        if why is not None:
+            return {"rows": {"pooled": empty_row(t, v, "pooled", comp, reason=why, runs=(a, b), fold_free=True)},
+                    "diffs": {}, "closed": False}
+        return task_comparison(ctx, D, comp, t, v)
+
+    data: dict[tuple[str, str, str], dict[str, Any]] = {}
+    _comparison_data(ctx, D, comp, data, per_task)
+    pair_values_v3(ctx, vals, [comp], data)
+    rows = []
+    for (_, t, v), d in data.items():
+        for r in d["rows"].values():
+            r["label"] = NOLEX_LABEL
+            if t != "ALL":
+                r["cells_restored"] = D.restored.get(night.fixed_run_id(t, v, WR))
+            rows.append(r)
+    return {"role": "descriptive", "comparison": f"{NOLEX_LABEL} minus BASE", "rows": rows}
+
+
+def prior_split_mrs(task: str, prior: str) -> tuple[set[str], dict[str, Any]]:
+    """C9: the meaning representations of every split an opening of an earlier study released (v1: room, folds 1
+    to 3 and held-out; v2: folds 1 and 2 and held-out), read through cr_eval.reference under that study's
+    settings, so only after that study's own openings and only for the ids each released. A split no opening
+    releases (the smoke split) has no gold to read; it is named under "not_read"."""
+    st = config.study_settings(prior)
+    with config.override({k: st[k] for k in ("STUDY", "SPLITS_FILE", "MARKER_SUBDIR", "OPENINGS")}):
+        mrs: set[str] = set()
+        read: dict[str, dict[str, Any]] = {}
+        for kind in reference.kinds():
+            ids = reference.opening_ids(task, kind)
+            gold = reference.load_reference(task, ids, kind=kind)
+            mrs |= {mr_key(g) for g in gold.values()}
+            read[kind] = {"splits": list(config.OPENINGS[kind]), "items": len(ids)}
+        splits = json.loads(reference.splits_path().read_text(encoding="utf-8"))
+        names = sorted(((splits.get("tasks") or {}).get(task) or {}).get("splits") or {})
+        released = {s for v in config.OPENINGS.values() for s in v}
+    return mrs, {"study": prior, "read": read, "not_read": [n for n in names if n not in released],
+                 "mrs": len(mrs)}
+
+
+def subset_rows_v3(ctx: Ctx, H: Any, vals: Values, data: Mapping, task: str, keep: set[str] | None, token: str,
+                   why: str | None) -> tuple[list[dict[str, Any]], list[bool]]:
+    """The pooled WR minus BASE rows of one task, both variants, again on the items in `keep` (task_comparison on
+    those items, with its claims), each beside the full row's claims. Keys: R_<T>_<V>_WR_BASE_<TOKEN>_DIFF, _LO,
+    _HI, _N, _HELPED, _HURT, _HELPS and _NOHARM. Returns the rows and, per row with both claims read, whether a
+    claim reads differently."""
+    comp = next(c for c in comparisons_v3(ctx) if c.token == "WR_BASE")
+    claims = V3_CLAIMS["WR_BASE"]
+    rows: list[dict[str, Any]] = []
+    changed: list[bool] = []
+    for v in VARIANTS:
+        if not comp_planned(ctx, comp, task, v):
+            continue
+        full = ((data.get(("WR_BASE", task, v)) or {}).get("rows") or {}).get("pooled") or {}
+        row = empty_row(task, v, "pooled", comp, reason=why, runs=full.get("runs") or (), fold_free=True)
+        if keep is not None:
+            d = task_comparison(ctx, OnlyItems(H, keep), comp, task, v)
+            if d is not None:
+                row = dict(d["rows"]["pooled"])
+        have = complete_test(row) and complete_test(full)
+        row.update(family="descriptive", p_holm=None, claim_full={c: full.get(c) for c in claims},
+                   claim_changed=any(bool(row.get(c)) != bool(full.get(c)) for c in claims) if have else None)
+        if row["claim_changed"] is not None:
+            changed.append(row["claim_changed"])
+        rows.append(row)
+        w = row.get("reason") or "no item left"
+        ok = complete_test(row)
+        base = f"R_{task_tok(task)}_{VTOK[v]}_WR_BASE_{token}"
+        for suf, k in (("DIFF", "mean_diff"), ("LO", "lo"), ("HI", "hi")):
+            vals.put(f"{base}_{suf}", row[k] if ok else None, "points", w)
+        for suf, k in (("N", "n"), ("HELPED", "helped"), ("HURT", "hurt")):
+            vals.put(f"{base}_{suf}", row[k] if ok else None, "count", w)
+        for c in claims:
+            vals.put(f"{base}_{tok(c).replace('_', '')}", row.get(c) if ok else None, "claim", w)
+    return rows, changed
+
+
+def _compared_ids(data: Mapping, task: str) -> list[str]:
+    return sorted({i for v in VARIANTS for i in (((data.get(("WR_BASE", task, v)) or {}).get("diffs") or {})
+                                                .get("pooled") or {})})
+
+
+def mr_sensitivity_v3(ctx: Ctx, H: Any, vals: Values, data: Mapping) -> dict[str, Any]:
+    """C9, descriptive: e2e's WR minus BASE rows (P's per-task test and its no-harm rule, both variants) again
+    without the v3 held-out items whose meaning representation (mr_key) is the meaning representation of an item
+    of any split of v1 or v2 that an opening released (prior_split_mrs). Gold is read only here and only in the
+    default mode, after v3's held-out opening: v3's for the items compared (cluster_map) and each earlier study's
+    under its own settings. Keys: R_E2E_<V>_WR_BASE_NEWMR_* (subset_rows_v3), R_E2E_MR_SHARED_K of _N (the items
+    left out of the items compared) and R_MR_CLAIMS_CHANGED."""
+    task, priors = MR_TASK, tuple(study_row().get("priors") or ())
+    ids = _compared_ids(data, task)
+    doc: dict[str, Any] = {"task": task, "prior_studies": list(priors), "role": "descriptive", "items": len(ids),
+                           "shared": None, "shared_mrs": None, "prior_mrs": None, "read": [], "rows": [],
+                           "reason": None}
+    keep: set[str] | None = None
+    if not ids:
+        doc["reason"] = f"WR minus BASE on {task} has no row with items"
+    else:
+        try:
+            mine, theirs = cluster_map(ctx, task, ids), set()
+            for prior in priors:
+                got, rec = prior_split_mrs(task, prior)
+                theirs |= got
+                doc["read"].append(rec)
+        except (reference.NotOpened, OSError, KeyError, ValueError) as e:
+            doc["reason"] = f"the meaning representations do not read: {type(e).__name__}: {e}"
+        else:
+            shared = {i for i in ids if mine[i] in theirs}
+            keep = set(ids) - shared
+            doc.update(shared=len(shared), shared_mrs=len({mine[i] for i in shared}), prior_mrs=len(theirs))
+    vals.k_of_n(f"R_{task_tok(task)}_MR_SHARED", doc["shared"], len(ids) if keep is not None else None,
+                doc["reason"])
+    doc["rows"], changed = subset_rows_v3(ctx, H, vals, data, task, keep, MR_TOKEN, doc["reason"])
+    vals.put("R_MR_CLAIMS_CHANGED", sum(changed) if changed else None, "count",
+             doc["reason"] or "no complete row to compare")
+    return doc
+
+
+def neardup_ids() -> tuple[set[str] | None, str | None]:
+    """C12: the cord held-out receipts that are near-duplicates of a receipt in a v1 or v2 split, as the committed
+    gold-free list (the "neardup" file of STUDIES, in config.TASKS_DIR; scripts/neardup_v3.py) gives them: its
+    "near_duplicates" ids, or None and why not."""
+    rel = study_row().get("neardup")
+    if not rel:
+        return None, f"study {config.STUDY} lists no near-duplicate receipts"
+    path = Path(config.TASKS_DIR) / str(rel)
+    doc = read_json(path)
+    rows = doc.get("near_duplicates") if isinstance(doc, dict) else None
+    if not isinstance(rows, list) or doc.get("task") != NEAR_TASK:
+        return None, f"tasks/{rel} does not read as the {NEAR_TASK} near-duplicate list"
+    try:
+        return {str(r["id"]) for r in rows}, None
+    except (KeyError, TypeError):
+        return None, f"tasks/{rel} holds a near-duplicate row without an id"
+
+
+def neardup_sensitivity(ctx: Ctx, H: Any, vals: Values, data: Mapping) -> dict[str, Any]:
+    """C12, descriptive: cord's WR minus BASE rows (P's per-task test and its no-harm rule, both variants) again
+    without the receipts of the near-duplicate list (neardup_ids, written before any run from inputs only). Keys:
+    R_CORD_<V>_WR_BASE_NONEAR_* (subset_rows_v3), R_CORD_NEARDUP_K of _N (the listed receipts among the items
+    compared) and R_NEARDUP_CLAIMS_CHANGED."""
+    task = NEAR_TASK
+    ids = _compared_ids(data, task)
+    near, why = neardup_ids()
+    doc: dict[str, Any] = {"task": task, "role": "descriptive", "list": study_row().get("neardup"),
+                           "listed": None if near is None else len(near), "items": len(ids), "left_out": None,
+                           "rows": [], "reason": why}
+    keep: set[str] | None = None
+    if why is None and not ids:
+        doc["reason"] = f"WR minus BASE on {task} has no row with items"
+    elif why is None:
+        gone = {i for i in ids if i in near}            # type: ignore[operator]
+        keep = set(ids) - gone
+        doc["left_out"] = sorted(gone)
+    vals.k_of_n(f"R_{task_tok(task)}_NEARDUP", len(doc["left_out"]) if keep is not None else None,
+                len(ids) if keep is not None else None, doc["reason"])
+    doc["rows"], changed = subset_rows_v3(ctx, H, vals, data, task, keep, NEAR_TOKEN, doc["reason"])
+    vals.put("R_NEARDUP_CLAIMS_CHANGED", sum(changed) if changed else None, "count",
+             doc["reason"] or "no complete row to compare")
+    return doc
+
+
+def compute_planted_v3(ctx: Ctx, H: Heldout, vals: Values) -> dict[str, Any]:
+    """v3, descriptive: the restoration of each planted cause's field damage (cr_eval.planted.restoration_interval
+    on the field's item scores under BASE planted, BASE natural and the condition's planted run) for WR
+    (fold-free), REFLECT and REFLECT-gate (folds 1 and 2 pooled), with the registry of config.PLANTED_REGISTRY
+    (v3: tasks/v3/planted_registry.json). Causes that share a field share its restoration (banking77's two causes
+    are both on intent). Each cause's row carries what the registry records about the probes made before the
+    build (C10): probed_with_v2_gold (its reach was predicted from v2's held-out BASE outputs and v2's gold) and
+    known_clear_fixable (a clear was known to fix it). Keys: R_REST_<GROUP>_<COND>, _LO, _HI,
+    R_REST_<GROUP>_DAMAGE and R_REST_PLOTTED_N."""
+    reg = ctx.registry
+    if reg is None:
+        vals.put("R_REST_PLOTTED_N", None, "count", "the planted registry does not read")
+        return {"rows": [], "left_out": [{"what": "planted causes", "job": None, "status": "left out",
+                                          "reason": "the planted registry does not read"}]}
+    groups: dict[str, list[dict[str, Any]]] = {}
+    for c in reg["by_cause"].values():
+        groups.setdefault(f"{c['task']}.{c['field']}", []).append(c)
+    rows: list[dict[str, Any]] = []
+    left: list[dict[str, Any]] = []
+    plotted = 0
+    empty = {"n": 0, "restoration": None, "low": None, "high": None, "undefined": 0, "damage": None}
+    for gname, members in groups.items():
+        task, fld = members[0]["task"], members[0]["field"]
+        ids = [c["cause"] for c in members]
+        gtok = group_tok(ids)
+        p_id, c_id = night.fixed_run_id(task, "planted", "BASE"), night.fixed_run_id(task, "natural", "BASE")
+        planted_s, clean_s = H.field(p_id, fld), H.field(c_id, fld)
+        base_why = _join(ctx.why(p_id), ctx.why(c_id))
+        damage, complete_any = None, False
+        for cond, folds in REST_PLAN_V3:
+            rids = {f: r for f, r in ((f, run_id_of(cond, task, "planted", f)) for f in folds) if ctx.planned(r)}
+            res, usable, why = dict(empty), {}, "not planned"
+            if rids:
+                got = {f: H.field(r, fld) for f, r in rids.items()}
+                why = _join(base_why, *[ctx.why(r) for f, r in rids.items() if got[f] is None])
+                usable = {f: s for f, s in got.items() if s is not None}
+                if usable and planted_s is not None and clean_s is not None:
+                    res = planted.restoration_interval(stats.pool_folds(usable), planted_s, clean_s)
+                    if res["n"] == 0:
+                        why = _join(why, "no item scored under all three prompts")
+                    elif res["restoration"] is None:
+                        why = _join(why, "the planted damage is below config.RESTORATION_MIN_DAMAGE")
+                elif not ctx.gold:
+                    why = NO_GOLD_MODE
+            complete = len(usable) == len(folds) and res["restoration"] is not None
+            if not complete and why is None:
+                why = f"its {fld} scores under BASE or {cond} do not read"
+            complete_any = complete_any or complete
+            if damage is None and res["damage"] is not None:
+                damage = res["damage"]
+            label = "pooled"
+            for c in members:
+                rows.append({"cause": c["cause"], "group": gname, "causes_in_group": ids, "task": task, "field": fld,
+                             "kind": "+".join(c["kinds"]), "condition": cond, "fold": label,
+                             "folds": list(rids), "damage": res["damage"], "restoration": res["restoration"],
+                             "lo": res["low"], "hi": res["high"], "n": res["n"], "undefined": res["undefined"],
+                             "complete": complete, "probed_with_v2_gold": c.get("probed_with_v2_gold"),
+                             "known_clear_fixable": c.get("known_clear_fixable"), "cr_may_act": c.get("cr_may_act"),
+                             "gate_reach": c.get("gate_reach"), "reason": None if complete else why})
+            if not complete and cond == WR:
+                left.append({"what": f"restoration {gname} {cond}", "job": None, "status": "left out",
+                             "reason": why})
+            r = res if complete else {}
+            ctok = cond_tok(cond)
+            vals.put(f"R_REST_{gtok}_{ctok}", r.get("restoration"), "ratio", why)
+            vals.put(f"R_REST_{gtok}_{ctok}_LO", r.get("low"), "ratio", why)
+            vals.put(f"R_REST_{gtok}_{ctok}_HI", r.get("high"), "ratio", why)
+        vals.put(f"R_REST_{gtok}_DAMAGE", damage, "points", base_why or "no item scored")
+        plotted += complete_any
+    vals.put("R_REST_PLOTTED_N", plotted, "count")
+    probed = [c["cause"] for c in reg["by_cause"].values() if c.get("probed_with_v2_gold")]
+    known = [c["cause"] for c in reg["by_cause"].values() if c.get("known_clear_fixable")]
+    return {"rows": rows, "left_out": left, "role": "descriptive", "probed_with_v2_gold": probed,
+            "known_clear_fixable": known}
+
+
+def compute_funnels_v3(ctx: Ctx, vals: Values) -> dict[str, Any]:
+    """v3, gold-free: each usable WR and REFLECT-gate run's funnel.json (repair.funnel: the witnessed cells by
+    kind, actions and outcomes, re-ask calls, cells changed against BASE, Errors) and its plan.json blocks. Keys
+    per task and variant: R_<T>_<V>_WR_WITNESSED, _CHANGED, _CALLS, _ERRORS, the witnessed cells by kind (_CODE,
+    _LEXICAL, _RELATION) and by outcome (_CLEARED, _DERIVED, _LEFT, _KEPT: re-asks kept, _REFUSED: re-asks that gave an
+    Error, failed code or were still witnessed, _UNRENDERABLE); per fold of REFLECT-gate,
+    R_<T>_<V>_REFLECTGATE_F<n>_FROM_REFLECT and _FALLBACK (witnessed cells that took REFLECT's value, or WR's).
+    A funnel that does not read is left out of these rows; its run is not left out of the scores."""
+    rows: list[dict[str, Any]] = []
+    left: list[dict[str, Any]] = []
+    for j in [j for j in ctx.jobs if j.kind in REPAIR_KINDS]:
+        why = ctx.why(j.id)
+        doc = plan = None
+        if why is None:
+            doc, plan = read_json(runs_dir() / j.id / "funnel.json"), read_json(runs_dir() / j.id / "plan.json")
+            if not isinstance(doc, dict) or doc.get("format") != repair.FUNNEL_FORMAT:
+                why, doc = f"{j.id}: its funnel.json does not read", None
+        if doc is None:
+            left.append({"what": f"funnel of {j.id}", "job": j.id, "status": "left out", "reason": why})
+        rows.append({"run": j.id, "kind": j.kind, "task": j.task, "variant": j.variant, "fold": j.fold or None,
+                     "condition": WR if j.kind == "repair_fixed" else REFLECT_GATE, "funnel": doc,
+                     "blocks": (plan or {}).get("blocks") if isinstance(plan, dict) else None, "reason": why})
+        outcomes = (doc or {}).get("outcomes") or {}
+        if j.kind == "repair_fixed":
+            base = f"R_{task_tok(j.task)}_{VTOK[j.variant]}_WR"
+            for suf, key in FUNNEL_COUNTS:
+                vals.put(f"{base}_{suf}", doc.get(key) if doc else None, "count", why)
+            for k in FUNNEL_KINDS:
+                vals.put(f"{base}_{tok(k)}", int((doc.get("by_kind") or {}).get(k, 0)) if doc else None, "count",
+                         why)
+            for suf, names in FUNNEL_OUTCOMES:
+                vals.put(f"{base}_{suf}", sum(int(outcomes.get(o, 0)) for o in names) if doc else None, "count",
+                         why)
+        else:
+            base = f"R_{task_tok(j.task)}_{VTOK[j.variant]}_REFLECTGATE_F{str(j.fold).removeprefix('fold')}"
+            vals.put(f"{base}_FROM_REFLECT", int(outcomes.get("reflect", 0)) if doc else None, "count", why)
+            vals.put(f"{base}_FALLBACK", int(outcomes.get("fallback", 0)) if doc else None, "count", why)
+    return {"rows": rows, "left_out": left}
+
+
+def compute_runs_v3(ctx: Ctx, vals: Values, slim: Path, cost_ok: bool) -> dict[str, Any]:
+    """v3, gold-free: one row per REFLECT dev run (as compute_runs reads one: accepted rounds, rounds, stop reason,
+    prompt growth in words, calls) and one per held-out run (BASE, WR, REFLECT, REFLECT-gate) with its calls
+    (run_night.run_calls on the call log up to the held-out seal). Keys: R_REFLECT_ACCEPTED,
+    R_REFLECT_GROWTH_MEAN_WORDS and R_REFLECT_GROWTH_MAX_WORDS (the main tier's runs), and R_<C>_CALLS, the calls
+    of each condition's runs (REFLECT: its dev and held-out runs), when every planned run of it reads."""
+    rows: list[dict[str, Any]] = []
+    held: list[dict[str, Any]] = []
+    left: list[dict[str, Any]] = []
+    calls_by: dict[str, list[int | None]] = {c: [] for c in V3_CALL_CONDITIONS}
+    whys: dict[str, list[str]] = {c: [] for c in V3_CALL_CONDITIONS}
+
+    def calls_of(j: Any) -> tuple[dict[str, Any] | None, dict[str, Any]]:
+        m = read_json(runs_dir() / j.id / "manifest.json") or {}
+        tm = str((m.get("models") or {}).get("task") or ctx.task(j.task).task_model)
+        return night.run_calls(j.id, task_model=tm, call_log=slim, manifest=m), m
+
+    def cond_of(j: Any) -> str:
+        if j.kind in ("fixed", "repair_fixed"):
+            return j.id.split(".", 3)[3]
+        return REFLECT_GATE if j.kind == "reflectgate" else j.condition
+
+    for j in ctx.jobs:
+        if j.kind not in ("reflect", "fixed", "heldout") + REPAIR_KINDS:
+            continue
+        cond = cond_of(j)
+        why = ctx.why(j.id)
+        if why:
+            left.append({"what": f"run {j.id}", "job": j.id, "status": ctx.status[j.id]["status"], "reason": why})
+            if cond in calls_by:
+                calls_by[cond].append(None)
+                whys[cond].append(why)
+            continue
+        calls, m = calls_of(j)
+        if cond in calls_by:
+            calls_by[cond].append(int(calls["total"]))
+        if j.kind != "reflect":
+            held.append({"run": j.id, "kind": j.kind, "condition": cond, "task": j.task, "fold": j.fold or None,
+                         "variant": j.variant, "calls": calls})
+            continue
+        rd = runs_dir() / j.id
+        rj = read_json(rd / "reflect.json") or {}
+        w0, wf = words(read_json(rd / "prompt_v0.json")), words(read_json(rd / "prompt_final.json"))
+        rows.append({"run": j.id, "condition": j.condition, "task": j.task, "fold": j.fold, "variant": j.variant,
+                     "tier": j.tier, "kept": accepted(rd), "rounds": rj.get("rounds", m.get("rounds")),
+                     "stop": rj.get("stop"), "words_v0": w0, "words_final": wf,
+                     "growth_words": wf - w0 if w0 is not None and wf is not None else None, "calls": calls})
+    main = [r for r in rows if r["condition"] == "REFLECT" and r["tier"] == 1 and r["fold"] in night.MAIN_FOLDS]
+    w = "no main-tier REFLECT dev run was usable"
+    g = [r["growth_words"] for r in main if r["growth_words"] is not None]
+    vals.put("R_REFLECT_ACCEPTED", sum(r["kept"] for r in main) if main else None, "count", w)
+    vals.put("R_REFLECT_GROWTH_MEAN_WORDS", mean(g), "count", w)
+    vals.put("R_REFLECT_GROWTH_MAX_WORDS", max(g) if g else None, "count", w)
+    for cond in V3_CALL_CONDITIONS:
+        got = calls_by[cond]
+        why = (None if cost_ok else "the call log is not usable") or _join(*whys[cond]) or (
+            None if got else f"no {cond} run is planned")
+        total = sum(got) if got and why is None else None              # type: ignore[arg-type]
+        vals.put(f"R_{cond_tok(cond)}_CALLS", total, "count", why)
+    return {"rows": rows, "heldout": held, "left_out": left}
+
+
+def repair_gate(ctx: Ctx) -> list[dict[str, Any]]:
+    """C6, before any score and in every mode (no gold): each usable WR and REFLECT-gate held-out run must have
+    been made from the sealed BASE file of its variant, and a REFLECT-gate run from the sealed WR and REFLECT
+    files of its fold (the sha256 each manifest records, against the files and seals as they stand), and its
+    outputs must pass repair.check_base_equal against that BASE: BASE's (item, field) keys, and every cell no
+    witness of the study's settings proves wrong on BASE (repair.witnessed_cells) equal to its BASE cell. A failure
+    refuses the analysis; --deviation never lets it through. A run whose source run is not usable, or whose files
+    do not read, is left out instead. Returns one record per run checked."""
+    checked: list[dict[str, Any]] = []
+    for j in [j for j in ctx.jobs if j.kind in REPAIR_KINDS]:
+        if not ctx.usable(j.id):
+            continue
+        srcs = repair_sources(j)
+        bad = next((s for s in srcs if not ctx.usable(s)), None)
+        if bad is not None:
+            ctx.mark(j.id, f"its source run {bad} is not usable ({ctx.why(bad)})")
+            continue
+        rd = runs_dir() / j.id
+        man = read_json(rd / "manifest.json")
+        man = man if isinstance(man, dict) else {}
+        base_id = srcs[0]
+        base_file = runs_dir() / base_id / score_all.HELDOUT_OUTPUTS
+        rec = man.get("base") if isinstance(man.get("base"), dict) else {}
+        if not rec.get("sha256"):
+            raise Refused(f"{j.id}: its manifest records no sha256 of the BASE outputs it was made from, so it cannot "
+                          f"be checked against {base_id}; {GATE_NOTE}")
+        if rec.get("run") not in (None, base_id):
+            raise Refused(f"{j.id} was made from BASE run {rec.get('run')}, not {base_id}; {GATE_NOTE}")
+        now = sha256_or_none(base_file)
+        if rec["sha256"] != now:
+            raise Refused(f"{j.id} was made from another BASE: its manifest records BASE sha256 {rec['sha256']}, the "
+                          f"sealed {base_id}/{score_all.HELDOUT_OUTPUTS} has {now}; {GATE_NOTE}")
+        if rec.get("seal_sha256") != sha256_or_none(runs_dir() / base_id / seal.SEAL_FILE):
+            raise Refused(f"{j.id}: its manifest names another seal of its BASE run {base_id}; {GATE_NOTE}")
+        if j.kind == "reflectgate":
+            src = man.get("source") if isinstance(man.get("source"), dict) else {}
+            for name, rid in (("wr", srcs[1]), ("reflect", srcs[2])):
+                got = (src.get(name) or {}).get("sha256") if isinstance(src.get(name), dict) else None
+                have = sha256_or_none(runs_dir() / rid / score_all.HELDOUT_OUTPUTS)
+                if got != have:
+                    raise Refused(f"{j.id} was derived from other {name} outputs than the sealed {rid} (sha256 {got}, "
+                                  f"the file has {have}); {GATE_NOTE}")
+        try:
+            task = ctx.task(j.task)
+            base = repair.read_outputs(base_file)
+            outputs = repair.read_outputs(rd / score_all.HELDOUT_OUTPUTS)
+            items = [task.item(i) for i in dict.fromkeys(k[0] for k in base)]
+            witnessed = repair.witnessed_cells(task, items, base)
+        except (repair.RepairError, KeyError, ValueError, OSError) as e:
+            ctx.mark(j.id, f"its outputs or its BASE's do not read for the BASE-equality check: "
+                           f"{type(e).__name__}: {e}")
+            continue
+        try:
+            got = repair.check_base_equal(task, base, outputs, witnessed)
+        except repair.RepairError as e:
+            raise Refused(f"{j.id} fails the BASE-equality check against {base_id}: {e}; {GATE_NOTE}") from None
+        checked.append({"run": j.id, "base": base_id, "base_sha256": now, **got})
+    return checked
+
+
+def check_inputs_v3(ctx: Ctx) -> None:
+    """--check only, v3: the gold-free reads the default mode makes after the opening, with its handling: the
+    held-out outputs of every usable held-out run (a run whose outputs do not read is marked) and the cord
+    near-duplicate list (a note when it does not read)."""
+    for j in ctx.jobs:
+        if j.kind in ("heldout", "fixed") + REPAIR_KINDS and ctx.why(j.id) is None:
+            try:
+                ctx.task(j.task)
+                score_all.read_outputs(runs_dir() / j.id / score_all.HELDOUT_OUTPUTS)
+            except (KeyError, ValueError, OSError) as e:
+                ctx.mark(j.id, f"its held-out outputs do not read: {type(e).__name__}: {e}")
+    if NEAR_TASK in tasks():
+        _, why = neardup_ids()
+        if why is not None:
+            ctx.check_notes.append(f"{why}: the default mode leaves the {NEAR_TASK} rows without near-duplicate "
+                                   "receipts without numbers")
+
+
+def declare_skeleton_v3(ctx: Ctx, vals: Values, why: str) -> None:
+    """Every key the v3 analysis writes, declared "not run" until a section fills it."""
+    for comp in comparisons_v3(ctx):
+        fam = comp.token in V3_CLAIMS
+        combos = ([(t, v) for v in comp.variants for t in list(tasks()) + ["ALL"]] if fam
+                  else pair_key_combos(ctx, comp))
+        for t, v in combos:
+            base = f"R_{task_tok(t)}_{VTOK[v]}_{comp.token}"
+            for suf in ("DIFF", "LO", "HI"):
+                vals.declare(f"{base}_{suf}", "points", why)
+            for suf in ("HELPED", "HURT", "N"):
+                vals.declare(f"{base}_{suf}", "count", why)
+            if fam:
+                vals.declare(f"{base}_P", "p", why)
+                vals.declare(f"{base}_PHOLM", "p", why)
+                for c in V3_CLAIMS[comp.token]:
+                    vals.declare(f"{base}_{tok(c).replace('_', '')}", "claim", why)
+                vals.declare(f"{base}_LINE", "text", why)
+            if comp.token in V3_HURT_COMPS:
+                hb = f"R_{task_tok(t)}_{VTOK[v]}_{cond_tok(comp.a)}_HURT"
+                for suf, kind in (("K", "count"), ("N", "count"), ("PCT", "pct")):
+                    vals.declare(f"{hb}_{suf}", kind, why)
+    for t, v in pair_key_combos(ctx, Comp(NOLEX_TOKEN, WR, "BASE", "free", VARIANTS)):
+        base = f"R_{task_tok(t)}_{VTOK[v]}_{NOLEX_TOKEN}"
+        for suf, kind in (("DIFF", "points"), ("LO", "points"), ("HI", "points"), ("HELPED", "count"),
+                          ("HURT", "count"), ("N", "count")):
+            vals.declare(f"{base}_{suf}", kind, why)
+    wr_base = Comp("WR_BASE", WR, "BASE", "free", VARIANTS)
+    for task, token, shared, changed in ((MR_TASK, MR_TOKEN, "MR_SHARED", "R_MR_CLAIMS_CHANGED"),
+                                         (NEAR_TASK, NEAR_TOKEN, "NEARDUP", "R_NEARDUP_CLAIMS_CHANGED")):
+        planned = [v for v in VARIANTS if task in tasks() and comp_planned(ctx, wr_base, task, v)]
+        for v in planned:
+            base = f"R_{task_tok(task)}_{VTOK[v]}_WR_BASE_{token}"
+            for suf, kind in (("DIFF", "points"), ("LO", "points"), ("HI", "points"), ("N", "count"),
+                              ("HELPED", "count"), ("HURT", "count"), ("HELPS", "claim"), ("NOHARM", "claim")):
+                vals.declare(f"{base}_{suf}", kind, why)
+        if planned:
+            for suf, kind in (("K", "count"), ("N", "count"), ("PCT", "pct")):
+                vals.declare(f"R_{task_tok(task)}_{shared}_{suf}", kind, why)
+            vals.declare(changed, "count", why)
+    for t in tasks():
+        for v in VARIANTS:
+            for cond in V3_SCORE_CONDITIONS:
+                if any(ctx.planned(run_id_of(cond, t, v, f)) for f in all_folds()):
+                    vals.declare(f"R_{task_tok(t)}_{VTOK[v]}_{cond_tok(cond)}_SCORE", "points", why)
+    if ctx.registry is not None:
+        groups: dict[str, list[str]] = {}
+        for c in ctx.registry["by_cause"].values():
+            groups.setdefault(f"{c['task']}.{c['field']}", []).append(c["cause"])
+        for ids in groups.values():
+            gtok = group_tok(ids)
+            for cond, _ in REST_PLAN_V3:
+                for suf in ("", "_LO", "_HI"):
+                    vals.declare(f"R_REST_{gtok}_{cond_tok(cond)}{suf}", "ratio", why)
+            vals.declare(f"R_REST_{gtok}_DAMAGE", "points", why)
+    vals.declare("R_REST_PLOTTED_N", "count", why)
+    for j in [j for j in ctx.jobs if j.kind in REPAIR_KINDS]:
+        if j.kind == "repair_fixed":
+            base = f"R_{task_tok(j.task)}_{VTOK[j.variant]}_WR"
+            for suf in [s for s, _ in FUNNEL_COUNTS] + [tok(k) for k in FUNNEL_KINDS] + [s for s, _ in FUNNEL_OUTCOMES]:
+                vals.declare(f"{base}_{suf}", "count", why)
+        else:
+            base = f"R_{task_tok(j.task)}_{VTOK[j.variant]}_REFLECTGATE_F{str(j.fold).removeprefix('fold')}"
+            for suf in ("FROM_REFLECT", "FALLBACK"):
+                vals.declare(f"{base}_{suf}", "count", why)
+    for k in ("R_REFLECT_ACCEPTED", "R_REFLECT_GROWTH_MEAN_WORDS", "R_REFLECT_GROWTH_MAX_WORDS", "R_COST_CALLS",
+              "R_COST_FAILED", "R_COST_PROMPT_TOKENS", "R_COST_COMPLETION_TOKENS", "R_JOBS_STOPPED", "R_JOBS_FAILED",
+              "R_JOBS_SKIPPED", "R_JOBS_ABSENT"):
+        vals.declare(k, "count", why)
+    for cond in V3_CALL_CONDITIONS:
+        vals.declare(f"R_{cond_tok(cond)}_CALLS", "count", why)
+    for m in (config.TASK_MODEL, config.CRITIC_MODEL, config.STRONG_CRITIC_MODEL):
+        vals.declare(f"R_COST_{model_tok(m)}_CALLS", "count", why)
+    for k in ("R_COST_WALL_HOURS", "R_NIGHT_HOURS"):
+        vals.declare(k, "hours", why)
+    for base in ("R_R0_TASK", "R_R0_TASKPARSED", "R_R0_CRITIC", "R_R0_SECOND"):
+        for suf, kind in (("K", "count"), ("N", "count"), ("PCT", "pct")):
+            vals.declare(f"{base}_{suf}", kind, why)
+    for t in ("1", "2", "3"):
+        for k in ("PLANNED", "DONE", "USABLE"):
+            vals.declare(f"R_JOBS_T{t}_{k}", "count", why)
+    vals.declare("R_QUEUE_STOPPED_AT", "text", why)
+    for prefix in ("R_REFLECT", "R_REFLECT_MAIN"):
+        for k in ("BUDGET_RUNS_N", "OVER_BUDGET_N", "EXCESS_CALLS", "FLOOR_N", "OVER_TOTAL_N", "TOTAL_EXCESS_CALLS",
+                  "BUDGET_STOPS_N", "ZERO_BUDGET_N", "ZERO_BUDGET_EXCESS_CALLS"):
+            vals.declare(f"{prefix}_{k}", "count", why)
+        for k in ("OVER_BUDGET", "OVER_TOTAL"):
+            vals.declare(f"{prefix}_{k}_LO", "pct", why)
+            vals.declare(f"{prefix}_{k}_HI", "pct", why)
+
+
+def analyse_v3(ctx: Ctx) -> dict[str, dict[str, Any]]:
+    """Every output of a v3 mode, in memory (V3_OUTPUTS, or V3_GOLD_FREE_OUTPUTS under --check). The BASE-equality
+    gate (repair_gate) runs first, in every mode and before any score; it refuses, and --deviation never lets it
+    through."""
+    vals = Values()
+    declare_skeleton_v3(ctx, vals, "its inputs were not reached" if ctx.gold else NO_GOLD_MODE)
+    gate = repair_gate(ctx)
+    H = Heldout(ctx)
+    docs: dict[str, dict[str, Any]] = {}
+    if ctx.gold:
+        docs["paired"], _ = compute_pairs_v3(ctx, H, vals)
+        docs["scores"] = compute_scores(ctx, H, vals)
+        docs["planted"] = compute_planted_v3(ctx, H, vals)
+    else:
+        check_inputs_v3(ctx)
+    docs["funnel"] = compute_funnels_v3(ctx, vals)
+    with tempfile.TemporaryDirectory(prefix="cr_figdata_") as tmp:
+        docs["cost"], slim = compute_cost(ctx, vals, Path(tmp))
+        docs["runs"] = compute_runs_v3(ctx, vals, slim, not docs["cost"]["left_out"])
+        docs["runs"]["reflect_budget"] = reflect_budget(ctx, vals, docs["runs"]["rows"])
+    docs["r0"] = compute_r0(ctx, vals)
+    docs["coverage"] = coverage_doc(ctx, vals)
+    docs["coverage"]["base_equality"] = gate
+    omit_unplanned(ctx, vals)
+    return assemble(ctx, docs, vals, V3_OUTPUTS)
 
 
 # --------------------------------------------------------------------------- running a mode
@@ -3804,11 +4652,15 @@ def header(ctx: Ctx, name: str) -> dict[str, Any]:
 
 
 def output_names(gold: bool) -> list[str]:
+    if is_v3():
+        return list(V3_OUTPUTS if gold else V3_GOLD_FREE_OUTPUTS) + list(VALUE_FILES)
     return list(OUTPUTS if gold else GOLD_FREE_OUTPUTS) + list(VALUE_FILES)
 
 
 def analyse(ctx: Ctx) -> dict[str, dict[str, Any]]:
-    """Every output of the mode, in memory: name -> document."""
+    """Every output of the mode, in memory: name -> document (v3: analyse_v3)."""
+    if is_v3():
+        return analyse_v3(ctx)
     vals = Values()
     declare_skeleton(ctx, vals, "its inputs were not reached" if ctx.gold else NO_GOLD_MODE)
     H = Heldout(ctx)
@@ -3834,8 +4686,14 @@ def analyse(ctx: Ctx) -> dict[str, dict[str, Any]]:
     docs["coverage"] = coverage_doc(ctx, vals)
     docs["coverage"]["minsig"] = minsig
     omit_unplanned(ctx, vals)
+    return assemble(ctx, docs, vals, OUTPUTS)
+
+
+def assemble(ctx: Ctx, docs: Mapping[str, Mapping[str, Any]], vals: Values, names: Sequence[str]
+             ) -> dict[str, dict[str, Any]]:
+    """The outputs of the mode: each document in `names` order under its header, then the three value files."""
     out: dict[str, dict[str, Any]] = {}
-    for name in [n for n in OUTPUTS if n in docs]:
+    for name in [n for n in names if n in docs]:
         d = dict(docs[name])
         h = header(ctx, name)
         h["left_out"] = d.pop("left_out", [])

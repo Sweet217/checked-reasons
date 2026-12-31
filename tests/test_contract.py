@@ -51,6 +51,7 @@ TASK_IDS = ("squad2", "e2e", "banking77", "cord")
 METHOD_MODULES = (
     "types", "config", "llm", "cache", "evidence", "task", "verdicts", "critic", "retrieve", "second", "instruct",
     "prompts", "induce", "verify", "apply", "records", "loop", "conditions", "reflect", "critique_only",
+    "studytask", "witness", "repair",
 )
 EVAL_MODULES = ("reference", "score", "stats", "audit", "planted", "oracle", "room_gate")
 

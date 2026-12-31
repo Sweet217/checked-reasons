@@ -1,0 +1,16 @@
+{
+  "format": "checked-reasons/conditions/1",
+  "note": "v3's conditions (read when CR_STUDY is v3): every condition as overrides of the config.py defaults of v3. v3 tests Witnessed Repair (WR), not the correction loop: WR changes only the cells a code witness proves wrong, with the fixed default action of each block (clear, re-ask or derive), and keeps every other cell of BASE's output. It reads no dev data, so it runs once per task and variant on the held-out split. REFLECT-gate makes no call: on each cell WR witnesses, it takes REFLECT's held-out value if that value passes the code checks and the witness no longer fires, else WR's value, and every other cell is BASE's. CR is not run in v3 (v1 and v2 are its record); it is here because every conditions file holds the correction loop with the defaults. Frozen at v3's F3.",
+  "conditions": [
+    {"id": "BASE", "tier": 1, "loop": "none", "version": "v0",
+     "question": "reference point: the starting prompt, natural and planted"},
+    {"id": "CR", "tier": 1, "loop": "cr", "overrides": {},
+     "question": "not run in v3: the correction loop with the defaults, whose record is v1 and v2"},
+    {"id": "REFLECT", "tier": 1, "loop": "reflect", "settings": {"selection": true},
+     "question": "free-text reflection by the critic, with a fixed budget of REFLECT_BUDGET_ROUNDS rounds"},
+    {"id": "WR", "tier": 1, "loop": "test_time",
+     "question": "does repairing only the cells a code witness proves wrong, with the fixed default actions, improve on BASE"},
+    {"id": "REFLECT-gate", "tier": 1, "loop": "test_time", "overrides": {"REPAIR_SOURCE": "reflect"},
+     "question": "WR's gate with REFLECT's values on the witnessed cells: do WR's repaired values beat REFLECT's on the same cells"}
+  ]
+}

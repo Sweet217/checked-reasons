@@ -41,7 +41,13 @@ def stub_json(stub_task_dir) -> T.JsonTask:
 
 @pytest.fixture(scope="module")
 def real() -> dict[str, T.JsonTask]:
-    return {t: T.JsonTask.load(t) for t in TASK_IDS}
+    # A module fixture is built before the autouse v1 settings of conftest._isolated, so it loads the tasks under
+    # v1's settings itself: a suite started with CR_STUDY=v3 would otherwise read v3's splits file, which has no
+    # squad2 entry.
+    with pytest.MonkeyPatch.context() as mp:
+        for name, value in config.study_settings("v1").items():
+            mp.setattr(config, name, value)
+        return {t: T.JsonTask.load(t) for t in TASK_IDS}
 
 
 # --------------------------------------------------------------------------- loading

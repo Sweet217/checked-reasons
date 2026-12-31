@@ -1,0 +1,74 @@
+{
+ "banking77": {
+  "B77-3A top-up group": {
+   "items": 67,
+   "of": 600,
+   "base_right": 14,
+   "damage_ceiling_pts": 2.3
+  },
+  "B77-3B fee group (specific fee labels)": {
+   "items": 44,
+   "of": 600,
+   "base_right": 8,
+   "damage_ceiling_pts": 1.3
+  },
+  "base_accuracy_pts": 29.2,
+  "base answers already extra_charge_on_statement": 0
+ },
+ "e2e": {
+  "E2E-3A customerRating": {
+   "gold_filled": 154,
+   "of": 400,
+   "base_right_on_filled": 112,
+   "gold_empty": 246,
+   "base_empty_where_gold_empty": 2,
+   "code_verdict_of_bare_digits": {
+    "1": "not_in_vocabulary",
+    "2": "not_in_vocabulary",
+    "3": "not_in_vocabulary",
+    "4": "not_in_vocabulary",
+    "5": "not_in_vocabulary"
+   },
+   "damage_ceiling_pts_item_score": 3.6,
+   "clear_can_fix_ceiling_pts": 0.1
+  },
+  "E2E-3B familyFriendly": {
+   "gold_empty": 78,
+   "of": 400,
+   "base_empty_where_gold_empty": 0,
+   "gold_yes": 0,
+   "damage_ceiling_pts_item_score": 0.0
+  }
+ },
+ "cord": {
+  "CORD-3B service": {
+   "gold_empty": 343,
+   "of": 400,
+   "base_empty_where_gold_empty": 300,
+   "code_verdict_of_0_on_those": {
+    "not_in_input": 226,
+    "null": 117
+   },
+   "code_verdict_of_0_on_all_v1v2_receipts": {
+    "not_in_input": 572,
+    "null": 294
+   },
+   "damage_ceiling_pts_item_score": 10.7,
+   "clear_can_fix_ceiling_pts": 7.1
+  },
+  "CORD-3A tax": {
+   "gold_filled": 178,
+   "of": 400,
+   "base_right_on_filled": 127,
+   "gold_filled_with_a_percent_on_a_tax_or_service_line": 78,
+   "gold_empty": 222,
+   "base_empty_where_gold_empty": 205,
+   "code_verdict_of_'10'_on_heldout_receipts": {
+    "not_in_input": 306,
+    "null": 94
+   },
+   "code_verdict_of_'10%'": "bad_format",
+   "damage_ceiling_pts_item_score": 4.5
+  }
+ }
+}

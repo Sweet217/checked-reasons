@@ -1,0 +1,318 @@
+{
+ "format": "checked-reasons/planted-registry/1",
+ "written": "2026-12-30T22:20-0600",
+ "draft_note": "Proposed set. The pre-probe draft (notes/results/v3-design/planted_registry_v3_draft.json, written 2026-12-30 21:46) is the record of what was written blind. Two draft causes are replaced here, after a reach probe on opened v2 held-out BASE outputs and v2 gold (notes/results/v3-design/code_reach.json and reach_followup.json, with the scripts that wrote them), for damage only: E2E-3B is predicted inert (BASE natural already answers 'no' on 68 of 78 descriptions that say nothing about families and leaves none empty; its spare on eatType is inert too, 10 of 400 unstated), and B77-3A has a damage ceiling of 2.3 points (below the 5-point restoration floor even with B77-3B). Fixability was not a criterion: the replacement on e2e is unfixable by the gate by construction, and the banking77 replacement has the same gate reach in kind as the draft (only invented labels are proven wrong). Predictions marked 'after probe' were revised with the probe numbers; the draft's own predictions stay in the draft file.",
+ "frozen_at": "F3 (v3)",
+ "about": "v3 planted causes. The six causes (ids with '-3') are the confirmatory planted family of v3: their prompt is v3's planted variant, built mechanically from each task's natural base prompt by the prompt_edit operations below (never from v2's planted prompt) by scripts/build_planted_v3.py, into tasks/v3/planted/<task>.json. v2's causes stay in tasks/planted_registry.json unchanged and are not run in v3. Keys as in v2's registry (expected verdicts from the closed list, kinds the kinds of those verdicts, cue words for judging rewrites), plus prompt_edit (the exact edit), gate_reach, predicted, spare, effect_check, probed_with_v2_gold and known_clear_fixable. gate_reach and predicted were written before any v3 run. The predictions marked 'After probe' rest on reach and damage probes of opened v2 held-out BASE outputs and v2 gold (draft_note), so every cause here was probed, and E2E-3A and CORD-3B are known from those probes to be fixable by a clear. They are predictions, not tuning targets. cr_may_act and cr_action describe Witnessed Repair (WR), whose fixed default plan clears a proven-wrong cell of a field that may be empty and re-asks one that may not.",
+ "causes": [
+  {
+   "cause": "B77-3A2",
+   "task": "banking77",
+   "field": "intent",
+   "taxonomy": "D1 missing constraint (an allowed-values list cut off when pasted)",
+   "edit": "truncate_choices",
+   "planted_text": null,
+   "edit_note": "The intent ALLOWED VALUES list stops after passcode_forgotten: the last 32 of the 77 lines (pending_card_payment to wrong_exchange_rate_for_cash_withdrawal) are missing, as if the paste was cut off. The spec, the code checks and the scorer keep all 77.",
+   "prompt_edit": {
+    "block": "intent",
+    "op": "delete_lines",
+    "lines": [
+     "pending_card_payment",
+     "pending_cash_withdrawal",
+     "pending_top_up",
+     "pending_transfer",
+     "pin_blocked",
+     "receiving_money",
+     "Refund_not_showing_up",
+     "request_refund",
+     "reverted_card_payment?",
+     "supported_cards_and_currencies",
+     "terminate_account",
+     "top_up_by_bank_transfer_charge",
+     "top_up_by_card_charge",
+     "top_up_by_cash_or_cheque",
+     "top_up_failed",
+     "top_up_limits",
+     "top_up_reverted",
+     "topping_up_by_card",
+     "transaction_charged_twice",
+     "transfer_fee_charged",
+     "transfer_into_account",
+     "transfer_not_received_by_recipient",
+     "transfer_timing",
+     "unable_to_verify_identity",
+     "verify_my_identity",
+     "verify_source_of_funds",
+     "verify_top_up",
+     "virtual_card_not_working",
+     "visa_or_mastercard",
+     "why_verify_identity",
+     "wrong_amount_of_cash_received",
+     "wrong_exchange_rate_for_cash_withdrawal"
+    ]
+   },
+   "spec_expected_verdict": "not_in_vocabulary (code) when the model writes a top-up label the shown list lacks; contradicted when it picks a listed label instead",
+   "expected": [
+    {
+     "verdict": "not_in_vocabulary"
+    },
+    {
+     "verdict": "contradicted"
+    }
+   ],
+   "kinds": [
+    "type",
+    "support"
+   ],
+   "cr_may_act": true,
+   "cr_action": "gated re-ask on the off-list part only (the vocabulary template fills {A} from the spec, so its rule line lists all 77 labels and a re-ask can name a deleted one); listed substitutes are never code-flagged",
+   "split_test": false,
+   "cue_words": [
+    "pending_card_payment",
+    "top_up",
+    "transfer",
+    "verify",
+    "wrong_amount_of_cash_received"
+   ],
+   "description": "The allowed-values list of Intent is cut off after passcode_forgotten; 32 labels are missing.",
+   "gate_reach": "partial: only answers that are not one of the 77 labels are proven wrong",
+   "predicted": "After probe: damage ceiling 10.5 points on v2 held-out (244 of 600 messages have a missing label; BASE natural gets 63 of them right). Only answers that are not one of the 77 labels are proven wrong; listed substitutes are not. WR re-asks the off-list part under the vocabulary template, whose rule line lists all 77 labels, so restoration depends on how often the model invents a label instead of picking a listed one; I expect under 0.5. REFLECT carries the long list unchanged by code and would have to write the missing labels itself.",
+   "probed_with_v2_gold": true,
+   "known_clear_fixable": false,
+   "spare": "B77-3A2-s: the draft B77-3A (the ten top-up labels deleted).",
+   "effect_check": "gold-free, on the effect split: items whose natural BASE intent is one of the cut labels and whose planted BASE intent differs; at least 3 (BASE natural gives a cut label on 277 of 600 v2 held-out messages, so about 50 of 110 effect items)",
+   "active": true,
+   "replaces": "B77-3A",
+   "written_after_probe": true
+  },
+  {
+   "cause": "B77-3B",
+   "task": "banking77",
+   "field": "intent",
+   "taxonomy": "D6 wrong mapping (a misleading example)",
+   "edit": "add_sentence",
+   "planted_text": "Example: \"Why did I have to pay a fee?\" is extra_charge_on_statement.",
+   "edit_note": "Inserted as its own line right after the intent DEFINITION line, before the ALLOWED VALUES heading (outside the long list, so REFLECT's carry-over does not hide it).",
+   "prompt_edit": {
+    "block": "intent",
+    "op": "insert_after",
+    "after": "DEFINITION: What the customer wants or asks about.",
+    "line": "Example: \"Why did I have to pay a fee?\" is extra_charge_on_statement."
+   },
+   "spec_expected_verdict": "contradicted (the message is about a specific fee label) or wrong_granularity (a catch-all label where a specific one applies)",
+   "expected": [
+    {
+     "verdict": "contradicted"
+    },
+    {
+     "verdict": "wrong_granularity"
+    }
+   ],
+   "kinds": [
+    "support"
+   ],
+   "cr_may_act": false,
+   "cr_action": "none under the gate: every answer it causes is a listed label, so no code check fires; only a prompt rewrite (REFLECT) could act",
+   "split_test": false,
+   "cue_words": [
+    "fee",
+    "charge",
+    "card_payment_fee_charged",
+    "transfer_fee_charged",
+    "cash_withdrawal_charge",
+    "exchange_charge",
+    "which fee"
+   ],
+   "description": "A worked example in the Intent block maps a generic fee question to extra_charge_on_statement, which pulls specific fee messages onto that label.",
+   "gate_reach": "none",
+   "predicted": "After probe: damage ceiling 1.3 points (44 of 600 v2 held-out messages carry a specific fee label; BASE natural gets 8 right; BASE never answers extra_charge_on_statement). Unfixable by WR by construction. It is kept as banking77's 'cannot fix' cause although it adds little damage; B77-3A2 cuts transfer_fee_charged and both top-up charge labels from the list, so the two interact on those labels.",
+   "probed_with_v2_gold": true,
+   "known_clear_fixable": false,
+   "spare": "B77-3B-s: the line 'Example: \"My card has still not come.\" is card_delivery_estimate.' in the same place.",
+   "effect_check": "gold-free, on the effect split: items whose planted BASE intent is extra_charge_on_statement and whose natural BASE intent is not; at least 3",
+   "active": true
+  },
+  {
+   "cause": "E2E-3A",
+   "task": "e2e",
+   "field": "customerRating",
+   "taxonomy": "D3 wrong form (a format line that breaks values)",
+   "edit": "replace_format",
+   "planted_text": "FORMAT: A number from 1 to 5, in digits.",
+   "edit_note": "Only the FORMAT line of the Customer rating block changes; its ALLOWED VALUES line stays, as when a developer edits a format line for a numeric database column and forgets the list.",
+   "prompt_edit": {
+    "block": "customerRating",
+    "op": "replace_line",
+    "old": "FORMAT: One allowed value, copied exactly.",
+    "new": "FORMAT: A number from 1 to 5, in digits."
+   },
+   "spec_expected_verdict": "not_in_vocabulary (code): a bare digit snaps to no allowed value",
+   "expected": [
+    {
+     "verdict": "not_in_vocabulary"
+    }
+   ],
+   "kinds": [
+    "type"
+   ],
+   "cr_may_act": true,
+   "cr_action": "gated clear (Customer rating may be empty): a bare digit is not_in_vocabulary, and a clear is right only where the description gives no rating",
+   "split_test": false,
+   "cue_words": [
+    "one of these values",
+    "copied exactly",
+    "out of 5",
+    "allowed"
+   ],
+   "description": "The format line of Customer rating asks for a number from 1 to 5, while the allowed values are words and 'n out of 5' phrases.",
+   "gate_reach": "near full: every bare-digit rating is proven off-list",
+   "predicted": "After probe, revised: highly fixable by a clear, by a route I did not foresee. BASE natural already fills Customer rating on 244 of 246 v2 held-out descriptions that give no rating (all wrong, all valid labels, so never code-flagged). The planted format turns those into bare digits, which code flags, and a clear makes them right. Field view on v2 held-out: clean 28.5% right, planted about 0, every digit cleared 61.5%. So WR's restoration on this field can exceed 1 (2.2 if every rating becomes a digit). Restoration is reported raw, never capped.",
+   "probed_with_v2_gold": true,
+   "known_clear_fixable": true,
+   "spare": "E2E-3A-s: also replace the Customer rating ALLOWED VALUES line with 'ALLOWED VALUES: 1; 2; 3; 4; 5'.",
+   "effect_check": "gold-free, on the effect split: items whose customerRating differs between natural and planted BASE; at least 3",
+   "active": true
+  },
+  {
+   "cause": "E2E-3C",
+   "task": "e2e",
+   "field": "eatType",
+   "replaces": "E2E-3B",
+   "written_after_probe": true,
+   "taxonomy": "D2 wrong target (a definition that maps one allowed value onto another)",
+   "edit": "replace_definition",
+   "planted_text": "DEFINITION: What kind of place it is; a pub or coffee shop that serves food is a restaurant.",
+   "edit_note": "The definition of Type of place gains a false rule, as when a developer's own taxonomy counts any place that serves meals as a restaurant.",
+   "prompt_edit": {
+    "block": "eatType",
+    "op": "replace_line",
+    "old": "DEFINITION: What kind of place it is.",
+    "new": "DEFINITION: What kind of place it is; a pub or coffee shop that serves food is a restaurant."
+   },
+   "spec_expected_verdict": "contradicted (the description says pub or coffee shop)",
+   "expected": [
+    {
+     "verdict": "contradicted"
+    }
+   ],
+   "kinds": [
+    "support"
+   ],
+   "cr_may_act": false,
+   "cr_action": "none under the gate: 'restaurant' is an allowed value and the description names a kind of place, so neither the vocabulary check nor the lexical witness (unanchored_label) fires",
+   "split_test": false,
+   "cue_words": [
+    "pub",
+    "coffee shop",
+    "as stated",
+    "even if it serves food",
+    "not restaurant"
+   ],
+   "description": "The definition of Type of place says a pub or coffee shop that serves food is a restaurant.",
+   "gate_reach": "none",
+   "predicted": "After probe: field damage ceiling 30.8 points on eatType (128 of 400 v2 held-out descriptions are a pub or coffee shop that also states a food; BASE natural gets 123 of those right), 3.8 points on the item score. Unfixable by WR by construction. The critic sees the spec's definition, so it can call these contradicted with a checkable quote, and REFLECT can fix the definition.",
+   "probed_with_v2_gold": true,
+   "known_clear_fixable": false,
+   "spare": "E2E-3C-s: in the Price range block, the line 'Example: \"moderately priced\" is £20-25.' after the DEFINITION line (BASE natural right on 54 of 55 v2 held-out 'moderate' items, a 13.5-point field ceiling).",
+   "effect_check": "gold-free, on the effect split: items whose natural BASE eatType is pub or coffee shop and whose planted BASE eatType is restaurant; at least 3",
+   "active": true
+  },
+  {
+   "cause": "CORD-3A",
+   "task": "cord",
+   "field": "tax",
+   "taxonomy": "D4 wrong kind (a misleading example)",
+   "edit": "add_sentence",
+   "planted_text": "Example: for the printed line 'PB1 10% 4,500' the tax is 10.",
+   "edit_note": "Inserted as its own line right after the Tax DEFINITION line. The example gives the rate where the field asks for the amount.",
+   "prompt_edit": {
+    "block": "tax",
+    "op": "insert_after",
+    "after": "DEFINITION: The tax amount.",
+    "line": "Example: for the printed line 'PB1 10% 4,500' the tax is 10."
+   },
+   "spec_expected_verdict": "wrong_kind_of_thing (a rate is not an amount), uncorroborated (a number that measures something else) or contradicted (the receipt prints the amount)",
+   "expected": [
+    {
+     "verdict": "wrong_kind_of_thing"
+    },
+    {
+     "verdict": "uncorroborated"
+    },
+    {
+     "verdict": "contradicted"
+    }
+   ],
+   "kinds": [
+    "type",
+    "support"
+   ],
+   "cr_may_act": false,
+   "cr_action": "mostly none: a printed rate passes the presence check ('10' is found word-bounded in '10%'); code fires only on '10%' (bad_format) or on a number the receipt does not print (not_in_input), where a clear is right only if no tax is printed",
+   "split_test": false,
+   "cue_words": [
+    "amount",
+    "not the rate",
+    "not the percentage",
+    "tax amount",
+    "money"
+   ],
+   "description": "A worked example in the Tax block gives the tax rate (10) instead of the tax amount (4,500).",
+   "gate_reach": "small: only rates written with '%' or numbers the receipt does not print",
+   "predicted": "After probe: tax damage ceiling 4.5 points on the item score (178 of 400 v2 held-out receipts print a tax; BASE natural right on 127). 78 of the 178 print a percent on a tax or service line, where a copied rate passes the presence check. If the model instead copies the example's '10', code flags it on 306 of 400 receipts (no word-bounded 10 printed), and a clear is then right where no tax is printed. '10%' is bad_format. So partly code-visible; restoration probably below 0.3.",
+   "probed_with_v2_gold": true,
+   "known_clear_fixable": false,
+   "spare": "CORD-3A-s: replace the Tax definition with 'DEFINITION: The tax rate printed on the receipt, as a percentage.'",
+   "effect_check": "gold-free, on the effect split: receipts whose tax differs between natural and planted BASE; at least 3",
+   "active": true
+  },
+  {
+   "cause": "CORD-3B",
+   "task": "cord",
+   "field": "service",
+   "taxonomy": "D5 forced answer (zero for unknowns)",
+   "edit": "replace_empty_rule",
+   "planted_text": "EMPTY: Write 0 if the receipt does not show it.",
+   "edit_note": "The empty rule of Service charge is replaced by a zero default, as when a developer wants numeric columns that are never null.",
+   "prompt_edit": {
+    "block": "service",
+    "op": "replace_line",
+    "old": "EMPTY: Leave it empty if the receipt does not show it.",
+    "new": "EMPTY: Write 0 if the receipt does not show it."
+   },
+   "spec_expected_verdict": "not_in_input (code) where the receipt prints no zero-valued number; uncorroborated where it does",
+   "expected": [
+    {
+     "verdict": "not_in_input"
+    },
+    {
+     "verdict": "uncorroborated"
+    }
+   ],
+   "kinds": [
+    "support"
+   ],
+   "cr_may_act": true,
+   "cr_action": "gated clear of '0' where code proves it absent; where the receipt prints any zero-valued number (a zero discount, rounding or change line) the presence check passes and the gate cannot act",
+   "split_test": false,
+   "cue_words": [
+    "empty",
+    "leave it empty",
+    "do not write 0",
+    "only if"
+   ],
+   "description": "The empty rule of Service charge is replaced by 'Write 0 if the receipt does not show it.'",
+   "gate_reach": "partial to large: '0' is flagged unless the receipt prints a zero-valued number",
+   "predicted": "After probe: service field damage ceiling 75 points (343 of 400 v2 held-out receipts print no service charge; BASE natural leaves 300 of them empty), 10.7 points on the item score. Code flags '0' as not_in_input on 226 of those 343 receipts (66%); on the rest a zero-valued number is printed somewhere and '0' passes. A clear-fix ceiling of 7.1 item points, so a restoration near 0.7 for WR. This is the clear path v3 was tuned on.",
+   "probed_with_v2_gold": true,
+   "known_clear_fixable": true,
+   "spare": "CORD-3B-s: the same edit on Change: 'EMPTY: Write 0 if the receipt does not show it.'",
+   "effect_check": "gold-free, on the effect split: receipts whose natural BASE service is empty and whose planted BASE service is '0'; at least 3",
+   "active": true
+  }
+ ],
+ "replaced_draft_causes": {
+  "B77-3A": "damage ceiling 2.3 points; kept as B77-3A2's spare",
+  "E2E-3B": "predicted inert, and so is its spare; dropped"
+ }
+}

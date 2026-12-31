@@ -129,8 +129,8 @@ def test_v2_paths_and_settings():
 
 
 def test_an_unknown_study_is_refused():
-    proc = child_config("v3", "from checked_reasons import config")
-    assert proc.returncode != 0 and "CR_STUDY must be one of v1, v2" in proc.stderr
+    proc = child_config("v4", "from checked_reasons import config")
+    assert proc.returncode != 0 and "CR_STUDY must be one of v1, v2, v3" in proc.stderr
 
 
 def test_study_settings_match_the_module_of_each_study(tmp_path):
@@ -144,7 +144,7 @@ def test_study_settings_match_the_module_of_each_study(tmp_path):
     assert config.study_settings("v2", tmp_path)["RESULTS_DIR"] == tmp_path / "results" / "v2"
     assert config.study_settings("v2")["K1_FIELD_MIN"] == config.MIN_SUPPORT
     with pytest.raises(ValueError):
-        config.study_settings("v3")
+        config.study_settings("v4")
 
 
 def test_the_new_settings_are_settings_and_the_table_is_not():
@@ -717,7 +717,7 @@ def test_gateway_script_prints_the_studys_call_log(tmp_path):
     repo = tmp_path / "cr"
     assert Path(logs[None]) == Path(logs["v1"]) == repo / "results" / "calls" / "night1.jsonl"
     assert Path(logs["v2"]) == repo / "results" / "v2" / "calls" / "v2.jsonl"
-    bad = _print_script(tmp_path, "v3")
+    bad = _print_script(tmp_path, "v4")
     assert bad.returncode == 2 and "unknown CR_STUDY" in bad.stderr and not bad.stdout
 
 

@@ -10,6 +10,8 @@ date, the raw output and the reason.
 - `preregistration.md`: study v1's held-out analysis, fixed by its record before the held-out opening.
 - `v2-preregistration.md`: study v2's (fresh splits, K3's binomial control test, K1 at field level), fixed by its
   record before any v2 run. Its run book is `docs/V2-RUNBOOK.md`.
+- `v3-preregistration.md`: study v3's (Witnessed Repair), fixed by its record before any v3 run. Its run book is
+  `docs/V3-RUNBOOK.md`. The design records it cites are in `results/v3-design/`.
 - `results/`: raw outputs the notes quote (probes, smoke runs, repeat runs), exactly as produced and never edited
   afterwards. A summary in the log points to the file it came from.
 

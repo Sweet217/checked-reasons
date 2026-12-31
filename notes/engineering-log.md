@@ -3062,3 +3062,130 @@ Checked:
   21 s. This round adds 7 tests to the 1669 of the first check.
 - No test reads gold, calls a model, or reaches the gateway, Ollama or Redis. The new runner tests stub the health
   check and the queue and point the gateway at the isolated closed port.
+
+## 2026-12-30: study v3, the design and its build
+
+Study v3 (decision D28) tests Witnessed Repair (WR): repair only the cells a code check proves wrong, by a fixed
+plan, and leave every other cell as BASE wrote it. It was designed and built on main after v2's held-out opening,
+before any v3 run, freeze or gold read. No model, network or gateway call was made for it, and nothing was
+committed.
+
+### The design
+
+1. **Offline replays of v2's records.** v2's dev and held-out BASE outputs, its CR and REFLECT records, its call log
+   and its opened gold, read with `python3 -I -B` and filtered to v1 and v2 ids. They gave the witness census (every
+   one of 1,929 scored code-flagged cells wrong; implausible_value 10 right of 16), the lexical witness W6c (1,007
+   held-out flags over both variants, 20 right), the cord relation (5, 3, 11, 14, 40 and 57 cells on the six cord
+   record sets), the fixed plan's held-out gains (cord natural +8.71, e2e natural +16.97, banking77 natural +2.33
+   through re-asks), the comparison with dev-chosen plans (0.00 points added on v2's held-out split), the planted
+   causes' reach and damage probes, and per-call times for the compute estimate.
+2. **The build spec**, with a dev-chosen plan (then "WR") against the fixed plan (then "CODE-GATE").
+3. **An adversarial check of the spec**: 17 problems, 2 of them blockers (a setting name that would have changed
+   v1's and v2's config hashes, and squad2 left in the seal lists). Its scripts replayed the config change, the
+   fresh pools, the e2e MR overlap, the cord near-duplicates and the code census. D28 gives each problem and its fix.
+4. **The fixes and the speed decision.** The fixed plan became the method (WR) and the dev-chosen plan was dropped,
+   with its second reads and family G, so the queue fits one night.
+
+### The build
+
+Ten units on disjoint files, built at the same time and merged:
+
+- Settings: the "v3" row of `_STUDIES` and the new settings in every row (off for v1 and v2), in
+  `checked_reasons/config.py`; `tasks/conditions_v3.json`; `.gitignore` lines for v3's cache, call log and markers;
+  `tests/test_study_v3.py`, `tests/test_conditions_v3.py`; the unknown study in `tests/test_study_v2.py` moved from
+  v3 to v4.
+- Planted prompts: `checked_reasons/studytask.py` (`study_task`), `scripts/build_planted_v3.py`,
+  `tasks/v3/planted/*.json`, `tasks/v3/PLANTED.sha256`, `tasks/v3/planted_registry.json`,
+  `tests/test_studytask.py`.
+- Witnesses and repair: `checked_reasons/witness.py`, `tasks/v3/relations.json`, `checked_reasons/repair.py`,
+  `tests/test_witness.py`, `tests/test_repair.py`.
+- Splits: the v3 section of `scripts/make_splits.py`, `data/splits_v3.json` (sha256 6390f411...),
+  `scripts/neardup_v3.py`, `tasks/v3/cord_neardup.json`, `tests/test_splits_v3.py`.
+- Freezes: the v3 layers in `scripts/freeze.py`, `scripts/gateway_experiment_v3.sh`, `tests/test_freeze_v3.py`.
+- Runner: `plan_v3` and the two repair runners in `scripts/run_night.py`, the loader and task lists in
+  `scripts/run_task_passes.py`, `scripts/run_judges.py` and `scripts/score_all.py`, `scripts/pilot_v3.py`,
+  `tests/test_run_night_v3.py`.
+- Analysis: `analyse_v3` in `scripts/make_figdata.py`, `tests/test_make_figdata_v3.py`.
+- Docs: `notes/v3-preregistration.md`, `docs/V3-RUNBOOK.md`, D28, this entry and the README's "Study v3" section.
+
+Checked:
+
+- `CR_STUDY=v1 python3 -I -B scripts/freeze.py check` printed the same lines before and after every unit: F1 FAILED
+  (`checked_reasons/task.py`, `scripts/gateway_experiment.sh`), F2 ok, F3 FAILED (`checked_reasons/apply.py`,
+  `checked_reasons/conditions.py`, `cr_eval/__init__.py`, `cr_eval/reference.py`), the known failures on main.
+  `CR_STUDY=v2 ... check` printed F1 ok, F2 ok, F3 ok. No file that v1's or v2's freezes compare was edited.
+- v1's and v2's config hashes are unchanged (aa33904cdbcd15288f41caf05da8342bb988ac96928840110e203cc7789fe6b8 and
+  977ceed42cac63c38276390a85587acc8c5a66c4b7c68775e4a625e87f8e4f5e, the values in their F3 files).
+- `make_splits.py --check` reproduces v2's and v3's splits files exactly, `neardup_v3.py --check` its list, and
+  `build_planted_v3.py --check` the three planted prompts (banking77 fbd9405a..., e2e 4831a11d..., cord
+  6795d0c7...).
+- `CR_STUDY=v3 ... run_night.py --plan` prints 54 jobs; the held-out seal expects 36 held-out runs and the dev seal
+  12 dev runs. `results/v3/` does not exist yet.
+- The replays in `tests/test_repair.py` reproduce, from the committed v2 records: cord natural +8.71 (203 helped, 0
+  hurt) and planted +12.82 (251, 0); e2e natural +16.97 (304, 6) and planted +14.94 (289, 7); banking77 0 with
+  every re-ask stubbed as no change. `tests/test_witness.py` reproduces the census per (task, field, verdict, case)
+  and the relation's counts.
+- Each unit's own test modules pass. Two existing modules outside the units fail and need one-line changes:
+  `tests/test_contract.py` (`test_no_extra_method_modules` does not list the three new method modules) and
+  `tests/test_planted.py` (`test_the_method_package_never_reads_the_registry` finds the registry's file name in
+  `config.PLANTED_REGISTRY`, which only names it).
+
+The pre-registration's predictions for R and S were computed the same way, read only: WR on v2's sealed held-out
+BASE outputs (banking77's intent re-asks answered by v2's fold-1 CR held-out run, whose final prompt is v0 plus the
+same template line), v2's REFLECT held-out runs, REFLECT-gate by `repair.apply_source`, scored against v2's opened
+held-out gold of exactly those ids. WR minus REFLECT, pooled: e2e natural +14.64, banking77 natural +6.58, cord
+natural +6.84. WR minus REFLECT-gate, pooled: e2e natural -0.08, banking77 natural +0.75 (7 helped, 0 hurt), cord
+natural -0.63. The computation reproduces v2's own REFLECT minus BASE rows (for example e2e natural fold 2 +4.69,
+cord natural fold 1 +5.75).
+
+Found while building, each in D28 or left open:
+
+- The spec's e2e numbers came from another lexical check than W6c; the build follows W6c, and the
+  pre-registration uses W6c's numbers.
+- A new file under `data/` would show as added to v1's and v2's F1, so the near-duplicate list is in `tasks/v3/`.
+  It is in no v3 freeze layer yet; the pre-registration gives its sha256 so the record fixes it.
+- The planted registry's draft note names the blind draft and two probe outputs that are not yet in the
+  repository; the run book's step 3 commits them under `notes/results/` before F3.
+- `scripts/make_figdata.py`, `scripts/make_splits.py` and `scripts/freeze.py` changed, so a new run of v2's
+  analysis needs `--deviation` for these provenance files.
+
+## 2026-12-31: v3 build, cross-unit fixes and an independent review
+
+The open items above, closed:
+
+- `tests/test_contract.py` lists `studytask`, `witness` and `repair` as method modules, and
+  `tests/test_planted.py` skips the `PLANTED_REGISTRY` lines of `config.py`, which only name the file.
+- The near-duplicate list `tasks/v3/cord_neardup.json` is in v3's F1 (`freeze.study_extra_files`, when the study runs
+  cord), and the v3 freeze tests expect it.
+- The design records the registry's draft note names are committed in `notes/results/v3-design/`: the blind draft
+  `planted_registry_v3_draft.json`, the probes `code_reach.json` and `reach_followup.json` with the scripts that
+  wrote them (and `used_ids.py`, which they import), and `predict_v2.py` with its output `predict_v2.json` (the
+  numbers of the pre-registration's section 9). Their absolute paths were made relative to the repository; nothing
+  else changed. The registry's draft note now names that folder.
+- `tests/test_task.py`'s module fixture `real` loaded the tasks before conftest's per-test v1 settings, so under
+  `CR_STUDY=v3` it read v3's splits file, which has no squad2 entry, and two squad2 tests failed. It now loads the
+  tasks under v1's settings itself.
+
+An independent review of the build in four areas (gold firewall and freezes, witnesses and repair, the runner and
+pilot, the analysis and the documents), each finding checked by a second reader who tried to refute it, found no
+gold read and no change to v1's or v2's behaviour. It confirmed twelve minor defects, all fixed before any run:
+
+- F3 did not record `PLANTED_REGISTRY` (a place setting, so outside the config hash): it now records it for studies
+  after v2, and `make_figdata.frozen_problems` refuses a registry other than the one F3 froze.
+- `scripts/score_all.py planted` read v2's registry under v3: it now sets `planted.REGISTRY_FILE` from config, as
+  `make_figdata` does.
+- `set_claims_v3` could give "helps" to an across-tasks WR minus BASE row with a task missing: an incomplete row now
+  carries no claim, as section 12 of the pre-registration says.
+- A REFLECT held-out run whose dev run is not in the dev stage seal is now refused by the v3 analysis (section 7 of
+  the pre-registration), and so is the REFLECT-gate run made from it.
+- A pilot rerun with `--tasks` (run book step 5) overwrote the other tasks' effect checks: `run_pilot` now keeps the
+  earlier records of the same split.
+- The R0 critic keys, which v3 never fills (block A1 runs critiques only), are now listed as absent instead of
+  missing.
+- `tests/test_repair.py` has a banking77 replay with v2's fold-1 CR held-out values as the re-ask replies, which
+  reproduces section 9's +2.33 (14 helped, 0 hurt) natural and +18.50 (111, 0) on v2's planted prompts.
+- In the pre-registration: section 1 now splits the replay gains by witness kind (e2e natural +16.97, of which +0.84
+  from the code clears alone; cord natural +8.71, of which +1.43 from the relation); the cord pool count reads 134
+  receipts in no earlier split, 85 free, 84 distinct; section 4.2's NEWMR exclusion matches section 11 and the code
+  (every opened split of v1 and v2, not only the held-out ones); the all-tasks S prediction is +0.02, not +0.01;
+  banking77's two causes share one restoration number on intent; section 13 names every comparison key.

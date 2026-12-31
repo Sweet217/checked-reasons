@@ -5,6 +5,7 @@
     uv run python -I scripts/run_task_passes.py                             # A0: heldout, dev, r0
     uv run python -I scripts/run_task_passes.py --blocks dev --folds 3      # fold 3 (tier 2)
     uv run python -I scripts/run_task_passes.py --dry-run                   # list the passes and their calls
+    CR_STUDY=v3 uv run python -I scripts/run_task_passes.py --blocks smoke --no-placebo   # v3: no placebo pass
 
 A pass is one prompt version run on one split of one task: (task, split, variant, version), where version is v0
 (BASE) or the placebo version (PLACEBO). Blocks, in the order they run:
@@ -15,6 +16,10 @@ A pass is one prompt version run on one split of one task: (task, split, variant
     dev      every task and fold (1 and 2 unless --folds): v0 and placebo, natural and planted
     r0       R0_CALLS of this run's task requests again, uncached, in a seeded order that mixes tasks so each
              repeat follows a different prompt than the original did; flips are counted against the cached answer
+
+--no-placebo leaves out every placebo pass (study v3 runs none). The tasks default to the study's
+(config.STUDY_TASKS: squad2, e2e, banking77 and cord for v1 and v2; e2e, banking77 and cord for v3), and each is
+loaded through studytask.study_task, so a study with planted prompts of its own (v3) runs them.
 
 Every call goes through llm.chat (role "task", the task model, the task's max_tokens, seed config.SEED), so it is
 cached by the full request: a pass run again costs no call, and the loop later reads the same answers. Outputs go
@@ -39,11 +44,11 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any, Sequence
 
-from checked_reasons import config, evidence, llm, prompts
+from checked_reasons import config, evidence, llm, prompts, studytask
 from checked_reasons.task import JsonTask
 from checked_reasons.types import BadFormat, Error, PromptVersion, decode_value, encode_value
 
-TASKS = ("squad2", "e2e", "banking77", "cord")
+TASKS = ("squad2", "e2e", "banking77", "cord")       # v1's and v2's; the default is config.STUDY_TASKS
 BLOCKS = ("smoke", "room", "heldout", "dev", "r0")
 DEFAULT_BLOCKS = ("heldout", "dev", "r0")          # A0
 MAIN_FOLDS = (1, 2)
@@ -69,8 +74,8 @@ class Pass:
         return "BASE" if self.version == "v0" else "PLACEBO"
 
 
-def plan(blocks: Sequence[str], tasks: Sequence[str], folds: Sequence[int]) -> list[Pass]:
-    """The passes of the chosen blocks, in run order (r0 adds no pass)."""
+def plan(blocks: Sequence[str], tasks: Sequence[str], folds: Sequence[int], *, placebo: bool = True) -> list[Pass]:
+    """The passes of the chosen blocks, in run order (r0 adds no pass). Without `placebo`, no placebo pass."""
     out: list[Pass] = []
     for block in blocks:
         if block not in BLOCKS:
@@ -78,6 +83,8 @@ def plan(blocks: Sequence[str], tasks: Sequence[str], folds: Sequence[int]) -> l
         if block in ("smoke", "heldout"):
             split = "smoke" if block == "smoke" else "heldout"
             for variant, version in (("natural", "v0"), ("planted", "v0"), ("natural", "placebo")):
+                if version == "placebo" and not placebo:
+                    continue
                 out += [Pass(t, split, variant, version, block) for t in tasks]
         elif block == "room":
             out += [Pass(t, "room", "natural", "v0", block) for t in tasks]
@@ -85,7 +92,7 @@ def plan(blocks: Sequence[str], tasks: Sequence[str], folds: Sequence[int]) -> l
             for fold in folds:
                 for t in tasks:
                     for variant in ("natural", "planted"):
-                        for version in ("v0", "placebo"):
+                        for version in ("v0", "placebo") if placebo else ("v0",):
                             out.append(Pass(t, f"fold{fold}", variant, version, block))
     return out
 
@@ -237,8 +244,9 @@ def is_live(url: str) -> bool:
 def main(argv: Sequence[str] | None = None, *, log=print) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--blocks", nargs="*", default=list(DEFAULT_BLOCKS), choices=BLOCKS)
-    ap.add_argument("--tasks", nargs="*", default=list(TASKS))
+    ap.add_argument("--tasks", nargs="*", default=list(config.STUDY_TASKS))
     ap.add_argument("--folds", nargs="*", type=int, default=list(MAIN_FOLDS))
+    ap.add_argument("--no-placebo", action="store_true", help="run no placebo pass (study v3)")
     ap.add_argument("--run-id", default="")
     ap.add_argument("--r0-calls", type=int, default=R0_CALLS)
     ap.add_argument("--gateway", default="", help="gateway URL (default: the experiment instance)")
@@ -251,8 +259,9 @@ def main(argv: Sequence[str] | None = None, *, log=print) -> int:
 
     blocks = list(dict.fromkeys(args.blocks))
     run_id = args.run_id or ("A0" if set(blocks) <= set(DEFAULT_BLOCKS) else "-".join(blocks))
-    tasks = {t: JsonTask.load(t, tasks_dir=args.tasks_dir, data_dir=args.data_dir) for t in args.tasks}
-    passes = plan(blocks, list(tasks), args.folds)
+    tasks = {t: studytask.study_task(t, tasks_dir=args.tasks_dir, data_dir=args.data_dir) for t in args.tasks}
+    placebo = not args.no_placebo
+    passes = plan(blocks, list(tasks), args.folds, placebo=placebo)
     n_calls = sum(len(tasks[p.task].items(p.split)) for p in passes)
     r0_calls = args.r0_calls if "r0" in blocks else 0
     if args.dry_run:
@@ -277,6 +286,8 @@ def main(argv: Sequence[str] | None = None, *, log=print) -> int:
     invocation: dict[str, Any] = {"started": started, "blocks": blocks, "tasks": list(tasks),
                                   "folds": list(args.folds), "gateway": gateway, "config_sha256": config.sha256(),
                                   "planned_calls": n_calls + r0_calls}
+    if not placebo:
+        invocation["placebo"] = False
     if previous and previous.get("config_sha256") != invocation["config_sha256"]:
         log(f"warning: {out_dir} holds passes run under other settings (config_sha256 "
             f"{previous.get('config_sha256')}); this invocation's passes are added beside them")
@@ -310,8 +321,8 @@ def main(argv: Sequence[str] | None = None, *, log=print) -> int:
                     manifest["smoke_changes"][t] = ch
                     log(f"{t}: smoke items whose value changed, planted vs natural prompt: {ch}")
         if "r0" in blocks:
-            manifest["r0"] = r0(tasks, passes or plan(["heldout", "dev"], list(tasks), args.folds), run_id,
-                                out_dir, calls=r0_calls, log=log)
+            manifest["r0"] = r0(tasks, passes or plan(["heldout", "dev"], list(tasks), args.folds, placebo=placebo),
+                                run_id, out_dir, calls=r0_calls, log=log)
     manifest["finished"] = invocation["finished"] = time.strftime("%Y-%m-%dT%H:%M:%S%z")
     _write_manifest(out_dir, manifest)
     over = [s["id"] for s in ran if s["parse_fail_share"] > config.PARSE_FAIL_MAX]

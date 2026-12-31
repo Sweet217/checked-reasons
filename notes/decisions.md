@@ -797,3 +797,136 @@ paragraphs of the run book, the runner's and the analysis's docstrings), with tw
 **Status.** Built, not run. After the second pre-freeze check, the full suite passes with `CR_STUDY` unset and
 with `CR_STUDY=v2`: 1676 tests with `CR_STUDY` unset in 3 min 22 s and 1676 with `CR_STUDY=v2` in 3 min 21 s
 (engineering log, 2026-12-30, the pre-freeze check). After the first pre-freeze check it was 1669 each way.
+
+## D28. Study v3: Witnessed Repair (2026-12-30)
+
+**Decision.** A third study, v3, run from the same code on the main branch and selected by `CR_STUDY=v3`. It tests
+a method of its own, Witnessed Repair (WR), not a version of CR: WR changes only the output cells that a code check
+proves wrong (plus a declared lexical check on e2e and one arithmetic relation on cord), with a fixed action per
+block (clear a cell of a field that may be empty, re-ask one that may not, derive the relation's value), no dev data,
+no loop, no critic at inference, and every other cell left exactly as BASE wrote it. Its comparators are BASE,
+REFLECT with a budget of three rounds' worst case, and REFLECT-gate (REFLECT's values on WR's witnessed cells only).
+Tasks e2e, banking77 and cord (no squad2), fresh held-out splits for e2e and banking77, and for cord the 84 train
+receipts no earlier split used. Its settings are the "v3" row of `_STUDIES` in `checked_reasons/config.py`, its
+files are `data/splits_v3.json`, `tasks/conditions_v3.json`, `tasks/v3/`, `results/v3/` and `reference/v3/`, its
+analysis is pre-registered in `notes/v3-preregistration.md`, its commands are in `docs/V3-RUNBOOK.md`. v1 and v2
+stay the record of CR.
+
+**Why: the repairs that worked were proofs.** v2's records of the three tasks, read after v2's openings, gave the
+direction:
+
+- Of the cells `critic.code_checks` flags with not_in_input, not_in_vocabulary or bad_format, 1,929 are scored and
+  every one is wrong (1,061 with filled gold, 868 with empty gold); on v2's held-out BASE outputs, 1,426 flagged
+  scored cells, none right. Clearing or re-asking such a cell cannot lower its item's score against BASE.
+- All 5 corrections CR kept in v2's 16 main-tier dev runs were `not_in_vocabulary-label-01` rules (banking77 three
+  times, e2e twice), so its held-out gains came from a code verdict. CR kept nothing on cord, and its held-out
+  differences were +0.23 points on e2e natural, +3.50 on banking77 natural and 0.00 on cord.
+- The code witnesses applied to v2's held-out BASE outputs by a fixed rule, with no loop and no dev data, give +8.71
+  points on cord natural (203 items helped, 0 hurt; +7.29 from clears and +1.43 from the relation), +16.97 on e2e
+  natural with the lexical witness (304 helped, 6 hurt; +0.84 from the code clears alone) and +2.33 on banking77
+  natural (14 helped, 0 hurt, through re-asks).
+
+**Why the loop was dropped.** On v2's held-out records the loop's only power over the fixed plan is to switch a
+block from clear to re-ask then clear when a judge refutes the clear. With either judge (the critic or a second
+read) and the plan from either dev fold, that switch added 0.00 points on every task and variant. The loop variants
+that also applied keep checks per block (at least 3 cells, a hit rate of 0.6) lost 0.4 to 1.7 points against the
+fixed plan on cord and e2e and tied it on banking77, because they left proven-wrong cells alone. On v2's dev folds
+(plan from the other fold) the switch added 0.00 on 10 of 12 cases with the second read as judge and +0.59 and +1.19
+on cord natural, and 0.00 on 11 of 12 with the critic. The loop costs a critic pass and dev runs and buys about
+nothing.
+
+**C11: the first draft's premise was wrong the other way.** The first design said the 15 cord item counts that CR's
+v2 dev runs emptied were critic-ok cells the gate would not touch. The check found the opposite in v2's decision
+records: all 15 had a pre-class FLAG and the round-1 target verdict not_in_input, `critic.code_checks` returns
+not_in_input on their BASE values, all 15 were wrong before, and emptying fixed 14 (v2's opened dev gold). So what
+CR's cord stagings gained is reachable by the code check alone. It is a reason for the no-loop plan, not a removed
+premise.
+
+**What was dropped, and why.**
+
+- **WR-DEV** (a per-block plan chosen on each dev fold with a second read as the judge), its dev and held-out runs,
+  the second reads in block A1, the REPAIR_JUDGE setting and family G: the speed decision below.
+- **squad2:** its witnessed cells are spans a proof cannot repair. Reported from v1 and v2 only.
+- **CR on v3's items, PLACEBO and every placebo pass:** v1 and v2 are CR's record (a rerun of CR on v3's items
+  would cost about 1.3 h for little), and there is no placebo allowance under the gate.
+- **v2's planted causes on v3's items:** they informed the witnesses, so they would not be blind, and the row needed
+  a third variant through frozen files. Six new causes are built mechanically from the natural prompts instead.
+- **implausible_value:** it flagged 16 cord cells and 10 were right (receipts print a negative change).
+- **Other witnesses:** the cross-vocabulary check (about 0 flags on natural), a strict snap of near-miss labels (0
+  on natural, and it reverses a known v2 planted cause), the "same value printed once" check beyond the cord
+  relation (its other flags are precise, but a clear fixes few of them: the gold is another number), a tax relation
+  (held-out precision 0.926, below 0.95), and four more with low precision or no flags.
+- **Repairs that bring a model judgment back:** model-drafted rule text, values from the critic's suggestion, a
+  second read at inference, clearing by the second read, and re-ask then clear (R>C, not built: the fixed plan
+  never uses it).
+- **REFLECT on v2's matched budget:** WR spends almost nothing, so the matched rule would hold REFLECT at its
+  one-round floor. REFLECT gets three rounds' worst case instead (C5 below).
+- **`scripts/budget.py` changes:** the estimates are in the run book.
+
+**WR-DEV, the speed decision.** The design first had WR-DEV as the method, the fixed plan (then called CODE-GATE) as
+its comparator, and a family G for the difference. The v2 replays put that difference at 0.00 on held-out (above),
+WR-DEV needed second reads on dev (about 0.3 h of block A1) and dev runs of its own, and the queue then needed two
+nights. So the fixed plan became the method (WR), WR-DEV was not built, and the queue fits one night (about 4.5 h
+expected). The pre-registration (section 14) lists it as a design decision, not a result.
+
+**The check of the design.** An adversarial check of the build spec, before any v3 code, found 17 problems (2
+blockers, 8 major, 7 minor). Each was fixed as follows:
+
+- **C1. A setting name.** The spec reused `REFLECT_ROUNDS` as a row setting, which would have changed v1's and v2's
+  config hashes and their REFLECT. `REFLECT_ROUNDS` = 3 stays; the new row setting is `REFLECT_BUDGET_ROUNDS` (v1
+  and v2 0, v3 3). A test asserts v1's and v2's literal config sha256 against their F3 files.
+- **C2. squad2 in the seal lists.** The night's preregistered jobs, dev and held-out expectations and the scripts'
+  default task lists now read `config.STUDY_TASKS`.
+- **C3. New run kinds.** repair_fixed and reflectgate are in every seal and analysis list, with source checks: a
+  repair run made after the held-out seal, or from one that was, is left out.
+- **C4. v2-only gates.** `run_night.after_v1()` replaces `is_v2()` at the non-plan branches, so v3 checks the
+  gateway's start record (written by `scripts/gateway_experiment_v3.sh`) and the analysis record.
+- **C5. REFLECT's budget.** Three times the exact worst case of one round as `reflect.py` spends it; a stubbed
+  three-round REFLECT on each task at v3's dev sizes never stops on "budget"; `night.json` records `budget_from`
+  "rounds"; REFLECT runs last in block H.
+- **C6. The BASE source.** Repair runs read only the sealed BASE outputs and record their sha256 and seal; the
+  analysis refuses a mismatch even with `--deviation`.
+- **C7 and C8.** Fixed by the families: WR minus BASE is family P, and the dead banking77 members of the dropped G
+  are gone; S on banking77 is declared zero when REFLECT accepts no round.
+- **C9. e2e meaning representations.** About 44% of v3's e2e held-out items will share an MR with an opened v1 or
+  v2 held-out item; declared, with the NEWMR row.
+- **C10. Planted probes.** The pre-registration says every cause was probed with v2 gold, what was found, and marks
+  E2E-3A and CORD-3B as known clear-fixable.
+- **C11.** Above.
+- **C12. cord near-duplicates.** 10 of the 84 receipts have a token Jaccard index of at least 0.9 with a used
+  receipt; `scripts/neardup_v3.py` lists them, gold-free, in `tasks/v3/cord_neardup.json`, and a descriptive cord
+  row leaves them out.
+- **C13. Place settings.** The night refuses a v3 conditions file that overrides a place or path setting;
+  `checked_reasons/conditions.py` is not changed.
+- **C14. Placebo.** No placebo pass in the smoke or A1 under v3.
+- **C15.** Moot: there is no dev judge.
+- **C16. The loader.** `studytask.study_task`, routed through every run script and the analysis. Three modules
+  that call the old loader are compared by v1's and v2's freezes and are left alone: `cr_eval/audit.py` uses it
+  only when no task is passed, `cr_eval/room_gate.py` does not run in v3 (no room opening), and the night calls
+  `checked_reasons/critique_only.py` with its own task.
+- **C17. Feasibility.** The night is gated on the dry run of `plan_v3` and both seals with stubbed models and on both
+  freeze checks; the run book gives the expected and the worst-case hours.
+
+**Deviations from the build spec, decided while building.**
+
+- **The lexical witness is W6c as specified**, not the mention check whose numbers the spec quoted. The spec's e2e
+  figures (+16.16 points, 285 helped and 6 hurt; 540 natural flags at 0.963) came from a different check
+  (label, definition and allowed values, no name or value words). W6c gives +16.97 (304 helped, 6 hurt) on natural
+  and +14.94 (289, 7) on planted, and 556 natural flags with 11 right; the tests and the pre-registration use
+  these.
+- **The near-duplicate list is in `tasks/v3/`**, not `data/`: a new file under `data/` matches v1's and v2's F1
+  pattern and would have shown as added.
+- **NEWMR leaves out the MRs of every split an opening released** (v1's room, folds 1 to 3 and held-out; v2's folds
+  and held-out). The smoke splits were never opened, so their MRs are not read.
+- **cord's held-out split is 84 distinct receipts**: 85 train ids are unused, but train-665 repeats train-310's
+  receipt and is left out.
+- **The P claim line** is "Witnessed Repair helps" or "no difference detected", then "; it does no harm" or "; it
+  does not pass the no-harm rule"; the fixes gave only the R, S and null lines.
+
+**Alternatives.** Keeping CR's loop with the gate (WR-DEV as the method): rejected above. Changing v1's or v2's
+settings or files in place: rejected, their freezes and seals fix them. Drawing the e2e held-out split from unseen
+MRs only: possible (the test pool has 4,001 free items) but it changes the population; the NEWMR row reads the
+overlap instead.
+
+**Status.** Built, not run. v1's freeze check prints the same failures as before the build and v2's passes all
+three layers. The engineering log (2026-12-30, study v3) gives the files, the tests and the open items.

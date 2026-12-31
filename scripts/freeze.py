@@ -1,20 +1,26 @@
 """Staged freezes: F1 (task layer), F2 (judge layer), F3 (loop layer).
 
 Each freeze writes `<results>/frozen/F<n>.json` once, before the calls it guards. `<results>` is the current
-study's results folder (config.STUDY: results/ for v1, results/v2/ for v2), and each study freezes its own files:
-its splits file (data/splits.json or data/splits_v2.json) at F1, its conditions file (tasks/conditions.json or
-tasks/conditions_v2.json) at F3, and v1's room gate result at v1's F3 (v2 has no room split, so its F3 hashes no
-room gate). A layer never lists another study's conditions file or a later study's splits file. A later study's
-F1 also hashes every earlier study's splits file, which never changes (v2's F1 hashes data/splits.json: its splits
-leave out v1's items and its e2e sensitivity row reads v1's held-out ids), and checks the sha256 its own splits
-file records of it.
+study's results folder (config.STUDY: results/ for v1, results/v2/ for v2, results/v3/ for v3), and each study
+freezes its own files: its splits file (data/splits.json, data/splits_v2.json or data/splits_v3.json) at F1, its
+conditions file (tasks/conditions.json, tasks/conditions_v2.json or tasks/conditions_v3.json) at F3, and v1's room
+gate result at v1's F3 (v2 and v3 have no room split, so their F3 hashes no room gate). A layer never lists another
+study's conditions file or a later study's splits file. A later study's F1 also hashes every earlier study's splits
+file, which never changes (v2's F1 hashes data/splits.json: its splits leave out v1's items and its e2e sensitivity
+row reads v1's held-out ids), and checks the sha256 its own splits file records of it.
+
+A study after v2 adds its own files to each layer (study_extra_files; v3: the task loader, the planted specs and
+their hash list at F1, the witnesses and the relations file at F2, the repair code and its planted registry at F3),
+and its gateway settings come from its own start script (gateway_script: scripts/gateway_experiment_v3.sh for v3).
+v1's and v2's layers are exactly as they were frozen: they add no file, and their F1 keeps
+scripts/gateway_experiment.sh, which it hashes.
 
     F1  before any task-model call on dev or held-out: the task specs, base, planted and placebo prompts and parse
         profiles (and their hash lists, which must check), splits and items, the reference files (hashes only, so
         an opening can prove the gold was not changed), the task-model request settings, the client, the parser,
-        the experiment gateway's settings (from scripts/gateway_experiment.sh --print) and the gatewise commit, the
-        Ollama version and service settings (refused unless flash attention is on and the KV cache is q8_0), and
-        the full model digests;
+        the experiment gateway's settings (from the study's gateway script with --print) and the gatewise commit,
+        the Ollama version and service settings (refused unless flash attention is on and the KV cache is q8_0),
+        and the full model digests;
     F2  before any critic or second-read call: the verdict list and question lines, the critic, second-read and
         retrieval code, windows, the peers rule and max_tokens per role;
     F3  before any staged re-run: every threshold (the hash of the whole config but the run id and the gateway
@@ -39,6 +45,7 @@ not a valid amendment is never applied and makes `check` fail. Nothing else may 
     uv run python scripts/freeze.py check [F1 F2 F3] [--probe]
     uv run python scripts/freeze.py amend F1 checked_reasons/task.py --reason "why"
     CR_STUDY=v2 uv run python scripts/freeze.py F1     # v2's freezes, in results/v2/frozen/
+    CR_STUDY=v3 uv run python scripts/freeze.py F1     # v3's freezes, in results/v3/frozen/
 
 The probe reads Ollama's /api/version, /api/tags and /api/show (metadata only; no model is loaded or called), the
 Ollama service's launchd plist, and the gatewise checkout with read-only git commands.
@@ -57,7 +64,7 @@ import sys
 import urllib.error
 import urllib.request
 from dataclasses import dataclass, field
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from typing import Any, Callable, Mapping, Sequence
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -82,6 +89,10 @@ PINNED_SERVICE = {"OLLAMA_FLASH_ATTENTION": ("1", "true"), "OLLAMA_KV_CACHE_TYPE
 # call goes, not what it asks (the night points it at the experiment instance; the F1 gateway settings and the
 # preflight pin the instance itself). Without this, the F3 check would depend on the shell it runs in.
 CONFIG_HASH_EXCLUDE = ("RUN_ID", "GATEWAY_URL")
+# The code a study after v2 adds to each layer (v3: Witnessed Repair's task loader, its witnesses, its repair).
+STUDY_CODE_SINCE_V2 = {"F1": ("checked_reasons/studytask.py",), "F2": ("checked_reasons/witness.py",),
+                       "F3": ("checked_reasons/repair.py",)}
+PLANTED_LIST = "PLANTED.sha256"    # the hash list of a later study's planted specs, next to its planted folder
 
 
 class FreezeError(Exception):
@@ -149,6 +160,75 @@ def earlier_splits_problems(root: Path) -> list[str]:
     return problems
 
 
+def _later_than(study: str, earlier: str) -> bool:
+    """Whether `study` comes after `earlier` in config.studies()."""
+    order = config.studies()
+    if study not in order:
+        raise FreezeError(f"unknown study {study!r} (one of {', '.join(order)})")
+    return order.index(study) > order.index(earlier)
+
+
+def gateway_script(study: str | None = None) -> str:
+    """The experiment gateway's start script of a study (default: the current one), repository-relative. v1 and v2
+    share scripts/gateway_experiment.sh, which their F1 hashes, so it never changes; a later study has its own,
+    scripts/gateway_experiment_<study>.sh (v3: scripts/gateway_experiment_v3.sh), which accepts only that study."""
+    study = config.STUDY if study is None else study
+    return f"scripts/gateway_experiment_{study}.sh" if _later_than(study, "v2") else "scripts/gateway_experiment.sh"
+
+
+def study_code(layer_id: str, study: str | None = None) -> list[str]:
+    """The code files a study after v2 adds to a layer ([] for v1 and v2)."""
+    study = config.STUDY if study is None else study
+    if layer_id not in LAYER_IDS:
+        raise FreezeError(f"unknown layer {layer_id!r} (one of {', '.join(LAYER_IDS)})")
+    return list(STUDY_CODE_SINCE_V2[layer_id]) if _later_than(study, "v2") else []
+
+
+def study_extra_files(layer_id: str, study: str | None = None) -> list[str]:
+    """The files a study after v2 adds to a layer (repository-relative, every one required), from the study's own
+    settings; [] for v1 and v2, whose layers stay as they were frozen. F1: the task loader, the planted spec of
+    every task the study runs (tasks/<PLANTED_PROMPTS>/<task>.json) and their hash list next to the planted
+    folder (tasks/v3/PLANTED.sha256 for v3) and, when the study runs cord, its near-duplicate list beside it
+    (tasks/v3/cord_neardup.json, fix C12); F2: the witnesses and the relations file (tasks/<REPAIR_RELATIONS>);
+    F3: the repair code and the study's planted registry (tasks/<PLANTED_REGISTRY>). F3 already takes the study's
+    conditions file (tasks/<CONDITIONS_FILE>)."""
+    study = config.STUDY if study is None else study
+    out = study_code(layer_id, study)
+    if not out:
+        return []
+    row = config.study_settings(study)
+    if layer_id == "F1" and row["PLANTED_PROMPTS"]:
+        planted = PurePosixPath("tasks", row["PLANTED_PROMPTS"])
+        out += [f"{planted}/{t}.json" for t in row["STUDY_TASKS"]] + [f"{planted.parent}/{PLANTED_LIST}"]
+        if "cord" in row["STUDY_TASKS"]:
+            out.append(f"{planted.parent}/cord_neardup.json")   # fix C12: the near-duplicate cord list, gold-free
+    if layer_id == "F2" and row["REPAIR_RELATIONS"]:
+        out.append(f"tasks/{row['REPAIR_RELATIONS']}")
+    if layer_id == "F3":
+        out.append(f"tasks/{row['PLANTED_REGISTRY']}")
+    return out
+
+
+def study_patterns(layer_id: str, study: str | None = None) -> list[str]:
+    """The globs a study after v2 adds to a layer, so a file added to its planted folder after F1 is found (the
+    one-level globs of tasks/ never reach it); [] for v1 and v2."""
+    study = config.STUDY if study is None else study
+    if layer_id != "F1" or not study_code(layer_id, study):
+        return []
+    planted = config.study_settings(study)["PLANTED_PROMPTS"]
+    return [f"tasks/{planted}/*"] if planted else []
+
+
+def study_hash_lists(study: str | None = None) -> list[tuple[str, tuple[str, ...]]]:
+    """The hash lists a study after v2 adds to F1, each with the folders beside it its names may sit in: the
+    planted specs' list and the planted folder (v3: tasks/v3/PLANTED.sha256 and tasks/v3/planted/)."""
+    study = config.STUDY if study is None else study
+    lists = [rel for rel in study_extra_files("F1", study) if rel.endswith(f"/{PLANTED_LIST}")]
+    if not lists:
+        return []
+    return [(rel, (PurePosixPath(config.study_settings(study)["PLANTED_PROMPTS"]).name,)) for rel in lists]
+
+
 # --------------------------------------------------------------------------- small helpers
 
 def sha256_file(path: Path) -> str:
@@ -201,8 +281,9 @@ def task_ids(root: Path) -> list[str]:
     return sorted(p.name[: -len(".parse.json")] for p in (root / "tasks").glob("*.parse.json"))
 
 
-def check_hash_list(root: Path, list_path: str) -> list[str]:
-    """Problems with a `<sha256>  <file>` list whose files sit next to it or in tasks/prompts/."""
+def check_hash_list(root: Path, list_path: str, folders: Sequence[str] = ("prompts",)) -> list[str]:
+    """Problems with a `<sha256>  <file>` list whose files sit next to it or in one of `folders` beside it
+    (tasks/prompts/ for the spec lists)."""
     lp = root / list_path
     if not lp.is_file():
         return [f"missing: {list_path}"]
@@ -217,7 +298,7 @@ def check_hash_list(root: Path, list_path: str) -> list[str]:
             continue
         entries += 1
         digest, name = parts[0], parts[1].strip()
-        candidates = [lp.parent / name, lp.parent / "prompts" / name]
+        candidates = [lp.parent / name] + [lp.parent / f / name for f in folders]
         target = next((c for c in candidates if c.is_file()), None)
         if target is None:
             problems.append(f"{list_path}: {name} is missing")
@@ -238,8 +319,9 @@ def _float_env(env: Mapping[str, str], name: str) -> float | None:
 # --------------------------------------------------------------------------- the experiment gateway's settings
 
 def gateway_env(root: Path, script: Path | None = None) -> dict[str, str]:
-    """The GATEWISE_* settings scripts/gateway_experiment.sh starts the instance with (its --print mode)."""
-    script = script or root / "scripts" / "gateway_experiment.sh"
+    """The GATEWISE_* settings the study's gateway script (gateway_script) starts the instance with (its --print
+    mode)."""
+    script = script or root / gateway_script()
     if not script.is_file():
         raise FreezeError(f"missing: {display_path(script, root)}")
     env = {"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "HOME": os.environ.get("HOME", ""),
@@ -247,7 +329,7 @@ def gateway_env(root: Path, script: Path | None = None) -> dict[str, str]:
     out = subprocess.run(["/bin/sh", str(script), "--print"], capture_output=True, text=True, env=env,
                          timeout=30, check=False)
     if out.returncode != 0:
-        raise FreezeError(f"gateway_experiment.sh --print failed: {out.stderr.strip()}")
+        raise FreezeError(f"{script.name} --print failed: {out.stderr.strip()}")
     settings = {}
     for line in out.stdout.splitlines():
         name, sep, value = line.partition("=")
@@ -443,7 +525,7 @@ def _f1_required(root: Path) -> list[str]:
     req += [f"tasks/prompts/{i}.base_prompt.txt" for i in ids] + [f"tasks/prompts/{i}.planted_prompt.txt" for i in ids]
     req += list(SPEC_LISTS) + [f"data/{config.SPLITS_FILE}"] + earlier_splits_files()
     req += [f"data/{i}/items.jsonl" for i in ids] + [f"reference/{i}/reference.jsonl" for i in ids]
-    req += F1_CODE + ["scripts/gateway_experiment.sh"]
+    req += F1_CODE + [gateway_script()] + study_extra_files("F1")
     return req
 
 
@@ -457,7 +539,7 @@ def _f1_settings(root: Path, extra: Mapping[str, Any]) -> dict[str, Any]:
     shown = dict(env)
     if "GATEWISE_CALL_LOG" in shown:
         shown["GATEWISE_CALL_LOG"] = display_path(shown["GATEWISE_CALL_LOG"], root)
-    return {
+    out = {
         "tasks": task_ids(root),
         "task_requests": {
             t: {"model": config.TASK_MODEL, "temperature": config.TEMPERATURE, "think": config.THINK,
@@ -476,6 +558,11 @@ def _f1_settings(root: Path, extra: Mapping[str, Any]) -> dict[str, Any]:
         "gateway_env": shown,
         "pinned": {"ollama_version": config.OLLAMA_VERSION, "model_digests": dict(config.MODEL_DIGESTS)},
     }
+    if _later_than(config.STUDY, "v2"):
+        # the tasks the study runs and the folder its planted prompts come from, which the task passes read
+        # before F3 records the config hash
+        out["study_tasks"] = {"STUDY_TASKS": list(config.STUDY_TASKS), "PLANTED_PROMPTS": config.PLANTED_PROMPTS}
+    return out
 
 
 def _f2_settings(root: Path, extra: Mapping[str, Any]) -> dict[str, Any]:
@@ -504,11 +591,16 @@ THRESHOLDS = ("MIN_SUPPORT", "HIT_RATE", "MAX_FALSE_FIRE", "BREAK_ALLOWANCE", "M
               "DISC_TEST", "REVERIFY", "REVOLT_GUARD", "LANES")
 # Thresholds added after v1 ran, recorded by the freezes of a later study only (so v1's F3 settings still check).
 THRESHOLDS_SINCE_V1 = ("K1_FIELD_MIN", "K3_TEST", "K3_ALPHA")
+# Settings added for v3 that decide what a run does (the witnesses, the repair source, REFLECT's budget, the planted
+# prompts), recorded by the freezes of a study after v2 only (so v1's and v2's F3 settings still check).
+THRESHOLDS_SINCE_V2 = ("REPAIR_VERDICTS", "REPAIR_LEXICAL", "REPAIR_RELATIONS", "REPAIR_SOURCE", "REFLECT_BUDGET",
+                       "REFLECT_BUDGET_ROUNDS", "PLANTED_PROMPTS")
 
 
 def thresholds() -> tuple[str, ...]:
     """The thresholds F3 records for the current study."""
-    return THRESHOLDS if config.STUDY == "v1" else THRESHOLDS + THRESHOLDS_SINCE_V1
+    out = THRESHOLDS if config.STUDY == "v1" else THRESHOLDS + THRESHOLDS_SINCE_V1
+    return out + THRESHOLDS_SINCE_V2 if _later_than(config.STUDY, "v2") else out
 
 
 def _f3_settings(root: Path, extra: Mapping[str, Any]) -> dict[str, Any]:
@@ -519,13 +611,17 @@ def _f3_settings(root: Path, extra: Mapping[str, Any]) -> dict[str, Any]:
         raise FreezeError(f"instruct.template_sha256 is not built yet ({e})") from None
     room = extra.get("room_gate")
     room = default_room_gate() if room is None else room
-    return {"config_sha256": config_sha256(), "config_sha256_excludes": list(CONFIG_HASH_EXCLUDE),
-            "thresholds": {n: _jsonable(getattr(config, n, None)) for n in thresholds()},
-            "template_sha256": templates, "room_gate_file": room}
+    out = {"config_sha256": config_sha256(), "config_sha256_excludes": list(CONFIG_HASH_EXCLUDE),
+           "thresholds": {n: _jsonable(getattr(config, n, None)) for n in thresholds()},
+           "template_sha256": templates, "room_gate_file": room}
+    if _later_than(config.STUDY, "v2"):
+        # a place setting, so outside config_sha256: F3 records which registry the study names (v3 and later)
+        out["planted_registry"] = config.PLANTED_REGISTRY
+    return out
 
 
 def _f2_required(root: Path) -> list[str]:
-    return list(F2_CODE)
+    return list(F2_CODE) + study_extra_files("F2")
 
 
 F2_CODE = ["checked_reasons/verdicts.py", "checked_reasons/critic.py", "checked_reasons/second.py",
@@ -542,7 +638,8 @@ def _f3_required_for(room_gate: str) -> Callable[[Path], list[str]]:
         if not scorers:
             raise FreezeError("no scorers in cr_eval/")
         room = [room_gate] if room_gate else []
-        return F3_CODE + [f"tasks/{config.CONDITIONS_FILE}", "tasks/planted_registry.json"] + room + scorers
+        return (F3_CODE + [f"tasks/{config.CONDITIONS_FILE}", "tasks/planted_registry.json"] + study_extra_files("F3")
+                + room + scorers)
     return required
 
 
@@ -561,18 +658,18 @@ def layer(layer_id: str, *, room_gate: str | None = None) -> Layer:
     if layer_id == "F1":
         return Layer("F1", "task layer", "any task-model call on dev or held-out", _f1_required,
                      ["tasks/*.json", "tasks/*.parse.json", "tasks/prompts/*", "tasks/*.sha256", "data/**/*",
-                      "reference/**/*"],
-                     _f1_settings, code=F1_CODE,
+                      "reference/**/*"] + study_patterns("F1"),
+                     _f1_settings, code=F1_CODE + study_code("F1"),
                      amendable=frozenset(F1_PARSER),
                      groups={"client": F1_CLIENT, "parser": F1_PARSER},
                      provenance=["scripts/fetch_*.py", "scripts/build_*.py", "scripts/make_splits.py",
                                  "scripts/run_task_passes.py", "scripts/freeze.py", "pyproject.toml", "uv.lock"])
     if layer_id == "F2":
         return Layer("F2", "judge layer", "any critic or second-read call", _f2_required, [], _f2_settings,
-                     code=F2_CODE, provenance=["scripts/run_judges.py"])
+                     code=F2_CODE + study_code("F2"), provenance=["scripts/run_judges.py"])
     if layer_id == "F3":
         return Layer("F3", "loop layer", "any staged re-run", _f3_required_for(room_gate), ["cr_eval/*.py"],
-                     _f3_settings, code=F3_CODE,
+                     _f3_settings, code=F3_CODE + study_code("F3"),
                      provenance=["scripts/run_night.py", "scripts/score_all.py", "scripts/open_reference.py",
                                  "scripts/seal.py", "scripts/report_reasons.py", "scripts/budget.py",
                                  "scripts/power.py"])
@@ -656,6 +753,8 @@ def build(layer_id: str, *, root: Path = ROOT, frozen_dir: Path | None = None,
     if layer_id == "F1":
         for lp in SPEC_LISTS:
             problems += check_hash_list(root, lp)
+        for lp, folders in study_hash_lists():
+            problems += check_hash_list(root, lp, folders)
         problems += earlier_splits_problems(root)
     files = layer_files(lay, root)
     settings = lay.settings(root, {"room_gate": room_gate})
@@ -861,7 +960,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     ap.add_argument("--gatewise-dir", type=Path, default=None)
     ap.add_argument("--room-gate", default=None,
                     help="F3: the room gate result file (default: the study's, results/room_gate.json for v1, none "
-                         "for v2)")
+                         "for v2 and v3)")
     ap.add_argument("--reason", default="", help="amend: why the file changed")
     a = ap.parse_args(argv)
     root = a.root.resolve()

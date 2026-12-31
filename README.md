@@ -168,7 +168,26 @@ template, model and threshold is v1's. One switch selects the study: `CR_STUDY=v
 settings (the "v2" row of `_STUDIES` in `checked_reasons/config.py`), its splits (`data/splits_v2.json`: dev and
 held-out splits with no v1 item or input; the smoke split is v1's), its conditions (`tasks/conditions_v2.json`), and
 its own folders for every record (`results/v2/`, `reference/v2/`), so it never reads or writes v1's.
-`docs/V2-RUNBOOK.md` gives every command, in order, with time estimates. v2 has not run yet.
+`docs/V2-RUNBOOK.md` gives every command, in order, with time estimates. v2 ran on 2026-12-30; its held-out
+answers were opened once, at 2026-12-31 00:03:52 UTC (`reference/v2/opened.json`), and its analysis is in
+`results/v2/figdata/`.
+
+## Study v3
+
+A third study, pre-registered in `notes/v3-preregistration.md` before any of its runs, tests a different method,
+Witnessed Repair (WR), on e2e, banking77 and cord. WR changes only the output cells that a code check proves wrong
+(a quoted value not in the input, a label outside the allowed values, a value that does not parse), plus a
+declared lexical check on e2e and one arithmetic relation on cord, by a fixed rule: clear the cell, re-ask it once
+under a template line, or derive it. It uses no dev data, no loop and no critic, and every other cell stays exactly
+the BASE output. v3 asks whether that helps and does no harm against BASE, and how it compares with REFLECT, as a
+whole and on the same cells. The design came from v2's records after v2's openings (`notes/v3-preregistration.md`,
+section 4, and decision D28).
+
+v3 is not a version of Checked Reasons and does not replace its results: v1 and v2 stay the record of CR. One
+switch selects it, `CR_STUDY=v3`, with its own settings (the "v3" row of `_STUDIES`), splits (`data/splits_v3.json`,
+fresh against v1 and v2), conditions (`tasks/conditions_v3.json`), planted prompts and causes (`tasks/v3/`) and
+folders (`results/v3/`, `reference/v3/`). `docs/V3-RUNBOOK.md` gives every command, in order, with time estimates.
+v3 has not run yet.
 
 ## License
 

@@ -1,0 +1,141 @@
+{
+ "format": "checked-reasons/near-duplicates/1",
+ "study": "v3",
+ "task": "cord",
+ "split": "heldout",
+ "method": "token Jaccard index of lowercased word runs over the evidence parts, against every receipt of every v1 and v2 split; the nearest is the highest index, the first in the items file on a tie",
+ "threshold": 0.9,
+ "inputs": {
+  "items": {
+   "file": "data/cord/items.jsonl",
+   "sha256": "c7b224be32667be78bc1114b6a6d44e77ac62491bef1be1d1ca49ec4381bfdf2"
+  },
+  "v1_splits": {
+   "file": "data/splits.json",
+   "sha256": "31b775f34dbda9746fc67de22ac850518b4b94b9db02dbbce88b6c1d8bf73109"
+  },
+  "v2_splits": {
+   "file": "data/splits_v2.json",
+   "sha256": "38c06004fb2e8ca993f980dd6c3d870bb2b34ace40f9943760c62b9eeb49902b"
+  },
+  "v3_splits": {
+   "file": "data/splits_v3.json",
+   "sha256": "6390f411bb73c434c0c949ae398705453fe12af85c2291509be087164b34a550"
+  }
+ },
+ "heldout_receipts": 84,
+ "used_receipts": 866,
+ "counts": {
+  "listed": 10,
+  "at_least_0.95": 6,
+  "from_0.9_to_0.95": 4,
+  "kept": 74,
+  "nearest_in": {
+   "v1.heldout": 4,
+   "v2.fold1": 1,
+   "v2.heldout": 5
+  }
+ },
+ "near_duplicates": [
+  {
+   "id": "train-073",
+   "jaccard": 0.9333,
+   "shared_tokens": 14,
+   "union_tokens": 15,
+   "nearest_id": "train-309",
+   "nearest_splits": [
+    "v2.heldout"
+   ]
+  },
+  {
+   "id": "train-207",
+   "jaccard": 0.9677,
+   "shared_tokens": 30,
+   "union_tokens": 31,
+   "nearest_id": "train-115",
+   "nearest_splits": [
+    "v2.heldout"
+   ]
+  },
+  {
+   "id": "train-212",
+   "jaccard": 1.0,
+   "shared_tokens": 16,
+   "union_tokens": 16,
+   "nearest_id": "train-227",
+   "nearest_splits": [
+    "v2.fold1"
+   ]
+  },
+  {
+   "id": "train-267",
+   "jaccard": 0.9333,
+   "shared_tokens": 14,
+   "union_tokens": 15,
+   "nearest_id": "test-096",
+   "nearest_splits": [
+    "v1.heldout"
+   ]
+  },
+  {
+   "id": "train-390",
+   "jaccard": 1.0,
+   "shared_tokens": 14,
+   "union_tokens": 14,
+   "nearest_id": "train-755",
+   "nearest_splits": [
+    "v2.heldout"
+   ]
+  },
+  {
+   "id": "train-654",
+   "jaccard": 0.9412,
+   "shared_tokens": 16,
+   "union_tokens": 17,
+   "nearest_id": "train-078",
+   "nearest_splits": [
+    "v2.heldout"
+   ]
+  },
+  {
+   "id": "train-662",
+   "jaccard": 0.9,
+   "shared_tokens": 9,
+   "union_tokens": 10,
+   "nearest_id": "train-428",
+   "nearest_splits": [
+    "v2.heldout"
+   ]
+  },
+  {
+   "id": "train-672",
+   "jaccard": 1.0,
+   "shared_tokens": 9,
+   "union_tokens": 9,
+   "nearest_id": "validation-073",
+   "nearest_splits": [
+    "v1.heldout"
+   ]
+  },
+  {
+   "id": "train-733",
+   "jaccard": 1.0,
+   "shared_tokens": 19,
+   "union_tokens": 19,
+   "nearest_id": "validation-089",
+   "nearest_splits": [
+    "v1.heldout"
+   ]
+  },
+  {
+   "id": "train-765",
+   "jaccard": 1.0,
+   "shared_tokens": 13,
+   "union_tokens": 13,
+   "nearest_id": "test-080",
+   "nearest_splits": [
+    "v1.heldout"
+   ]
+  }
+ ]
+}

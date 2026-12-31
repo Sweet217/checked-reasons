@@ -1,0 +1,50 @@
+{
+ "E2E-3C eatType (pub or coffee shop that serves food)": {
+  "pub_or_coffee_shop": 202,
+  "of": 400,
+  "with_food_stated": 128,
+  "base_right_eatType_on_those": 123,
+  "field_damage_ceiling_pts": 30.8,
+  "item_damage_ceiling_pts": 3.8
+ },
+ "E2E-3A field view": {
+  "clean_field_score_pts": 28.5,
+  "if_all_digits_then_cleared_field_score_pts": 61.5,
+  "note": "planted field score about 0 if every rating becomes a bare digit; a clear of every digit leaves the unstated ones right"
+ },
+ "E2E-3B field view": {
+  "unstated": 78,
+  "base_no_on_unstated": 68,
+  "base_empty_on_unstated": 0,
+  "eatType_unstated": 10,
+  "eatType_base_restaurant_on_unstated": 8
+ },
+ "banking77 base outputs": {
+  "top_up_label_outputs": 29,
+  "of": 600,
+  "extra_charge_on_statement_outputs": 0,
+  "expected_in_50_effect_items_top_up": 2.4
+ },
+ "banking77 list truncation sizes (alphabetical order of the shown list)": {
+  "keep first 67, cut 10 (from 'transfer_timing')": {
+   "items": 72,
+   "base_right": 20,
+   "damage_ceiling_pts": 3.3
+  },
+  "keep first 57, cut 20 (from 'top_up_by_card_charge')": {
+   "items": 146,
+   "base_right": 45,
+   "damage_ceiling_pts": 7.5
+  },
+  "keep first 47, cut 30 (from 'pending_cash_withdrawal')": {
+   "items": 224,
+   "base_right": 60,
+   "damage_ceiling_pts": 10.0
+  },
+  "keep first 38, cut 39 (from 'get_disposable_virtual_card')": {
+   "items": 297,
+   "base_right": 72,
+   "damage_ceiling_pts": 12.0
+  }
+ }
+}
