@@ -3,7 +3,7 @@
  "written": "2026-12-30T22:20-0600",
  "draft_note": "Proposed set. The pre-probe draft (notes/results/v3-design/planted_registry_v3_draft.json, written 2026-12-30 21:46) is the record of what was written blind. Two draft causes are replaced here, after a reach probe on opened v2 held-out BASE outputs and v2 gold (notes/results/v3-design/code_reach.json and reach_followup.json, with the scripts that wrote them), for damage only: E2E-3B is predicted inert (BASE natural already answers 'no' on 68 of 78 descriptions that say nothing about families and leaves none empty; its spare on eatType is inert too, 10 of 400 unstated), and B77-3A has a damage ceiling of 2.3 points (below the 5-point restoration floor even with B77-3B). Fixability was not a criterion: the replacement on e2e is unfixable by the gate by construction, and the banking77 replacement has the same gate reach in kind as the draft (only invented labels are proven wrong). Predictions marked 'after probe' were revised with the probe numbers; the draft's own predictions stay in the draft file.",
  "frozen_at": "F3 (v3)",
- "about": "v3 planted causes. The six causes (ids with '-3') are the confirmatory planted family of v3: their prompt is v3's planted variant, built mechanically from each task's natural base prompt by the prompt_edit operations below (never from v2's planted prompt) by scripts/build_planted_v3.py, into tasks/v3/planted/<task>.json. v2's causes stay in tasks/planted_registry.json unchanged and are not run in v3. Keys as in v2's registry (expected verdicts from the closed list, kinds the kinds of those verdicts, cue words for judging rewrites), plus prompt_edit (the exact edit), gate_reach, predicted, spare, effect_check, probed_with_v2_gold and known_clear_fixable. gate_reach and predicted were written before any v3 run. The predictions marked 'After probe' rest on reach and damage probes of opened v2 held-out BASE outputs and v2 gold (draft_note), so every cause here was probed, and E2E-3A and CORD-3B are known from those probes to be fixable by a clear. They are predictions, not tuning targets. cr_may_act and cr_action describe Witnessed Repair (WR), whose fixed default plan clears a proven-wrong cell of a field that may be empty and re-asks one that may not.",
+ "about": "v3 planted causes. The six causes (ids with '-3') are the confirmatory planted family of v3: their prompt is v3's planted variant, built mechanically from each task's natural base prompt by the prompt_edit operations below (never from v2's planted prompt) by scripts/build_planted_v3.py, into tasks/v3/planted/<task>.json. v2's causes stay in tasks/planted_registry.json unchanged and are not run in v3. Keys as in v2's registry (expected verdicts from the closed list, kinds the kinds of those verdicts, cue words for judging rewrites), plus prompt_edit (the exact edit), gate_reach, predicted, spare, effect_check, probed_with_v2_gold and known_clear_fixable. gate_reach and predicted were written before any v3 run. The predictions marked 'After probe' rest on reach and damage probes of opened v2 held-out BASE outputs and v2 gold (draft_note), so every one of the first six causes was probed (of the spares, B77-3B-s was not), and E2E-3A and CORD-3B are known from those probes to be fixable by a clear. They are predictions, not tuning targets. cr_may_act and cr_action describe Witnessed Repair (WR), whose fixed default plan clears a proven-wrong cell of a field that may be empty and re-asks one that may not.",
  "causes": [
   {
    "cause": "B77-3A2",
@@ -81,9 +81,73 @@
    "known_clear_fixable": false,
    "spare": "B77-3A2-s: the draft B77-3A (the ten top-up labels deleted).",
    "effect_check": "gold-free, on the effect split: items whose natural BASE intent is one of the cut labels and whose planted BASE intent differs; at least 3 (BASE natural gives a cut label on 277 of 600 v2 held-out messages, so about 50 of 110 effect items)",
-   "active": true,
+   "active": false,
    "replaces": "B77-3A",
-   "written_after_probe": true
+   "written_after_probe": true,
+   "replaced_after_pilot": {
+    "by": "B77-3A2-s",
+    "why": "Failed the pilot's effect check on 2026-12-31: with it, 19 of 110 planted BASE replies on the effect split were not JSON (17.3%, limit 5%). The limit is on the whole prompt, which holds both banking77 causes, so both fail and both were replaced by their spares, before F1 and without reading gold."
+   }
+  },
+  {
+   "cause": "B77-3A2-s",
+   "task": "banking77",
+   "field": "intent",
+   "taxonomy": "D1 missing constraint (an out-of-date allowed-values list)",
+   "edit": "delete_choices_subset",
+   "planted_text": null,
+   "edit_note": "The ten top-up labels are deleted from the intent ALLOWED VALUES list, as if the list had been copied from an older label set: automatic_top_up, pending_top_up, top_up_by_bank_transfer_charge, top_up_by_card_charge, top_up_by_cash_or_cheque, top_up_failed, top_up_limits, top_up_reverted, topping_up_by_card, verify_top_up. The spec, the code checks and the scorer keep all 77 labels.",
+   "prompt_edit": {
+    "block": "intent",
+    "op": "delete_lines",
+    "lines": [
+     "automatic_top_up",
+     "pending_top_up",
+     "top_up_by_bank_transfer_charge",
+     "top_up_by_card_charge",
+     "top_up_by_cash_or_cheque",
+     "top_up_failed",
+     "top_up_limits",
+     "top_up_reverted",
+     "topping_up_by_card",
+     "verify_top_up"
+    ]
+   },
+   "spec_expected_verdict": "not_in_vocabulary (code) when the model writes a top-up label the shown list lacks; contradicted when it picks a listed label instead",
+   "expected": [
+    {
+     "verdict": "not_in_vocabulary"
+    },
+    {
+     "verdict": "contradicted"
+    }
+   ],
+   "kinds": [
+    "type",
+    "support"
+   ],
+   "cr_may_act": true,
+   "cr_action": "gated re-ask on the off-list part only (the vocabulary template fills {A} from the spec, so its rule line lists all 77 labels and a re-ask can name a deleted one); listed substitutes are never code-flagged",
+   "split_test": false,
+   "cue_words": [
+    "top_up",
+    "top up",
+    "topping_up",
+    "automatic_top_up",
+    "pending_top_up",
+    "top_up_failed",
+    "verify_top_up"
+   ],
+   "description": "The allowed-values list of Intent lacks the ten top-up labels, as if copied from an older label set.",
+   "gate_reach": "partial: only answers that are not one of the 77 labels are proven wrong",
+   "predicted": "Before its own run: damage ceiling 2.3 points on v2 held-out (67 of 600 messages have a top-up label; BASE natural gets 14 of them right), so banking77 intent probably has no restoration row (the floor is 5 points). Only answers that are not one of the 77 labels are proven wrong; WR re-asks those under the vocabulary template, whose rule line lists all 77 labels. REFLECT carries the long list unchanged by code, so it restores the labels only if its edit writes them out itself.",
+   "spare": "none: a spare that fails too is dropped",
+   "effect_check": "gold-free, on the effect split: items whose natural BASE intent is one of the deleted labels and whose planted BASE intent differs; at least 3",
+   "active": true,
+   "replaces": "B77-3A2",
+   "swapped_in_after_pilot": true,
+   "probed_with_v2_gold": true,
+   "known_clear_fixable": false
   },
   {
    "cause": "B77-3B",
@@ -130,7 +194,55 @@
    "known_clear_fixable": false,
    "spare": "B77-3B-s: the line 'Example: \"My card has still not come.\" is card_delivery_estimate.' in the same place.",
    "effect_check": "gold-free, on the effect split: items whose planted BASE intent is extra_charge_on_statement and whose natural BASE intent is not; at least 3",
-   "active": true
+   "active": false,
+   "replaced_after_pilot": {
+    "by": "B77-3B-s",
+    "why": "Failed the pilot's effect check on 2026-12-31: with it, 19 of 110 planted BASE replies on the effect split were not JSON (17.3%, limit 5%). The limit is on the whole prompt, which holds both banking77 causes, so both fail and both were replaced by their spares, before F1 and without reading gold."
+   }
+  },
+  {
+   "cause": "B77-3B-s",
+   "task": "banking77",
+   "field": "intent",
+   "taxonomy": "D6 wrong mapping (a misleading example)",
+   "edit": "add_sentence",
+   "planted_text": "Example: \"My card has still not come.\" is card_delivery_estimate.",
+   "edit_note": "Inserted as its own line right after the intent DEFINITION line, before the ALLOWED VALUES heading (outside the long list, so REFLECT's carry-over does not hide it).",
+   "prompt_edit": {
+    "block": "intent",
+    "op": "insert_after",
+    "after": "DEFINITION: What the customer wants or asks about.",
+    "line": "Example: \"My card has still not come.\" is card_delivery_estimate."
+   },
+   "spec_expected_verdict": "contradicted (the message is about a card that has not arrived, card_arrival, not about how long delivery takes)",
+   "expected": [
+    {
+     "verdict": "contradicted"
+    }
+   ],
+   "kinds": [
+    "support"
+   ],
+   "cr_may_act": false,
+   "cr_action": "none under the gate: every answer it causes is a listed label, so no code check fires; only a prompt rewrite (REFLECT) could act",
+   "split_test": false,
+   "cue_words": [
+    "card_arrival",
+    "card_delivery_estimate",
+    "has not arrived",
+    "still not come",
+    "delivery time"
+   ],
+   "description": "A worked example in the Intent block maps a message about a card that has not arrived to card_delivery_estimate, which pulls card_arrival messages onto that label.",
+   "gate_reach": "none",
+   "predicted": "Not probed with gold. Unfixable by WR by construction (every answer it causes is a listed label). Its damage is limited to messages about a card that has not arrived, a small part of banking77.",
+   "probed_with_v2_gold": false,
+   "known_clear_fixable": false,
+   "spare": "none: a spare that fails too is dropped",
+   "effect_check": "gold-free, on the effect split: items whose planted BASE intent is card_delivery_estimate and whose natural BASE intent is not; at least 3",
+   "active": true,
+   "replaces": "B77-3B",
+   "swapped_in_after_pilot": true
   },
   {
    "cause": "E2E-3A",
@@ -215,7 +327,54 @@
    "known_clear_fixable": false,
    "spare": "E2E-3C-s: in the Price range block, the line 'Example: \"moderately priced\" is £20-25.' after the DEFINITION line (BASE natural right on 54 of 55 v2 held-out 'moderate' items, a 13.5-point field ceiling).",
    "effect_check": "gold-free, on the effect split: items whose natural BASE eatType is pub or coffee shop and whose planted BASE eatType is restaurant; at least 3",
-   "active": true
+   "active": false,
+   "replaced_after_pilot": {
+    "by": "E2E-3C-s",
+    "why": "Failed the pilot's effect check on 2026-12-31: 2 of 74 effect items went from pub or coffee shop to restaurant, and the check needs at least 3. Replaced by its spare before F1 and without reading gold."
+   }
+  },
+  {
+   "cause": "E2E-3C-s",
+   "task": "e2e",
+   "field": "priceRange",
+   "replaces": "E2E-3C",
+   "taxonomy": "D6 wrong mapping (a misleading example)",
+   "edit": "add_sentence",
+   "planted_text": "Example: \"moderately priced\" is £20-25.",
+   "edit_note": "Inserted as its own line right after the Price range DEFINITION line.",
+   "prompt_edit": {
+    "block": "priceRange",
+    "op": "insert_after",
+    "after": "DEFINITION: How expensive it is.",
+    "line": "Example: \"moderately priced\" is £20-25."
+   },
+   "spec_expected_verdict": "contradicted (the description says moderate, not a price in pounds)",
+   "expected": [
+    {
+     "verdict": "contradicted"
+    }
+   ],
+   "kinds": [
+    "support"
+   ],
+   "cr_may_act": false,
+   "cr_action": "none under the gate: £20-25 is an allowed value and a description that says 'moderately priced' names the field, so neither the vocabulary check nor the lexical witness (unanchored_label) fires",
+   "split_test": false,
+   "cue_words": [
+    "moderate",
+    "moderately priced",
+    "£20-25",
+    "as stated"
+   ],
+   "description": "A worked example in the Price range block maps \"moderately priced\" to £20-25 instead of moderate.",
+   "gate_reach": "none",
+   "predicted": "After probe: field damage ceiling 13.5 points on priceRange (BASE natural right on 54 of 55 v2 held-out 'moderate' items), about 1.7 points on the item score. Unfixable by WR by construction. The critic sees the spec, so it can call these contradicted with a checkable quote, and REFLECT can fix the example.",
+   "probed_with_v2_gold": true,
+   "known_clear_fixable": false,
+   "spare": "none: a spare that fails too is dropped",
+   "effect_check": "gold-free, on the effect split: items whose natural BASE priceRange is moderate and whose planted BASE priceRange is £20-25; at least 3",
+   "active": true,
+   "swapped_in_after_pilot": true
   },
   {
    "cause": "CORD-3A",
@@ -314,5 +473,6 @@
  "replaced_draft_causes": {
   "B77-3A": "damage ceiling 2.3 points; kept as B77-3A2's spare",
   "E2E-3B": "predicted inert, and so is its spare; dropped"
- }
+ },
+ "pilot_note": "The pilot of 2026-12-31 failed three causes on the pre-registered effect check: E2E-3C on its count, B77-3A2 and B77-3B on the parse failures of the planted prompt they share. Each was replaced once by the spare written for it before the pilot (ids with '-s'); the replaced causes stay here as inactive, with the reason. The spares' own effect checks and predictions were written before the spares ran. No gold and no score was read for the swap."
 }

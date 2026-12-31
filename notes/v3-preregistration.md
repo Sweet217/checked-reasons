@@ -159,21 +159,23 @@ The six planted causes (section 10) were written for v3 in two steps. A draft of
 before any probe. Then reach and damage probes were run on opened v2 held-out BASE natural outputs and v2 gold, and
 two draft causes were replaced for damage only: E2E-3B was predicted inert (BASE natural already answers "no" on 68
 of 78 descriptions that say nothing about families) and so was its spare, and B77-3A had a damage ceiling of 2.3
-points (it is now B77-3A2's spare). So every one of the six was probed with v2 gold, and what the probes found is in
-each cause's `predicted` text in `tasks/v3/planted_registry.json`:
+points (it became B77-3A2's spare). So every one of the six was probed with v2 gold. The pilot of 2026-12-31 then
+failed three of them on the effect check of section 10, and their spares took their place (the ids ending in "-s"),
+before F1 and with no gold read. Two of the three spares had been probed too. What the probes found is in each
+cause's `predicted` text in `tasks/v3/planted_registry.json`:
 
 | Cause | Probed with v2 gold | What the probe found | Known clear-fixable |
 |---|---|---|---|
-| B77-3A2 | yes | damage ceiling 10.5 points (244 of 600 messages have a cut label); only off-list answers are proven wrong | no |
-| B77-3B | yes | damage ceiling 1.3 points; unfixable by WR by construction | no |
+| B77-3A2-s | yes | damage ceiling 2.3 points (67 of 600 messages have a top-up label, BASE natural gets 14 right); only off-list answers are proven wrong | no |
+| B77-3B-s | no | not probed; unfixable by WR by construction | no |
 | E2E-3A | yes | BASE natural fills a rating on 244 of 246 descriptions that give none; the planted digits are code-flagged and a clear makes them right (field: clean 28.5% right, planted about 0, every digit cleared 61.5%) | **yes** |
-| E2E-3C | yes | field damage ceiling 30.8 points (3.8 item points); unfixable by WR by construction | no |
+| E2E-3C-s | yes | field damage ceiling 13.5 points (about 1.7 item points): BASE natural is right on 54 of 55 "moderate" descriptions; unfixable by WR by construction | no |
 | CORD-3A | yes | item damage ceiling 4.5 points; a copied rate passes the presence check, so mostly not code-visible | no |
 | CORD-3B | yes | "0" is not_in_input on 226 of 343 receipts without a service charge; clear-fix ceiling 7.1 item points; this is the clear path v3 was designed around, so it is not an independent test of it | **yes** |
 
 So the planted variant is partly designed to be reachable by WR: E2E-3A and CORD-3B are known to be fixable by a
 clear, and their share of PT.pla is not a blind test. Restoration is reported per cause with these two marked
-(`known_clear_fixable`) and every cause marked as probed (`probed_with_v2_gold`). The blind draft and the two probe
+(`known_clear_fixable`) and each cause marked as probed or not (`probed_with_v2_gold`). The blind draft and the two probe
 outputs that the registry's draft note names are committed with the design records before F3 (row 1 of section
 15).
 
@@ -337,8 +339,8 @@ from the natural replay and the probes of section 4.3, not replayed.
 | e2e natural | +16.97 (+10 to +20); helps | +14.64 (folds +17.00, +12.28; +8 to +18); beats | -0.08 (folds -0.03, -0.13; -2 to +2); **null** | 6 of 400 (1.5%) |
 | banking77 natural | +2.33 (+1 to +3.5; 14 helped, 0 hurt); helps likely, its lower bound may touch 0 | +6.58 (folds +9.00, +4.17; 0 to +10); beats | +0.75 (folds +0.83, +0.67; 7 helped, 0 hurt; 0 to +2); small, may pass | 0 |
 | cord natural | +8.71 (+5 to +13; 203 helped of 400) | +6.84 (folds +2.96, +10.71; 0 to +12); beats | -0.63 (folds -1.18, -0.07; -3 to +2); **null** | 0 |
-| e2e planted (E2E-3A, E2E-3C) | about +17 (+10 to +22); helps | about +15 (+8 to +22); beats | -2 to +2; **null** | under 2% |
-| banking77 planted (B77-3A2, B77-3B) | about +3 (+1 to +5); helps likely | about +4 (-2 to +10); may beat | 0 if REFLECT accepts no round; else -2 to +2; **null** | 0 |
+| e2e planted (E2E-3A, E2E-3C-s) | about +17 (+10 to +22); helps | about +15 (+8 to +22); beats | -2 to +2; **null** | under 2% |
+| banking77 planted (B77-3A2-s, B77-3B-s) | about +2 (+0.5 to +5); helps likely | about +5 (-2 to +10); may beat | 0 if REFLECT accepts no round; else -2 to +2; **null** | 0 |
 | cord planted (CORD-3A, CORD-3B) | about +14 (+8 to +17); helps | about +10 (+3 to +14); beats | -2 to +2; **null** | 0 |
 | all tasks, natural | +9.34; helps | +9.35; beats | +0.02; **null** | |
 | all tasks, planted | about +11; helps | about +10; beats | **null** | |
@@ -348,11 +350,12 @@ Notes on the table:
 * On v2's planted prompts (v2's causes, not v3's), the same replay gave WR minus BASE +14.94 on e2e (289 helped, 7
   hurt), +18.50 on banking77 and +12.82 on cord, and WR minus REFLECT-gate +0.09, 0.00 and -0.36.
 * e2e planted: E2E-3A turns the ratings BASE invents into digits, which the vocabulary check flags and WR clears,
-  so the rating field gains about as much as the lexical witness gives it on the natural prompt; E2E-3C's damage
+  so the rating field gains about as much as the lexical witness gives it on the natural prompt; E2E-3C-s's damage
   is out of WR's reach and is the same in WR and BASE.
 * cord planted: the natural replay plus CORD-3B's clears (clear-fix ceiling 7.1 item points).
-* banking77 planted: the natural replay plus re-asks of the off-list labels B77-3A2 causes, whose template line
-  lists all 77 labels (restoration expected under 0.5 of a 10.5-point ceiling).
+* banking77 planted: the natural replay plus re-asks of the off-list labels B77-3A2-s causes, whose template line
+  lists all 77 labels; its damage ceiling is only 2.3 points. This row was rewritten when the spares came in
+  (section 10), after the pilot's gold-free counts and before any score of v3.
 * cord has 84 held-out receipts: one cell is about 0.17 item points, so +1 point is about 6 cells.
 * REFLECT's v3 budget lets it run its three rounds, so its v3 values may differ from v2's in either direction; R
   depends on that more than P and S do.
@@ -363,24 +366,24 @@ win says that repairing only witnessed cells beats a critic-led prompt rewrite, 
 
 Predicted restoration of each planted cause's field damage (descriptive, reported raw, never capped): E2E-3A above
 1 (about 2.2 if every rating becomes a digit, since WR also clears ratings the natural prompt got wrong), CORD-3B
-about 0.7, CORD-3A under 0.3, E2E-3C 0 (out of WR's reach by construction), and banking77 intent under 0.5
-(B77-3A2 and B77-3B share the field and so one restoration number, as in v1's section 10; B77-3B alone is out of
-WR's reach).
+about 0.7, CORD-3A under 0.3, E2E-3C-s 0 (out of WR's reach by construction). banking77 intent probably
+has no restoration row, since its damage is likely under the 5-point floor (B77-3A2-s and B77-3B-s share the field
+and so one restoration number, as in v1's section 10).
 
 ## 10. The planted causes
 
 The planted variant of each task is its natural base prompt with the registry's `prompt_edit` operations applied
 by `scripts/build_planted_v3.py` (never from v2's planted prompt), loaded under v3 by `studytask.study_task`. The
-built system prompts' sha256 are banking77 fbd9405ab84aaa50234dcf9e754fd7cd5d75c93fd77d3aee2e50a549d511d283, e2e
-4831a11d79c57d1d2b46a5fd4ab19a23434c243a2437614f9fb79a064f0ab36b and cord
+built system prompts' sha256 are banking77 c5735af61af54acfc9eabbf5d9b32a7a58f9ffc9de041979246d598b3543d206, e2e
+f5214d496014c2796498554d6508b812717fd0f4776e01d7df0c0a74817d1a96 and cord
 6795d0c7b9cbb82580a48e06ef7ec55a9e0664c1f25b69e75b49b38fc99b9f88; `--check` rebuilds them.
 
 | Cause | Field | Edit | Gate reach (predicted) |
 |---|---|---|---|
-| B77-3A2 | intent | the ALLOWED VALUES list stops after `passcode_forgotten` (32 of 77 labels cut) | partial: only off-list labels are proven wrong |
-| B77-3B | intent | a wrong example line: a fee question labeled extra_charge_on_statement | none |
+| B77-3A2-s | intent | the ten top-up labels are missing from the ALLOWED VALUES list | partial: only off-list labels are proven wrong |
+| B77-3B-s | intent | a wrong example line: "My card has still not come." labeled card_delivery_estimate | none |
 | E2E-3A | customerRating | FORMAT says "A number from 1 to 5, in digits." | near full: digits are not_in_vocabulary |
-| E2E-3C | eatType | DEFINITION says a pub or coffee shop that serves food is a restaurant | none |
+| E2E-3C-s | priceRange | a wrong example line: "moderately priced" is £20-25 | none |
 | CORD-3A | tax | an example line maps "PB1 10% 4,500" to tax 10 | small |
 | CORD-3B | service | EMPTY says "Write 0 if the receipt does not show it." | partial to large: "0" is usually not_in_input |
 
@@ -391,6 +394,21 @@ A cause that fails is replaced by its spare (written in the registry), once, by 
 too is dropped, and this file names it before the record. The planted family is per variant (the whole planted
 prompt), so a dropped cause changes no family size. v2's planted causes and prompts are not run in v3.
 
+**What the pilot of 2026-12-31 changed.** Three causes failed this check and were replaced by their spares, once, as
+the rule above says:
+
+| Failed cause | Why | Spare now active |
+|---|---|---|
+| E2E-3C | 2 of 74 effect items went from pub or coffee shop to restaurant; the check needs 3 | E2E-3C-s |
+| B77-3A2 | 19 of 110 planted BASE replies were not JSON (17.3%, limit 5%); its own count passed (63) | B77-3A2-s |
+| B77-3B | the same planted pass, which both banking77 causes share; its own count passed (15) | B77-3B-s |
+
+The parse limit is on the whole planted pass, so it fails both causes in that prompt. The swap was decided by these
+counts alone: the pilot reads no gold and nothing in it was scored. It takes away unreadable replies, which WR
+would have re-asked, so it does not favor WR. The spares' effect checks and predictions were written before they
+ran. The replaced causes stay in the registry as inactive with the reason, and the first pilot's records of the
+swapped tasks are in `results/v3/pilot/replaced-2026-12-31/`.
+
 ## 11. Descriptive rows (never promoted)
 
 These rows are in no Holm family, have no claim and are never promoted to a claim, whatever they show:
@@ -400,7 +418,7 @@ These rows are in no Holm family, have no claim and are never promoted to a clai
   for e2e and cord, and the hurt share of WR, REFLECT and REFLECT-gate against BASE.
 * Per-cause restoration for WR, REFLECT and REFLECT-gate from the v3 registry, each row marked with
   `probed_with_v2_gold`, `known_clear_fixable`, `cr_may_act` and `gate_reach` (section 4.3). Causes on the same
-  field share that field's restoration (banking77: B77-3A2 and B77-3B on intent); each cause's row carries the
+  field share that field's restoration (banking77: B77-3A2-s and B77-3B-s on intent); each cause's row carries the
   shared value and `causes_in_group`.
 * The funnels from each repair run's `funnel.json`: cells witnessed by kind and block, actions, re-asks kept,
   refused and Errors, and REFLECT-gate's cells taken from REFLECT and fallbacks per fold.

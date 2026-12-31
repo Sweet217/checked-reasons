@@ -27,14 +27,16 @@ builder = load_script("build_planted_v3")
 
 TASK_IDS = ("squad2", "e2e", "banking77", "cord")
 V3_TASKS = ("banking77", "e2e", "cord")
-# sha256 of each built planted system prompt (rules slots included), from the build made before any v3 run
+# sha256 of each built planted system prompt (rules slots included). banking77 and e2e were rebuilt once, after the
+# pilot of 2026-12-31 swapped three causes for their spares; no night run had been made.
 PLANTED_SHA256 = {
-    "banking77": "fbd9405ab84aaa50234dcf9e754fd7cd5d75c93fd77d3aee2e50a549d511d283",
-    "e2e": "4831a11d79c57d1d2b46a5fd4ab19a23434c243a2437614f9fb79a064f0ab36b",
+    "banking77": "c5735af61af54acfc9eabbf5d9b32a7a58f9ffc9de041979246d598b3543d206",
+    "e2e": "f5214d496014c2796498554d6508b812717fd0f4776e01d7df0c0a74817d1a96",
     "cord": "6795d0c7b9cbb82580a48e06ef7ec55a9e0664c1f25b69e75b49b38fc99b9f88",
 }
-CAUSES = {"banking77": ["B77-3A2", "B77-3B"], "e2e": ["E2E-3A", "E2E-3C"], "cord": ["CORD-3A", "CORD-3B"]}
-FIELDS = {"B77-3A2": "intent", "B77-3B": "intent", "E2E-3A": "customerRating", "E2E-3C": "eatType",
+CAUSES = {"banking77": ["B77-3A2-s", "B77-3B-s"], "e2e": ["E2E-3A", "E2E-3C-s"], "cord": ["CORD-3A", "CORD-3B"]}
+SWAPPED = {"B77-3A2": "B77-3A2-s", "B77-3B": "B77-3B-s", "E2E-3C": "E2E-3C-s"}    # failed the pilot -> spare
+FIELDS = {"B77-3A2-s": "intent", "B77-3B-s": "intent", "E2E-3A": "customerRating", "E2E-3C-s": "priceRange",
           "CORD-3A": "tax", "CORD-3B": "service"}
 V3_REGISTRY = REPO / "tasks" / "v3" / "planted_registry.json"
 
@@ -345,10 +347,15 @@ def test_the_v3_registry_passes_the_registry_checks() -> None:
     for cid, c in reg["by_cause"].items():
         assert c["field"] == FIELDS[cid] and cid in CAUSES[c["task"]]
         assert c["prompt_edit"]["block"] == c["field"]
-        assert c["probed_with_v2_gold"] is True
+        assert c["probed_with_v2_gold"] is (cid != "B77-3B-s")
         assert c["known_clear_fixable"] is (cid in ("E2E-3A", "CORD-3B"))
         assert c["spare"] and c["effect_check"] and c["predicted"]
-    assert {cid for cid, c in reg["by_cause"].items() if not c["cr_may_act"]} == {"B77-3B", "E2E-3C", "CORD-3A"}
+    assert {cid for cid, c in reg["by_cause"].items() if not c["cr_may_act"]} == {"B77-3B-s", "E2E-3C-s", "CORD-3A"}
+    every = {c["cause"]: c for c in reg["causes"]}          # the replaced causes stay, inactive, with the reason
+    assert {k for k, c in every.items() if not c["active"]} == set(SWAPPED)
+    for old, new in SWAPPED.items():
+        assert every[old]["replaced_after_pilot"]["by"] == new and every[old]["replaced_after_pilot"]["why"]
+        assert every[new]["replaces"] == old and every[new]["swapped_in_after_pilot"] is True
 
 
 def test_the_v3_registry_is_the_study_registry_under_v3(monkeypatch: pytest.MonkeyPatch) -> None:

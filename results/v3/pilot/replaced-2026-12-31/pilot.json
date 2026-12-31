@@ -1,0 +1,64 @@
+{
+ "format": "checked-reasons/pilot/1",
+ "study": "v3",
+ "split": "effect",
+ "prefix": "pilot/",
+ "rounds": 1,
+ "started": "2026-12-31T00:56:44-0600",
+ "tasks": {
+  "e2e": {
+   "items": 74,
+   "steps": {
+    "natural": {
+     "BASE": "e2e.effect.natural.BASE",
+     "WR": "e2e.effect.natural.WR",
+     "REFLECT": "e2e.effect.natural.REFLECT.apply",
+     "REFLECT-gate": "e2e.effect.natural.REFLECT-gate"
+    },
+    "planted": {
+     "BASE": "e2e.effect.planted.BASE",
+     "WR": "e2e.effect.planted.WR",
+     "REFLECT": "e2e.effect.planted.REFLECT.apply",
+     "REFLECT-gate": "e2e.effect.planted.REFLECT-gate"
+    }
+   }
+  },
+  "banking77": {
+   "items": 110,
+   "steps": {
+    "natural": {
+     "BASE": "banking77.effect.natural.BASE",
+     "WR": "banking77.effect.natural.WR",
+     "REFLECT": "banking77.effect.natural.REFLECT.apply",
+     "REFLECT-gate": "banking77.effect.natural.REFLECT-gate"
+    },
+    "planted": {
+     "BASE": "banking77.effect.planted.BASE",
+     "WR": "banking77.effect.planted.WR",
+     "REFLECT": "banking77.effect.planted.REFLECT.apply",
+     "REFLECT-gate": "banking77.effect.planted.REFLECT-gate"
+    }
+   }
+  },
+  "cord": {
+   "items": 74,
+   "steps": {
+    "natural": {
+     "BASE": "cord.effect.natural.BASE",
+     "WR": "cord.effect.natural.WR",
+     "REFLECT": "cord.effect.natural.REFLECT.apply",
+     "REFLECT-gate": "cord.effect.natural.REFLECT-gate"
+    },
+    "planted": {
+     "BASE": "cord.effect.planted.BASE",
+     "WR": "cord.effect.planted.WR",
+     "REFLECT": "cord.effect.planted.REFLECT.apply",
+     "REFLECT-gate": "cord.effect.planted.REFLECT-gate"
+    }
+   }
+  }
+ },
+ "f1_present": false,
+ "effect_check_passed": false,
+ "finished": "2026-12-31T05:40:07-0600"
+}

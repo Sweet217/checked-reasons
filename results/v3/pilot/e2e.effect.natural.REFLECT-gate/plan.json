@@ -1,0 +1,139 @@
+{
+ "format": "checked-reasons/repair-plan/1",
+ "task": "e2e",
+ "variant": "natural",
+ "plan": "default",
+ "source": "reflect",
+ "blocks": [
+  {
+   "field": "eatType",
+   "verdict": "not_in_vocabulary",
+   "case": "",
+   "kind": "code",
+   "action": "SOURCE",
+   "cells": 1,
+   "reflect": 0,
+   "fallback": 1
+  },
+  {
+   "field": "eatType",
+   "verdict": "unanchored_label",
+   "case": "",
+   "kind": "lexical",
+   "action": "SOURCE",
+   "cells": 17,
+   "reflect": 0,
+   "fallback": 17
+  },
+  {
+   "field": "food",
+   "verdict": "not_in_vocabulary",
+   "case": "",
+   "kind": "code",
+   "action": "SOURCE",
+   "cells": 2,
+   "reflect": 0,
+   "fallback": 2
+  },
+  {
+   "field": "food",
+   "verdict": "unanchored_label",
+   "case": "",
+   "kind": "lexical",
+   "action": "SOURCE",
+   "cells": 18,
+   "reflect": 0,
+   "fallback": 18
+  },
+  {
+   "field": "priceRange",
+   "verdict": "not_in_vocabulary",
+   "case": "",
+   "kind": "code",
+   "action": "SOURCE",
+   "cells": 1,
+   "reflect": 0,
+   "fallback": 1
+  },
+  {
+   "field": "priceRange",
+   "verdict": "unanchored_label",
+   "case": "",
+   "kind": "lexical",
+   "action": "SOURCE",
+   "cells": 38,
+   "reflect": 0,
+   "fallback": 38
+  },
+  {
+   "field": "customerRating",
+   "verdict": "unanchored_label",
+   "case": "",
+   "kind": "lexical",
+   "action": "SOURCE",
+   "cells": 15,
+   "reflect": 0,
+   "fallback": 15
+  },
+  {
+   "field": "area",
+   "verdict": "unanchored_label",
+   "case": "",
+   "kind": "lexical",
+   "action": "SOURCE",
+   "cells": 12,
+   "reflect": 0,
+   "fallback": 12
+  },
+  {
+   "field": "familyFriendly",
+   "verdict": "unanchored_label",
+   "case": "",
+   "kind": "lexical",
+   "action": "SOURCE",
+   "cells": 23,
+   "reflect": 0,
+   "fallback": 23
+  },
+  {
+   "field": "near",
+   "verdict": "bad_format",
+   "case": "length",
+   "kind": "code",
+   "action": "SOURCE",
+   "cells": 1,
+   "reflect": 0,
+   "fallback": 1
+  },
+  {
+   "field": "near",
+   "verdict": "not_in_input",
+   "case": "",
+   "kind": "code",
+   "action": "SOURCE",
+   "cells": 1,
+   "reflect": 0,
+   "fallback": 1
+  }
+ ],
+ "sources": {
+  "base": {
+   "run": "e2e.effect.natural.BASE",
+   "path": "results/v3/pilot/e2e.effect.natural.BASE/outputs_heldout.jsonl",
+   "sha256": "54992531208e38da736cfdb346a3c4f26d0e8907af4dc6cd7d4ee997df05b990",
+   "seal_sha256": null
+  },
+  "wr": {
+   "run": "e2e.effect.natural.WR",
+   "path": "results/v3/pilot/e2e.effect.natural.WR/outputs_heldout.jsonl",
+   "sha256": "4a4dbca9be4db28be9bcc9dcccea9ecfabf7713f064dc4e4650c0837b7634ee7",
+   "seal_sha256": null
+  },
+  "reflect": {
+   "run": "e2e.effect.natural.REFLECT.apply",
+   "path": "results/v3/pilot/e2e.effect.natural.REFLECT.apply/outputs_heldout.jsonl",
+   "sha256": "54992531208e38da736cfdb346a3c4f26d0e8907af4dc6cd7d4ee997df05b990",
+   "seal_sha256": null
+  }
+ }
+}

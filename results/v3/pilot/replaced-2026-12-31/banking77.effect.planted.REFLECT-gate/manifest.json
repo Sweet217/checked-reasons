@@ -1,0 +1,75 @@
+{
+ "format": "checked-reasons/heldout/1",
+ "run_id": "banking77.effect.planted.REFLECT-gate",
+ "task": "banking77",
+ "condition": "REFLECT-gate",
+ "variant": "planted",
+ "split": "effect",
+ "items": 110,
+ "items_sha256": "d20788f58b5cc741530d2c2a15668780714c9eb46e955f2a9d891225d9884449",
+ "source": {
+  "kind": "repair",
+  "repair_source": "reflect",
+  "base": {
+   "run": "banking77.effect.planted.BASE",
+   "path": "results/v3/pilot/banking77.effect.planted.BASE/outputs_heldout.jsonl",
+   "sha256": "61209d1388cf70f9652d3da188fee58358cd3eb79c8df43a00e397bb4af7a7d3",
+   "seal_sha256": null
+  },
+  "wr": {
+   "run": "banking77.effect.planted.WR",
+   "path": "results/v3/pilot/banking77.effect.planted.WR/outputs_heldout.jsonl",
+   "sha256": "e4bea09a4b9c3f0b71ccd9eba64c0062603c075da2b4beca93882c0dff434e5b",
+   "seal_sha256": null
+  },
+  "reflect": {
+   "run": "banking77.effect.planted.REFLECT.apply",
+   "path": "results/v3/pilot/banking77.effect.planted.REFLECT.apply/outputs_heldout.jsonl",
+   "sha256": "c533d3bc82c6bc1f49bf129f10ec817d55a25acc29c568fe82f8b3579720ff8c",
+   "seal_sha256": null
+  }
+ },
+ "base": {
+  "run": "banking77.effect.planted.BASE",
+  "path": "results/v3/pilot/banking77.effect.planted.BASE/outputs_heldout.jsonl",
+  "sha256": "61209d1388cf70f9652d3da188fee58358cd3eb79c8df43a00e397bb4af7a7d3",
+  "seal_sha256": null
+ },
+ "prompt_sha8": "e6f11ce9",
+ "config_sha256": "23c3ca83cad3b847b7dd26a020a3c8809bc14c9a90a98f147fbbc5cd33a439b2",
+ "task_model": "qwen2.5:1.5b",
+ "outputs": {
+  "total": {
+   "filled": 220,
+   "empty": 0,
+   "errors": 0,
+   "bad_format": 2
+  },
+  "by_field": {
+   "intent": {
+    "filled": 110,
+    "empty": 0,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "evidence": {
+    "filled": 110,
+    "empty": 0,
+    "errors": 0,
+    "bad_format": 2
+   }
+  }
+ },
+ "errors": 0,
+ "repair": {
+  "witnessed": 64,
+  "changed": 55,
+  "calls": 0,
+  "base_equal": true
+ },
+ "status": "finished",
+ "started": "2026-12-31T01:36:14-0600",
+ "finished": "2026-12-31T01:36:14-0600",
+ "experiment": "",
+ "pilot": true
+}

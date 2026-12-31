@@ -315,9 +315,12 @@ def cut_lines(cause: Mapping[str, Any]) -> set[str]:
 # is counted by "differs" and its row says so.
 EFFECT_RULES: dict[str, Callable[[Mapping[str, Any], Any, Any, bool], bool]] = {
     "B77-3A2": lambda c, a, b, d: _text(a) in cut_lines(c) and d,
+    "B77-3A2-s": lambda c, a, b, d: _text(a) in cut_lines(c) and d,
+    "B77-3B-s": lambda c, a, b, d: _text(b) == "card_delivery_estimate" and _text(a) != _text(b),
     "B77-3B": lambda c, a, b, d: _text(b) == "extra_charge_on_statement" and _text(a) != _text(b),
     "E2E-3A": lambda c, a, b, d: d,
     "E2E-3C": lambda c, a, b, d: _text(a) in ("pub", "coffee shop") and _text(b) == "restaurant",
+    "E2E-3C-s": lambda c, a, b, d: _text(a) == "moderate" and _text(b) == "\u00a320-25",
     "CORD-3A": lambda c, a, b, d: d,
     "CORD-3B": lambda c, a, b, d: not _text(a) and _is_zero(b),
 }

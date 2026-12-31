@@ -642,8 +642,8 @@ def test_the_pilot_on_stubs_writes_every_step_under_pilot(v3, monkeypatch):
     assert experiments == [] and len(rounds) == 2
 
 
-PILOT_TEXTS = {"e2e": "The Eagle is a pub, not a restaurant, near the river; its rating is high, not average.",
-               "banking77": "Why is my card payment still pending after two days?",
+PILOT_TEXTS = {"e2e": "The Eagle is a pub, moderately priced (£20-25), near the river; its rating is high, not average.",
+               "banking77": "Why has the top up of my card failed after two days?",
                "cord": RECEIPT}
 
 
@@ -656,11 +656,11 @@ def test_a_pilot_rerun_of_some_tasks_keeps_the_other_tasks_records(v3, monkeypat
     tasks = {t: Synthetic(r, {"effect": synthetic_items(r, 4, prefix=t[0], text=PILOT_TEXTS[t])})
              for t, r in reals.items()}
     planted_sys = {t: r.system_text(prompts.v0(r, "planted")) for t, r in reals.items()}
-    natural = {"e2e": {"name": "The Eagle", "eatType": "pub", "customerRating": "high"},
-               "banking77": {"intent": "pending_card_payment", "evidence": "my card payment still pending"},
+    natural = {"e2e": {"name": "The Eagle", "priceRange": "moderate", "customerRating": "high"},
+               "banking77": {"intent": "top_up_failed", "evidence": "the top up of my card failed"},
                "cord": {"subtotal": "45000", "total": "45000", "cash": "50000", "change": "5000", "items": "1"}}
-    planted_values = {"e2e": {"eatType": "restaurant", "customerRating": "average"},
-                      "banking77": {"intent": "extra_charge_on_statement"},
+    planted_values = {"e2e": {"priceRange": "£20-25", "customerRating": "average"},
+                      "banking77": {"intent": "card_delivery_estimate"},
                       "cord": {"tax": "10", "service": "0"}}
     effect = {"e2e": False, "banking77": True, "cord": True}    # e2e's planted prompt changes nothing at first
     experiments: list[str] = []
@@ -716,7 +716,7 @@ def test_a_pilot_rerun_of_some_tasks_keeps_the_other_tasks_records(v3, monkeypat
     assert set(checks3["tasks"]) == set(summary3["tasks"]) == set(TASKS)
     assert all(checks3["tasks"][t] == checks["tasks"][t] and summary3["tasks"][t] == summary["tasks"][t]
                for t in ("banking77", "cord"))
-    assert {r["cause"]: r["count"] for r in checks3["tasks"]["e2e"]["causes"]} == {"E2E-3A": 4, "E2E-3C": 4}
+    assert {r["cause"]: r["count"] for r in checks3["tasks"]["e2e"]["causes"]} == {"E2E-3A": 4, "E2E-3C-s": 4}
     assert checks3["tasks"]["e2e"]["passed"] and last["effect_check_passed"] and summary3["effect_check_passed"]
     # records of another split or format are not kept
     doc = json.loads((out / "effect_check.json").read_text(encoding="utf-8"))
@@ -733,21 +733,22 @@ def test_the_planted_effect_rules_count_what_the_registry_says(v3):
     its = synthetic_items(e2e, 4)
     nat = {(i.id, f.name): "" for i in its for f in e2e.fields}
     pla = dict(nat)
-    for i, (a, b) in zip(its, (("pub", "restaurant"), ("coffee shop", "restaurant"), ("restaurant", "pub"),
-                               ("pub", "restaurant"))):
-        nat[(i.id, "eatType")], pla[(i.id, "eatType")] = a, b
+    for i, (a, b) in zip(its, (("moderate", "£20-25"), ("moderate", "£20-25"), ("£20-25", "moderate"),
+                               ("moderate", "£20-25"))):
+        nat[(i.id, "priceRange")], pla[(i.id, "priceRange")] = a, b
     got = pilot.effect_check(e2e, its, nat, pla)
     rows = {r["cause"]: r for r in got["causes"]}
-    assert rows["E2E-3C"]["count"] == 3 and rows["E2E-3C"]["changed"] == 4 and rows["E2E-3C"]["passed"]
+    assert rows["E2E-3C-s"]["count"] == 3 and rows["E2E-3C-s"]["changed"] == 4 and rows["E2E-3C-s"]["passed"]
     assert rows["E2E-3A"]["count"] == 0 and not rows["E2E-3A"]["passed"] and not got["passed"]
     causes = pilot.registry_causes("banking77")
-    cut = sorted(pilot.cut_lines(next(c for c in causes if c["cause"] == "B77-3A2")))
-    assert len(cut) == 32
+    cut = sorted(pilot.cut_lines(next(c for c in causes if c["cause"] == "B77-3A2-s")))
+    assert len(cut) == 10
     its = synthetic_items(b77, 3)
     nat = {(i.id, "intent"): cut[k] for k, i in enumerate(its)}
-    pla = {(i.id, "intent"): "extra_charge_on_statement" for i in its}
+    pla = {(i.id, "intent"): "card_delivery_estimate" for i in its}
     rows = {r["cause"]: r for r in pilot.effect_check(b77, its, nat, pla)["causes"]}
-    assert rows["B77-3A2"]["count"] == 3 and rows["B77-3B"]["count"] == 3
+    assert rows["B77-3A2-s"]["count"] == 3 and rows["B77-3B-s"]["count"] == 3
+    assert {r["rule"] for r in rows.values()} == {"registry"}
 
 
 # --------------------------------------------------------------------------- writing

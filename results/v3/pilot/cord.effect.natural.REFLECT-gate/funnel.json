@@ -1,0 +1,140 @@
+{
+ "format": "checked-reasons/repair-funnel/1",
+ "task": "cord",
+ "source": "reflect",
+ "items": 74,
+ "cells": 518,
+ "witnessed": 76,
+ "by_kind": {
+  "code": 69,
+  "relation": 7
+ },
+ "actions": {
+  "SOURCE": 76
+ },
+ "outcomes": {
+  "fallback": 76
+ },
+ "calls": 0,
+ "changed": 76,
+ "errors_in_outputs": 0,
+ "blocks": [
+  {
+   "field": "subtotal",
+   "verdict": "bad_format",
+   "case": "number",
+   "kind": "code",
+   "action": "SOURCE",
+   "cells": 1,
+   "reflect": 0,
+   "fallback": 1,
+   "outcomes": {
+    "fallback": 1
+   }
+  },
+  {
+   "field": "subtotal",
+   "verdict": "not_in_input",
+   "case": "",
+   "kind": "code",
+   "action": "SOURCE",
+   "cells": 4,
+   "reflect": 0,
+   "fallback": 4,
+   "outcomes": {
+    "fallback": 4
+   }
+  },
+  {
+   "field": "service",
+   "verdict": "not_in_input",
+   "case": "",
+   "kind": "code",
+   "action": "SOURCE",
+   "cells": 1,
+   "reflect": 0,
+   "fallback": 1,
+   "outcomes": {
+    "fallback": 1
+   }
+  },
+  {
+   "field": "tax",
+   "verdict": "not_in_input",
+   "case": "",
+   "kind": "code",
+   "action": "SOURCE",
+   "cells": 8,
+   "reflect": 0,
+   "fallback": 8,
+   "outcomes": {
+    "fallback": 8
+   }
+  },
+  {
+   "field": "total",
+   "verdict": "cord.total_from_change",
+   "case": "",
+   "kind": "relation",
+   "action": "SOURCE",
+   "cells": 7,
+   "reflect": 0,
+   "fallback": 7,
+   "outcomes": {
+    "fallback": 7
+   }
+  },
+  {
+   "field": "total",
+   "verdict": "not_in_input",
+   "case": "",
+   "kind": "code",
+   "action": "SOURCE",
+   "cells": 11,
+   "reflect": 0,
+   "fallback": 11,
+   "outcomes": {
+    "fallback": 11
+   }
+  },
+  {
+   "field": "cash",
+   "verdict": "not_in_input",
+   "case": "",
+   "kind": "code",
+   "action": "SOURCE",
+   "cells": 3,
+   "reflect": 0,
+   "fallback": 3,
+   "outcomes": {
+    "fallback": 3
+   }
+  },
+  {
+   "field": "change",
+   "verdict": "not_in_input",
+   "case": "",
+   "kind": "code",
+   "action": "SOURCE",
+   "cells": 6,
+   "reflect": 0,
+   "fallback": 6,
+   "outcomes": {
+    "fallback": 6
+   }
+  },
+  {
+   "field": "items",
+   "verdict": "not_in_input",
+   "case": "",
+   "kind": "code",
+   "action": "SOURCE",
+   "cells": 35,
+   "reflect": 0,
+   "fallback": 35,
+   "outcomes": {
+    "fallback": 35
+   }
+  }
+ ]
+}

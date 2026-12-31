@@ -1,0 +1,129 @@
+{
+ "format": "checked-reasons/repair-plan/1",
+ "task": "e2e",
+ "variant": "planted",
+ "plan": "default",
+ "source": "reflect",
+ "blocks": [
+  {
+   "field": "eatType",
+   "verdict": "unanchored_label",
+   "case": "",
+   "kind": "lexical",
+   "action": "SOURCE",
+   "cells": 18,
+   "reflect": 0,
+   "fallback": 18
+  },
+  {
+   "field": "food",
+   "verdict": "not_in_vocabulary",
+   "case": "",
+   "kind": "code",
+   "action": "SOURCE",
+   "cells": 2,
+   "reflect": 0,
+   "fallback": 2
+  },
+  {
+   "field": "food",
+   "verdict": "unanchored_label",
+   "case": "",
+   "kind": "lexical",
+   "action": "SOURCE",
+   "cells": 13,
+   "reflect": 0,
+   "fallback": 13
+  },
+  {
+   "field": "priceRange",
+   "verdict": "not_in_vocabulary",
+   "case": "",
+   "kind": "code",
+   "action": "SOURCE",
+   "cells": 1,
+   "reflect": 0,
+   "fallback": 1
+  },
+  {
+   "field": "priceRange",
+   "verdict": "unanchored_label",
+   "case": "",
+   "kind": "lexical",
+   "action": "SOURCE",
+   "cells": 39,
+   "reflect": 0,
+   "fallback": 39
+  },
+  {
+   "field": "customerRating",
+   "verdict": "unanchored_label",
+   "case": "",
+   "kind": "lexical",
+   "action": "SOURCE",
+   "cells": 15,
+   "reflect": 0,
+   "fallback": 15
+  },
+  {
+   "field": "area",
+   "verdict": "unanchored_label",
+   "case": "",
+   "kind": "lexical",
+   "action": "SOURCE",
+   "cells": 10,
+   "reflect": 0,
+   "fallback": 10
+  },
+  {
+   "field": "familyFriendly",
+   "verdict": "unanchored_label",
+   "case": "",
+   "kind": "lexical",
+   "action": "SOURCE",
+   "cells": 23,
+   "reflect": 0,
+   "fallback": 23
+  },
+  {
+   "field": "near",
+   "verdict": "bad_format",
+   "case": "length",
+   "kind": "code",
+   "action": "SOURCE",
+   "cells": 1,
+   "reflect": 0,
+   "fallback": 1
+  },
+  {
+   "field": "near",
+   "verdict": "not_in_input",
+   "case": "",
+   "kind": "code",
+   "action": "SOURCE",
+   "cells": 2,
+   "reflect": 0,
+   "fallback": 2
+  }
+ ],
+ "sources": {
+  "base": {
+   "run": "e2e.effect.planted.BASE",
+   "path": "results/v3/pilot/e2e.effect.planted.BASE/outputs_heldout.jsonl",
+   "sha256": "0cf793ba887b2a015150a87231329b0bc1dcab0cdc70d74be36b34f189af0cd0",
+   "seal_sha256": null
+  },
+  "wr": {
+   "run": "e2e.effect.planted.WR",
+   "path": "results/v3/pilot/e2e.effect.planted.WR/outputs_heldout.jsonl",
+   "sha256": "cbae844cb5723bbbd32e3a9466b861eb41357c9a16fb2e84d6d3a39ea9248353",
+   "seal_sha256": null
+  },
+  "reflect": {
+   "run": "e2e.effect.planted.REFLECT.apply",
+   "path": "results/v3/pilot/e2e.effect.planted.REFLECT.apply/outputs_heldout.jsonl",
+   "sha256": "0cf793ba887b2a015150a87231329b0bc1dcab0cdc70d74be36b34f189af0cd0",
+   "seal_sha256": null
+  }
+ }
+}

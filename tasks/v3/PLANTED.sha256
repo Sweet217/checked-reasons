@@ -1,4 +1,4 @@
 # v3 planted prompts, written by scripts/build_planted_v3.py: each task's natural prompt with the prompt_edit operations of v3/planted_registry.json
-b7ddada5f96afec35fee3ccd7f81b8a78c06019dab598667c289e57083a05c0d  planted/banking77.json
+d6085e045d222184a9f1f898b1b3e61bb3801d0d8946f925a0f15be4dea76f44  planted/banking77.json
 08f12369f74ccc66d5827941ba9c0ecf4fdbad84139be2c4bea9fdba01c3703c  planted/cord.json
-9bec0f121ca4bf24f3255c1460a6d9ba5933f8fc1552f9ae360afd53e2c662e2  planted/e2e.json
+df7d2525df7e0edcd594fe3d59f2ebf98aee699f413f18de206c8f494a26b82e  planted/e2e.json

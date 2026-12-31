@@ -1,0 +1,30 @@
+{
+ "format": "checked-reasons/pilot/1",
+ "run_id": "banking77.effect.natural.REFLECT.apply",
+ "task": "banking77",
+ "condition": "REFLECT",
+ "variant": "natural",
+ "split": "effect",
+ "pilot": true,
+ "items": 110,
+ "items_sha256": "d20788f58b5cc741530d2c2a15668780714c9eb46e955f2a9d891225d9884449",
+ "config_sha256": "843a89bb9d11f2e29bfe24b78e75b75afaa9b802fcfec5ce5f3f744be60e7b29",
+ "task_model": "qwen2.5:1.5b",
+ "errors": 0,
+ "parse": {
+  "items": 110,
+  "failed": 0,
+  "share": 0.0,
+  "max": 0.05,
+  "passed": true
+ },
+ "source": {
+  "run": "banking77.effect.natural.REFLECT",
+  "kind": "system"
+ },
+ "prompt_changed": true,
+ "status": "finished",
+ "started": "2026-12-31T01:30:57-0600",
+ "finished": "2026-12-31T01:31:34-0600",
+ "experiment": "pilot/banking77.effect.natural.REFLECT.apply"
+}

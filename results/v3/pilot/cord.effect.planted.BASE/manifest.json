@@ -1,0 +1,26 @@
+{
+ "format": "checked-reasons/pilot/1",
+ "run_id": "cord.effect.planted.BASE",
+ "task": "cord",
+ "condition": "BASE",
+ "variant": "planted",
+ "split": "effect",
+ "pilot": true,
+ "items": 74,
+ "items_sha256": "3985478e16dd96c72f9bac671af64f86bd6b821a0c8854c27108e810c3df9645",
+ "config_sha256": "843a89bb9d11f2e29bfe24b78e75b75afaa9b802fcfec5ce5f3f744be60e7b29",
+ "task_model": "qwen2.5:1.5b",
+ "errors": 0,
+ "parse": {
+  "items": 74,
+  "failed": 0,
+  "share": 0.0,
+  "max": 0.05,
+  "passed": true
+ },
+ "prompt_sha8": "9cef700a",
+ "status": "finished",
+ "started": "2026-12-31T03:37:04-0600",
+ "finished": "2026-12-31T03:38:03-0600",
+ "experiment": "pilot/cord.effect.planted.BASE"
+}

@@ -1,0 +1,119 @@
+{
+ "format": "checked-reasons/repair-plan/1",
+ "task": "cord",
+ "variant": "natural",
+ "plan": "default",
+ "source": "reflect",
+ "blocks": [
+  {
+   "field": "subtotal",
+   "verdict": "bad_format",
+   "case": "number",
+   "kind": "code",
+   "action": "SOURCE",
+   "cells": 1,
+   "reflect": 0,
+   "fallback": 1
+  },
+  {
+   "field": "subtotal",
+   "verdict": "not_in_input",
+   "case": "",
+   "kind": "code",
+   "action": "SOURCE",
+   "cells": 4,
+   "reflect": 0,
+   "fallback": 4
+  },
+  {
+   "field": "service",
+   "verdict": "not_in_input",
+   "case": "",
+   "kind": "code",
+   "action": "SOURCE",
+   "cells": 1,
+   "reflect": 0,
+   "fallback": 1
+  },
+  {
+   "field": "tax",
+   "verdict": "not_in_input",
+   "case": "",
+   "kind": "code",
+   "action": "SOURCE",
+   "cells": 8,
+   "reflect": 0,
+   "fallback": 8
+  },
+  {
+   "field": "total",
+   "verdict": "cord.total_from_change",
+   "case": "",
+   "kind": "relation",
+   "action": "SOURCE",
+   "cells": 7,
+   "reflect": 0,
+   "fallback": 7
+  },
+  {
+   "field": "total",
+   "verdict": "not_in_input",
+   "case": "",
+   "kind": "code",
+   "action": "SOURCE",
+   "cells": 11,
+   "reflect": 0,
+   "fallback": 11
+  },
+  {
+   "field": "cash",
+   "verdict": "not_in_input",
+   "case": "",
+   "kind": "code",
+   "action": "SOURCE",
+   "cells": 3,
+   "reflect": 0,
+   "fallback": 3
+  },
+  {
+   "field": "change",
+   "verdict": "not_in_input",
+   "case": "",
+   "kind": "code",
+   "action": "SOURCE",
+   "cells": 6,
+   "reflect": 0,
+   "fallback": 6
+  },
+  {
+   "field": "items",
+   "verdict": "not_in_input",
+   "case": "",
+   "kind": "code",
+   "action": "SOURCE",
+   "cells": 35,
+   "reflect": 0,
+   "fallback": 35
+  }
+ ],
+ "sources": {
+  "base": {
+   "run": "cord.effect.natural.BASE",
+   "path": "results/v3/pilot/cord.effect.natural.BASE/outputs_heldout.jsonl",
+   "sha256": "26e75b38eb7b552561dca396b7cb97ec694c6a4c44a32b1aa9671aad5c86fe80",
+   "seal_sha256": null
+  },
+  "wr": {
+   "run": "cord.effect.natural.WR",
+   "path": "results/v3/pilot/cord.effect.natural.WR/outputs_heldout.jsonl",
+   "sha256": "552e9b1480f062cab40eb79e020c713f3f37788b42b76052deb9508aedb46eea",
+   "seal_sha256": null
+  },
+  "reflect": {
+   "run": "cord.effect.natural.REFLECT.apply",
+   "path": "results/v3/pilot/cord.effect.natural.REFLECT.apply/outputs_heldout.jsonl",
+   "sha256": "26e75b38eb7b552561dca396b7cb97ec694c6a4c44a32b1aa9671aad5c86fe80",
+   "seal_sha256": null
+  }
+ }
+}

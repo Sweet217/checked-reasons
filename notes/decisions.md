@@ -930,3 +930,25 @@ overlap instead.
 
 **Status.** Built, not run. v1's freeze check prints the same failures as before the build and v2's passes all
 three layers. The engineering log (2026-12-30, study v3) gives the files, the tests and the open items.
+
+## D29. The pilot failed three planted causes, and their spares took their place (2026-12-31)
+
+**Decision.** E2E-3C, B77-3A2 and B77-3B are replaced by E2E-3C-s, B77-3A2-s and B77-3B-s, the spares written for
+them before the pilot. CORD-3A, CORD-3B and E2E-3A passed and stay.
+
+**Why.** Section 10 of the pre-registration: a cause passes when its gold-free count is at least 3 and the parse
+failures of each BASE pass are at most 5%. E2E-3C changed 2 items. The planted banking77 prompt, which holds both of
+that task's causes, made 19 of 110 replies unreadable (17.3%), so both fail although their own counts passed (63 and
+15). Cutting 32 of the 77 labels probably left the 1.5B model without the list it copies the reply format from; that
+is a guess, not tested.
+
+**Alternatives.** Replacing only B77-3A2, the likely source of the unreadable replies: rejected, because the rule does
+not say which cause to blame and picking one would be a choice made after seeing the pilot. Keeping both and relaxing
+the parse limit: rejected, the limit was fixed before the pilot, and unreadable replies are proven errors that WR
+re-asks, so keeping them would have favored the method under test.
+
+**Cost.** banking77's planted damage ceiling falls from 10.5 to about 2.3 points, so its planted row is now close to
+its natural row and it will probably have no restoration number.
+
+**What was not looked at.** No gold and no score. The spares' effect checks and predictions were written before they
+ran. The first pilot's planted records of e2e and banking77 are kept in `results/v3/pilot/replaced-2026-12-31/`.

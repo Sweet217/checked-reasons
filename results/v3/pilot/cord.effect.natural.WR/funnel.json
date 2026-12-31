@@ -1,0 +1,124 @@
+{
+ "format": "checked-reasons/repair-funnel/1",
+ "task": "cord",
+ "source": "template",
+ "items": 74,
+ "cells": 518,
+ "witnessed": 76,
+ "by_kind": {
+  "code": 69,
+  "relation": 7
+ },
+ "actions": {
+  "CLEAR": 69,
+  "DERIVE": 7
+ },
+ "outcomes": {
+  "cleared": 69,
+  "derived": 7
+ },
+ "calls": 0,
+ "changed": 76,
+ "errors_in_outputs": 0,
+ "blocks": [
+  {
+   "field": "subtotal",
+   "verdict": "bad_format",
+   "case": "number",
+   "kind": "code",
+   "action": "CLEAR",
+   "cells": 1,
+   "outcomes": {
+    "cleared": 1
+   }
+  },
+  {
+   "field": "subtotal",
+   "verdict": "not_in_input",
+   "case": "",
+   "kind": "code",
+   "action": "CLEAR",
+   "cells": 4,
+   "outcomes": {
+    "cleared": 4
+   }
+  },
+  {
+   "field": "service",
+   "verdict": "not_in_input",
+   "case": "",
+   "kind": "code",
+   "action": "CLEAR",
+   "cells": 1,
+   "outcomes": {
+    "cleared": 1
+   }
+  },
+  {
+   "field": "tax",
+   "verdict": "not_in_input",
+   "case": "",
+   "kind": "code",
+   "action": "CLEAR",
+   "cells": 8,
+   "outcomes": {
+    "cleared": 8
+   }
+  },
+  {
+   "field": "total",
+   "verdict": "cord.total_from_change",
+   "case": "",
+   "kind": "relation",
+   "action": "DERIVE",
+   "cells": 7,
+   "outcomes": {
+    "derived": 7
+   }
+  },
+  {
+   "field": "total",
+   "verdict": "not_in_input",
+   "case": "",
+   "kind": "code",
+   "action": "CLEAR",
+   "cells": 11,
+   "outcomes": {
+    "cleared": 11
+   }
+  },
+  {
+   "field": "cash",
+   "verdict": "not_in_input",
+   "case": "",
+   "kind": "code",
+   "action": "CLEAR",
+   "cells": 3,
+   "outcomes": {
+    "cleared": 3
+   }
+  },
+  {
+   "field": "change",
+   "verdict": "not_in_input",
+   "case": "",
+   "kind": "code",
+   "action": "CLEAR",
+   "cells": 6,
+   "outcomes": {
+    "cleared": 6
+   }
+  },
+  {
+   "field": "items",
+   "verdict": "not_in_input",
+   "case": "",
+   "kind": "code",
+   "action": "CLEAR",
+   "cells": 35,
+   "outcomes": {
+    "cleared": 35
+   }
+  }
+ ]
+}

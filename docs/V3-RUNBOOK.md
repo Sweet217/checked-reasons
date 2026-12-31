@@ -82,7 +82,7 @@ held-out job is refused.
    python3 -I -B scripts/build_planted_v3.py --check             # planted prompts: ok, with the three sha256
    ```
 
-   The planted system prompts' sha256 must be banking77 fbd9405a..., e2e 4831a11d... and cord 6795d0c7...
+   The planted system prompts' sha256 must be banking77 c5735af6..., e2e f5214d49... and cord 6795d0c7...
    (full values in the pre-registration, section 10).
 
 3. **The design records the pre-registration cites are committed** under `notes/results/`: the blind draft of the

@@ -1,0 +1,31 @@
+e2e.effect.natural.BASE: done
+e2e.effect.natural.WR: 129 witnessed, 128 changed, 1 re-ask calls
+e2e.effect.natural.REFLECT: 1 round(s), stop not_better, spent 46 task and 27 critic calls
+e2e.effect.natural.REFLECT.apply: done
+e2e.effect.natural.REFLECT-gate: 129 witnessed, 128 changed
+e2e.effect.planted.BASE: done
+e2e.effect.planted.WR: 124 witnessed, 123 changed, 1 re-ask calls
+e2e.effect.planted.REFLECT: 1 round(s), stop not_better, spent 44 task and 18 critic calls
+e2e.effect.planted.REFLECT.apply: done
+e2e.effect.planted.REFLECT-gate: 124 witnessed, 123 changed
+banking77.effect.natural.BASE: done
+banking77.effect.natural.WR: 35 witnessed, 10 changed, 35 re-ask calls
+banking77.effect.natural.REFLECT: 1 round(s), stop rounds, spent 48 task and 26 critic calls
+banking77.effect.natural.REFLECT.apply: done
+banking77.effect.natural.REFLECT-gate: 35 witnessed, 16 changed
+banking77.effect.planted.BASE: done
+banking77.effect.planted.WR: 64 witnessed, 47 changed, 64 re-ask calls
+banking77.effect.planted.REFLECT: 1 round(s), stop rounds, spent 48 task and 13 critic calls
+banking77.effect.planted.REFLECT.apply: done
+banking77.effect.planted.REFLECT-gate: 64 witnessed, 55 changed
+cord.effect.natural.BASE: done
+cord.effect.natural.WR: 76 witnessed, 76 changed, 0 re-ask calls
+cord.effect.natural.REFLECT: 1 round(s), stop not_better, spent 44 task and 62 critic calls
+cord.effect.natural.REFLECT.apply: done
+cord.effect.natural.REFLECT-gate: 76 witnessed, 76 changed
+cord.effect.planted.BASE: done
+cord.effect.planted.WR: 149 witnessed, 149 changed, 0 re-ask calls
+cord.effect.planted.REFLECT: 1 round(s), stop rounds, spent 40 task and 61 critic calls
+cord.effect.planted.REFLECT.apply: done
+cord.effect.planted.REFLECT-gate: 149 witnessed, 149 changed
+done: results/v3/pilot/pilot.json; planted effect check FAILED (see effect_check.json)

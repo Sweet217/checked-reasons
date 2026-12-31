@@ -1,0 +1,105 @@
+{
+ "format": "checked-reasons/heldout/1",
+ "run_id": "cord.effect.planted.REFLECT-gate",
+ "task": "cord",
+ "condition": "REFLECT-gate",
+ "variant": "planted",
+ "split": "effect",
+ "items": 74,
+ "items_sha256": "3985478e16dd96c72f9bac671af64f86bd6b821a0c8854c27108e810c3df9645",
+ "source": {
+  "kind": "repair",
+  "repair_source": "reflect",
+  "base": {
+   "run": "cord.effect.planted.BASE",
+   "path": "results/v3/pilot/cord.effect.planted.BASE/outputs_heldout.jsonl",
+   "sha256": "dcbcffeda66f8ec9b471af2e78653824b34f753fb4a71e77d78cfaac6cf9b758",
+   "seal_sha256": null
+  },
+  "wr": {
+   "run": "cord.effect.planted.WR",
+   "path": "results/v3/pilot/cord.effect.planted.WR/outputs_heldout.jsonl",
+   "sha256": "73773db3976ab95b1bdd9dccf556eb1b2249bdf73b6e71d9c6d81a803adc4c3e",
+   "seal_sha256": null
+  },
+  "reflect": {
+   "run": "cord.effect.planted.REFLECT.apply",
+   "path": "results/v3/pilot/cord.effect.planted.REFLECT.apply/outputs_heldout.jsonl",
+   "sha256": "f5f606268bb6557c3c10d3a934e34761840659a905393e17f910a59d28644a32",
+   "seal_sha256": null
+  }
+ },
+ "base": {
+  "run": "cord.effect.planted.BASE",
+  "path": "results/v3/pilot/cord.effect.planted.BASE/outputs_heldout.jsonl",
+  "sha256": "dcbcffeda66f8ec9b471af2e78653824b34f753fb4a71e77d78cfaac6cf9b758",
+  "seal_sha256": null
+ },
+ "prompt_sha8": "9cef700a",
+ "config_sha256": "23c3ca83cad3b847b7dd26a020a3c8809bc14c9a90a98f147fbbc5cd33a439b2",
+ "task_model": "qwen2.5:1.5b",
+ "outputs": {
+  "total": {
+   "filled": 380,
+   "empty": 138,
+   "errors": 0,
+   "bad_format": 0
+  },
+  "by_field": {
+   "subtotal": {
+    "filled": 72,
+    "empty": 2,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "service": {
+    "filled": 39,
+    "empty": 35,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "tax": {
+    "filled": 47,
+    "empty": 27,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "total": {
+    "filled": 65,
+    "empty": 9,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "cash": {
+    "filled": 61,
+    "empty": 13,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "change": {
+    "filled": 55,
+    "empty": 19,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "items": {
+    "filled": 41,
+    "empty": 33,
+    "errors": 0,
+    "bad_format": 0
+   }
+  }
+ },
+ "errors": 0,
+ "repair": {
+  "witnessed": 149,
+  "changed": 149,
+  "calls": 0,
+  "base_equal": true
+ },
+ "status": "finished",
+ "started": "2026-12-31T05:40:07-0600",
+ "finished": "2026-12-31T05:40:07-0600",
+ "experiment": "",
+ "pilot": true
+}

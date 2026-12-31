@@ -813,10 +813,10 @@ def test_restoration_per_cause_from_the_v3_registry(v3):
     assert vals.raw["R_REST_PLOTTED_N"] == 1
     e = rows[("E2E-3A", "WR")]
     assert (e["probed_with_v2_gold"], e["known_clear_fixable"], e["cr_may_act"]) == (True, True, True)
-    assert rows[("E2E-3C", "WR")]["restoration"] is None and rows[("E2E-3C", "WR")]["reason"]
-    assert rows[("B77-3B", "WR")]["reason"] == "not planned"
-    assert rows[("B77-3A2", "WR")]["causes_in_group"] == ["B77-3A2", "B77-3B"]
-    assert set(doc["probed_with_v2_gold"]) == set(reg["by_cause"])
+    assert rows[("E2E-3C-s", "WR")]["restoration"] is None and rows[("E2E-3C-s", "WR")]["reason"]
+    assert rows[("B77-3B-s", "WR")]["reason"] == "not planned"
+    assert rows[("B77-3A2-s", "WR")]["causes_in_group"] == ["B77-3A2-s", "B77-3B-s"]
+    assert set(doc["probed_with_v2_gold"]) == set(reg["by_cause"]) - {"B77-3B-s"}
     assert set(doc["known_clear_fixable"]) == {"E2E-3A", "CORD-3B"}
 
 

@@ -1,0 +1,100 @@
+{
+ "format": "checked-reasons/repair-plan/1",
+ "task": "e2e",
+ "variant": "planted",
+ "plan": "default",
+ "source": "template",
+ "blocks": [
+  {
+   "field": "eatType",
+   "verdict": "unanchored_label",
+   "case": "",
+   "kind": "lexical",
+   "action": "CLEAR",
+   "cells": 18
+  },
+  {
+   "field": "food",
+   "verdict": "not_in_vocabulary",
+   "case": "",
+   "kind": "code",
+   "action": "CLEAR",
+   "cells": 2
+  },
+  {
+   "field": "food",
+   "verdict": "unanchored_label",
+   "case": "",
+   "kind": "lexical",
+   "action": "CLEAR",
+   "cells": 13
+  },
+  {
+   "field": "priceRange",
+   "verdict": "not_in_vocabulary",
+   "case": "",
+   "kind": "code",
+   "action": "CLEAR",
+   "cells": 1
+  },
+  {
+   "field": "priceRange",
+   "verdict": "unanchored_label",
+   "case": "",
+   "kind": "lexical",
+   "action": "CLEAR",
+   "cells": 39
+  },
+  {
+   "field": "customerRating",
+   "verdict": "unanchored_label",
+   "case": "",
+   "kind": "lexical",
+   "action": "CLEAR",
+   "cells": 15
+  },
+  {
+   "field": "area",
+   "verdict": "unanchored_label",
+   "case": "",
+   "kind": "lexical",
+   "action": "CLEAR",
+   "cells": 10
+  },
+  {
+   "field": "familyFriendly",
+   "verdict": "unanchored_label",
+   "case": "",
+   "kind": "lexical",
+   "action": "CLEAR",
+   "cells": 23
+  },
+  {
+   "field": "near",
+   "verdict": "bad_format",
+   "case": "length",
+   "kind": "code",
+   "action": "REASK",
+   "cells": 1,
+   "rule_id": "bad_format-entity_name-01",
+   "instruction": "Answer in at most 6 words.",
+   "prompt_sha8": "f5e7b134"
+  },
+  {
+   "field": "near",
+   "verdict": "not_in_input",
+   "case": "",
+   "kind": "code",
+   "action": "CLEAR",
+   "cells": 2
+  }
+ ],
+ "sources": {
+  "base": {
+   "run": "e2e.effect.planted.BASE",
+   "path": "results/v3/pilot/e2e.effect.planted.BASE/outputs_heldout.jsonl",
+   "sha256": "0cf793ba887b2a015150a87231329b0bc1dcab0cdc70d74be36b34f189af0cd0",
+   "seal_sha256": null
+  }
+ }
+}

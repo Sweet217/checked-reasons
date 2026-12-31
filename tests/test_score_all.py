@@ -84,7 +84,7 @@ def test_planted_judgments_read_the_registry_of_the_study(tmp_path, monkeypatch)
     rd = tmp_path / "banking77.heldout.natural.WR"
     rd.mkdir()
     (rd / "manifest.json").write_text(json.dumps({"task": "banking77", "condition": "WR"}), encoding="utf-8")
-    for study, before, causes in (("v3", "planted_registry.json", ["B77-3A2", "B77-3B"]),
+    for study, before, causes in (("v3", "planted_registry.json", ["B77-3A2-s", "B77-3B-s"]),
                                   ("v1", "v3/planted_registry.json", ["B77-D1", "B77-D6"]),
                                   ("v2", "v3/planted_registry.json", ["B77-D1", "B77-D6"])):
         use_study(monkeypatch, study)
@@ -93,7 +93,7 @@ def test_planted_judgments_read_the_registry_of_the_study(tmp_path, monkeypatch)
         assert planted.REGISTRY_FILE == config.PLANTED_REGISTRY, study
         monkeypatch.setattr(planted, "REGISTRY_FILE", before)
         if study == "v3":
-            assert score_all.judge_runs([rd], cause="B77-3A2") == [{"cause": "B77-3A2"}]
+            assert score_all.judge_runs([rd], cause="B77-3A2-s") == [{"cause": "B77-3A2-s"}]
         else:
-            with pytest.raises(KeyError, match="no active planted cause 'B77-3A2'"):
-                score_all.judge_runs([rd], cause="B77-3A2")
+            with pytest.raises(KeyError, match="no active planted cause 'B77-3A2-s'"):
+                score_all.judge_runs([rd], cause="B77-3A2-s")

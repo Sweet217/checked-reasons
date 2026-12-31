@@ -1,0 +1,93 @@
+{
+ "format": "checked-reasons/heldout/1",
+ "run_id": "cord.effect.natural.WR",
+ "task": "cord",
+ "condition": "WR",
+ "variant": "natural",
+ "split": "effect",
+ "items": 74,
+ "items_sha256": "3985478e16dd96c72f9bac671af64f86bd6b821a0c8854c27108e810c3df9645",
+ "source": {
+  "kind": "repair",
+  "repair_source": "template",
+  "base": {
+   "run": "cord.effect.natural.BASE",
+   "path": "results/v3/pilot/cord.effect.natural.BASE/outputs_heldout.jsonl",
+   "sha256": "26e75b38eb7b552561dca396b7cb97ec694c6a4c44a32b1aa9671aad5c86fe80",
+   "seal_sha256": null
+  }
+ },
+ "base": {
+  "run": "cord.effect.natural.BASE",
+  "path": "results/v3/pilot/cord.effect.natural.BASE/outputs_heldout.jsonl",
+  "sha256": "26e75b38eb7b552561dca396b7cb97ec694c6a4c44a32b1aa9671aad5c86fe80",
+  "seal_sha256": null
+ },
+ "prompt_sha8": "498b6a6f",
+ "config_sha256": "843a89bb9d11f2e29bfe24b78e75b75afaa9b802fcfec5ce5f3f744be60e7b29",
+ "task_model": "qwen2.5:1.5b",
+ "outputs": {
+  "total": {
+   "filled": 297,
+   "empty": 221,
+   "errors": 0,
+   "bad_format": 0
+  },
+  "by_field": {
+   "subtotal": {
+    "filled": 69,
+    "empty": 5,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "service": {
+    "filled": 13,
+    "empty": 61,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "tax": {
+    "filled": 20,
+    "empty": 54,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "total": {
+    "filled": 62,
+    "empty": 12,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "cash": {
+    "filled": 56,
+    "empty": 18,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "change": {
+    "filled": 38,
+    "empty": 36,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "items": {
+    "filled": 39,
+    "empty": 35,
+    "errors": 0,
+    "bad_format": 0
+   }
+  }
+ },
+ "errors": 0,
+ "repair": {
+  "witnessed": 76,
+  "changed": 76,
+  "calls": 0,
+  "base_equal": true
+ },
+ "status": "finished",
+ "started": "2026-12-31T01:37:11-0600",
+ "finished": "2026-12-31T01:37:11-0600",
+ "experiment": "pilot/cord.effect.natural.WR",
+ "pilot": true
+}

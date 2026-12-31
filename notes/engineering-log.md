@@ -3189,3 +3189,16 @@ gold read and no change to v1's or v2's behaviour. It confirmed twelve minor def
   receipts in no earlier split, 85 free, 84 distinct; section 4.2's NEWMR exclusion matches section 11 and the code
   (every opened split of v1 and v2, not only the held-out ones); the all-tasks S prediction is +0.02, not +0.01;
   banking77's two causes share one restoration number on intent; section 13 names every comparison key.
+
+## 2026-12-31: the v3 pilot, and three spares swapped in
+
+The pilot ran on the effect split from 00:56 to 05:40 (`results/v3/pilot/`). It should have taken under an hour: the
+laptop's lid was closed at 01:41 and the machine slept most of the time after that (`caffeinate -i`, which the runner
+starts, does not stop a lid-close sleep). Every step finished; no step was lost.
+
+Effect check (`effect_check.json`, first run kept in `results/v3/pilot/replaced-2026-12-31/`): E2E-3A 16, B77-3A2 63,
+B77-3B 15, CORD-3A 56 and CORD-3B 59 items passed the count of 3; E2E-3C had 2 and failed. Parse failures passed
+everywhere except banking77's planted pass: 19 of 110 replies were not JSON. By the pre-registered rule E2E-3C and both
+banking77 causes were replaced by their spares (decision D29): the registry, `EFFECT_RULES` in `scripts/pilot_v3.py`,
+the planted prompts (banking77 c5735af6..., e2e f5214d49..., cord unchanged), their tests, and sections 4.3, 9, 10 and
+11 of the pre-registration.
