@@ -46,6 +46,12 @@ Some of the new items are close to old ones. Without the 157 restaurant texts wh
 study, the gain there is +14.8 (13.1 to 16.6). Without the 10 receipts that nearly copy an earlier one, it is +7.5
 (5.6 to 9.5).
 
+Does it work for a restaurant and a food that nobody had answered for? Every restaurant was given an invented name and
+every kind of food was changed to another one, with three different sets of names and foods. On average 91.1% of the
+answers were right after the repair (74.2% before it), against 90.8% with the original names. No check looks at which
+restaurant it is. A new kind of food does have to be on the list of allowed values. The sentences stayed the same, so this
+says nothing about texts written in another way (done afterward, decision D34 in [notes/decisions.md](notes/decisions.md)).
+
 How it compares, as Witnessed Repair minus the other method, on average:
 
 | Compared with | Difference | Items better / worse |
@@ -162,14 +168,15 @@ The recount reads amounts in a simpler way, so its receipt scores are about a po
 gains and the better and worse counts are the same. `CR_STUDY` picks the study; without it every script works on v1.
 
 The counts made after the opening need no model either: `scripts/posthoc_v3.py` (which answers were flagged),
-`posthoc_cards_v3.py` (restaurant texts with no mistake at all), `posthoc_gate_v3.py` (the rewrite's own values), `posthoc_constrained_v3.py score` (the schema test) and, with
+`posthoc_cards_v3.py` (restaurant texts with no mistake at all), `posthoc_new_places_v3.py score` (restaurants and foods
+that no earlier item had), `posthoc_gate_v3.py` (the rewrite's own values), `posthoc_constrained_v3.py score` (the schema test) and, with
 `CR_STUDY=v2`, `posthoc_v2_spill.py` (what one added rule changed).
 
 To run the study again, follow [docs/V3-RUNBOOK.md](docs/V3-RUNBOOK.md). It needs Ollama with qwen2.5:1.5b, which
 fills in the forms, and qwen3:8b, which judges answers and rewrites prompts for the methods compared with. Witnessed
 Repair uses only the small one. Model calls go through [gatewise](https://github.com/Sweet217/gatewise), a local
-gateway in front of Ollama that logs every call. The schema test is the exception: it was added later and calls Ollama
-directly.
+gateway in front of Ollama that logs every call. The schema test and the one with new restaurants are
+the exceptions: they were added later and call Ollama directly.
 
 ## License
 

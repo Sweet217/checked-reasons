@@ -3297,3 +3297,17 @@ skip; before, 21 of them failed in a fresh clone.
 For a plain description of the result, `scripts/posthoc_cards_v3.py` counts the restaurant texts where all eight fields
 are right: 42 of 400 in the starting output and 195 after Witnessed Repair. 153 became fully right and none of the 42 was
 lost. The count uses the same scorer as the registered score, was made after the opening, and supports no new claim.
+
+## 2027-01-01: restaurants and foods the checks had never met
+
+All 17 restaurants and seven foods of the held-out restaurant texts were already in the items used to choose the checks.
+`scripts/posthoc_new_places_v3.py` (decision D34) replaces every restaurant name and every kind of food, in the text, the
+allowed values and the right answers, and asks the same model again. Three sets of names and foods, 399 texts each, about 5
+minutes a set. Right answers after the checks: 90.8, 91.3 and 91.2, and 90.8 with the original names.
+
+Three things went wrong on the way. The first list had Thai food, which two E2E texts also have. The run was stopped during
+the control, before any swapped text, and Thai became Vietnamese. The first scoring script was going to stop on an answer
+that calls for a second request, which every set has once (a landmark name over the word limit). It is now left as it was
+and counts as wrong. And the first full version was too easy: it left the landmark Raja Indian Cuisine alone while Indian was
+taken off the list of foods, so one kind of mistake could not survive. That version gave 91.8. The landmark now changes with the
+food, the 185 texts of each set that name it were run again, and both versions are kept.

@@ -1,0 +1,127 @@
+{
+ "format": "checked-reasons/posthoc/1",
+ "study": "v3",
+ "note": "notes/decisions.md D34; not pre-registered; no claim",
+ "control": {
+  "n": 20,
+  "same_as_base": 20
+ },
+ "sets": {
+  "1": {
+   "changed_by_checks": {
+    "code": 77,
+    "lexical": 523,
+    "relation": 0,
+    "left_reask": 1
+   },
+   "texts": 399,
+   "answers": 3192,
+   "right": {
+    "BASE": 2361,
+    "WR": 2914
+   },
+   "right_pct": {
+    "BASE": 73.96616541353383,
+    "WR": 91.29072681704261
+   },
+   "all_right": {
+    "BASE": 39,
+    "WR": 197
+   },
+   "right_answers_lost": 8,
+   "diff": 17.324561403508774,
+   "lo": 15.977443609022558,
+   "hi": 18.671679197994987,
+   "better": 301,
+   "worse": 2
+  },
+  "2": {
+   "changed_by_checks": {
+    "code": 64,
+    "lexical": 540,
+    "relation": 0,
+    "left_reask": 1
+   },
+   "texts": 399,
+   "answers": 3192,
+   "right": {
+    "BASE": 2376,
+    "WR": 2937
+   },
+   "right_pct": {
+    "BASE": 74.43609022556392,
+    "WR": 92.01127819548873
+   },
+   "all_right": {
+    "BASE": 44,
+    "WR": 209
+   },
+   "right_answers_lost": 8,
+   "diff": 17.575187969924812,
+   "lo": 16.196741854636592,
+   "hi": 18.953634085213032,
+   "better": 300,
+   "worse": 2
+  },
+  "3": {
+   "changed_by_checks": {
+    "code": 59,
+    "lexical": 533,
+    "relation": 0,
+    "left_reask": 1
+   },
+   "texts": 399,
+   "answers": 3192,
+   "right": {
+    "BASE": 2386,
+    "WR": 2936
+   },
+   "right_pct": {
+    "BASE": 74.74937343358395,
+    "WR": 91.97994987468671
+   },
+   "all_right": {
+    "BASE": 44,
+    "WR": 211
+   },
+   "right_answers_lost": 8,
+   "diff": 17.23057644110276,
+   "lo": 15.88345864661654,
+   "hi": 18.609805764411018,
+   "better": 298,
+   "worse": 2
+  }
+ },
+ "left_out": 1,
+ "original_names": {
+  "texts": 399,
+  "answers": 3192,
+  "right": {
+   "BASE": 2364,
+   "WR": 2897
+  },
+  "right_pct": {
+   "BASE": 74.06015037593986,
+   "WR": 90.75814536340852
+  },
+  "all_right": {
+   "BASE": 42,
+   "WR": 195
+  },
+  "right_answers_lost": 8,
+  "diff": 16.69799498746867,
+  "lo": 15.413533834586465,
+  "hi": 18.01378446115288,
+  "better": 299,
+  "worse": 2
+ },
+ "all_sets": {
+  "answers": 9576,
+  "right_pct": {
+   "BASE": 74.38387635756057,
+   "WR": 91.76065162907268
+  },
+  "better": 899,
+  "worse": 6
+ }
+}

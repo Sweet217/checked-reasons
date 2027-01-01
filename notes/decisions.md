@@ -1033,3 +1033,51 @@ values are WR's. Without this count the text cannot say what the rewrite is wort
 
 **Result.** `results/v3/posthoc/gate_parts.json`: +2.0 points (1.4 to 2.7), 94 better, 0 worse. WR minus it: +7.1 (6.2 to 8.0),
 336 better, 11 worse. It was computed after the results were known, so it describes these items and predicts nothing.
+
+## D34. Restaurants and foods that no earlier item had, added after the opening (2027-01-01)
+
+**Decision.** Run BASE and the checks once more on v3's held-out restaurant texts, natural prompt, with every restaurant
+renamed and every kind of food changed to another one. Written before its first call. Not in the pre-registration, no claim,
+and reported whatever it shows.
+
+**Why.** The held-out texts are new, but the repository's E2E data has 30 restaurants and seven kinds of food, and all of those in the
+held-out texts were already in the items used to choose the checks. So the study cannot say what happens with a place nobody
+looked at before, and that is the first thing a reader asks.
+
+**What it is.** `scripts/posthoc_new_places_v3.py` holds a fixed list of invented names and of new foods (in the first set Mexican, Greek,
+street food, Vietnamese, Korean, Spanish, Turkish). It changes the text, the allowed values and the right answers in the same way
+and nothing else: same model, same prompt around the list, same checks, same scorer. None of the new names or foods is in any
+of the 8,992 E2E texts in the repository's data (Thai was first on the list and was replaced before any swapped text ran, because two texts have it). The landmarks keep their names, except for the food word in Raja Indian Cuisine (see below). One text (test-1283) is left out: its right
+answer is English food, and the text only says "British Pounds". A control repeats 20 original requests.
+
+**What is read.** The share of right answers before and after the checks, on the swapped texts and on the same texts before
+the swap.
+
+**Three sets.** While the first set was still running, and before anything was scored, two more sets of names and foods were
+added to the script, so that the result does not hang on one choice of names. Every set is run once and all three are
+reported, with their average.
+
+**Expected.** About the same as before, because no check looks at which restaurant it is: they read the list of allowed
+values and the words of the text.
+
+**Known limit, before the run.** The sentences are the same ones, so this tests new places and foods and not a new way of
+writing.
+
+**One answer is left alone.** In each set one landmark name is over the word limit, which calls for a second request. The
+script makes no second request and keeps the answer, which counts as wrong. In the study the second request for the same text
+(test-0702) gave the right name, so this counts against the new sets, by one answer in each.
+
+**First version, and why it was run again.** In the first version the landmarks kept their names. It gave 91.3, 92.0 and 92.0,
+91.8 on average, against 90.8 with the original names. A review of the raw replies found that the extra point came from the
+swap. A landmark called Raja Indian Cuisine is in 185 of the 399 texts. With the original names the model makes up "Indian" as
+the food in some of them, and the word check lets it pass because the word is in the landmark. Once Indian was off the list
+that mistake could not stay, so the swapped task was easier. Without the food field the average was 90.7 both before and after
+the swap. In the second version the landmark changes with the food (Raja Korean Cuisine, and so on), which keeps the trap. It
+was decided before its first call, and it is the one reported. The replies to texts without that landmark are the same
+requests, so they are carried over. The first version's outputs are in `landmark_kept/`.
+
+**Result.** `results/v3/posthoc/new_places/score.json`. Right answers before and after the checks: 74.0 and 90.8 in the first
+set, 74.2 and 91.3 in the second, 74.5 and 91.2 in the third, 74.2 and 91.1 on average. With the original names the same 399
+texts give 74.1 and 90.8. In each set about 300 texts got better and 2 got worse. All 20 control requests gave the sealed
+outputs. A second count with separate code, which reads the raw replies, gives 90.7, 91.1 and 91.2. The result came out as
+expected: about the same as with the original names.

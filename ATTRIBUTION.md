@@ -53,6 +53,8 @@ the data, as the licenses state.
   cleaned version), https://aclanthology.org/W19-8652/
 - Modifications: the human-written text (`ref`) is the input; the meaning representation (`mr`) is parsed into
   eight fields and kept apart as the reference.
+- Changed texts: `results/v3/posthoc/new_places/` holds 399 test texts in which the restaurant names and the kinds of
+  food were replaced by others (decision D34). They are shared under the same license.
 
 ## Banking77 (task `banking77`)
 
