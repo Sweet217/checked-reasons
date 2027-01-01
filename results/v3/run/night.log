@@ -1,0 +1,107 @@
+study v3 has no room gate: every natural arm is planned
+night 2026-12-31: 46 jobs, gateway http://localhost:8100, stop at none
+run  smoke (S, tier 1)
+e2e.smoke.natural.v0: 10 items, 0 errors, 0 not JSON, 10 cached, 0.07 s
+banking77.smoke.natural.v0: 10 items, 0 errors, 0 not JSON, 10 cached, 0.0 s
+cord.smoke.natural.v0: 10 items, 0 errors, 0 not JSON, 10 cached, 0.0 s
+e2e.smoke.planted.v0: 10 items, 0 errors, 0 not JSON, 10 cached, 0.0 s
+cord.smoke.planted.v0: 10 items, 0 errors, 0 not JSON, 10 cached, 0.0 s
+e2e: smoke items whose value changed, planted vs natural prompt: {'name': 0, 'eatType': 0, 'food': 0, 'priceRange': 1, 'customerRating': 3, 'area': 0, 'familyFriendly': 0, 'near': 0}
+cord: smoke items whose value changed, planted vs natural prompt: {'subtotal': 1, 'service': 10, 'tax': 8, 'total': 1, 'cash': 2, 'change': 6, 'items': 0}
+done: 5 passes in /Users/gvb/job-applications/checked-reasons/results/v3/runs/smoke
+run  A0 (A0, tier 1)
+e2e.fold1.natural.v0: 72 items, 0 errors, 0 not JSON, 0 cached, 56.74 s
+e2e.fold1.planted.v0: 72 items, 0 errors, 0 not JSON, 0 cached, 54.12 s
+banking77.fold1.natural.v0: 120 items, 0 errors, 1 not JSON, 0 cached, 51.48 s
+cord.fold1.natural.v0: 72 items, 0 errors, 0 not JSON, 0 cached, 60.33 s
+cord.fold1.planted.v0: 72 items, 0 errors, 0 not JSON, 0 cached, 72.53 s
+e2e.fold2.natural.v0: 72 items, 0 errors, 0 not JSON, 0 cached, 65.63 s
+e2e.fold2.planted.v0: 72 items, 0 errors, 0 not JSON, 0 cached, 61.33 s
+banking77.fold2.natural.v0: 120 items, 0 errors, 0 not JSON, 0 cached, 49.12 s
+cord.fold2.natural.v0: 72 items, 0 errors, 0 not JSON, 0 cached, 54.65 s
+cord.fold2.planted.v0: 72 items, 0 errors, 0 not JSON, 0 cached, 58.99 s
+r0: 99 repeats, 0 raw flips, 0 parsed flips, 0 errors
+done: 10 passes in /Users/gvb/job-applications/checked-reasons/results/v3/runs/A0
+run  A1 (A1, tier 1)
+e2e fold1 natural: 72 items
+  e2e fold1 natural: 200/576 critiques
+  e2e fold1 natural: 400/576 critiques
+  e2e fold1 natural: 576/576 critiques
+e2e fold1 planted: 72 items
+  e2e fold1 planted: 200/576 critiques
+  e2e fold1 planted: 400/576 critiques
+  e2e fold1 planted: 576/576 critiques
+e2e fold2 natural: 72 items
+  e2e fold2 natural: 200/576 critiques
+  e2e fold2 natural: 400/576 critiques
+  e2e fold2 natural: 576/576 critiques
+e2e fold2 planted: 72 items
+  e2e fold2 planted: 200/576 critiques
+  e2e fold2 planted: 400/576 critiques
+  e2e fold2 planted: 576/576 critiques
+banking77 fold1 natural: 120 items
+  banking77 fold1 natural: 200/240 critiques
+  banking77 fold1 natural: 240/240 critiques
+banking77 fold2 natural: 120 items
+  banking77 fold2 natural: 200/240 critiques
+  banking77 fold2 natural: 240/240 critiques
+cord fold1 natural: 72 items
+  cord fold1 natural: 200/504 critiques
+  cord fold1 natural: 400/504 critiques
+  cord fold1 natural: 504/504 critiques
+cord fold1 planted: 72 items
+  cord fold1 planted: 200/504 critiques
+  cord fold1 planted: 400/504 critiques
+  cord fold1 planted: 504/504 critiques
+cord fold2 natural: 72 items
+  cord fold2 natural: 200/504 critiques
+  cord fold2 natural: 400/504 critiques
+  cord fold2 natural: 504/504 critiques
+cord fold2 planted: 72 items
+  cord fold2 planted: 200/504 critiques
+  cord fold2 planted: 400/504 critiques
+  cord fold2 planted: 504/504 critiques
+run  e2e.heldout.natural.BASE (H0, tier 1)
+run  e2e.heldout.planted.BASE (H0, tier 1)
+run  banking77.heldout.natural.BASE (H0, tier 1)
+run  cord.heldout.natural.BASE (H0, tier 1)
+run  cord.heldout.planted.BASE (H0, tier 1)
+run  e2e.heldout.natural.WR (H, tier 1)
+run  e2e.heldout.planted.WR (H, tier 1)
+run  banking77.heldout.natural.WR (H, tier 1)
+run  cord.heldout.natural.WR (H, tier 1)
+run  cord.heldout.planted.WR (H, tier 1)
+run  e2e.fold1.natural.REFLECT (H, tier 1)
+run  e2e.fold1.planted.REFLECT (H, tier 1)
+run  banking77.fold1.natural.REFLECT (H, tier 1)
+run  cord.fold1.natural.REFLECT (H, tier 1)
+run  cord.fold1.planted.REFLECT (H, tier 1)
+run  e2e.fold2.natural.REFLECT (H, tier 1)
+run  e2e.fold2.planted.REFLECT (H, tier 1)
+run  banking77.fold2.natural.REFLECT (H, tier 1)
+run  cord.fold2.natural.REFLECT (H, tier 1)
+run  cord.fold2.planted.REFLECT (H, tier 1)
+run  e2e.fold1.natural.REFLECT.heldout (H, tier 1)
+run  e2e.fold1.planted.REFLECT.heldout (H, tier 1)
+run  banking77.fold1.natural.REFLECT.heldout (H, tier 1)
+run  cord.fold1.natural.REFLECT.heldout (H, tier 1)
+run  cord.fold1.planted.REFLECT.heldout (H, tier 1)
+run  e2e.fold2.natural.REFLECT.heldout (H, tier 1)
+run  e2e.fold2.planted.REFLECT.heldout (H, tier 1)
+run  banking77.fold2.natural.REFLECT.heldout (H, tier 1)
+run  cord.fold2.natural.REFLECT.heldout (H, tier 1)
+run  cord.fold2.planted.REFLECT.heldout (H, tier 1)
+run  e2e.fold1.natural.REFLECT-gate.heldout (G, tier 1)
+run  e2e.fold1.planted.REFLECT-gate.heldout (G, tier 1)
+run  banking77.fold1.natural.REFLECT-gate.heldout (G, tier 1)
+run  cord.fold1.natural.REFLECT-gate.heldout (G, tier 1)
+run  cord.fold1.planted.REFLECT-gate.heldout (G, tier 1)
+run  e2e.fold2.natural.REFLECT-gate.heldout (G, tier 1)
+run  e2e.fold2.planted.REFLECT-gate.heldout (G, tier 1)
+run  banking77.fold2.natural.REFLECT-gate.heldout (G, tier 1)
+run  cord.fold2.natural.REFLECT-gate.heldout (G, tier 1)
+run  cord.fold2.planted.REFLECT-gate.heldout (G, tier 1)
+run  dev_seal (seal, tier 1)
+run  dev_opening (seal, tier 1)
+held-out seal written: 30 runs, 30 expected
+done: {'done': 46} (state in /Users/gvb/job-applications/checked-reasons/results/v3/night/2026-12-31/queue.json)

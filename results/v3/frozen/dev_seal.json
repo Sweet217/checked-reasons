@@ -1,0 +1,28 @@
+{
+ "stage": "dev",
+ "sealed_at": "2027-01-01T01:54:03Z",
+ "runs": {
+  "banking77.fold1.natural.REFLECT": "1e89178b8c41ae654245fca41590ee65c305f5b77ab36447e95d4e408233f28e",
+  "banking77.fold2.natural.REFLECT": "8efc4092feceb22354da467078481e80933f49acf8e0735edbadaa90dae46954",
+  "cord.fold1.natural.REFLECT": "256201d430fa9a526ec7754076a028ec96ec9418b27ee096248fbd2648f95067",
+  "cord.fold1.planted.REFLECT": "92bae48e9fcaf480b5ef09403534106ae8a1809a451c2afb91831844a5ffb0ff",
+  "cord.fold2.natural.REFLECT": "c0e04ed8b2b3491ed44083b1211ef9619cd2194d1ae698450b7f66ff2acef8f0",
+  "cord.fold2.planted.REFLECT": "0161632dbd625f4c9c8e343b5cd5e818ee6e00cb7cf98b4f1be05ef046ea9001",
+  "e2e.fold1.natural.REFLECT": "5c023f4a42ad654fe56c38edde85c96dc14cde5d1edfd449cdff25dad0179cd9",
+  "e2e.fold1.planted.REFLECT": "9197a8636a186fd4db8c162e449e4abcec0e2d9011717d17f3f81b714bd8a29b",
+  "e2e.fold2.natural.REFLECT": "fa403dbd252590bf2eb0ee96ca51305519d49315e714a2cd51b02fe5eb0915ec",
+  "e2e.fold2.planted.REFLECT": "7de92a62eebd4140dbbdb735a1363c1f1e565f7e04eca7cfff26590c9f8d9902"
+ },
+ "expected": [],
+ "freezes": {
+  "F1": "43a91c294dabe12986f0b559d8a615a25cdba8c7316273b654b7527c0266ac9f",
+  "F2": "e1eaccf965f6a772a5bb79a0c76043c3527d04d236fbc7a34d24e862400cf072",
+  "F3": "aa62b6a3a217fe6abd577bd0122c1e384c7fffa891a5e62a0c09d1993c279019"
+ },
+ "call_log": {
+  "path": "results/v3/calls/v3.jsonl",
+  "present": true,
+  "log_bytes": 56901574,
+  "log_sha256": "3cbb98268bed7c132c6d913936150085ff633b5fb28b2a44b358da3b4bf2aa1c"
+ }
+}

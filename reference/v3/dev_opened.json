@@ -1,0 +1,51 @@
+{
+ "format": "checked-reasons/opening/1",
+ "kind": "dev",
+ "study": "v3",
+ "splits_file": "data/splits_v3.json",
+ "opened_at": "2027-01-01T01:54:04Z",
+ "tasks": {
+  "banking77": {
+   "splits": [
+    "fold1",
+    "fold2"
+   ],
+   "ids": 240,
+   "ids_sha256": "87f6775546c04cd8eabb70d0a68842aacfb5d07b37f4e4cb298489bbd1f7b3b8",
+   "reference_sha256": "e44a06a996bbba602ddb0bde55ca0fd8037bbe50c8b26a4c96ec8476704e0578"
+  },
+  "cord": {
+   "splits": [
+    "fold1",
+    "fold2"
+   ],
+   "ids": 144,
+   "ids_sha256": "6bae36bcd2d57462d0c0e77fc6597eba4037ed28a13543e9c60c26989439e9c5",
+   "reference_sha256": "2ca9b0de9d3401253694d921460c58d2de5cbe2e44199020aa7be8c6d0af11ad"
+  },
+  "e2e": {
+   "splits": [
+    "fold1",
+    "fold2"
+   ],
+   "ids": 144,
+   "ids_sha256": "816da06702e807741799dbb67ee8d54c465435c579e8f18f506f7a62265bc0b7",
+   "reference_sha256": "84e0297131d4edbd3f03811c51f6a9821de60a63d4ea7ae610653c56278add8e"
+  }
+ },
+ "freezes": {
+  "F1": "43a91c294dabe12986f0b559d8a615a25cdba8c7316273b654b7527c0266ac9f",
+  "F2": "e1eaccf965f6a772a5bb79a0c76043c3527d04d236fbc7a34d24e862400cf072",
+  "F3": "aa62b6a3a217fe6abd577bd0122c1e384c7fffa891a5e62a0c09d1993c279019"
+ },
+ "checks": [
+  "written once",
+  "F1 reference and splits hashes",
+  "reference files present",
+  "dev stage seal verifies"
+ ],
+ "stage_seal": {
+  "file": "dev_seal.json",
+  "sha256": "41bb3cbbc0039ee244e136dbc16fab8b08d585f68382295dc7e673dd329a93f9"
+ }
+}
