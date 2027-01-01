@@ -3291,3 +3291,9 @@ The scoring of the constrained decoding run now also counts the answers that had
 rest of `score.json` is the same as before. The list of printed numbers leaves out the minus sign, which made one right
 answer impossible to write (D32 has the details). Without the built data in the checkout, the tests that need it now
 skip; before, 21 of them failed in a fresh clone.
+
+## 2027-01-01: restaurant texts with no mistake at all
+
+For a plain description of the result, `scripts/posthoc_cards_v3.py` counts the restaurant texts where all eight fields
+are right: 42 of 400 in the starting output and 195 after Witnessed Repair. 153 became fully right and none of the 42 was
+lost. The count uses the same scorer as the registered score, was made after the opening, and supports no new claim.

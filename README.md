@@ -37,6 +37,8 @@ repairs of the third study took 174 extra calls to the small model.
 | Receipts (cord) | 70.7 | 78.2 | +7.5 (5.6 to 9.4) | 38 / 0 |
 | **Average** | 57.9 | 67.0 | **+9.1 (8.2 to 10.0)** | **356 / 2** |
 
+Restaurant texts with all eight fields right went from 42 of 400 to 195, and none of the 42 was lost (counted afterward).
+
 The rules, the comparisons and the predictions were written down before the run
 ([notes/v3-preregistration.md](notes/v3-preregistration.md)), and the held-out answers were opened once.
 
@@ -160,7 +162,7 @@ The recount reads amounts in a simpler way, so its receipt scores are about a po
 gains and the better and worse counts are the same. `CR_STUDY` picks the study; without it every script works on v1.
 
 The counts made after the opening need no model either: `scripts/posthoc_v3.py` (which answers were flagged),
-`posthoc_gate_v3.py` (the rewrite's own values), `posthoc_constrained_v3.py score` (the schema test) and, with
+`posthoc_cards_v3.py` (restaurant texts with no mistake at all), `posthoc_gate_v3.py` (the rewrite's own values), `posthoc_constrained_v3.py score` (the schema test) and, with
 `CR_STUDY=v2`, `posthoc_v2_spill.py` (what one added rule changed).
 
 To run the study again, follow [docs/V3-RUNBOOK.md](docs/V3-RUNBOOK.md). It needs Ollama with qwen2.5:1.5b, which

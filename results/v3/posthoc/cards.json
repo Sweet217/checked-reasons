@@ -1,0 +1,15 @@
+{
+ "format": "checked-reasons/posthoc/1",
+ "study": "v3",
+ "note": "made after the held-out opening; not pre-registered; no claim",
+ "task": "e2e",
+ "variant": "natural",
+ "items": 400,
+ "fields": 8,
+ "all_right": {
+  "BASE": 42,
+  "WR": 195
+ },
+ "became_all_right": 153,
+ "no_longer_all_right": 0
+}
