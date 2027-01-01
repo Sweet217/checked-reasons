@@ -1,0 +1,81 @@
+{
+ "format": "checked-reasons/heldout/1",
+ "run_id": "banking77.fold2.natural.REFLECT-gate.heldout",
+ "task": "banking77",
+ "condition": "REFLECT-gate",
+ "variant": "natural",
+ "split": "heldout",
+ "items": 600,
+ "items_sha256": "84bce6ef6454c7e45dd500395359067f9fbc0e3e56f4fda66b3a5e56f2d29410",
+ "source": {
+  "kind": "repair",
+  "repair_source": "reflect",
+  "base": {
+   "run": "banking77.heldout.natural.BASE",
+   "path": "results/v3/runs/banking77.heldout.natural.BASE/outputs_heldout.jsonl",
+   "sha256": "ecf0484241ec22e63bbb38706221e2a0f7de60b544b9683b7b7c1b594a56196e",
+   "seal_sha256": "e5f243416eb5d6222fddb957fa775b77abe91375557742e8496ce5e8fb671a39"
+  },
+  "wr": {
+   "run": "banking77.heldout.natural.WR",
+   "path": "results/v3/runs/banking77.heldout.natural.WR/outputs_heldout.jsonl",
+   "sha256": "794edb9c6a8555b0c341dbf704e3a4ee7b5418a92128a8554db55a7ff95e12c7",
+   "seal_sha256": "7d89c7a687b544611aff1d5d222e795476570d066037b4e6764b6da0dd6e44d4"
+  },
+  "reflect": {
+   "run": "banking77.fold2.natural.REFLECT.heldout",
+   "path": "results/v3/runs/banking77.fold2.natural.REFLECT.heldout/outputs_heldout.jsonl",
+   "sha256": "7df76f8695b7ccba5faf0127bcf7456c7724187740b00dfd6c64fc0626a08d92",
+   "seal_sha256": "41b3b6c416224732df1550143c3d03e1430e15fded0b28c5e2dd4a22c702cd84"
+  }
+ },
+ "base": {
+  "run": "banking77.heldout.natural.BASE",
+  "path": "results/v3/runs/banking77.heldout.natural.BASE/outputs_heldout.jsonl",
+  "sha256": "ecf0484241ec22e63bbb38706221e2a0f7de60b544b9683b7b7c1b594a56196e",
+  "seal_sha256": "e5f243416eb5d6222fddb957fa775b77abe91375557742e8496ce5e8fb671a39"
+ },
+ "prompt_sha8": "d8c49656",
+ "config_sha256": "23c3ca83cad3b847b7dd26a020a3c8809bc14c9a90a98f147fbbc5cd33a439b2",
+ "task_model": "qwen2.5:1.5b",
+ "outputs": {
+  "total": {
+   "filled": 1200,
+   "empty": 0,
+   "errors": 0,
+   "bad_format": 5
+  },
+  "by_field": {
+   "intent": {
+    "filled": 600,
+    "empty": 0,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "evidence": {
+    "filled": 600,
+    "empty": 0,
+    "errors": 0,
+    "bad_format": 5
+   }
+  }
+ },
+ "errors": 0,
+ "repair": {
+  "witnessed": 172,
+  "changed": 133,
+  "calls": 0,
+  "base_equal": true
+ },
+ "status": "finished",
+ "started": "2026-12-31T19:54:02-0600",
+ "finished": "2026-12-31T19:54:02-0600",
+ "experiment": "",
+ "overrides": {
+  "REPAIR_SOURCE": "reflect"
+ },
+ "fold": "fold2",
+ "reflect_run": "banking77.fold2.natural.REFLECT.heldout",
+ "subsample": 0,
+ "night_started": "2026-12-31T19:54:02-0600"
+}

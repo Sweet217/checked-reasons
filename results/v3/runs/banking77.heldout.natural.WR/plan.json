@@ -1,0 +1,72 @@
+{
+ "format": "checked-reasons/repair-plan/1",
+ "task": "banking77",
+ "variant": "natural",
+ "plan": "default",
+ "source": "template",
+ "blocks": [
+  {
+   "field": "intent",
+   "verdict": "bad_format",
+   "case": "reply",
+   "kind": "code",
+   "action": "REASK",
+   "cells": 1,
+   "rule_id": "bad_format-label-01",
+   "instruction": "Return only the JSON object, on one line, with the keys given.",
+   "prompt_sha8": "6dd4655b"
+  },
+  {
+   "field": "intent",
+   "verdict": "not_in_vocabulary",
+   "case": "",
+   "kind": "code",
+   "action": "REASK",
+   "cells": 56,
+   "rule_id": "not_in_vocabulary-label-01",
+   "instruction": "Answer with exactly one of these values, copied exactly: activate_my_card; age_limit; apple_pay_or_google_pay; atm_support; automatic_top_up; balance_not_updated_after_bank_transfer; balance_not_updated_after_cheque_or_cash_deposit; beneficiary_not_allowed; cancel_transfer; card_about_to_expire; card_acceptance; card_arrival; card_delivery_estimate; card_linking; card_not_working; card_payment_fee_charged; card_payment_not_recognised; card_payment_wrong_exchange_rate; card_swallowed; cash_withdrawal_charge; cash_withdrawal_not_recognised; change_pin; compromised_card; contactless_not_working; country_support; declined_card_payment; declined_cash_withdrawal; declined_transfer; direct_debit_payment_not_recognised; disposable_card_limits; edit_personal_details; exchange_charge; exchange_rate; exchange_via_app; extra_charge_on_statement; failed_transfer; fiat_currency_support; get_disposable_virtual_card; get_physical_card; getting_spare_card; getting_virtual_card; lost_or_stolen_card; lost_or_stolen_phone; order_physical_card; passcode_forgotten; pending_card_payment; pending_cash_withdrawal; pending_top_up; pending_transfer; pin_blocked; receiving_money; Refund_not_showing_up; request_refund; reverted_card_payment?; supported_cards_and_currencies; terminate_account; top_up_by_bank_transfer_charge; top_up_by_card_charge; top_up_by_cash_or_cheque; top_up_failed; top_up_limits; top_up_reverted; topping_up_by_card; transaction_charged_twice; transfer_fee_charged; transfer_into_account; transfer_not_received_by_recipient; transfer_timing; unable_to_verify_identity; verify_my_identity; verify_source_of_funds; verify_top_up; virtual_card_not_working; visa_or_mastercard; why_verify_identity; wrong_amount_of_cash_received; wrong_exchange_rate_for_cash_withdrawal.",
+   "prompt_sha8": "753ca0ac"
+  },
+  {
+   "field": "evidence",
+   "verdict": "bad_format",
+   "case": "length",
+   "kind": "code",
+   "action": "REASK",
+   "cells": 7,
+   "rule_id": "bad_format-short_span-01",
+   "instruction": "Answer in at most 20 words.",
+   "prompt_sha8": "0e5e58a6"
+  },
+  {
+   "field": "evidence",
+   "verdict": "bad_format",
+   "case": "reply",
+   "kind": "code",
+   "action": "REASK",
+   "cells": 1,
+   "rule_id": "bad_format-short_span-01",
+   "instruction": "Return only the JSON object, on one line, with the keys given.",
+   "prompt_sha8": "8895a4f2"
+  },
+  {
+   "field": "evidence",
+   "verdict": "not_in_input",
+   "case": "",
+   "kind": "code",
+   "action": "REASK",
+   "cells": 107,
+   "rule_id": "not_in_input-short_span-01",
+   "instruction": "Give only what the input states for Evidence. Do not infer it, guess it or complete it from general knowledge.",
+   "prompt_sha8": "f166316e"
+  }
+ ],
+ "sources": {
+  "base": {
+   "run": "banking77.heldout.natural.BASE",
+   "path": "results/v3/runs/banking77.heldout.natural.BASE/outputs_heldout.jsonl",
+   "sha256": "ecf0484241ec22e63bbb38706221e2a0f7de60b544b9683b7b7c1b594a56196e",
+   "seal_sha256": "e5f243416eb5d6222fddb957fa775b77abe91375557742e8496ce5e8fb671a39"
+  }
+ }
+}

@@ -1,0 +1,719 @@
+{
+ "format": "checked-reasons/night/1",
+ "night": "2026-12-31",
+ "started": "2026-12-31T15:54:04-0600",
+ "jobs": {
+  "smoke": {
+   "tier": 1,
+   "block": "S",
+   "kind": "smoke",
+   "status": "done",
+   "started": "2026-12-31T15:54:04-0600",
+   "parse_fail_share": 0.0,
+   "answers_logged": 50,
+   "finished": "2026-12-31T15:54:04-0600",
+   "seconds": 0.2
+  },
+  "A0": {
+   "tier": 1,
+   "block": "A0",
+   "kind": "passes",
+   "status": "done",
+   "started": "2026-12-31T15:54:04-0600",
+   "finished": "2026-12-31T16:04:57-0600",
+   "seconds": 652.6
+  },
+  "A1": {
+   "tier": 1,
+   "block": "A1",
+   "kind": "judges",
+   "status": "done",
+   "started": "2026-12-31T16:04:57-0600",
+   "manifest_finished": "2026-12-31T17:59:19-0600",
+   "finished": "2026-12-31T17:59:19-0600",
+   "seconds": 6862.0
+  },
+  "e2e.heldout.natural.BASE": {
+   "tier": 1,
+   "block": "H0",
+   "kind": "fixed",
+   "status": "done",
+   "started": "2026-12-31T17:59:19-0600",
+   "seal": {
+    "final_prompt": "442f0e156474",
+    "calls": 398
+   },
+   "finished": "2026-12-31T18:04:39-0600",
+   "seconds": 320.3
+  },
+  "e2e.heldout.planted.BASE": {
+   "tier": 1,
+   "block": "H0",
+   "kind": "fixed",
+   "status": "done",
+   "started": "2026-12-31T18:04:39-0600",
+   "seal": {
+    "final_prompt": "0d155dc445d8",
+    "calls": 398
+   },
+   "finished": "2026-12-31T18:09:57-0600",
+   "seconds": 317.6
+  },
+  "banking77.heldout.natural.BASE": {
+   "tier": 1,
+   "block": "H0",
+   "kind": "fixed",
+   "status": "done",
+   "started": "2026-12-31T18:09:57-0600",
+   "seal": {
+    "final_prompt": "e283fabf85ac",
+    "calls": 600
+   },
+   "finished": "2026-12-31T18:14:09-0600",
+   "seconds": 252.1
+  },
+  "cord.heldout.natural.BASE": {
+   "tier": 1,
+   "block": "H0",
+   "kind": "fixed",
+   "status": "done",
+   "started": "2026-12-31T18:14:09-0600",
+   "seal": {
+    "final_prompt": "2950f6e04e98",
+    "calls": 84
+   },
+   "finished": "2026-12-31T18:15:14-0600",
+   "seconds": 65.1
+  },
+  "cord.heldout.planted.BASE": {
+   "tier": 1,
+   "block": "H0",
+   "kind": "fixed",
+   "status": "done",
+   "started": "2026-12-31T18:15:14-0600",
+   "seal": {
+    "final_prompt": "7bd55f8ddcca",
+    "calls": 84
+   },
+   "finished": "2026-12-31T18:16:25-0600",
+   "seconds": 71.3
+  },
+  "e2e.heldout.natural.WR": {
+   "tier": 1,
+   "block": "H",
+   "kind": "repair_fixed",
+   "status": "done",
+   "started": "2026-12-31T18:16:25-0600",
+   "witnessed": 581,
+   "changed": 581,
+   "calls": 1,
+   "base_sha256": "c690676eafc6",
+   "seal": {
+    "final_prompt": "442f0e156474",
+    "calls": 1
+   },
+   "finished": "2026-12-31T18:16:26-0600",
+   "seconds": 1.1
+  },
+  "e2e.heldout.planted.WR": {
+   "tier": 1,
+   "block": "H",
+   "kind": "repair_fixed",
+   "status": "done",
+   "started": "2026-12-31T18:16:26-0600",
+   "witnessed": 584,
+   "changed": 584,
+   "calls": 1,
+   "base_sha256": "0dfbce878b28",
+   "seal": {
+    "final_prompt": "0d155dc445d8",
+    "calls": 1
+   },
+   "finished": "2026-12-31T18:16:27-0600",
+   "seconds": 1.1
+  },
+  "banking77.heldout.natural.WR": {
+   "tier": 1,
+   "block": "H",
+   "kind": "repair_fixed",
+   "status": "done",
+   "started": "2026-12-31T18:16:27-0600",
+   "witnessed": 172,
+   "changed": 80,
+   "calls": 172,
+   "base_sha256": "ecf0484241ec",
+   "seal": {
+    "final_prompt": "e283fabf85ac",
+    "calls": 172
+   },
+   "finished": "2026-12-31T18:17:40-0600",
+   "seconds": 73.0
+  },
+  "cord.heldout.natural.WR": {
+   "tier": 1,
+   "block": "H",
+   "kind": "repair_fixed",
+   "status": "done",
+   "started": "2026-12-31T18:17:40-0600",
+   "witnessed": 71,
+   "changed": 71,
+   "calls": 0,
+   "base_sha256": "34e5404ddb9f",
+   "seal": {
+    "final_prompt": "2950f6e04e98",
+    "calls": 0
+   },
+   "finished": "2026-12-31T18:17:41-0600",
+   "seconds": 0.2
+  },
+  "cord.heldout.planted.WR": {
+   "tier": 1,
+   "block": "H",
+   "kind": "repair_fixed",
+   "status": "done",
+   "started": "2026-12-31T18:17:41-0600",
+   "witnessed": 176,
+   "changed": 176,
+   "calls": 0,
+   "base_sha256": "790dbbb4ecad",
+   "seal": {
+    "final_prompt": "7bd55f8ddcca",
+    "calls": 0
+   },
+   "finished": "2026-12-31T18:17:41-0600",
+   "seconds": 0.2
+  },
+  "e2e.fold1.natural.REFLECT": {
+   "tier": 1,
+   "block": "H",
+   "kind": "reflect",
+   "status": "done",
+   "started": "2026-12-31T18:17:41-0600",
+   "rounds": 3,
+   "seal": {
+    "final_prompt": "ec39dfa246e3",
+    "calls": 272
+   },
+   "finished": "2026-12-31T18:24:59-0600",
+   "seconds": 437.8
+  },
+  "e2e.fold1.planted.REFLECT": {
+   "tier": 1,
+   "block": "H",
+   "kind": "reflect",
+   "status": "done",
+   "started": "2026-12-31T18:24:59-0600",
+   "rounds": 1,
+   "seal": {
+    "final_prompt": "78714232c194",
+    "calls": 9
+   },
+   "finished": "2026-12-31T18:26:08-0600",
+   "seconds": 69.1
+  },
+  "banking77.fold1.natural.REFLECT": {
+   "tier": 1,
+   "block": "H",
+   "kind": "reflect",
+   "status": "done",
+   "started": "2026-12-31T18:26:08-0600",
+   "rounds": 1,
+   "seal": {
+    "final_prompt": "eaa352aaea53",
+    "calls": 61
+   },
+   "finished": "2026-12-31T18:27:25-0600",
+   "seconds": 77.6
+  },
+  "cord.fold1.natural.REFLECT": {
+   "tier": 1,
+   "block": "H",
+   "kind": "reflect",
+   "status": "done",
+   "started": "2026-12-31T18:27:25-0600",
+   "rounds": 3,
+   "seal": {
+    "final_prompt": "80ec54e7fe80",
+    "calls": 282
+   },
+   "finished": "2026-12-31T18:36:11-0600",
+   "seconds": 525.8
+  },
+  "cord.fold1.planted.REFLECT": {
+   "tier": 1,
+   "block": "H",
+   "kind": "reflect",
+   "status": "done",
+   "started": "2026-12-31T18:36:11-0600",
+   "rounds": 2,
+   "seal": {
+    "final_prompt": "53f477010692",
+    "calls": 346
+   },
+   "finished": "2026-12-31T18:47:41-0600",
+   "seconds": 690.0
+  },
+  "e2e.fold2.natural.REFLECT": {
+   "tier": 1,
+   "block": "H",
+   "kind": "reflect",
+   "status": "done",
+   "started": "2026-12-31T18:47:41-0600",
+   "rounds": 3,
+   "seal": {
+    "final_prompt": "b806a9f5d366",
+    "calls": 227
+   },
+   "finished": "2026-12-31T18:55:24-0600",
+   "seconds": 463.1
+  },
+  "e2e.fold2.planted.REFLECT": {
+   "tier": 1,
+   "block": "H",
+   "kind": "reflect",
+   "status": "done",
+   "started": "2026-12-31T18:55:24-0600",
+   "rounds": 3,
+   "seal": {
+    "final_prompt": "5c664e1f8287",
+    "calls": 204
+   },
+   "finished": "2026-12-31T19:02:00-0600",
+   "seconds": 396.1
+  },
+  "banking77.fold2.natural.REFLECT": {
+   "tier": 1,
+   "block": "H",
+   "kind": "reflect",
+   "status": "done",
+   "started": "2026-12-31T19:02:00-0600",
+   "rounds": 3,
+   "seal": {
+    "final_prompt": "9ac4dba489b6",
+    "calls": 425
+   },
+   "finished": "2026-12-31T19:08:03-0600",
+   "seconds": 362.3
+  },
+  "cord.fold2.natural.REFLECT": {
+   "tier": 1,
+   "block": "H",
+   "kind": "reflect",
+   "status": "done",
+   "started": "2026-12-31T19:08:03-0600",
+   "rounds": 3,
+   "seal": {
+    "final_prompt": "95c784de1d8b",
+    "calls": 306
+   },
+   "finished": "2026-12-31T19:16:36-0600",
+   "seconds": 513.0
+  },
+  "cord.fold2.planted.REFLECT": {
+   "tier": 1,
+   "block": "H",
+   "kind": "reflect",
+   "status": "done",
+   "started": "2026-12-31T19:16:36-0600",
+   "rounds": 3,
+   "seal": {
+    "final_prompt": "0b4c66ad85ee",
+    "calls": 475
+   },
+   "finished": "2026-12-31T19:29:55-0600",
+   "seconds": 799.9
+  },
+  "e2e.fold1.natural.REFLECT.heldout": {
+   "tier": 1,
+   "block": "H",
+   "kind": "heldout",
+   "status": "done",
+   "started": "2026-12-31T19:29:55-0600",
+   "seal": {
+    "final_prompt": "ec39dfa246e3",
+    "calls": 398
+   },
+   "prompt_changed": true,
+   "finished": "2026-12-31T19:35:11-0600",
+   "seconds": 315.4
+  },
+  "e2e.fold1.planted.REFLECT.heldout": {
+   "tier": 1,
+   "block": "H",
+   "kind": "heldout",
+   "status": "done",
+   "started": "2026-12-31T19:35:11-0600",
+   "seal": {
+    "final_prompt": "78714232c194",
+    "calls": 0
+   },
+   "prompt_changed": false,
+   "finished": "2026-12-31T19:35:11-0600",
+   "seconds": 0.3
+  },
+  "banking77.fold1.natural.REFLECT.heldout": {
+   "tier": 1,
+   "block": "H",
+   "kind": "heldout",
+   "status": "done",
+   "started": "2026-12-31T19:35:11-0600",
+   "seal": {
+    "final_prompt": "eaa352aaea53",
+    "calls": 0
+   },
+   "prompt_changed": false,
+   "finished": "2026-12-31T19:35:11-0600",
+   "seconds": 0.3
+  },
+  "cord.fold1.natural.REFLECT.heldout": {
+   "tier": 1,
+   "block": "H",
+   "kind": "heldout",
+   "status": "done",
+   "started": "2026-12-31T19:35:11-0600",
+   "seal": {
+    "final_prompt": "80ec54e7fe80",
+    "calls": 84
+   },
+   "prompt_changed": true,
+   "finished": "2026-12-31T19:36:18-0600",
+   "seconds": 66.3
+  },
+  "cord.fold1.planted.REFLECT.heldout": {
+   "tier": 1,
+   "block": "H",
+   "kind": "heldout",
+   "status": "done",
+   "started": "2026-12-31T19:36:18-0600",
+   "seal": {
+    "final_prompt": "53f477010692",
+    "calls": 84
+   },
+   "prompt_changed": true,
+   "finished": "2026-12-31T19:37:20-0600",
+   "seconds": 62.0
+  },
+  "e2e.fold2.natural.REFLECT.heldout": {
+   "tier": 1,
+   "block": "H",
+   "kind": "heldout",
+   "status": "done",
+   "started": "2026-12-31T19:37:20-0600",
+   "seal": {
+    "final_prompt": "b806a9f5d366",
+    "calls": 398
+   },
+   "prompt_changed": true,
+   "finished": "2026-12-31T19:42:36-0600",
+   "seconds": 315.9
+  },
+  "e2e.fold2.planted.REFLECT.heldout": {
+   "tier": 1,
+   "block": "H",
+   "kind": "heldout",
+   "status": "done",
+   "started": "2026-12-31T19:42:36-0600",
+   "seal": {
+    "final_prompt": "5c664e1f8287",
+    "calls": 398
+   },
+   "prompt_changed": true,
+   "finished": "2026-12-31T19:47:48-0600",
+   "seconds": 312.7
+  },
+  "banking77.fold2.natural.REFLECT.heldout": {
+   "tier": 1,
+   "block": "H",
+   "kind": "heldout",
+   "status": "done",
+   "started": "2026-12-31T19:47:48-0600",
+   "seal": {
+    "final_prompt": "9ac4dba489b6",
+    "calls": 600
+   },
+   "prompt_changed": true,
+   "finished": "2026-12-31T19:51:48-0600",
+   "seconds": 239.6
+  },
+  "cord.fold2.natural.REFLECT.heldout": {
+   "tier": 1,
+   "block": "H",
+   "kind": "heldout",
+   "status": "done",
+   "started": "2026-12-31T19:51:48-0600",
+   "seal": {
+    "final_prompt": "95c784de1d8b",
+    "calls": 84
+   },
+   "prompt_changed": true,
+   "finished": "2026-12-31T19:52:54-0600",
+   "seconds": 65.8
+  },
+  "cord.fold2.planted.REFLECT.heldout": {
+   "tier": 1,
+   "block": "H",
+   "kind": "heldout",
+   "status": "done",
+   "started": "2026-12-31T19:52:54-0600",
+   "seal": {
+    "final_prompt": "0b4c66ad85ee",
+    "calls": 84
+   },
+   "prompt_changed": true,
+   "finished": "2026-12-31T19:54:00-0600",
+   "seconds": 66.4
+  },
+  "e2e.fold1.natural.REFLECT-gate.heldout": {
+   "tier": 1,
+   "block": "G",
+   "kind": "reflectgate",
+   "status": "done",
+   "started": "2026-12-31T19:54:00-0600",
+   "witnessed": 581,
+   "changed": 581,
+   "calls": 0,
+   "base_sha256": "c690676eafc6",
+   "seal": {
+    "final_prompt": "442f0e156474",
+    "calls": 0
+   },
+   "finished": "2026-12-31T19:54:00-0600",
+   "seconds": 0.3
+  },
+  "e2e.fold1.planted.REFLECT-gate.heldout": {
+   "tier": 1,
+   "block": "G",
+   "kind": "reflectgate",
+   "status": "done",
+   "started": "2026-12-31T19:54:00-0600",
+   "witnessed": 584,
+   "changed": 584,
+   "calls": 0,
+   "base_sha256": "0dfbce878b28",
+   "seal": {
+    "final_prompt": "0d155dc445d8",
+    "calls": 0
+   },
+   "finished": "2026-12-31T19:54:01-0600",
+   "seconds": 0.3
+  },
+  "banking77.fold1.natural.REFLECT-gate.heldout": {
+   "tier": 1,
+   "block": "G",
+   "kind": "reflectgate",
+   "status": "done",
+   "started": "2026-12-31T19:54:01-0600",
+   "witnessed": 172,
+   "changed": 80,
+   "calls": 0,
+   "base_sha256": "ecf0484241ec",
+   "seal": {
+    "final_prompt": "e283fabf85ac",
+    "calls": 0
+   },
+   "finished": "2026-12-31T19:54:01-0600",
+   "seconds": 0.3
+  },
+  "cord.fold1.natural.REFLECT-gate.heldout": {
+   "tier": 1,
+   "block": "G",
+   "kind": "reflectgate",
+   "status": "done",
+   "started": "2026-12-31T19:54:01-0600",
+   "witnessed": 71,
+   "changed": 71,
+   "calls": 0,
+   "base_sha256": "34e5404ddb9f",
+   "seal": {
+    "final_prompt": "2950f6e04e98",
+    "calls": 0
+   },
+   "finished": "2026-12-31T19:54:01-0600",
+   "seconds": 0.3
+  },
+  "cord.fold1.planted.REFLECT-gate.heldout": {
+   "tier": 1,
+   "block": "G",
+   "kind": "reflectgate",
+   "status": "done",
+   "started": "2026-12-31T19:54:01-0600",
+   "witnessed": 176,
+   "changed": 176,
+   "calls": 0,
+   "base_sha256": "790dbbb4ecad",
+   "seal": {
+    "final_prompt": "7bd55f8ddcca",
+    "calls": 0
+   },
+   "finished": "2026-12-31T19:54:02-0600",
+   "seconds": 0.3
+  },
+  "e2e.fold2.natural.REFLECT-gate.heldout": {
+   "tier": 1,
+   "block": "G",
+   "kind": "reflectgate",
+   "status": "done",
+   "started": "2026-12-31T19:54:02-0600",
+   "witnessed": 581,
+   "changed": 581,
+   "calls": 0,
+   "base_sha256": "c690676eafc6",
+   "seal": {
+    "final_prompt": "442f0e156474",
+    "calls": 0
+   },
+   "finished": "2026-12-31T19:54:02-0600",
+   "seconds": 0.3
+  },
+  "e2e.fold2.planted.REFLECT-gate.heldout": {
+   "tier": 1,
+   "block": "G",
+   "kind": "reflectgate",
+   "status": "done",
+   "started": "2026-12-31T19:54:02-0600",
+   "witnessed": 584,
+   "changed": 584,
+   "calls": 0,
+   "base_sha256": "0dfbce878b28",
+   "seal": {
+    "final_prompt": "0d155dc445d8",
+    "calls": 0
+   },
+   "finished": "2026-12-31T19:54:02-0600",
+   "seconds": 0.3
+  },
+  "banking77.fold2.natural.REFLECT-gate.heldout": {
+   "tier": 1,
+   "block": "G",
+   "kind": "reflectgate",
+   "status": "done",
+   "started": "2026-12-31T19:54:02-0600",
+   "witnessed": 172,
+   "changed": 133,
+   "calls": 0,
+   "base_sha256": "ecf0484241ec",
+   "seal": {
+    "final_prompt": "e283fabf85ac",
+    "calls": 0
+   },
+   "finished": "2026-12-31T19:54:03-0600",
+   "seconds": 0.3
+  },
+  "cord.fold2.natural.REFLECT-gate.heldout": {
+   "tier": 1,
+   "block": "G",
+   "kind": "reflectgate",
+   "status": "done",
+   "started": "2026-12-31T19:54:03-0600",
+   "witnessed": 71,
+   "changed": 71,
+   "calls": 0,
+   "base_sha256": "34e5404ddb9f",
+   "seal": {
+    "final_prompt": "2950f6e04e98",
+    "calls": 0
+   },
+   "finished": "2026-12-31T19:54:03-0600",
+   "seconds": 0.3
+  },
+  "cord.fold2.planted.REFLECT-gate.heldout": {
+   "tier": 1,
+   "block": "G",
+   "kind": "reflectgate",
+   "status": "done",
+   "started": "2026-12-31T19:54:03-0600",
+   "witnessed": 176,
+   "changed": 176,
+   "calls": 0,
+   "base_sha256": "790dbbb4ecad",
+   "seal": {
+    "final_prompt": "7bd55f8ddcca",
+    "calls": 0
+   },
+   "finished": "2026-12-31T19:54:03-0600",
+   "seconds": 0.3
+  },
+  "dev_seal": {
+   "tier": 1,
+   "block": "seal",
+   "kind": "seal_dev",
+   "status": "done",
+   "started": "2026-12-31T19:54:03-0600",
+   "runs": 10,
+   "finished": "2026-12-31T19:54:03-0600",
+   "seconds": 0.3
+  },
+  "dev_opening": {
+   "tier": 1,
+   "block": "seal",
+   "kind": "open_dev",
+   "status": "done",
+   "started": "2026-12-31T19:54:03-0600",
+   "opened_at": "2027-01-01T01:54:04Z",
+   "finished": "2026-12-31T19:54:04-0600",
+   "seconds": 0.3
+  },
+  "heldout_seal": {
+   "tier": 0,
+   "block": "seal",
+   "kind": "seal_heldout",
+   "runs": 30,
+   "expected": 30,
+   "status": "done",
+   "finished": "2026-12-31T19:54:04-0600"
+  }
+ },
+ "order": [
+  "smoke",
+  "A0",
+  "A1",
+  "e2e.heldout.natural.BASE",
+  "e2e.heldout.planted.BASE",
+  "banking77.heldout.natural.BASE",
+  "cord.heldout.natural.BASE",
+  "cord.heldout.planted.BASE",
+  "e2e.heldout.natural.WR",
+  "e2e.heldout.planted.WR",
+  "banking77.heldout.natural.WR",
+  "cord.heldout.natural.WR",
+  "cord.heldout.planted.WR",
+  "e2e.fold1.natural.REFLECT",
+  "e2e.fold1.planted.REFLECT",
+  "banking77.fold1.natural.REFLECT",
+  "cord.fold1.natural.REFLECT",
+  "cord.fold1.planted.REFLECT",
+  "e2e.fold2.natural.REFLECT",
+  "e2e.fold2.planted.REFLECT",
+  "banking77.fold2.natural.REFLECT",
+  "cord.fold2.natural.REFLECT",
+  "cord.fold2.planted.REFLECT",
+  "e2e.fold1.natural.REFLECT.heldout",
+  "e2e.fold1.planted.REFLECT.heldout",
+  "banking77.fold1.natural.REFLECT.heldout",
+  "cord.fold1.natural.REFLECT.heldout",
+  "cord.fold1.planted.REFLECT.heldout",
+  "e2e.fold2.natural.REFLECT.heldout",
+  "e2e.fold2.planted.REFLECT.heldout",
+  "banking77.fold2.natural.REFLECT.heldout",
+  "cord.fold2.natural.REFLECT.heldout",
+  "cord.fold2.planted.REFLECT.heldout",
+  "e2e.fold1.natural.REFLECT-gate.heldout",
+  "e2e.fold1.planted.REFLECT-gate.heldout",
+  "banking77.fold1.natural.REFLECT-gate.heldout",
+  "cord.fold1.natural.REFLECT-gate.heldout",
+  "cord.fold1.planted.REFLECT-gate.heldout",
+  "e2e.fold2.natural.REFLECT-gate.heldout",
+  "e2e.fold2.planted.REFLECT-gate.heldout",
+  "banking77.fold2.natural.REFLECT-gate.heldout",
+  "cord.fold2.natural.REFLECT-gate.heldout",
+  "cord.fold2.planted.REFLECT-gate.heldout",
+  "dev_seal",
+  "dev_opening",
+  "heldout_seal"
+ ],
+ "resumed": "2026-12-31T15:54:04-0600",
+ "stopped": "2026-12-31T19:54:04-0600",
+ "counts": {
+  "done": 46
+ }
+}

@@ -1,0 +1,101 @@
+{
+ "format": "checked-reasons/heldout/1",
+ "run_id": "e2e.heldout.planted.WR",
+ "task": "e2e",
+ "condition": "WR",
+ "variant": "planted",
+ "split": "heldout",
+ "items": 400,
+ "items_sha256": "43068e7459d6a61f3e5348e9143a9f9c92aa61c7bfbf5dc0c056c85b786f5faa",
+ "source": {
+  "kind": "repair",
+  "repair_source": "template",
+  "base": {
+   "run": "e2e.heldout.planted.BASE",
+   "path": "results/v3/runs/e2e.heldout.planted.BASE/outputs_heldout.jsonl",
+   "sha256": "0dfbce878b283d4f2d056dc14a08ec8340e3267dd51289e10a366f6939490751",
+   "seal_sha256": "a881f78f291bef3b937346a7592b8cefdd95cfd09df31401e83090283cc16fad"
+  }
+ },
+ "base": {
+  "run": "e2e.heldout.planted.BASE",
+  "path": "results/v3/runs/e2e.heldout.planted.BASE/outputs_heldout.jsonl",
+  "sha256": "0dfbce878b283d4f2d056dc14a08ec8340e3267dd51289e10a366f6939490751",
+  "seal_sha256": "a881f78f291bef3b937346a7592b8cefdd95cfd09df31401e83090283cc16fad"
+ },
+ "prompt_sha8": "993a0bbd",
+ "config_sha256": "843a89bb9d11f2e29bfe24b78e75b75afaa9b802fcfec5ce5f3f744be60e7b29",
+ "task_model": "qwen2.5:1.5b",
+ "outputs": {
+  "total": {
+   "filled": 2560,
+   "empty": 640,
+   "errors": 0,
+   "bad_format": 0
+  },
+  "by_field": {
+   "name": {
+    "filled": 400,
+    "empty": 0,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "eatType": {
+    "filled": 385,
+    "empty": 15,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "food": {
+    "filled": 321,
+    "empty": 79,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "priceRange": {
+    "filled": 257,
+    "empty": 143,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "customerRating": {
+    "filled": 160,
+    "empty": 240,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "area": {
+    "filled": 317,
+    "empty": 83,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "familyFriendly": {
+    "filled": 327,
+    "empty": 73,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "near": {
+    "filled": 393,
+    "empty": 7,
+    "errors": 0,
+    "bad_format": 0
+   }
+  }
+ },
+ "errors": 0,
+ "repair": {
+  "witnessed": 584,
+  "changed": 584,
+  "calls": 1,
+  "base_equal": true
+ },
+ "status": "finished",
+ "started": "2026-12-31T18:16:26-0600",
+ "finished": "2026-12-31T18:16:27-0600",
+ "experiment": "e2e.heldout.planted.WR/heldout",
+ "overrides": {},
+ "subsample": 0,
+ "night_started": "2026-12-31T18:16:26-0600"
+}

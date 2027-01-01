@@ -1,0 +1,95 @@
+{
+ "format": "checked-reasons/heldout/1",
+ "run_id": "cord.heldout.planted.WR",
+ "task": "cord",
+ "condition": "WR",
+ "variant": "planted",
+ "split": "heldout",
+ "items": 84,
+ "items_sha256": "0d2a86c2bf69f751b293e64ec428bb637a9a30b47c324f69cab9e6d056c7e30d",
+ "source": {
+  "kind": "repair",
+  "repair_source": "template",
+  "base": {
+   "run": "cord.heldout.planted.BASE",
+   "path": "results/v3/runs/cord.heldout.planted.BASE/outputs_heldout.jsonl",
+   "sha256": "790dbbb4ecada59e9fdb64afacbdb3dc0fb3a12018dfb7a7faa42de4fd4383b8",
+   "seal_sha256": "7514111f1dd187fabc8ed59a0fa56ae2aac5fc48c6895c3bf65700b5a1958e79"
+  }
+ },
+ "base": {
+  "run": "cord.heldout.planted.BASE",
+  "path": "results/v3/runs/cord.heldout.planted.BASE/outputs_heldout.jsonl",
+  "sha256": "790dbbb4ecada59e9fdb64afacbdb3dc0fb3a12018dfb7a7faa42de4fd4383b8",
+  "seal_sha256": "7514111f1dd187fabc8ed59a0fa56ae2aac5fc48c6895c3bf65700b5a1958e79"
+ },
+ "prompt_sha8": "9cef700a",
+ "config_sha256": "843a89bb9d11f2e29bfe24b78e75b75afaa9b802fcfec5ce5f3f744be60e7b29",
+ "task_model": "qwen2.5:1.5b",
+ "outputs": {
+  "total": {
+   "filled": 403,
+   "empty": 185,
+   "errors": 0,
+   "bad_format": 0
+  },
+  "by_field": {
+   "subtotal": {
+    "filled": 81,
+    "empty": 3,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "service": {
+    "filled": 29,
+    "empty": 55,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "tax": {
+    "filled": 52,
+    "empty": 32,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "total": {
+    "filled": 72,
+    "empty": 12,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "cash": {
+    "filled": 65,
+    "empty": 19,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "change": {
+    "filled": 48,
+    "empty": 36,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "items": {
+    "filled": 56,
+    "empty": 28,
+    "errors": 0,
+    "bad_format": 0
+   }
+  }
+ },
+ "errors": 0,
+ "repair": {
+  "witnessed": 176,
+  "changed": 176,
+  "calls": 0,
+  "base_equal": true
+ },
+ "status": "finished",
+ "started": "2026-12-31T18:17:41-0600",
+ "finished": "2026-12-31T18:17:41-0600",
+ "experiment": "cord.heldout.planted.WR/heldout",
+ "overrides": {},
+ "subsample": 0,
+ "night_started": "2026-12-31T18:17:41-0600"
+}

@@ -1,0 +1,135 @@
+{
+ "format": "checked-reasons/repair-funnel/1",
+ "task": "cord",
+ "source": "template",
+ "items": 84,
+ "cells": 588,
+ "witnessed": 176,
+ "by_kind": {
+  "code": 171,
+  "relation": 5
+ },
+ "actions": {
+  "CLEAR": 171,
+  "DERIVE": 5
+ },
+ "outcomes": {
+  "cleared": 171,
+  "derived": 5
+ },
+ "calls": 0,
+ "changed": 176,
+ "errors_in_outputs": 0,
+ "blocks": [
+  {
+   "field": "subtotal",
+   "verdict": "not_in_input",
+   "case": "",
+   "kind": "code",
+   "action": "CLEAR",
+   "cells": 3,
+   "outcomes": {
+    "cleared": 3
+   }
+  },
+  {
+   "field": "service",
+   "verdict": "bad_format",
+   "case": "number",
+   "kind": "code",
+   "action": "CLEAR",
+   "cells": 1,
+   "outcomes": {
+    "cleared": 1
+   }
+  },
+  {
+   "field": "service",
+   "verdict": "not_in_input",
+   "case": "",
+   "kind": "code",
+   "action": "CLEAR",
+   "cells": 54,
+   "outcomes": {
+    "cleared": 54
+   }
+  },
+  {
+   "field": "tax",
+   "verdict": "bad_format",
+   "case": "number",
+   "kind": "code",
+   "action": "CLEAR",
+   "cells": 1,
+   "outcomes": {
+    "cleared": 1
+   }
+  },
+  {
+   "field": "tax",
+   "verdict": "not_in_input",
+   "case": "",
+   "kind": "code",
+   "action": "CLEAR",
+   "cells": 31,
+   "outcomes": {
+    "cleared": 31
+   }
+  },
+  {
+   "field": "total",
+   "verdict": "cord.total_from_change",
+   "case": "",
+   "kind": "relation",
+   "action": "DERIVE",
+   "cells": 5,
+   "outcomes": {
+    "derived": 5
+   }
+  },
+  {
+   "field": "total",
+   "verdict": "not_in_input",
+   "case": "",
+   "kind": "code",
+   "action": "CLEAR",
+   "cells": 12,
+   "outcomes": {
+    "cleared": 12
+   }
+  },
+  {
+   "field": "cash",
+   "verdict": "not_in_input",
+   "case": "",
+   "kind": "code",
+   "action": "CLEAR",
+   "cells": 14,
+   "outcomes": {
+    "cleared": 14
+   }
+  },
+  {
+   "field": "change",
+   "verdict": "not_in_input",
+   "case": "",
+   "kind": "code",
+   "action": "CLEAR",
+   "cells": 27,
+   "outcomes": {
+    "cleared": 27
+   }
+  },
+  {
+   "field": "items",
+   "verdict": "not_in_input",
+   "case": "",
+   "kind": "code",
+   "action": "CLEAR",
+   "cells": 28,
+   "outcomes": {
+    "cleared": 28
+   }
+  }
+ ]
+}

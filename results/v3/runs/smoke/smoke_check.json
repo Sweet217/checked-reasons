@@ -1,0 +1,42 @@
+{
+ "format": "checked-reasons/smoke/1",
+ "study": "v3",
+ "run": "smoke",
+ "passed": true,
+ "problems": [],
+ "checked": "2026-12-31T15:54:04-0600",
+ "parse": {
+  "passes": 5,
+  "items": 50,
+  "failed": 0,
+  "share": 0.0,
+  "max": 0.05
+ },
+ "call_log": {
+  "path": "/Users/gvb/job-applications/checked-reasons/results/v3/calls/v3.jsonl",
+  "answers": 50,
+  "found": 50,
+  "missing_first": []
+ },
+ "smoke_changes": {
+  "e2e": {
+   "name": 0,
+   "eatType": 0,
+   "food": 0,
+   "priceRange": 1,
+   "customerRating": 3,
+   "area": 0,
+   "familyFriendly": 0,
+   "near": 0
+  },
+  "cord": {
+   "subtotal": 1,
+   "service": 10,
+   "tax": 8,
+   "total": 1,
+   "cash": 2,
+   "change": 6,
+   "items": 0
+  }
+ }
+}

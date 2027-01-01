@@ -1,0 +1,91 @@
+{
+ "format": "checked-reasons/repair-funnel/1",
+ "task": "banking77",
+ "source": "reflect",
+ "items": 600,
+ "cells": 1200,
+ "witnessed": 172,
+ "by_kind": {
+  "code": 172
+ },
+ "actions": {
+  "SOURCE": 172
+ },
+ "outcomes": {
+  "reflect": 109,
+  "fallback": 63
+ },
+ "calls": 0,
+ "changed": 133,
+ "errors_in_outputs": 0,
+ "blocks": [
+  {
+   "field": "intent",
+   "verdict": "bad_format",
+   "case": "reply",
+   "kind": "code",
+   "action": "SOURCE",
+   "cells": 1,
+   "reflect": 1,
+   "fallback": 0,
+   "outcomes": {
+    "reflect": 1
+   }
+  },
+  {
+   "field": "intent",
+   "verdict": "not_in_vocabulary",
+   "case": "",
+   "kind": "code",
+   "action": "SOURCE",
+   "cells": 56,
+   "reflect": 31,
+   "fallback": 25,
+   "outcomes": {
+    "fallback": 25,
+    "reflect": 31
+   }
+  },
+  {
+   "field": "evidence",
+   "verdict": "bad_format",
+   "case": "length",
+   "kind": "code",
+   "action": "SOURCE",
+   "cells": 7,
+   "reflect": 1,
+   "fallback": 6,
+   "outcomes": {
+    "fallback": 6,
+    "reflect": 1
+   }
+  },
+  {
+   "field": "evidence",
+   "verdict": "bad_format",
+   "case": "reply",
+   "kind": "code",
+   "action": "SOURCE",
+   "cells": 1,
+   "reflect": 1,
+   "fallback": 0,
+   "outcomes": {
+    "reflect": 1
+   }
+  },
+  {
+   "field": "evidence",
+   "verdict": "not_in_input",
+   "case": "",
+   "kind": "code",
+   "action": "SOURCE",
+   "cells": 107,
+   "reflect": 75,
+   "fallback": 32,
+   "outcomes": {
+    "reflect": 75,
+    "fallback": 32
+   }
+  }
+ ]
+}

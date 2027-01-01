@@ -1,0 +1,117 @@
+{
+ "format": "checked-reasons/heldout/1",
+ "run_id": "e2e.fold1.natural.REFLECT-gate.heldout",
+ "task": "e2e",
+ "condition": "REFLECT-gate",
+ "variant": "natural",
+ "split": "heldout",
+ "items": 400,
+ "items_sha256": "43068e7459d6a61f3e5348e9143a9f9c92aa61c7bfbf5dc0c056c85b786f5faa",
+ "source": {
+  "kind": "repair",
+  "repair_source": "reflect",
+  "base": {
+   "run": "e2e.heldout.natural.BASE",
+   "path": "results/v3/runs/e2e.heldout.natural.BASE/outputs_heldout.jsonl",
+   "sha256": "c690676eafc6aef5702f5395e89149b318627e9f3248dbb03d4e4a0e057d36b2",
+   "seal_sha256": "a9322485a65cbcb18c45d5dc594a1defdad5b81739a256a07873f9963254594e"
+  },
+  "wr": {
+   "run": "e2e.heldout.natural.WR",
+   "path": "results/v3/runs/e2e.heldout.natural.WR/outputs_heldout.jsonl",
+   "sha256": "a8280d62948467511433f52fc62a1580207fb5f7725b5bdc7c9cd7418844fe03",
+   "seal_sha256": "244b013f1373a09d398ba6d0c0153bace10e2d93c64bb6bf9fc2a0ed663cea39"
+  },
+  "reflect": {
+   "run": "e2e.fold1.natural.REFLECT.heldout",
+   "path": "results/v3/runs/e2e.fold1.natural.REFLECT.heldout/outputs_heldout.jsonl",
+   "sha256": "d6c8da6e19ab3bbb4f98b55263b39fcc363265b8aa2adcf7011dfe531b8220ea",
+   "seal_sha256": "14031a97649f2d807908a45718b217032b8edfb3d4b1fb6c065b44d0ad732aa8"
+  }
+ },
+ "base": {
+  "run": "e2e.heldout.natural.BASE",
+  "path": "results/v3/runs/e2e.heldout.natural.BASE/outputs_heldout.jsonl",
+  "sha256": "c690676eafc6aef5702f5395e89149b318627e9f3248dbb03d4e4a0e057d36b2",
+  "seal_sha256": "a9322485a65cbcb18c45d5dc594a1defdad5b81739a256a07873f9963254594e"
+ },
+ "prompt_sha8": "8a0ca709",
+ "config_sha256": "23c3ca83cad3b847b7dd26a020a3c8809bc14c9a90a98f147fbbc5cd33a439b2",
+ "task_model": "qwen2.5:1.5b",
+ "outputs": {
+  "total": {
+   "filled": 2564,
+   "empty": 636,
+   "errors": 0,
+   "bad_format": 0
+  },
+  "by_field": {
+   "name": {
+    "filled": 400,
+    "empty": 0,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "eatType": {
+    "filled": 386,
+    "empty": 14,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "food": {
+    "filled": 321,
+    "empty": 79,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "priceRange": {
+    "filled": 260,
+    "empty": 140,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "customerRating": {
+    "filled": 163,
+    "empty": 237,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "area": {
+    "filled": 317,
+    "empty": 83,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "familyFriendly": {
+    "filled": 327,
+    "empty": 73,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "near": {
+    "filled": 390,
+    "empty": 10,
+    "errors": 0,
+    "bad_format": 0
+   }
+  }
+ },
+ "errors": 0,
+ "repair": {
+  "witnessed": 581,
+  "changed": 581,
+  "calls": 0,
+  "base_equal": true
+ },
+ "status": "finished",
+ "started": "2026-12-31T19:54:00-0600",
+ "finished": "2026-12-31T19:54:00-0600",
+ "experiment": "",
+ "overrides": {
+  "REPAIR_SOURCE": "reflect"
+ },
+ "fold": "fold1",
+ "reflect_run": "e2e.fold1.natural.REFLECT.heldout",
+ "subsample": 0,
+ "night_started": "2026-12-31T19:54:00-0600"
+}

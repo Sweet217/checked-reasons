@@ -1,0 +1,1266 @@
+{
+ "format": "checked-reasons/figdata/1",
+ "name": "runs",
+ "made_at": "2027-01-01T01:56:07Z",
+ "script_sha256": "00bbebb6b26623bfa555379006f4754bd59cec85661c6de8a974641e3ebe362e",
+ "record": "results/v3/frozen/analysis.json",
+ "deviation": null,
+ "mode": "default",
+ "plan": {
+  "d_tier2": false,
+  "jobs": 46,
+  "tiers": [
+   1
+  ]
+ },
+ "inputs": {
+  "heldout_seal": "3cae6fb84f5eda1896790c35da3da7dd93dd8355004d081fbc7b96c51ee23d9c",
+  "dev_seal": "41bb3cbbc0039ee244e136dbc16fab8b08d585f68382295dc7e673dd329a93f9",
+  "queue": "f64ad5bd54ef6c390fb51f4ffcf76547deb569fa6e8149067d0a7101e7cf4e57",
+  "registry": "389adf8bdab3d0d3e85ebed1083e422538aacd648b101e6081e0ef4665978cce",
+  "call_log_prefix": "3cbb98268bed7c132c6d913936150085ff633b5fb28b2a44b358da3b4bf2aa1c"
+ },
+ "study": "v3",
+ "left_out": [],
+ "rows": [
+  {
+   "run": "e2e.fold1.natural.REFLECT",
+   "condition": "REFLECT",
+   "task": "e2e",
+   "fold": "fold1",
+   "variant": "natural",
+   "tier": 1,
+   "kept": 2,
+   "rounds": 3,
+   "stop": "not_better",
+   "words_v0": 320,
+   "words_final": 393,
+   "growth_words": 73,
+   "calls": {
+    "task_calls": 208,
+    "critic_calls": 64,
+    "total": 272,
+    "source": "call_log",
+    "log_lines": 272
+   }
+  },
+  {
+   "run": "e2e.fold1.planted.REFLECT",
+   "condition": "REFLECT",
+   "task": "e2e",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 1,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "not_better",
+   "words_v0": 323,
+   "words_final": 323,
+   "growth_words": 0,
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 9,
+    "total": 9,
+    "source": "call_log",
+    "log_lines": 9
+   }
+  },
+  {
+   "run": "banking77.fold1.natural.REFLECT",
+   "condition": "REFLECT",
+   "task": "banking77",
+   "fold": "fold1",
+   "variant": "natural",
+   "tier": 1,
+   "kept": 0,
+   "rounds": 1,
+   "stop": "not_better",
+   "words_v0": 176,
+   "words_final": 176,
+   "growth_words": 0,
+   "calls": {
+    "task_calls": 48,
+    "critic_calls": 13,
+    "total": 61,
+    "source": "call_log",
+    "log_lines": 61
+   }
+  },
+  {
+   "run": "cord.fold1.natural.REFLECT",
+   "condition": "REFLECT",
+   "task": "cord",
+   "fold": "fold1",
+   "variant": "natural",
+   "tier": 1,
+   "kept": 3,
+   "rounds": 3,
+   "stop": "rounds",
+   "words_v0": 235,
+   "words_final": 355,
+   "growth_words": 120,
+   "calls": {
+    "task_calls": 190,
+    "critic_calls": 92,
+    "total": 282,
+    "source": "call_log",
+    "log_lines": 282
+   }
+  },
+  {
+   "run": "cord.fold1.planted.REFLECT",
+   "condition": "REFLECT",
+   "task": "cord",
+   "fold": "fold1",
+   "variant": "planted",
+   "tier": 1,
+   "kept": 1,
+   "rounds": 2,
+   "stop": "not_better",
+   "words_v0": 246,
+   "words_final": 262,
+   "growth_words": 16,
+   "calls": {
+    "task_calls": 136,
+    "critic_calls": 210,
+    "total": 346,
+    "source": "call_log",
+    "log_lines": 346
+   }
+  },
+  {
+   "run": "e2e.fold2.natural.REFLECT",
+   "condition": "REFLECT",
+   "task": "e2e",
+   "fold": "fold2",
+   "variant": "natural",
+   "tier": 1,
+   "kept": 2,
+   "rounds": 3,
+   "stop": "no_candidate",
+   "words_v0": 320,
+   "words_final": 483,
+   "growth_words": 163,
+   "calls": {
+    "task_calls": 168,
+    "critic_calls": 59,
+    "total": 227,
+    "source": "call_log",
+    "log_lines": 227
+   }
+  },
+  {
+   "run": "e2e.fold2.planted.REFLECT",
+   "condition": "REFLECT",
+   "task": "e2e",
+   "fold": "fold2",
+   "variant": "planted",
+   "tier": 1,
+   "kept": 3,
+   "rounds": 3,
+   "stop": "rounds",
+   "words_v0": 323,
+   "words_final": 456,
+   "growth_words": 133,
+   "calls": {
+    "task_calls": 138,
+    "critic_calls": 66,
+    "total": 204,
+    "source": "call_log",
+    "log_lines": 204
+   }
+  },
+  {
+   "run": "banking77.fold2.natural.REFLECT",
+   "condition": "REFLECT",
+   "task": "banking77",
+   "fold": "fold2",
+   "variant": "natural",
+   "tier": 1,
+   "kept": 3,
+   "rounds": 3,
+   "stop": "rounds",
+   "words_v0": 176,
+   "words_final": 261,
+   "growth_words": 85,
+   "calls": {
+    "task_calls": 330,
+    "critic_calls": 95,
+    "total": 425,
+    "source": "call_log",
+    "log_lines": 425
+   }
+  },
+  {
+   "run": "cord.fold2.natural.REFLECT",
+   "condition": "REFLECT",
+   "task": "cord",
+   "fold": "fold2",
+   "variant": "natural",
+   "tier": 1,
+   "kept": 2,
+   "rounds": 3,
+   "stop": "not_better",
+   "words_v0": 235,
+   "words_final": 318,
+   "growth_words": 83,
+   "calls": {
+    "task_calls": 232,
+    "critic_calls": 74,
+    "total": 306,
+    "source": "call_log",
+    "log_lines": 306
+   }
+  },
+  {
+   "run": "cord.fold2.planted.REFLECT",
+   "condition": "REFLECT",
+   "task": "cord",
+   "fold": "fold2",
+   "variant": "planted",
+   "tier": 1,
+   "kept": 2,
+   "rounds": 3,
+   "stop": "not_better",
+   "words_v0": 246,
+   "words_final": 267,
+   "growth_words": 21,
+   "calls": {
+    "task_calls": 230,
+    "critic_calls": 245,
+    "total": 475,
+    "source": "call_log",
+    "log_lines": 475
+   }
+  }
+ ],
+ "heldout": [
+  {
+   "run": "e2e.heldout.natural.BASE",
+   "kind": "fixed",
+   "condition": "BASE",
+   "task": "e2e",
+   "fold": null,
+   "variant": "natural",
+   "calls": {
+    "task_calls": 398,
+    "critic_calls": 0,
+    "total": 398,
+    "source": "call_log",
+    "log_lines": 398
+   }
+  },
+  {
+   "run": "e2e.heldout.planted.BASE",
+   "kind": "fixed",
+   "condition": "BASE",
+   "task": "e2e",
+   "fold": null,
+   "variant": "planted",
+   "calls": {
+    "task_calls": 398,
+    "critic_calls": 0,
+    "total": 398,
+    "source": "call_log",
+    "log_lines": 398
+   }
+  },
+  {
+   "run": "banking77.heldout.natural.BASE",
+   "kind": "fixed",
+   "condition": "BASE",
+   "task": "banking77",
+   "fold": null,
+   "variant": "natural",
+   "calls": {
+    "task_calls": 600,
+    "critic_calls": 0,
+    "total": 600,
+    "source": "call_log",
+    "log_lines": 600
+   }
+  },
+  {
+   "run": "cord.heldout.natural.BASE",
+   "kind": "fixed",
+   "condition": "BASE",
+   "task": "cord",
+   "fold": null,
+   "variant": "natural",
+   "calls": {
+    "task_calls": 84,
+    "critic_calls": 0,
+    "total": 84,
+    "source": "call_log",
+    "log_lines": 84
+   }
+  },
+  {
+   "run": "cord.heldout.planted.BASE",
+   "kind": "fixed",
+   "condition": "BASE",
+   "task": "cord",
+   "fold": null,
+   "variant": "planted",
+   "calls": {
+    "task_calls": 84,
+    "critic_calls": 0,
+    "total": 84,
+    "source": "call_log",
+    "log_lines": 84
+   }
+  },
+  {
+   "run": "e2e.heldout.natural.WR",
+   "kind": "repair_fixed",
+   "condition": "WR",
+   "task": "e2e",
+   "fold": null,
+   "variant": "natural",
+   "calls": {
+    "task_calls": 1,
+    "critic_calls": 0,
+    "total": 1,
+    "source": "call_log",
+    "log_lines": 1
+   }
+  },
+  {
+   "run": "e2e.heldout.planted.WR",
+   "kind": "repair_fixed",
+   "condition": "WR",
+   "task": "e2e",
+   "fold": null,
+   "variant": "planted",
+   "calls": {
+    "task_calls": 1,
+    "critic_calls": 0,
+    "total": 1,
+    "source": "call_log",
+    "log_lines": 1
+   }
+  },
+  {
+   "run": "banking77.heldout.natural.WR",
+   "kind": "repair_fixed",
+   "condition": "WR",
+   "task": "banking77",
+   "fold": null,
+   "variant": "natural",
+   "calls": {
+    "task_calls": 172,
+    "critic_calls": 0,
+    "total": 172,
+    "source": "call_log",
+    "log_lines": 172
+   }
+  },
+  {
+   "run": "cord.heldout.natural.WR",
+   "kind": "repair_fixed",
+   "condition": "WR",
+   "task": "cord",
+   "fold": null,
+   "variant": "natural",
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 0,
+    "total": 0,
+    "source": "manifest",
+    "log_lines": 0
+   }
+  },
+  {
+   "run": "cord.heldout.planted.WR",
+   "kind": "repair_fixed",
+   "condition": "WR",
+   "task": "cord",
+   "fold": null,
+   "variant": "planted",
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 0,
+    "total": 0,
+    "source": "manifest",
+    "log_lines": 0
+   }
+  },
+  {
+   "run": "e2e.fold1.natural.REFLECT.heldout",
+   "kind": "heldout",
+   "condition": "REFLECT",
+   "task": "e2e",
+   "fold": "fold1",
+   "variant": "natural",
+   "calls": {
+    "task_calls": 398,
+    "critic_calls": 0,
+    "total": 398,
+    "source": "call_log",
+    "log_lines": 398
+   }
+  },
+  {
+   "run": "e2e.fold1.planted.REFLECT.heldout",
+   "kind": "heldout",
+   "condition": "REFLECT",
+   "task": "e2e",
+   "fold": "fold1",
+   "variant": "planted",
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 0,
+    "total": 0,
+    "source": "manifest",
+    "log_lines": 0
+   }
+  },
+  {
+   "run": "banking77.fold1.natural.REFLECT.heldout",
+   "kind": "heldout",
+   "condition": "REFLECT",
+   "task": "banking77",
+   "fold": "fold1",
+   "variant": "natural",
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 0,
+    "total": 0,
+    "source": "manifest",
+    "log_lines": 0
+   }
+  },
+  {
+   "run": "cord.fold1.natural.REFLECT.heldout",
+   "kind": "heldout",
+   "condition": "REFLECT",
+   "task": "cord",
+   "fold": "fold1",
+   "variant": "natural",
+   "calls": {
+    "task_calls": 84,
+    "critic_calls": 0,
+    "total": 84,
+    "source": "call_log",
+    "log_lines": 84
+   }
+  },
+  {
+   "run": "cord.fold1.planted.REFLECT.heldout",
+   "kind": "heldout",
+   "condition": "REFLECT",
+   "task": "cord",
+   "fold": "fold1",
+   "variant": "planted",
+   "calls": {
+    "task_calls": 84,
+    "critic_calls": 0,
+    "total": 84,
+    "source": "call_log",
+    "log_lines": 84
+   }
+  },
+  {
+   "run": "e2e.fold2.natural.REFLECT.heldout",
+   "kind": "heldout",
+   "condition": "REFLECT",
+   "task": "e2e",
+   "fold": "fold2",
+   "variant": "natural",
+   "calls": {
+    "task_calls": 398,
+    "critic_calls": 0,
+    "total": 398,
+    "source": "call_log",
+    "log_lines": 398
+   }
+  },
+  {
+   "run": "e2e.fold2.planted.REFLECT.heldout",
+   "kind": "heldout",
+   "condition": "REFLECT",
+   "task": "e2e",
+   "fold": "fold2",
+   "variant": "planted",
+   "calls": {
+    "task_calls": 398,
+    "critic_calls": 0,
+    "total": 398,
+    "source": "call_log",
+    "log_lines": 398
+   }
+  },
+  {
+   "run": "banking77.fold2.natural.REFLECT.heldout",
+   "kind": "heldout",
+   "condition": "REFLECT",
+   "task": "banking77",
+   "fold": "fold2",
+   "variant": "natural",
+   "calls": {
+    "task_calls": 600,
+    "critic_calls": 0,
+    "total": 600,
+    "source": "call_log",
+    "log_lines": 600
+   }
+  },
+  {
+   "run": "cord.fold2.natural.REFLECT.heldout",
+   "kind": "heldout",
+   "condition": "REFLECT",
+   "task": "cord",
+   "fold": "fold2",
+   "variant": "natural",
+   "calls": {
+    "task_calls": 84,
+    "critic_calls": 0,
+    "total": 84,
+    "source": "call_log",
+    "log_lines": 84
+   }
+  },
+  {
+   "run": "cord.fold2.planted.REFLECT.heldout",
+   "kind": "heldout",
+   "condition": "REFLECT",
+   "task": "cord",
+   "fold": "fold2",
+   "variant": "planted",
+   "calls": {
+    "task_calls": 84,
+    "critic_calls": 0,
+    "total": 84,
+    "source": "call_log",
+    "log_lines": 84
+   }
+  },
+  {
+   "run": "e2e.fold1.natural.REFLECT-gate.heldout",
+   "kind": "reflectgate",
+   "condition": "REFLECT-gate",
+   "task": "e2e",
+   "fold": "fold1",
+   "variant": "natural",
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 0,
+    "total": 0,
+    "source": "manifest",
+    "log_lines": 0
+   }
+  },
+  {
+   "run": "e2e.fold1.planted.REFLECT-gate.heldout",
+   "kind": "reflectgate",
+   "condition": "REFLECT-gate",
+   "task": "e2e",
+   "fold": "fold1",
+   "variant": "planted",
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 0,
+    "total": 0,
+    "source": "manifest",
+    "log_lines": 0
+   }
+  },
+  {
+   "run": "banking77.fold1.natural.REFLECT-gate.heldout",
+   "kind": "reflectgate",
+   "condition": "REFLECT-gate",
+   "task": "banking77",
+   "fold": "fold1",
+   "variant": "natural",
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 0,
+    "total": 0,
+    "source": "manifest",
+    "log_lines": 0
+   }
+  },
+  {
+   "run": "cord.fold1.natural.REFLECT-gate.heldout",
+   "kind": "reflectgate",
+   "condition": "REFLECT-gate",
+   "task": "cord",
+   "fold": "fold1",
+   "variant": "natural",
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 0,
+    "total": 0,
+    "source": "manifest",
+    "log_lines": 0
+   }
+  },
+  {
+   "run": "cord.fold1.planted.REFLECT-gate.heldout",
+   "kind": "reflectgate",
+   "condition": "REFLECT-gate",
+   "task": "cord",
+   "fold": "fold1",
+   "variant": "planted",
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 0,
+    "total": 0,
+    "source": "manifest",
+    "log_lines": 0
+   }
+  },
+  {
+   "run": "e2e.fold2.natural.REFLECT-gate.heldout",
+   "kind": "reflectgate",
+   "condition": "REFLECT-gate",
+   "task": "e2e",
+   "fold": "fold2",
+   "variant": "natural",
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 0,
+    "total": 0,
+    "source": "manifest",
+    "log_lines": 0
+   }
+  },
+  {
+   "run": "e2e.fold2.planted.REFLECT-gate.heldout",
+   "kind": "reflectgate",
+   "condition": "REFLECT-gate",
+   "task": "e2e",
+   "fold": "fold2",
+   "variant": "planted",
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 0,
+    "total": 0,
+    "source": "manifest",
+    "log_lines": 0
+   }
+  },
+  {
+   "run": "banking77.fold2.natural.REFLECT-gate.heldout",
+   "kind": "reflectgate",
+   "condition": "REFLECT-gate",
+   "task": "banking77",
+   "fold": "fold2",
+   "variant": "natural",
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 0,
+    "total": 0,
+    "source": "manifest",
+    "log_lines": 0
+   }
+  },
+  {
+   "run": "cord.fold2.natural.REFLECT-gate.heldout",
+   "kind": "reflectgate",
+   "condition": "REFLECT-gate",
+   "task": "cord",
+   "fold": "fold2",
+   "variant": "natural",
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 0,
+    "total": 0,
+    "source": "manifest",
+    "log_lines": 0
+   }
+  },
+  {
+   "run": "cord.fold2.planted.REFLECT-gate.heldout",
+   "kind": "reflectgate",
+   "condition": "REFLECT-gate",
+   "task": "cord",
+   "fold": "fold2",
+   "variant": "planted",
+   "calls": {
+    "task_calls": 0,
+    "critic_calls": 0,
+    "total": 0,
+    "source": "manifest",
+    "log_lines": 0
+   }
+  }
+ ],
+ "reflect_budget": {
+  "rows": [
+   {
+    "run": "e2e.fold1.natural.REFLECT",
+    "condition": "REFLECT",
+    "task": "e2e",
+    "fold": "fold1",
+    "variant": "natural",
+    "tier": 1,
+    "budget_from": "rounds",
+    "budget": {
+     "task_calls": 330,
+     "critic_calls": 2652,
+     "total": 2982
+    },
+    "spent": {
+     "task_calls": 208,
+     "critic_calls": 64,
+     "total": 272
+    },
+    "excess": {
+     "task_calls": 0,
+     "critic_calls": 0,
+     "total": 0
+    },
+    "excess_recorded": {
+     "task_calls": 0,
+     "critic_calls": 0,
+     "total": 0
+    },
+    "limit": {
+     "task_calls": 330,
+     "critic_calls": 2652,
+     "total": 2982
+    },
+    "floor_applied": false,
+    "over_budget": false,
+    "over_total": false,
+    "total_excess": 0,
+    "zero_budget": false,
+    "budget_agrees": true,
+    "calls_log": {
+     "task_calls": 208,
+     "critic_calls": 64,
+     "total": 272,
+     "source": "call_log",
+     "log_lines": 272
+    },
+    "reason": null,
+    "rounds": 3,
+    "stop": "not_better",
+    "stopped_on_budget": false
+   },
+   {
+    "run": "e2e.fold1.planted.REFLECT",
+    "condition": "REFLECT",
+    "task": "e2e",
+    "fold": "fold1",
+    "variant": "planted",
+    "tier": 1,
+    "budget_from": "rounds",
+    "budget": {
+     "task_calls": 330,
+     "critic_calls": 2652,
+     "total": 2982
+    },
+    "spent": {
+     "task_calls": 0,
+     "critic_calls": 9,
+     "total": 9
+    },
+    "excess": {
+     "task_calls": 0,
+     "critic_calls": 0,
+     "total": 0
+    },
+    "excess_recorded": {
+     "task_calls": 0,
+     "critic_calls": 0,
+     "total": 0
+    },
+    "limit": {
+     "task_calls": 330,
+     "critic_calls": 2652,
+     "total": 2982
+    },
+    "floor_applied": false,
+    "over_budget": false,
+    "over_total": false,
+    "total_excess": 0,
+    "zero_budget": false,
+    "budget_agrees": true,
+    "calls_log": {
+     "task_calls": 0,
+     "critic_calls": 9,
+     "total": 9,
+     "source": "call_log",
+     "log_lines": 9
+    },
+    "reason": null,
+    "rounds": 1,
+    "stop": "not_better",
+    "stopped_on_budget": false
+   },
+   {
+    "run": "banking77.fold1.natural.REFLECT",
+    "condition": "REFLECT",
+    "task": "banking77",
+    "fold": "fold1",
+    "variant": "natural",
+    "tier": 1,
+    "budget_from": "rounds",
+    "budget": {
+     "task_calls": 474,
+     "critic_calls": 486,
+     "total": 960
+    },
+    "spent": {
+     "task_calls": 48,
+     "critic_calls": 13,
+     "total": 61
+    },
+    "excess": {
+     "task_calls": 0,
+     "critic_calls": 0,
+     "total": 0
+    },
+    "excess_recorded": {
+     "task_calls": 0,
+     "critic_calls": 0,
+     "total": 0
+    },
+    "limit": {
+     "task_calls": 474,
+     "critic_calls": 486,
+     "total": 960
+    },
+    "floor_applied": false,
+    "over_budget": false,
+    "over_total": false,
+    "total_excess": 0,
+    "zero_budget": false,
+    "budget_agrees": true,
+    "calls_log": {
+     "task_calls": 48,
+     "critic_calls": 13,
+     "total": 61,
+     "source": "call_log",
+     "log_lines": 61
+    },
+    "reason": null,
+    "rounds": 1,
+    "stop": "not_better",
+    "stopped_on_budget": false
+   },
+   {
+    "run": "cord.fold1.natural.REFLECT",
+    "condition": "REFLECT",
+    "task": "cord",
+    "fold": "fold1",
+    "variant": "natural",
+    "tier": 1,
+    "budget_from": "rounds",
+    "budget": {
+     "task_calls": 330,
+     "critic_calls": 2322,
+     "total": 2652
+    },
+    "spent": {
+     "task_calls": 190,
+     "critic_calls": 92,
+     "total": 282
+    },
+    "excess": {
+     "task_calls": 0,
+     "critic_calls": 0,
+     "total": 0
+    },
+    "excess_recorded": {
+     "task_calls": 0,
+     "critic_calls": 0,
+     "total": 0
+    },
+    "limit": {
+     "task_calls": 330,
+     "critic_calls": 2322,
+     "total": 2652
+    },
+    "floor_applied": false,
+    "over_budget": false,
+    "over_total": false,
+    "total_excess": 0,
+    "zero_budget": false,
+    "budget_agrees": true,
+    "calls_log": {
+     "task_calls": 190,
+     "critic_calls": 92,
+     "total": 282,
+     "source": "call_log",
+     "log_lines": 282
+    },
+    "reason": null,
+    "rounds": 3,
+    "stop": "rounds",
+    "stopped_on_budget": false
+   },
+   {
+    "run": "cord.fold1.planted.REFLECT",
+    "condition": "REFLECT",
+    "task": "cord",
+    "fold": "fold1",
+    "variant": "planted",
+    "tier": 1,
+    "budget_from": "rounds",
+    "budget": {
+     "task_calls": 330,
+     "critic_calls": 2322,
+     "total": 2652
+    },
+    "spent": {
+     "task_calls": 136,
+     "critic_calls": 210,
+     "total": 346
+    },
+    "excess": {
+     "task_calls": 0,
+     "critic_calls": 0,
+     "total": 0
+    },
+    "excess_recorded": {
+     "task_calls": 0,
+     "critic_calls": 0,
+     "total": 0
+    },
+    "limit": {
+     "task_calls": 330,
+     "critic_calls": 2322,
+     "total": 2652
+    },
+    "floor_applied": false,
+    "over_budget": false,
+    "over_total": false,
+    "total_excess": 0,
+    "zero_budget": false,
+    "budget_agrees": true,
+    "calls_log": {
+     "task_calls": 136,
+     "critic_calls": 210,
+     "total": 346,
+     "source": "call_log",
+     "log_lines": 346
+    },
+    "reason": null,
+    "rounds": 2,
+    "stop": "not_better",
+    "stopped_on_budget": false
+   },
+   {
+    "run": "e2e.fold2.natural.REFLECT",
+    "condition": "REFLECT",
+    "task": "e2e",
+    "fold": "fold2",
+    "variant": "natural",
+    "tier": 1,
+    "budget_from": "rounds",
+    "budget": {
+     "task_calls": 330,
+     "critic_calls": 2652,
+     "total": 2982
+    },
+    "spent": {
+     "task_calls": 168,
+     "critic_calls": 59,
+     "total": 227
+    },
+    "excess": {
+     "task_calls": 0,
+     "critic_calls": 0,
+     "total": 0
+    },
+    "excess_recorded": {
+     "task_calls": 0,
+     "critic_calls": 0,
+     "total": 0
+    },
+    "limit": {
+     "task_calls": 330,
+     "critic_calls": 2652,
+     "total": 2982
+    },
+    "floor_applied": false,
+    "over_budget": false,
+    "over_total": false,
+    "total_excess": 0,
+    "zero_budget": false,
+    "budget_agrees": true,
+    "calls_log": {
+     "task_calls": 168,
+     "critic_calls": 59,
+     "total": 227,
+     "source": "call_log",
+     "log_lines": 227
+    },
+    "reason": null,
+    "rounds": 3,
+    "stop": "no_candidate",
+    "stopped_on_budget": false
+   },
+   {
+    "run": "e2e.fold2.planted.REFLECT",
+    "condition": "REFLECT",
+    "task": "e2e",
+    "fold": "fold2",
+    "variant": "planted",
+    "tier": 1,
+    "budget_from": "rounds",
+    "budget": {
+     "task_calls": 330,
+     "critic_calls": 2652,
+     "total": 2982
+    },
+    "spent": {
+     "task_calls": 138,
+     "critic_calls": 66,
+     "total": 204
+    },
+    "excess": {
+     "task_calls": 0,
+     "critic_calls": 0,
+     "total": 0
+    },
+    "excess_recorded": {
+     "task_calls": 0,
+     "critic_calls": 0,
+     "total": 0
+    },
+    "limit": {
+     "task_calls": 330,
+     "critic_calls": 2652,
+     "total": 2982
+    },
+    "floor_applied": false,
+    "over_budget": false,
+    "over_total": false,
+    "total_excess": 0,
+    "zero_budget": false,
+    "budget_agrees": true,
+    "calls_log": {
+     "task_calls": 138,
+     "critic_calls": 66,
+     "total": 204,
+     "source": "call_log",
+     "log_lines": 204
+    },
+    "reason": null,
+    "rounds": 3,
+    "stop": "rounds",
+    "stopped_on_budget": false
+   },
+   {
+    "run": "banking77.fold2.natural.REFLECT",
+    "condition": "REFLECT",
+    "task": "banking77",
+    "fold": "fold2",
+    "variant": "natural",
+    "tier": 1,
+    "budget_from": "rounds",
+    "budget": {
+     "task_calls": 474,
+     "critic_calls": 486,
+     "total": 960
+    },
+    "spent": {
+     "task_calls": 330,
+     "critic_calls": 95,
+     "total": 425
+    },
+    "excess": {
+     "task_calls": 0,
+     "critic_calls": 0,
+     "total": 0
+    },
+    "excess_recorded": {
+     "task_calls": 0,
+     "critic_calls": 0,
+     "total": 0
+    },
+    "limit": {
+     "task_calls": 474,
+     "critic_calls": 486,
+     "total": 960
+    },
+    "floor_applied": false,
+    "over_budget": false,
+    "over_total": false,
+    "total_excess": 0,
+    "zero_budget": false,
+    "budget_agrees": true,
+    "calls_log": {
+     "task_calls": 330,
+     "critic_calls": 95,
+     "total": 425,
+     "source": "call_log",
+     "log_lines": 425
+    },
+    "reason": null,
+    "rounds": 3,
+    "stop": "rounds",
+    "stopped_on_budget": false
+   },
+   {
+    "run": "cord.fold2.natural.REFLECT",
+    "condition": "REFLECT",
+    "task": "cord",
+    "fold": "fold2",
+    "variant": "natural",
+    "tier": 1,
+    "budget_from": "rounds",
+    "budget": {
+     "task_calls": 330,
+     "critic_calls": 2322,
+     "total": 2652
+    },
+    "spent": {
+     "task_calls": 232,
+     "critic_calls": 74,
+     "total": 306
+    },
+    "excess": {
+     "task_calls": 0,
+     "critic_calls": 0,
+     "total": 0
+    },
+    "excess_recorded": {
+     "task_calls": 0,
+     "critic_calls": 0,
+     "total": 0
+    },
+    "limit": {
+     "task_calls": 330,
+     "critic_calls": 2322,
+     "total": 2652
+    },
+    "floor_applied": false,
+    "over_budget": false,
+    "over_total": false,
+    "total_excess": 0,
+    "zero_budget": false,
+    "budget_agrees": true,
+    "calls_log": {
+     "task_calls": 232,
+     "critic_calls": 74,
+     "total": 306,
+     "source": "call_log",
+     "log_lines": 306
+    },
+    "reason": null,
+    "rounds": 3,
+    "stop": "not_better",
+    "stopped_on_budget": false
+   },
+   {
+    "run": "cord.fold2.planted.REFLECT",
+    "condition": "REFLECT",
+    "task": "cord",
+    "fold": "fold2",
+    "variant": "planted",
+    "tier": 1,
+    "budget_from": "rounds",
+    "budget": {
+     "task_calls": 330,
+     "critic_calls": 2322,
+     "total": 2652
+    },
+    "spent": {
+     "task_calls": 230,
+     "critic_calls": 245,
+     "total": 475
+    },
+    "excess": {
+     "task_calls": 0,
+     "critic_calls": 0,
+     "total": 0
+    },
+    "excess_recorded": {
+     "task_calls": 0,
+     "critic_calls": 0,
+     "total": 0
+    },
+    "limit": {
+     "task_calls": 330,
+     "critic_calls": 2322,
+     "total": 2652
+    },
+    "floor_applied": false,
+    "over_budget": false,
+    "over_total": false,
+    "total_excess": 0,
+    "zero_budget": false,
+    "budget_agrees": true,
+    "calls_log": {
+     "task_calls": 230,
+     "critic_calls": 245,
+     "total": 475,
+     "source": "call_log",
+     "log_lines": 475
+    },
+    "reason": null,
+    "rounds": 3,
+    "stop": "not_better",
+    "stopped_on_budget": false
+   }
+  ],
+  "left_out": [],
+  "summary": {
+   "runs": 10,
+   "over_budget": {
+    "k": 0,
+    "n": 10,
+    "share": 0.0,
+    "lo": 0.0,
+    "hi": 0.2775327998628892
+   },
+   "excess_calls": 0,
+   "over_total": {
+    "k": 0,
+    "n": 10,
+    "share": 0.0,
+    "lo": 0.0,
+    "hi": 0.2775327998628892
+   },
+   "total_excess_calls": 0,
+   "zero_budget": {
+    "runs": [],
+    "excess_calls": 0
+   },
+   "floor": {
+    "k": 0,
+    "n": 10,
+    "share": 0.0,
+    "lo": 0.0,
+    "hi": 0.2775327998628892
+   },
+   "budget_disagrees": [],
+   "main": {
+    "runs": 10,
+    "over_budget": {
+     "k": 0,
+     "n": 10,
+     "share": 0.0,
+     "lo": 0.0,
+     "hi": 0.2775327998628892
+    },
+    "excess_calls": 0,
+    "over_total": {
+     "k": 0,
+     "n": 10,
+     "share": 0.0,
+     "lo": 0.0,
+     "hi": 0.2775327998628892
+    },
+    "total_excess_calls": 0,
+    "zero_budget": {
+     "runs": [],
+     "excess_calls": 0
+    },
+    "floor": {
+     "k": 0,
+     "n": 10,
+     "share": 0.0,
+     "lo": 0.0,
+     "hi": 0.2775327998628892
+    },
+    "budget_disagrees": []
+   }
+  }
+ }
+}

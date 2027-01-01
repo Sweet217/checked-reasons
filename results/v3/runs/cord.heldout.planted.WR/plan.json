@@ -1,0 +1,97 @@
+{
+ "format": "checked-reasons/repair-plan/1",
+ "task": "cord",
+ "variant": "planted",
+ "plan": "default",
+ "source": "template",
+ "blocks": [
+  {
+   "field": "subtotal",
+   "verdict": "not_in_input",
+   "case": "",
+   "kind": "code",
+   "action": "CLEAR",
+   "cells": 3
+  },
+  {
+   "field": "service",
+   "verdict": "bad_format",
+   "case": "number",
+   "kind": "code",
+   "action": "CLEAR",
+   "cells": 1
+  },
+  {
+   "field": "service",
+   "verdict": "not_in_input",
+   "case": "",
+   "kind": "code",
+   "action": "CLEAR",
+   "cells": 54
+  },
+  {
+   "field": "tax",
+   "verdict": "bad_format",
+   "case": "number",
+   "kind": "code",
+   "action": "CLEAR",
+   "cells": 1
+  },
+  {
+   "field": "tax",
+   "verdict": "not_in_input",
+   "case": "",
+   "kind": "code",
+   "action": "CLEAR",
+   "cells": 31
+  },
+  {
+   "field": "total",
+   "verdict": "cord.total_from_change",
+   "case": "",
+   "kind": "relation",
+   "action": "DERIVE",
+   "cells": 5
+  },
+  {
+   "field": "total",
+   "verdict": "not_in_input",
+   "case": "",
+   "kind": "code",
+   "action": "CLEAR",
+   "cells": 12
+  },
+  {
+   "field": "cash",
+   "verdict": "not_in_input",
+   "case": "",
+   "kind": "code",
+   "action": "CLEAR",
+   "cells": 14
+  },
+  {
+   "field": "change",
+   "verdict": "not_in_input",
+   "case": "",
+   "kind": "code",
+   "action": "CLEAR",
+   "cells": 27
+  },
+  {
+   "field": "items",
+   "verdict": "not_in_input",
+   "case": "",
+   "kind": "code",
+   "action": "CLEAR",
+   "cells": 28
+  }
+ ],
+ "sources": {
+  "base": {
+   "run": "cord.heldout.planted.BASE",
+   "path": "results/v3/runs/cord.heldout.planted.BASE/outputs_heldout.jsonl",
+   "sha256": "790dbbb4ecada59e9fdb64afacbdb3dc0fb3a12018dfb7a7faa42de4fd4383b8",
+   "seal_sha256": "7514111f1dd187fabc8ed59a0fa56ae2aac5fc48c6895c3bf65700b5a1958e79"
+  }
+ }
+}

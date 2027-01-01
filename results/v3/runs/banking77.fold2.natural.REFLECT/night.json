@@ -1,0 +1,33 @@
+{
+ "format": "checked-reasons/night/1",
+ "night": "2026-12-31",
+ "job": {
+  "id": "banking77.fold2.natural.REFLECT",
+  "block": "H",
+  "kind": "reflect",
+  "tier": 1,
+  "task": "banking77",
+  "fold": "fold2",
+  "variant": "natural",
+  "condition": "REFLECT",
+  "depends": [
+   "A1"
+  ]
+ },
+ "gateway": "http://localhost:8100",
+ "after_dev_opening": false,
+ "labeled": "2026-12-31T19:08:02-0600",
+ "budget": {
+  "task_calls": 474,
+  "critic_calls": 486,
+  "total": 960,
+  "source": "rounds",
+  "rounds": 3,
+  "items": 120,
+  "per_round": {
+   "task_calls": 158,
+   "critic_calls": 162
+  }
+ },
+ "budget_from": "rounds"
+}

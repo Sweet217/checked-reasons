@@ -1,0 +1,49 @@
+{
+ "format": "checked-reasons/opening/1",
+ "kind": "heldout",
+ "study": "v3",
+ "splits_file": "data/splits_v3.json",
+ "opened_at": "2027-01-01T01:55:02Z",
+ "tasks": {
+  "banking77": {
+   "splits": [
+    "heldout"
+   ],
+   "ids": 600,
+   "ids_sha256": "84bce6ef6454c7e45dd500395359067f9fbc0e3e56f4fda66b3a5e56f2d29410",
+   "reference_sha256": "e44a06a996bbba602ddb0bde55ca0fd8037bbe50c8b26a4c96ec8476704e0578"
+  },
+  "cord": {
+   "splits": [
+    "heldout"
+   ],
+   "ids": 84,
+   "ids_sha256": "0d2a86c2bf69f751b293e64ec428bb637a9a30b47c324f69cab9e6d056c7e30d",
+   "reference_sha256": "2ca9b0de9d3401253694d921460c58d2de5cbe2e44199020aa7be8c6d0af11ad"
+  },
+  "e2e": {
+   "splits": [
+    "heldout"
+   ],
+   "ids": 400,
+   "ids_sha256": "43068e7459d6a61f3e5348e9143a9f9c92aa61c7bfbf5dc0c056c85b786f5faa",
+   "reference_sha256": "84e0297131d4edbd3f03811c51f6a9821de60a63d4ea7ae610653c56278add8e"
+  }
+ },
+ "freezes": {
+  "F1": "43a91c294dabe12986f0b559d8a615a25cdba8c7316273b654b7527c0266ac9f",
+  "F2": "e1eaccf965f6a772a5bb79a0c76043c3527d04d236fbc7a34d24e862400cf072",
+  "F3": "aa62b6a3a217fe6abd577bd0122c1e384c7fffa891a5e62a0c09d1993c279019"
+ },
+ "checks": [
+  "written once",
+  "F1 reference and splits hashes",
+  "reference files present",
+  "heldout stage seal verifies"
+ ],
+ "stage_seal": {
+  "file": "heldout_seal.json",
+  "sha256": "3cae6fb84f5eda1896790c35da3da7dd93dd8355004d081fbc7b96c51ee23d9c"
+ },
+ "allow_no_expect": false
+}

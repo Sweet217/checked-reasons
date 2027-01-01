@@ -1,0 +1,23 @@
+{
+ "format": "checked-reasons/night/1",
+ "night": "2026-12-31",
+ "job": {
+  "id": "e2e.fold1.planted.REFLECT-gate.heldout",
+  "block": "G",
+  "kind": "reflectgate",
+  "tier": 1,
+  "task": "e2e",
+  "fold": "fold1",
+  "variant": "planted",
+  "condition": "REFLECT-gate",
+  "source": "e2e.fold1.planted.REFLECT.heldout",
+  "depends": [
+   "e2e.fold1.planted.REFLECT.heldout",
+   "e2e.heldout.planted.WR",
+   "e2e.heldout.planted.BASE"
+  ]
+ },
+ "gateway": "http://localhost:8100",
+ "after_dev_opening": false,
+ "labeled": "2026-12-31T19:54:01-0600"
+}

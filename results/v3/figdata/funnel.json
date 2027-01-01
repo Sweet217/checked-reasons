@@ -1,0 +1,3892 @@
+{
+ "format": "checked-reasons/figdata/1",
+ "name": "funnel",
+ "made_at": "2027-01-01T01:56:07Z",
+ "script_sha256": "00bbebb6b26623bfa555379006f4754bd59cec85661c6de8a974641e3ebe362e",
+ "record": "results/v3/frozen/analysis.json",
+ "deviation": null,
+ "mode": "default",
+ "plan": {
+  "d_tier2": false,
+  "jobs": 46,
+  "tiers": [
+   1
+  ]
+ },
+ "inputs": {
+  "heldout_seal": "3cae6fb84f5eda1896790c35da3da7dd93dd8355004d081fbc7b96c51ee23d9c",
+  "dev_seal": "41bb3cbbc0039ee244e136dbc16fab8b08d585f68382295dc7e673dd329a93f9",
+  "queue": "f64ad5bd54ef6c390fb51f4ffcf76547deb569fa6e8149067d0a7101e7cf4e57",
+  "registry": "389adf8bdab3d0d3e85ebed1083e422538aacd648b101e6081e0ef4665978cce",
+  "call_log_prefix": "3cbb98268bed7c132c6d913936150085ff633b5fb28b2a44b358da3b4bf2aa1c"
+ },
+ "study": "v3",
+ "left_out": [],
+ "rows": [
+  {
+   "run": "e2e.heldout.natural.WR",
+   "kind": "repair_fixed",
+   "task": "e2e",
+   "variant": "natural",
+   "fold": null,
+   "condition": "WR",
+   "funnel": {
+    "format": "checked-reasons/repair-funnel/1",
+    "task": "e2e",
+    "source": "template",
+    "items": 400,
+    "cells": 3200,
+    "witnessed": 581,
+    "by_kind": {
+     "code": 43,
+     "lexical": 538
+    },
+    "actions": {
+     "CLEAR": 580,
+     "REASK": 1
+    },
+    "outcomes": {
+     "cleared": 580,
+     "kept": 1
+    },
+    "calls": 1,
+    "changed": 581,
+    "errors_in_outputs": 0,
+    "blocks": [
+     {
+      "field": "eatType",
+      "verdict": "not_in_vocabulary",
+      "case": "",
+      "kind": "code",
+      "action": "CLEAR",
+      "cells": 9,
+      "outcomes": {
+       "cleared": 9
+      }
+     },
+     {
+      "field": "eatType",
+      "verdict": "unanchored_label",
+      "case": "",
+      "kind": "lexical",
+      "action": "CLEAR",
+      "cells": 6,
+      "outcomes": {
+       "cleared": 6
+      }
+     },
+     {
+      "field": "food",
+      "verdict": "not_in_vocabulary",
+      "case": "",
+      "kind": "code",
+      "action": "CLEAR",
+      "cells": 13,
+      "outcomes": {
+       "cleared": 13
+      }
+     },
+     {
+      "field": "food",
+      "verdict": "unanchored_label",
+      "case": "",
+      "kind": "lexical",
+      "action": "CLEAR",
+      "cells": 21,
+      "outcomes": {
+       "cleared": 21
+      }
+     },
+     {
+      "field": "priceRange",
+      "verdict": "not_in_vocabulary",
+      "case": "",
+      "kind": "code",
+      "action": "CLEAR",
+      "cells": 9,
+      "outcomes": {
+       "cleared": 9
+      }
+     },
+     {
+      "field": "priceRange",
+      "verdict": "unanchored_label",
+      "case": "",
+      "kind": "lexical",
+      "action": "CLEAR",
+      "cells": 128,
+      "outcomes": {
+       "cleared": 128
+      }
+     },
+     {
+      "field": "customerRating",
+      "verdict": "unanchored_label",
+      "case": "",
+      "kind": "lexical",
+      "action": "CLEAR",
+      "cells": 235,
+      "outcomes": {
+       "cleared": 235
+      }
+     },
+     {
+      "field": "area",
+      "verdict": "not_in_vocabulary",
+      "case": "",
+      "kind": "code",
+      "action": "CLEAR",
+      "cells": 5,
+      "outcomes": {
+       "cleared": 5
+      }
+     },
+     {
+      "field": "area",
+      "verdict": "unanchored_label",
+      "case": "",
+      "kind": "lexical",
+      "action": "CLEAR",
+      "cells": 75,
+      "outcomes": {
+       "cleared": 75
+      }
+     },
+     {
+      "field": "familyFriendly",
+      "verdict": "unanchored_label",
+      "case": "",
+      "kind": "lexical",
+      "action": "CLEAR",
+      "cells": 73,
+      "outcomes": {
+       "cleared": 73
+      }
+     },
+     {
+      "field": "near",
+      "verdict": "bad_format",
+      "case": "length",
+      "kind": "code",
+      "action": "REASK",
+      "cells": 1,
+      "rule_id": "bad_format-entity_name-01",
+      "instruction": "Answer in at most 6 words.",
+      "prompt_sha8": "2d625d4a",
+      "outcomes": {
+       "kept": 1
+      }
+     },
+     {
+      "field": "near",
+      "verdict": "bad_format",
+      "case": "reply",
+      "kind": "code",
+      "action": "CLEAR",
+      "cells": 6,
+      "outcomes": {
+       "cleared": 6
+      }
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "field": "eatType",
+     "verdict": "not_in_vocabulary",
+     "case": "",
+     "kind": "code",
+     "action": "CLEAR",
+     "cells": 9
+    },
+    {
+     "field": "eatType",
+     "verdict": "unanchored_label",
+     "case": "",
+     "kind": "lexical",
+     "action": "CLEAR",
+     "cells": 6
+    },
+    {
+     "field": "food",
+     "verdict": "not_in_vocabulary",
+     "case": "",
+     "kind": "code",
+     "action": "CLEAR",
+     "cells": 13
+    },
+    {
+     "field": "food",
+     "verdict": "unanchored_label",
+     "case": "",
+     "kind": "lexical",
+     "action": "CLEAR",
+     "cells": 21
+    },
+    {
+     "field": "priceRange",
+     "verdict": "not_in_vocabulary",
+     "case": "",
+     "kind": "code",
+     "action": "CLEAR",
+     "cells": 9
+    },
+    {
+     "field": "priceRange",
+     "verdict": "unanchored_label",
+     "case": "",
+     "kind": "lexical",
+     "action": "CLEAR",
+     "cells": 128
+    },
+    {
+     "field": "customerRating",
+     "verdict": "unanchored_label",
+     "case": "",
+     "kind": "lexical",
+     "action": "CLEAR",
+     "cells": 235
+    },
+    {
+     "field": "area",
+     "verdict": "not_in_vocabulary",
+     "case": "",
+     "kind": "code",
+     "action": "CLEAR",
+     "cells": 5
+    },
+    {
+     "field": "area",
+     "verdict": "unanchored_label",
+     "case": "",
+     "kind": "lexical",
+     "action": "CLEAR",
+     "cells": 75
+    },
+    {
+     "field": "familyFriendly",
+     "verdict": "unanchored_label",
+     "case": "",
+     "kind": "lexical",
+     "action": "CLEAR",
+     "cells": 73
+    },
+    {
+     "field": "near",
+     "verdict": "bad_format",
+     "case": "length",
+     "kind": "code",
+     "action": "REASK",
+     "cells": 1,
+     "rule_id": "bad_format-entity_name-01",
+     "instruction": "Answer in at most 6 words.",
+     "prompt_sha8": "2d625d4a"
+    },
+    {
+     "field": "near",
+     "verdict": "bad_format",
+     "case": "reply",
+     "kind": "code",
+     "action": "CLEAR",
+     "cells": 6
+    }
+   ],
+   "reason": null
+  },
+  {
+   "run": "e2e.heldout.planted.WR",
+   "kind": "repair_fixed",
+   "task": "e2e",
+   "variant": "planted",
+   "fold": null,
+   "condition": "WR",
+   "funnel": {
+    "format": "checked-reasons/repair-funnel/1",
+    "task": "e2e",
+    "source": "template",
+    "items": 400,
+    "cells": 3200,
+    "witnessed": 584,
+    "by_kind": {
+     "code": 39,
+     "lexical": 545
+    },
+    "actions": {
+     "CLEAR": 583,
+     "REASK": 1
+    },
+    "outcomes": {
+     "cleared": 583,
+     "kept": 1
+    },
+    "calls": 1,
+    "changed": 584,
+    "errors_in_outputs": 0,
+    "blocks": [
+     {
+      "field": "eatType",
+      "verdict": "not_in_vocabulary",
+      "case": "",
+      "kind": "code",
+      "action": "CLEAR",
+      "cells": 9,
+      "outcomes": {
+       "cleared": 9
+      }
+     },
+     {
+      "field": "eatType",
+      "verdict": "unanchored_label",
+      "case": "",
+      "kind": "lexical",
+      "action": "CLEAR",
+      "cells": 6,
+      "outcomes": {
+       "cleared": 6
+      }
+     },
+     {
+      "field": "food",
+      "verdict": "not_in_vocabulary",
+      "case": "",
+      "kind": "code",
+      "action": "CLEAR",
+      "cells": 12,
+      "outcomes": {
+       "cleared": 12
+      }
+     },
+     {
+      "field": "food",
+      "verdict": "unanchored_label",
+      "case": "",
+      "kind": "lexical",
+      "action": "CLEAR",
+      "cells": 23,
+      "outcomes": {
+       "cleared": 23
+      }
+     },
+     {
+      "field": "priceRange",
+      "verdict": "not_in_vocabulary",
+      "case": "",
+      "kind": "code",
+      "action": "CLEAR",
+      "cells": 11,
+      "outcomes": {
+       "cleared": 11
+      }
+     },
+     {
+      "field": "priceRange",
+      "verdict": "unanchored_label",
+      "case": "",
+      "kind": "lexical",
+      "action": "CLEAR",
+      "cells": 128,
+      "outcomes": {
+       "cleared": 128
+      }
+     },
+     {
+      "field": "customerRating",
+      "verdict": "unanchored_label",
+      "case": "",
+      "kind": "lexical",
+      "action": "CLEAR",
+      "cells": 236,
+      "outcomes": {
+       "cleared": 236
+      }
+     },
+     {
+      "field": "area",
+      "verdict": "not_in_vocabulary",
+      "case": "",
+      "kind": "code",
+      "action": "CLEAR",
+      "cells": 3,
+      "outcomes": {
+       "cleared": 3
+      }
+     },
+     {
+      "field": "area",
+      "verdict": "unanchored_label",
+      "case": "",
+      "kind": "lexical",
+      "action": "CLEAR",
+      "cells": 79,
+      "outcomes": {
+       "cleared": 79
+      }
+     },
+     {
+      "field": "familyFriendly",
+      "verdict": "unanchored_label",
+      "case": "",
+      "kind": "lexical",
+      "action": "CLEAR",
+      "cells": 73,
+      "outcomes": {
+       "cleared": 73
+      }
+     },
+     {
+      "field": "near",
+      "verdict": "bad_format",
+      "case": "length",
+      "kind": "code",
+      "action": "REASK",
+      "cells": 1,
+      "rule_id": "bad_format-entity_name-01",
+      "instruction": "Answer in at most 6 words.",
+      "prompt_sha8": "9372197c",
+      "outcomes": {
+       "kept": 1
+      }
+     },
+     {
+      "field": "near",
+      "verdict": "bad_format",
+      "case": "reply",
+      "kind": "code",
+      "action": "CLEAR",
+      "cells": 3,
+      "outcomes": {
+       "cleared": 3
+      }
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "field": "eatType",
+     "verdict": "not_in_vocabulary",
+     "case": "",
+     "kind": "code",
+     "action": "CLEAR",
+     "cells": 9
+    },
+    {
+     "field": "eatType",
+     "verdict": "unanchored_label",
+     "case": "",
+     "kind": "lexical",
+     "action": "CLEAR",
+     "cells": 6
+    },
+    {
+     "field": "food",
+     "verdict": "not_in_vocabulary",
+     "case": "",
+     "kind": "code",
+     "action": "CLEAR",
+     "cells": 12
+    },
+    {
+     "field": "food",
+     "verdict": "unanchored_label",
+     "case": "",
+     "kind": "lexical",
+     "action": "CLEAR",
+     "cells": 23
+    },
+    {
+     "field": "priceRange",
+     "verdict": "not_in_vocabulary",
+     "case": "",
+     "kind": "code",
+     "action": "CLEAR",
+     "cells": 11
+    },
+    {
+     "field": "priceRange",
+     "verdict": "unanchored_label",
+     "case": "",
+     "kind": "lexical",
+     "action": "CLEAR",
+     "cells": 128
+    },
+    {
+     "field": "customerRating",
+     "verdict": "unanchored_label",
+     "case": "",
+     "kind": "lexical",
+     "action": "CLEAR",
+     "cells": 236
+    },
+    {
+     "field": "area",
+     "verdict": "not_in_vocabulary",
+     "case": "",
+     "kind": "code",
+     "action": "CLEAR",
+     "cells": 3
+    },
+    {
+     "field": "area",
+     "verdict": "unanchored_label",
+     "case": "",
+     "kind": "lexical",
+     "action": "CLEAR",
+     "cells": 79
+    },
+    {
+     "field": "familyFriendly",
+     "verdict": "unanchored_label",
+     "case": "",
+     "kind": "lexical",
+     "action": "CLEAR",
+     "cells": 73
+    },
+    {
+     "field": "near",
+     "verdict": "bad_format",
+     "case": "length",
+     "kind": "code",
+     "action": "REASK",
+     "cells": 1,
+     "rule_id": "bad_format-entity_name-01",
+     "instruction": "Answer in at most 6 words.",
+     "prompt_sha8": "9372197c"
+    },
+    {
+     "field": "near",
+     "verdict": "bad_format",
+     "case": "reply",
+     "kind": "code",
+     "action": "CLEAR",
+     "cells": 3
+    }
+   ],
+   "reason": null
+  },
+  {
+   "run": "banking77.heldout.natural.WR",
+   "kind": "repair_fixed",
+   "task": "banking77",
+   "variant": "natural",
+   "fold": null,
+   "condition": "WR",
+   "funnel": {
+    "format": "checked-reasons/repair-funnel/1",
+    "task": "banking77",
+    "source": "template",
+    "items": 600,
+    "cells": 1200,
+    "witnessed": 172,
+    "by_kind": {
+     "code": 172
+    },
+    "actions": {
+     "REASK": 172
+    },
+    "outcomes": {
+     "kept": 80,
+     "fails_code": 92
+    },
+    "calls": 172,
+    "changed": 80,
+    "errors_in_outputs": 0,
+    "blocks": [
+     {
+      "field": "intent",
+      "verdict": "bad_format",
+      "case": "reply",
+      "kind": "code",
+      "action": "REASK",
+      "cells": 1,
+      "rule_id": "bad_format-label-01",
+      "instruction": "Return only the JSON object, on one line, with the keys given.",
+      "prompt_sha8": "6dd4655b",
+      "outcomes": {
+       "kept": 1
+      }
+     },
+     {
+      "field": "intent",
+      "verdict": "not_in_vocabulary",
+      "case": "",
+      "kind": "code",
+      "action": "REASK",
+      "cells": 56,
+      "rule_id": "not_in_vocabulary-label-01",
+      "instruction": "Answer with exactly one of these values, copied exactly: activate_my_card; age_limit; apple_pay_or_google_pay; atm_support; automatic_top_up; balance_not_updated_after_bank_transfer; balance_not_updated_after_cheque_or_cash_deposit; beneficiary_not_allowed; cancel_transfer; card_about_to_expire; card_acceptance; card_arrival; card_delivery_estimate; card_linking; card_not_working; card_payment_fee_charged; card_payment_not_recognised; card_payment_wrong_exchange_rate; card_swallowed; cash_withdrawal_charge; cash_withdrawal_not_recognised; change_pin; compromised_card; contactless_not_working; country_support; declined_card_payment; declined_cash_withdrawal; declined_transfer; direct_debit_payment_not_recognised; disposable_card_limits; edit_personal_details; exchange_charge; exchange_rate; exchange_via_app; extra_charge_on_statement; failed_transfer; fiat_currency_support; get_disposable_virtual_card; get_physical_card; getting_spare_card; getting_virtual_card; lost_or_stolen_card; lost_or_stolen_phone; order_physical_card; passcode_forgotten; pending_card_payment; pending_cash_withdrawal; pending_top_up; pending_transfer; pin_blocked; receiving_money; Refund_not_showing_up; request_refund; reverted_card_payment?; supported_cards_and_currencies; terminate_account; top_up_by_bank_transfer_charge; top_up_by_card_charge; top_up_by_cash_or_cheque; top_up_failed; top_up_limits; top_up_reverted; topping_up_by_card; transaction_charged_twice; transfer_fee_charged; transfer_into_account; transfer_not_received_by_recipient; transfer_timing; unable_to_verify_identity; verify_my_identity; verify_source_of_funds; verify_top_up; virtual_card_not_working; visa_or_mastercard; why_verify_identity; wrong_amount_of_cash_received; wrong_exchange_rate_for_cash_withdrawal.",
+      "prompt_sha8": "753ca0ac",
+      "outcomes": {
+       "kept": 48,
+       "fails_code": 8
+      }
+     },
+     {
+      "field": "evidence",
+      "verdict": "bad_format",
+      "case": "length",
+      "kind": "code",
+      "action": "REASK",
+      "cells": 7,
+      "rule_id": "bad_format-short_span-01",
+      "instruction": "Answer in at most 20 words.",
+      "prompt_sha8": "0e5e58a6",
+      "outcomes": {
+       "fails_code": 5,
+       "kept": 2
+      }
+     },
+     {
+      "field": "evidence",
+      "verdict": "bad_format",
+      "case": "reply",
+      "kind": "code",
+      "action": "REASK",
+      "cells": 1,
+      "rule_id": "bad_format-short_span-01",
+      "instruction": "Return only the JSON object, on one line, with the keys given.",
+      "prompt_sha8": "8895a4f2",
+      "outcomes": {
+       "fails_code": 1
+      }
+     },
+     {
+      "field": "evidence",
+      "verdict": "not_in_input",
+      "case": "",
+      "kind": "code",
+      "action": "REASK",
+      "cells": 107,
+      "rule_id": "not_in_input-short_span-01",
+      "instruction": "Give only what the input states for Evidence. Do not infer it, guess it or complete it from general knowledge.",
+      "prompt_sha8": "f166316e",
+      "outcomes": {
+       "kept": 29,
+       "fails_code": 78
+      }
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "field": "intent",
+     "verdict": "bad_format",
+     "case": "reply",
+     "kind": "code",
+     "action": "REASK",
+     "cells": 1,
+     "rule_id": "bad_format-label-01",
+     "instruction": "Return only the JSON object, on one line, with the keys given.",
+     "prompt_sha8": "6dd4655b"
+    },
+    {
+     "field": "intent",
+     "verdict": "not_in_vocabulary",
+     "case": "",
+     "kind": "code",
+     "action": "REASK",
+     "cells": 56,
+     "rule_id": "not_in_vocabulary-label-01",
+     "instruction": "Answer with exactly one of these values, copied exactly: activate_my_card; age_limit; apple_pay_or_google_pay; atm_support; automatic_top_up; balance_not_updated_after_bank_transfer; balance_not_updated_after_cheque_or_cash_deposit; beneficiary_not_allowed; cancel_transfer; card_about_to_expire; card_acceptance; card_arrival; card_delivery_estimate; card_linking; card_not_working; card_payment_fee_charged; card_payment_not_recognised; card_payment_wrong_exchange_rate; card_swallowed; cash_withdrawal_charge; cash_withdrawal_not_recognised; change_pin; compromised_card; contactless_not_working; country_support; declined_card_payment; declined_cash_withdrawal; declined_transfer; direct_debit_payment_not_recognised; disposable_card_limits; edit_personal_details; exchange_charge; exchange_rate; exchange_via_app; extra_charge_on_statement; failed_transfer; fiat_currency_support; get_disposable_virtual_card; get_physical_card; getting_spare_card; getting_virtual_card; lost_or_stolen_card; lost_or_stolen_phone; order_physical_card; passcode_forgotten; pending_card_payment; pending_cash_withdrawal; pending_top_up; pending_transfer; pin_blocked; receiving_money; Refund_not_showing_up; request_refund; reverted_card_payment?; supported_cards_and_currencies; terminate_account; top_up_by_bank_transfer_charge; top_up_by_card_charge; top_up_by_cash_or_cheque; top_up_failed; top_up_limits; top_up_reverted; topping_up_by_card; transaction_charged_twice; transfer_fee_charged; transfer_into_account; transfer_not_received_by_recipient; transfer_timing; unable_to_verify_identity; verify_my_identity; verify_source_of_funds; verify_top_up; virtual_card_not_working; visa_or_mastercard; why_verify_identity; wrong_amount_of_cash_received; wrong_exchange_rate_for_cash_withdrawal.",
+     "prompt_sha8": "753ca0ac"
+    },
+    {
+     "field": "evidence",
+     "verdict": "bad_format",
+     "case": "length",
+     "kind": "code",
+     "action": "REASK",
+     "cells": 7,
+     "rule_id": "bad_format-short_span-01",
+     "instruction": "Answer in at most 20 words.",
+     "prompt_sha8": "0e5e58a6"
+    },
+    {
+     "field": "evidence",
+     "verdict": "bad_format",
+     "case": "reply",
+     "kind": "code",
+     "action": "REASK",
+     "cells": 1,
+     "rule_id": "bad_format-short_span-01",
+     "instruction": "Return only the JSON object, on one line, with the keys given.",
+     "prompt_sha8": "8895a4f2"
+    },
+    {
+     "field": "evidence",
+     "verdict": "not_in_input",
+     "case": "",
+     "kind": "code",
+     "action": "REASK",
+     "cells": 107,
+     "rule_id": "not_in_input-short_span-01",
+     "instruction": "Give only what the input states for Evidence. Do not infer it, guess it or complete it from general knowledge.",
+     "prompt_sha8": "f166316e"
+    }
+   ],
+   "reason": null
+  },
+  {
+   "run": "cord.heldout.natural.WR",
+   "kind": "repair_fixed",
+   "task": "cord",
+   "variant": "natural",
+   "fold": null,
+   "condition": "WR",
+   "funnel": {
+    "format": "checked-reasons/repair-funnel/1",
+    "task": "cord",
+    "source": "template",
+    "items": 84,
+    "cells": 588,
+    "witnessed": 71,
+    "by_kind": {
+     "code": 63,
+     "relation": 8
+    },
+    "actions": {
+     "CLEAR": 63,
+     "DERIVE": 8
+    },
+    "outcomes": {
+     "cleared": 63,
+     "derived": 8
+    },
+    "calls": 0,
+    "changed": 71,
+    "errors_in_outputs": 0,
+    "blocks": [
+     {
+      "field": "subtotal",
+      "verdict": "not_in_input",
+      "case": "",
+      "kind": "code",
+      "action": "CLEAR",
+      "cells": 3,
+      "outcomes": {
+       "cleared": 3
+      }
+     },
+     {
+      "field": "service",
+      "verdict": "not_in_input",
+      "case": "",
+      "kind": "code",
+      "action": "CLEAR",
+      "cells": 2,
+      "outcomes": {
+       "cleared": 2
+      }
+     },
+     {
+      "field": "tax",
+      "verdict": "bad_format",
+      "case": "number",
+      "kind": "code",
+      "action": "CLEAR",
+      "cells": 1,
+      "outcomes": {
+       "cleared": 1
+      }
+     },
+     {
+      "field": "tax",
+      "verdict": "not_in_input",
+      "case": "",
+      "kind": "code",
+      "action": "CLEAR",
+      "cells": 9,
+      "outcomes": {
+       "cleared": 9
+      }
+     },
+     {
+      "field": "total",
+      "verdict": "bad_format",
+      "case": "number",
+      "kind": "code",
+      "action": "CLEAR",
+      "cells": 2,
+      "outcomes": {
+       "cleared": 2
+      }
+     },
+     {
+      "field": "total",
+      "verdict": "cord.total_from_change",
+      "case": "",
+      "kind": "relation",
+      "action": "DERIVE",
+      "cells": 8,
+      "outcomes": {
+       "derived": 8
+      }
+     },
+     {
+      "field": "total",
+      "verdict": "not_in_input",
+      "case": "",
+      "kind": "code",
+      "action": "CLEAR",
+      "cells": 12,
+      "outcomes": {
+       "cleared": 12
+      }
+     },
+     {
+      "field": "cash",
+      "verdict": "not_in_input",
+      "case": "",
+      "kind": "code",
+      "action": "CLEAR",
+      "cells": 3,
+      "outcomes": {
+       "cleared": 3
+      }
+     },
+     {
+      "field": "change",
+      "verdict": "bad_format",
+      "case": "number",
+      "kind": "code",
+      "action": "CLEAR",
+      "cells": 1,
+      "outcomes": {
+       "cleared": 1
+      }
+     },
+     {
+      "field": "change",
+      "verdict": "not_in_input",
+      "case": "",
+      "kind": "code",
+      "action": "CLEAR",
+      "cells": 2,
+      "outcomes": {
+       "cleared": 2
+      }
+     },
+     {
+      "field": "items",
+      "verdict": "not_in_input",
+      "case": "",
+      "kind": "code",
+      "action": "CLEAR",
+      "cells": 28,
+      "outcomes": {
+       "cleared": 28
+      }
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "field": "subtotal",
+     "verdict": "not_in_input",
+     "case": "",
+     "kind": "code",
+     "action": "CLEAR",
+     "cells": 3
+    },
+    {
+     "field": "service",
+     "verdict": "not_in_input",
+     "case": "",
+     "kind": "code",
+     "action": "CLEAR",
+     "cells": 2
+    },
+    {
+     "field": "tax",
+     "verdict": "bad_format",
+     "case": "number",
+     "kind": "code",
+     "action": "CLEAR",
+     "cells": 1
+    },
+    {
+     "field": "tax",
+     "verdict": "not_in_input",
+     "case": "",
+     "kind": "code",
+     "action": "CLEAR",
+     "cells": 9
+    },
+    {
+     "field": "total",
+     "verdict": "bad_format",
+     "case": "number",
+     "kind": "code",
+     "action": "CLEAR",
+     "cells": 2
+    },
+    {
+     "field": "total",
+     "verdict": "cord.total_from_change",
+     "case": "",
+     "kind": "relation",
+     "action": "DERIVE",
+     "cells": 8
+    },
+    {
+     "field": "total",
+     "verdict": "not_in_input",
+     "case": "",
+     "kind": "code",
+     "action": "CLEAR",
+     "cells": 12
+    },
+    {
+     "field": "cash",
+     "verdict": "not_in_input",
+     "case": "",
+     "kind": "code",
+     "action": "CLEAR",
+     "cells": 3
+    },
+    {
+     "field": "change",
+     "verdict": "bad_format",
+     "case": "number",
+     "kind": "code",
+     "action": "CLEAR",
+     "cells": 1
+    },
+    {
+     "field": "change",
+     "verdict": "not_in_input",
+     "case": "",
+     "kind": "code",
+     "action": "CLEAR",
+     "cells": 2
+    },
+    {
+     "field": "items",
+     "verdict": "not_in_input",
+     "case": "",
+     "kind": "code",
+     "action": "CLEAR",
+     "cells": 28
+    }
+   ],
+   "reason": null
+  },
+  {
+   "run": "cord.heldout.planted.WR",
+   "kind": "repair_fixed",
+   "task": "cord",
+   "variant": "planted",
+   "fold": null,
+   "condition": "WR",
+   "funnel": {
+    "format": "checked-reasons/repair-funnel/1",
+    "task": "cord",
+    "source": "template",
+    "items": 84,
+    "cells": 588,
+    "witnessed": 176,
+    "by_kind": {
+     "code": 171,
+     "relation": 5
+    },
+    "actions": {
+     "CLEAR": 171,
+     "DERIVE": 5
+    },
+    "outcomes": {
+     "cleared": 171,
+     "derived": 5
+    },
+    "calls": 0,
+    "changed": 176,
+    "errors_in_outputs": 0,
+    "blocks": [
+     {
+      "field": "subtotal",
+      "verdict": "not_in_input",
+      "case": "",
+      "kind": "code",
+      "action": "CLEAR",
+      "cells": 3,
+      "outcomes": {
+       "cleared": 3
+      }
+     },
+     {
+      "field": "service",
+      "verdict": "bad_format",
+      "case": "number",
+      "kind": "code",
+      "action": "CLEAR",
+      "cells": 1,
+      "outcomes": {
+       "cleared": 1
+      }
+     },
+     {
+      "field": "service",
+      "verdict": "not_in_input",
+      "case": "",
+      "kind": "code",
+      "action": "CLEAR",
+      "cells": 54,
+      "outcomes": {
+       "cleared": 54
+      }
+     },
+     {
+      "field": "tax",
+      "verdict": "bad_format",
+      "case": "number",
+      "kind": "code",
+      "action": "CLEAR",
+      "cells": 1,
+      "outcomes": {
+       "cleared": 1
+      }
+     },
+     {
+      "field": "tax",
+      "verdict": "not_in_input",
+      "case": "",
+      "kind": "code",
+      "action": "CLEAR",
+      "cells": 31,
+      "outcomes": {
+       "cleared": 31
+      }
+     },
+     {
+      "field": "total",
+      "verdict": "cord.total_from_change",
+      "case": "",
+      "kind": "relation",
+      "action": "DERIVE",
+      "cells": 5,
+      "outcomes": {
+       "derived": 5
+      }
+     },
+     {
+      "field": "total",
+      "verdict": "not_in_input",
+      "case": "",
+      "kind": "code",
+      "action": "CLEAR",
+      "cells": 12,
+      "outcomes": {
+       "cleared": 12
+      }
+     },
+     {
+      "field": "cash",
+      "verdict": "not_in_input",
+      "case": "",
+      "kind": "code",
+      "action": "CLEAR",
+      "cells": 14,
+      "outcomes": {
+       "cleared": 14
+      }
+     },
+     {
+      "field": "change",
+      "verdict": "not_in_input",
+      "case": "",
+      "kind": "code",
+      "action": "CLEAR",
+      "cells": 27,
+      "outcomes": {
+       "cleared": 27
+      }
+     },
+     {
+      "field": "items",
+      "verdict": "not_in_input",
+      "case": "",
+      "kind": "code",
+      "action": "CLEAR",
+      "cells": 28,
+      "outcomes": {
+       "cleared": 28
+      }
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "field": "subtotal",
+     "verdict": "not_in_input",
+     "case": "",
+     "kind": "code",
+     "action": "CLEAR",
+     "cells": 3
+    },
+    {
+     "field": "service",
+     "verdict": "bad_format",
+     "case": "number",
+     "kind": "code",
+     "action": "CLEAR",
+     "cells": 1
+    },
+    {
+     "field": "service",
+     "verdict": "not_in_input",
+     "case": "",
+     "kind": "code",
+     "action": "CLEAR",
+     "cells": 54
+    },
+    {
+     "field": "tax",
+     "verdict": "bad_format",
+     "case": "number",
+     "kind": "code",
+     "action": "CLEAR",
+     "cells": 1
+    },
+    {
+     "field": "tax",
+     "verdict": "not_in_input",
+     "case": "",
+     "kind": "code",
+     "action": "CLEAR",
+     "cells": 31
+    },
+    {
+     "field": "total",
+     "verdict": "cord.total_from_change",
+     "case": "",
+     "kind": "relation",
+     "action": "DERIVE",
+     "cells": 5
+    },
+    {
+     "field": "total",
+     "verdict": "not_in_input",
+     "case": "",
+     "kind": "code",
+     "action": "CLEAR",
+     "cells": 12
+    },
+    {
+     "field": "cash",
+     "verdict": "not_in_input",
+     "case": "",
+     "kind": "code",
+     "action": "CLEAR",
+     "cells": 14
+    },
+    {
+     "field": "change",
+     "verdict": "not_in_input",
+     "case": "",
+     "kind": "code",
+     "action": "CLEAR",
+     "cells": 27
+    },
+    {
+     "field": "items",
+     "verdict": "not_in_input",
+     "case": "",
+     "kind": "code",
+     "action": "CLEAR",
+     "cells": 28
+    }
+   ],
+   "reason": null
+  },
+  {
+   "run": "e2e.fold1.natural.REFLECT-gate.heldout",
+   "kind": "reflectgate",
+   "task": "e2e",
+   "variant": "natural",
+   "fold": "fold1",
+   "condition": "REFLECT-gate",
+   "funnel": {
+    "format": "checked-reasons/repair-funnel/1",
+    "task": "e2e",
+    "source": "reflect",
+    "items": 400,
+    "cells": 3200,
+    "witnessed": 581,
+    "by_kind": {
+     "code": 43,
+     "lexical": 538
+    },
+    "actions": {
+     "SOURCE": 581
+    },
+    "outcomes": {
+     "fallback": 516,
+     "reflect": 65
+    },
+    "calls": 0,
+    "changed": 581,
+    "errors_in_outputs": 0,
+    "blocks": [
+     {
+      "field": "eatType",
+      "verdict": "not_in_vocabulary",
+      "case": "",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 9,
+      "reflect": 1,
+      "fallback": 8,
+      "outcomes": {
+       "fallback": 8,
+       "reflect": 1
+      }
+     },
+     {
+      "field": "eatType",
+      "verdict": "unanchored_label",
+      "case": "",
+      "kind": "lexical",
+      "action": "SOURCE",
+      "cells": 6,
+      "reflect": 0,
+      "fallback": 6,
+      "outcomes": {
+       "fallback": 6
+      }
+     },
+     {
+      "field": "food",
+      "verdict": "not_in_vocabulary",
+      "case": "",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 13,
+      "reflect": 0,
+      "fallback": 13,
+      "outcomes": {
+       "fallback": 13
+      }
+     },
+     {
+      "field": "food",
+      "verdict": "unanchored_label",
+      "case": "",
+      "kind": "lexical",
+      "action": "SOURCE",
+      "cells": 21,
+      "reflect": 1,
+      "fallback": 20,
+      "outcomes": {
+       "fallback": 20,
+       "reflect": 1
+      }
+     },
+     {
+      "field": "priceRange",
+      "verdict": "not_in_vocabulary",
+      "case": "",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 9,
+      "reflect": 1,
+      "fallback": 8,
+      "outcomes": {
+       "fallback": 8,
+       "reflect": 1
+      }
+     },
+     {
+      "field": "priceRange",
+      "verdict": "unanchored_label",
+      "case": "",
+      "kind": "lexical",
+      "action": "SOURCE",
+      "cells": 128,
+      "reflect": 3,
+      "fallback": 125,
+      "outcomes": {
+       "fallback": 125,
+       "reflect": 3
+      }
+     },
+     {
+      "field": "customerRating",
+      "verdict": "unanchored_label",
+      "case": "",
+      "kind": "lexical",
+      "action": "SOURCE",
+      "cells": 235,
+      "reflect": 34,
+      "fallback": 201,
+      "outcomes": {
+       "fallback": 201,
+       "reflect": 34
+      }
+     },
+     {
+      "field": "area",
+      "verdict": "not_in_vocabulary",
+      "case": "",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 5,
+      "reflect": 1,
+      "fallback": 4,
+      "outcomes": {
+       "fallback": 4,
+       "reflect": 1
+      }
+     },
+     {
+      "field": "area",
+      "verdict": "unanchored_label",
+      "case": "",
+      "kind": "lexical",
+      "action": "SOURCE",
+      "cells": 75,
+      "reflect": 21,
+      "fallback": 54,
+      "outcomes": {
+       "fallback": 54,
+       "reflect": 21
+      }
+     },
+     {
+      "field": "familyFriendly",
+      "verdict": "unanchored_label",
+      "case": "",
+      "kind": "lexical",
+      "action": "SOURCE",
+      "cells": 73,
+      "reflect": 0,
+      "fallback": 73,
+      "outcomes": {
+       "fallback": 73
+      }
+     },
+     {
+      "field": "near",
+      "verdict": "bad_format",
+      "case": "length",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 1,
+      "reflect": 1,
+      "fallback": 0,
+      "outcomes": {
+       "reflect": 1
+      }
+     },
+     {
+      "field": "near",
+      "verdict": "bad_format",
+      "case": "reply",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 6,
+      "reflect": 2,
+      "fallback": 4,
+      "outcomes": {
+       "fallback": 4,
+       "reflect": 2
+      }
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "field": "eatType",
+     "verdict": "not_in_vocabulary",
+     "case": "",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 9,
+     "reflect": 1,
+     "fallback": 8
+    },
+    {
+     "field": "eatType",
+     "verdict": "unanchored_label",
+     "case": "",
+     "kind": "lexical",
+     "action": "SOURCE",
+     "cells": 6,
+     "reflect": 0,
+     "fallback": 6
+    },
+    {
+     "field": "food",
+     "verdict": "not_in_vocabulary",
+     "case": "",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 13,
+     "reflect": 0,
+     "fallback": 13
+    },
+    {
+     "field": "food",
+     "verdict": "unanchored_label",
+     "case": "",
+     "kind": "lexical",
+     "action": "SOURCE",
+     "cells": 21,
+     "reflect": 1,
+     "fallback": 20
+    },
+    {
+     "field": "priceRange",
+     "verdict": "not_in_vocabulary",
+     "case": "",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 9,
+     "reflect": 1,
+     "fallback": 8
+    },
+    {
+     "field": "priceRange",
+     "verdict": "unanchored_label",
+     "case": "",
+     "kind": "lexical",
+     "action": "SOURCE",
+     "cells": 128,
+     "reflect": 3,
+     "fallback": 125
+    },
+    {
+     "field": "customerRating",
+     "verdict": "unanchored_label",
+     "case": "",
+     "kind": "lexical",
+     "action": "SOURCE",
+     "cells": 235,
+     "reflect": 34,
+     "fallback": 201
+    },
+    {
+     "field": "area",
+     "verdict": "not_in_vocabulary",
+     "case": "",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 5,
+     "reflect": 1,
+     "fallback": 4
+    },
+    {
+     "field": "area",
+     "verdict": "unanchored_label",
+     "case": "",
+     "kind": "lexical",
+     "action": "SOURCE",
+     "cells": 75,
+     "reflect": 21,
+     "fallback": 54
+    },
+    {
+     "field": "familyFriendly",
+     "verdict": "unanchored_label",
+     "case": "",
+     "kind": "lexical",
+     "action": "SOURCE",
+     "cells": 73,
+     "reflect": 0,
+     "fallback": 73
+    },
+    {
+     "field": "near",
+     "verdict": "bad_format",
+     "case": "length",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 1,
+     "reflect": 1,
+     "fallback": 0
+    },
+    {
+     "field": "near",
+     "verdict": "bad_format",
+     "case": "reply",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 6,
+     "reflect": 2,
+     "fallback": 4
+    }
+   ],
+   "reason": null
+  },
+  {
+   "run": "e2e.fold1.planted.REFLECT-gate.heldout",
+   "kind": "reflectgate",
+   "task": "e2e",
+   "variant": "planted",
+   "fold": "fold1",
+   "condition": "REFLECT-gate",
+   "funnel": {
+    "format": "checked-reasons/repair-funnel/1",
+    "task": "e2e",
+    "source": "reflect",
+    "items": 400,
+    "cells": 3200,
+    "witnessed": 584,
+    "by_kind": {
+     "code": 39,
+     "lexical": 545
+    },
+    "actions": {
+     "SOURCE": 584
+    },
+    "outcomes": {
+     "fallback": 584
+    },
+    "calls": 0,
+    "changed": 584,
+    "errors_in_outputs": 0,
+    "blocks": [
+     {
+      "field": "eatType",
+      "verdict": "not_in_vocabulary",
+      "case": "",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 9,
+      "reflect": 0,
+      "fallback": 9,
+      "outcomes": {
+       "fallback": 9
+      }
+     },
+     {
+      "field": "eatType",
+      "verdict": "unanchored_label",
+      "case": "",
+      "kind": "lexical",
+      "action": "SOURCE",
+      "cells": 6,
+      "reflect": 0,
+      "fallback": 6,
+      "outcomes": {
+       "fallback": 6
+      }
+     },
+     {
+      "field": "food",
+      "verdict": "not_in_vocabulary",
+      "case": "",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 12,
+      "reflect": 0,
+      "fallback": 12,
+      "outcomes": {
+       "fallback": 12
+      }
+     },
+     {
+      "field": "food",
+      "verdict": "unanchored_label",
+      "case": "",
+      "kind": "lexical",
+      "action": "SOURCE",
+      "cells": 23,
+      "reflect": 0,
+      "fallback": 23,
+      "outcomes": {
+       "fallback": 23
+      }
+     },
+     {
+      "field": "priceRange",
+      "verdict": "not_in_vocabulary",
+      "case": "",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 11,
+      "reflect": 0,
+      "fallback": 11,
+      "outcomes": {
+       "fallback": 11
+      }
+     },
+     {
+      "field": "priceRange",
+      "verdict": "unanchored_label",
+      "case": "",
+      "kind": "lexical",
+      "action": "SOURCE",
+      "cells": 128,
+      "reflect": 0,
+      "fallback": 128,
+      "outcomes": {
+       "fallback": 128
+      }
+     },
+     {
+      "field": "customerRating",
+      "verdict": "unanchored_label",
+      "case": "",
+      "kind": "lexical",
+      "action": "SOURCE",
+      "cells": 236,
+      "reflect": 0,
+      "fallback": 236,
+      "outcomes": {
+       "fallback": 236
+      }
+     },
+     {
+      "field": "area",
+      "verdict": "not_in_vocabulary",
+      "case": "",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 3,
+      "reflect": 0,
+      "fallback": 3,
+      "outcomes": {
+       "fallback": 3
+      }
+     },
+     {
+      "field": "area",
+      "verdict": "unanchored_label",
+      "case": "",
+      "kind": "lexical",
+      "action": "SOURCE",
+      "cells": 79,
+      "reflect": 0,
+      "fallback": 79,
+      "outcomes": {
+       "fallback": 79
+      }
+     },
+     {
+      "field": "familyFriendly",
+      "verdict": "unanchored_label",
+      "case": "",
+      "kind": "lexical",
+      "action": "SOURCE",
+      "cells": 73,
+      "reflect": 0,
+      "fallback": 73,
+      "outcomes": {
+       "fallback": 73
+      }
+     },
+     {
+      "field": "near",
+      "verdict": "bad_format",
+      "case": "length",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 1,
+      "reflect": 0,
+      "fallback": 1,
+      "outcomes": {
+       "fallback": 1
+      }
+     },
+     {
+      "field": "near",
+      "verdict": "bad_format",
+      "case": "reply",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 3,
+      "reflect": 0,
+      "fallback": 3,
+      "outcomes": {
+       "fallback": 3
+      }
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "field": "eatType",
+     "verdict": "not_in_vocabulary",
+     "case": "",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 9,
+     "reflect": 0,
+     "fallback": 9
+    },
+    {
+     "field": "eatType",
+     "verdict": "unanchored_label",
+     "case": "",
+     "kind": "lexical",
+     "action": "SOURCE",
+     "cells": 6,
+     "reflect": 0,
+     "fallback": 6
+    },
+    {
+     "field": "food",
+     "verdict": "not_in_vocabulary",
+     "case": "",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 12,
+     "reflect": 0,
+     "fallback": 12
+    },
+    {
+     "field": "food",
+     "verdict": "unanchored_label",
+     "case": "",
+     "kind": "lexical",
+     "action": "SOURCE",
+     "cells": 23,
+     "reflect": 0,
+     "fallback": 23
+    },
+    {
+     "field": "priceRange",
+     "verdict": "not_in_vocabulary",
+     "case": "",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 11,
+     "reflect": 0,
+     "fallback": 11
+    },
+    {
+     "field": "priceRange",
+     "verdict": "unanchored_label",
+     "case": "",
+     "kind": "lexical",
+     "action": "SOURCE",
+     "cells": 128,
+     "reflect": 0,
+     "fallback": 128
+    },
+    {
+     "field": "customerRating",
+     "verdict": "unanchored_label",
+     "case": "",
+     "kind": "lexical",
+     "action": "SOURCE",
+     "cells": 236,
+     "reflect": 0,
+     "fallback": 236
+    },
+    {
+     "field": "area",
+     "verdict": "not_in_vocabulary",
+     "case": "",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 3,
+     "reflect": 0,
+     "fallback": 3
+    },
+    {
+     "field": "area",
+     "verdict": "unanchored_label",
+     "case": "",
+     "kind": "lexical",
+     "action": "SOURCE",
+     "cells": 79,
+     "reflect": 0,
+     "fallback": 79
+    },
+    {
+     "field": "familyFriendly",
+     "verdict": "unanchored_label",
+     "case": "",
+     "kind": "lexical",
+     "action": "SOURCE",
+     "cells": 73,
+     "reflect": 0,
+     "fallback": 73
+    },
+    {
+     "field": "near",
+     "verdict": "bad_format",
+     "case": "length",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 1,
+     "reflect": 0,
+     "fallback": 1
+    },
+    {
+     "field": "near",
+     "verdict": "bad_format",
+     "case": "reply",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 3,
+     "reflect": 0,
+     "fallback": 3
+    }
+   ],
+   "reason": null
+  },
+  {
+   "run": "banking77.fold1.natural.REFLECT-gate.heldout",
+   "kind": "reflectgate",
+   "task": "banking77",
+   "variant": "natural",
+   "fold": "fold1",
+   "condition": "REFLECT-gate",
+   "funnel": {
+    "format": "checked-reasons/repair-funnel/1",
+    "task": "banking77",
+    "source": "reflect",
+    "items": 600,
+    "cells": 1200,
+    "witnessed": 172,
+    "by_kind": {
+     "code": 172
+    },
+    "actions": {
+     "SOURCE": 172
+    },
+    "outcomes": {
+     "fallback": 172
+    },
+    "calls": 0,
+    "changed": 80,
+    "errors_in_outputs": 0,
+    "blocks": [
+     {
+      "field": "intent",
+      "verdict": "bad_format",
+      "case": "reply",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 1,
+      "reflect": 0,
+      "fallback": 1,
+      "outcomes": {
+       "fallback": 1
+      }
+     },
+     {
+      "field": "intent",
+      "verdict": "not_in_vocabulary",
+      "case": "",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 56,
+      "reflect": 0,
+      "fallback": 56,
+      "outcomes": {
+       "fallback": 56
+      }
+     },
+     {
+      "field": "evidence",
+      "verdict": "bad_format",
+      "case": "length",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 7,
+      "reflect": 0,
+      "fallback": 7,
+      "outcomes": {
+       "fallback": 7
+      }
+     },
+     {
+      "field": "evidence",
+      "verdict": "bad_format",
+      "case": "reply",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 1,
+      "reflect": 0,
+      "fallback": 1,
+      "outcomes": {
+       "fallback": 1
+      }
+     },
+     {
+      "field": "evidence",
+      "verdict": "not_in_input",
+      "case": "",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 107,
+      "reflect": 0,
+      "fallback": 107,
+      "outcomes": {
+       "fallback": 107
+      }
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "field": "intent",
+     "verdict": "bad_format",
+     "case": "reply",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 1,
+     "reflect": 0,
+     "fallback": 1
+    },
+    {
+     "field": "intent",
+     "verdict": "not_in_vocabulary",
+     "case": "",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 56,
+     "reflect": 0,
+     "fallback": 56
+    },
+    {
+     "field": "evidence",
+     "verdict": "bad_format",
+     "case": "length",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 7,
+     "reflect": 0,
+     "fallback": 7
+    },
+    {
+     "field": "evidence",
+     "verdict": "bad_format",
+     "case": "reply",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 1,
+     "reflect": 0,
+     "fallback": 1
+    },
+    {
+     "field": "evidence",
+     "verdict": "not_in_input",
+     "case": "",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 107,
+     "reflect": 0,
+     "fallback": 107
+    }
+   ],
+   "reason": null
+  },
+  {
+   "run": "cord.fold1.natural.REFLECT-gate.heldout",
+   "kind": "reflectgate",
+   "task": "cord",
+   "variant": "natural",
+   "fold": "fold1",
+   "condition": "REFLECT-gate",
+   "funnel": {
+    "format": "checked-reasons/repair-funnel/1",
+    "task": "cord",
+    "source": "reflect",
+    "items": 84,
+    "cells": 588,
+    "witnessed": 71,
+    "by_kind": {
+     "code": 63,
+     "relation": 8
+    },
+    "actions": {
+     "SOURCE": 71
+    },
+    "outcomes": {
+     "reflect": 28,
+     "fallback": 43
+    },
+    "calls": 0,
+    "changed": 71,
+    "errors_in_outputs": 0,
+    "blocks": [
+     {
+      "field": "subtotal",
+      "verdict": "not_in_input",
+      "case": "",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 3,
+      "reflect": 3,
+      "fallback": 0,
+      "outcomes": {
+       "reflect": 3
+      }
+     },
+     {
+      "field": "service",
+      "verdict": "not_in_input",
+      "case": "",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 2,
+      "reflect": 1,
+      "fallback": 1,
+      "outcomes": {
+       "reflect": 1,
+       "fallback": 1
+      }
+     },
+     {
+      "field": "tax",
+      "verdict": "bad_format",
+      "case": "number",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 1,
+      "reflect": 0,
+      "fallback": 1,
+      "outcomes": {
+       "fallback": 1
+      }
+     },
+     {
+      "field": "tax",
+      "verdict": "not_in_input",
+      "case": "",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 9,
+      "reflect": 7,
+      "fallback": 2,
+      "outcomes": {
+       "reflect": 7,
+       "fallback": 2
+      }
+     },
+     {
+      "field": "total",
+      "verdict": "bad_format",
+      "case": "number",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 2,
+      "reflect": 1,
+      "fallback": 1,
+      "outcomes": {
+       "reflect": 1,
+       "fallback": 1
+      }
+     },
+     {
+      "field": "total",
+      "verdict": "cord.total_from_change",
+      "case": "",
+      "kind": "relation",
+      "action": "SOURCE",
+      "cells": 8,
+      "reflect": 1,
+      "fallback": 7,
+      "outcomes": {
+       "fallback": 7,
+       "reflect": 1
+      }
+     },
+     {
+      "field": "total",
+      "verdict": "not_in_input",
+      "case": "",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 12,
+      "reflect": 8,
+      "fallback": 4,
+      "outcomes": {
+       "reflect": 8,
+       "fallback": 4
+      }
+     },
+     {
+      "field": "cash",
+      "verdict": "not_in_input",
+      "case": "",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 3,
+      "reflect": 3,
+      "fallback": 0,
+      "outcomes": {
+       "reflect": 3
+      }
+     },
+     {
+      "field": "change",
+      "verdict": "bad_format",
+      "case": "number",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 1,
+      "reflect": 1,
+      "fallback": 0,
+      "outcomes": {
+       "reflect": 1
+      }
+     },
+     {
+      "field": "change",
+      "verdict": "not_in_input",
+      "case": "",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 2,
+      "reflect": 2,
+      "fallback": 0,
+      "outcomes": {
+       "reflect": 2
+      }
+     },
+     {
+      "field": "items",
+      "verdict": "not_in_input",
+      "case": "",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 28,
+      "reflect": 1,
+      "fallback": 27,
+      "outcomes": {
+       "fallback": 27,
+       "reflect": 1
+      }
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "field": "subtotal",
+     "verdict": "not_in_input",
+     "case": "",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 3,
+     "reflect": 3,
+     "fallback": 0
+    },
+    {
+     "field": "service",
+     "verdict": "not_in_input",
+     "case": "",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 2,
+     "reflect": 1,
+     "fallback": 1
+    },
+    {
+     "field": "tax",
+     "verdict": "bad_format",
+     "case": "number",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 1,
+     "reflect": 0,
+     "fallback": 1
+    },
+    {
+     "field": "tax",
+     "verdict": "not_in_input",
+     "case": "",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 9,
+     "reflect": 7,
+     "fallback": 2
+    },
+    {
+     "field": "total",
+     "verdict": "bad_format",
+     "case": "number",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 2,
+     "reflect": 1,
+     "fallback": 1
+    },
+    {
+     "field": "total",
+     "verdict": "cord.total_from_change",
+     "case": "",
+     "kind": "relation",
+     "action": "SOURCE",
+     "cells": 8,
+     "reflect": 1,
+     "fallback": 7
+    },
+    {
+     "field": "total",
+     "verdict": "not_in_input",
+     "case": "",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 12,
+     "reflect": 8,
+     "fallback": 4
+    },
+    {
+     "field": "cash",
+     "verdict": "not_in_input",
+     "case": "",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 3,
+     "reflect": 3,
+     "fallback": 0
+    },
+    {
+     "field": "change",
+     "verdict": "bad_format",
+     "case": "number",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 1,
+     "reflect": 1,
+     "fallback": 0
+    },
+    {
+     "field": "change",
+     "verdict": "not_in_input",
+     "case": "",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 2,
+     "reflect": 2,
+     "fallback": 0
+    },
+    {
+     "field": "items",
+     "verdict": "not_in_input",
+     "case": "",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 28,
+     "reflect": 1,
+     "fallback": 27
+    }
+   ],
+   "reason": null
+  },
+  {
+   "run": "cord.fold1.planted.REFLECT-gate.heldout",
+   "kind": "reflectgate",
+   "task": "cord",
+   "variant": "planted",
+   "fold": "fold1",
+   "condition": "REFLECT-gate",
+   "funnel": {
+    "format": "checked-reasons/repair-funnel/1",
+    "task": "cord",
+    "source": "reflect",
+    "items": 84,
+    "cells": 588,
+    "witnessed": 176,
+    "by_kind": {
+     "code": 171,
+     "relation": 5
+    },
+    "actions": {
+     "SOURCE": 176
+    },
+    "outcomes": {
+     "reflect": 136,
+     "fallback": 40
+    },
+    "calls": 0,
+    "changed": 176,
+    "errors_in_outputs": 0,
+    "blocks": [
+     {
+      "field": "subtotal",
+      "verdict": "not_in_input",
+      "case": "",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 3,
+      "reflect": 2,
+      "fallback": 1,
+      "outcomes": {
+       "reflect": 2,
+       "fallback": 1
+      }
+     },
+     {
+      "field": "service",
+      "verdict": "bad_format",
+      "case": "number",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 1,
+      "reflect": 1,
+      "fallback": 0,
+      "outcomes": {
+       "reflect": 1
+      }
+     },
+     {
+      "field": "service",
+      "verdict": "not_in_input",
+      "case": "",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 54,
+      "reflect": 54,
+      "fallback": 0,
+      "outcomes": {
+       "reflect": 54
+      }
+     },
+     {
+      "field": "tax",
+      "verdict": "bad_format",
+      "case": "number",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 1,
+      "reflect": 0,
+      "fallback": 1,
+      "outcomes": {
+       "fallback": 1
+      }
+     },
+     {
+      "field": "tax",
+      "verdict": "not_in_input",
+      "case": "",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 31,
+      "reflect": 30,
+      "fallback": 1,
+      "outcomes": {
+       "reflect": 30,
+       "fallback": 1
+      }
+     },
+     {
+      "field": "total",
+      "verdict": "cord.total_from_change",
+      "case": "",
+      "kind": "relation",
+      "action": "SOURCE",
+      "cells": 5,
+      "reflect": 1,
+      "fallback": 4,
+      "outcomes": {
+       "fallback": 4,
+       "reflect": 1
+      }
+     },
+     {
+      "field": "total",
+      "verdict": "not_in_input",
+      "case": "",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 12,
+      "reflect": 5,
+      "fallback": 7,
+      "outcomes": {
+       "reflect": 5,
+       "fallback": 7
+      }
+     },
+     {
+      "field": "cash",
+      "verdict": "not_in_input",
+      "case": "",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 14,
+      "reflect": 14,
+      "fallback": 0,
+      "outcomes": {
+       "reflect": 14
+      }
+     },
+     {
+      "field": "change",
+      "verdict": "not_in_input",
+      "case": "",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 27,
+      "reflect": 27,
+      "fallback": 0,
+      "outcomes": {
+       "reflect": 27
+      }
+     },
+     {
+      "field": "items",
+      "verdict": "not_in_input",
+      "case": "",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 28,
+      "reflect": 2,
+      "fallback": 26,
+      "outcomes": {
+       "fallback": 26,
+       "reflect": 2
+      }
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "field": "subtotal",
+     "verdict": "not_in_input",
+     "case": "",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 3,
+     "reflect": 2,
+     "fallback": 1
+    },
+    {
+     "field": "service",
+     "verdict": "bad_format",
+     "case": "number",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 1,
+     "reflect": 1,
+     "fallback": 0
+    },
+    {
+     "field": "service",
+     "verdict": "not_in_input",
+     "case": "",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 54,
+     "reflect": 54,
+     "fallback": 0
+    },
+    {
+     "field": "tax",
+     "verdict": "bad_format",
+     "case": "number",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 1,
+     "reflect": 0,
+     "fallback": 1
+    },
+    {
+     "field": "tax",
+     "verdict": "not_in_input",
+     "case": "",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 31,
+     "reflect": 30,
+     "fallback": 1
+    },
+    {
+     "field": "total",
+     "verdict": "cord.total_from_change",
+     "case": "",
+     "kind": "relation",
+     "action": "SOURCE",
+     "cells": 5,
+     "reflect": 1,
+     "fallback": 4
+    },
+    {
+     "field": "total",
+     "verdict": "not_in_input",
+     "case": "",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 12,
+     "reflect": 5,
+     "fallback": 7
+    },
+    {
+     "field": "cash",
+     "verdict": "not_in_input",
+     "case": "",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 14,
+     "reflect": 14,
+     "fallback": 0
+    },
+    {
+     "field": "change",
+     "verdict": "not_in_input",
+     "case": "",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 27,
+     "reflect": 27,
+     "fallback": 0
+    },
+    {
+     "field": "items",
+     "verdict": "not_in_input",
+     "case": "",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 28,
+     "reflect": 2,
+     "fallback": 26
+    }
+   ],
+   "reason": null
+  },
+  {
+   "run": "e2e.fold2.natural.REFLECT-gate.heldout",
+   "kind": "reflectgate",
+   "task": "e2e",
+   "variant": "natural",
+   "fold": "fold2",
+   "condition": "REFLECT-gate",
+   "funnel": {
+    "format": "checked-reasons/repair-funnel/1",
+    "task": "e2e",
+    "source": "reflect",
+    "items": 400,
+    "cells": 3200,
+    "witnessed": 581,
+    "by_kind": {
+     "code": 43,
+     "lexical": 538
+    },
+    "actions": {
+     "SOURCE": 581
+    },
+    "outcomes": {
+     "reflect": 31,
+     "fallback": 550
+    },
+    "calls": 0,
+    "changed": 581,
+    "errors_in_outputs": 0,
+    "blocks": [
+     {
+      "field": "eatType",
+      "verdict": "not_in_vocabulary",
+      "case": "",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 9,
+      "reflect": 4,
+      "fallback": 5,
+      "outcomes": {
+       "reflect": 4,
+       "fallback": 5
+      }
+     },
+     {
+      "field": "eatType",
+      "verdict": "unanchored_label",
+      "case": "",
+      "kind": "lexical",
+      "action": "SOURCE",
+      "cells": 6,
+      "reflect": 0,
+      "fallback": 6,
+      "outcomes": {
+       "fallback": 6
+      }
+     },
+     {
+      "field": "food",
+      "verdict": "not_in_vocabulary",
+      "case": "",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 13,
+      "reflect": 0,
+      "fallback": 13,
+      "outcomes": {
+       "fallback": 13
+      }
+     },
+     {
+      "field": "food",
+      "verdict": "unanchored_label",
+      "case": "",
+      "kind": "lexical",
+      "action": "SOURCE",
+      "cells": 21,
+      "reflect": 1,
+      "fallback": 20,
+      "outcomes": {
+       "fallback": 20,
+       "reflect": 1
+      }
+     },
+     {
+      "field": "priceRange",
+      "verdict": "not_in_vocabulary",
+      "case": "",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 9,
+      "reflect": 1,
+      "fallback": 8,
+      "outcomes": {
+       "fallback": 8,
+       "reflect": 1
+      }
+     },
+     {
+      "field": "priceRange",
+      "verdict": "unanchored_label",
+      "case": "",
+      "kind": "lexical",
+      "action": "SOURCE",
+      "cells": 128,
+      "reflect": 1,
+      "fallback": 127,
+      "outcomes": {
+       "fallback": 127,
+       "reflect": 1
+      }
+     },
+     {
+      "field": "customerRating",
+      "verdict": "unanchored_label",
+      "case": "",
+      "kind": "lexical",
+      "action": "SOURCE",
+      "cells": 235,
+      "reflect": 16,
+      "fallback": 219,
+      "outcomes": {
+       "fallback": 219,
+       "reflect": 16
+      }
+     },
+     {
+      "field": "area",
+      "verdict": "not_in_vocabulary",
+      "case": "",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 5,
+      "reflect": 0,
+      "fallback": 5,
+      "outcomes": {
+       "fallback": 5
+      }
+     },
+     {
+      "field": "area",
+      "verdict": "unanchored_label",
+      "case": "",
+      "kind": "lexical",
+      "action": "SOURCE",
+      "cells": 75,
+      "reflect": 1,
+      "fallback": 74,
+      "outcomes": {
+       "fallback": 74,
+       "reflect": 1
+      }
+     },
+     {
+      "field": "familyFriendly",
+      "verdict": "unanchored_label",
+      "case": "",
+      "kind": "lexical",
+      "action": "SOURCE",
+      "cells": 73,
+      "reflect": 0,
+      "fallback": 73,
+      "outcomes": {
+       "fallback": 73
+      }
+     },
+     {
+      "field": "near",
+      "verdict": "bad_format",
+      "case": "length",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 1,
+      "reflect": 1,
+      "fallback": 0,
+      "outcomes": {
+       "reflect": 1
+      }
+     },
+     {
+      "field": "near",
+      "verdict": "bad_format",
+      "case": "reply",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 6,
+      "reflect": 6,
+      "fallback": 0,
+      "outcomes": {
+       "reflect": 6
+      }
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "field": "eatType",
+     "verdict": "not_in_vocabulary",
+     "case": "",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 9,
+     "reflect": 4,
+     "fallback": 5
+    },
+    {
+     "field": "eatType",
+     "verdict": "unanchored_label",
+     "case": "",
+     "kind": "lexical",
+     "action": "SOURCE",
+     "cells": 6,
+     "reflect": 0,
+     "fallback": 6
+    },
+    {
+     "field": "food",
+     "verdict": "not_in_vocabulary",
+     "case": "",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 13,
+     "reflect": 0,
+     "fallback": 13
+    },
+    {
+     "field": "food",
+     "verdict": "unanchored_label",
+     "case": "",
+     "kind": "lexical",
+     "action": "SOURCE",
+     "cells": 21,
+     "reflect": 1,
+     "fallback": 20
+    },
+    {
+     "field": "priceRange",
+     "verdict": "not_in_vocabulary",
+     "case": "",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 9,
+     "reflect": 1,
+     "fallback": 8
+    },
+    {
+     "field": "priceRange",
+     "verdict": "unanchored_label",
+     "case": "",
+     "kind": "lexical",
+     "action": "SOURCE",
+     "cells": 128,
+     "reflect": 1,
+     "fallback": 127
+    },
+    {
+     "field": "customerRating",
+     "verdict": "unanchored_label",
+     "case": "",
+     "kind": "lexical",
+     "action": "SOURCE",
+     "cells": 235,
+     "reflect": 16,
+     "fallback": 219
+    },
+    {
+     "field": "area",
+     "verdict": "not_in_vocabulary",
+     "case": "",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 5,
+     "reflect": 0,
+     "fallback": 5
+    },
+    {
+     "field": "area",
+     "verdict": "unanchored_label",
+     "case": "",
+     "kind": "lexical",
+     "action": "SOURCE",
+     "cells": 75,
+     "reflect": 1,
+     "fallback": 74
+    },
+    {
+     "field": "familyFriendly",
+     "verdict": "unanchored_label",
+     "case": "",
+     "kind": "lexical",
+     "action": "SOURCE",
+     "cells": 73,
+     "reflect": 0,
+     "fallback": 73
+    },
+    {
+     "field": "near",
+     "verdict": "bad_format",
+     "case": "length",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 1,
+     "reflect": 1,
+     "fallback": 0
+    },
+    {
+     "field": "near",
+     "verdict": "bad_format",
+     "case": "reply",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 6,
+     "reflect": 6,
+     "fallback": 0
+    }
+   ],
+   "reason": null
+  },
+  {
+   "run": "e2e.fold2.planted.REFLECT-gate.heldout",
+   "kind": "reflectgate",
+   "task": "e2e",
+   "variant": "planted",
+   "fold": "fold2",
+   "condition": "REFLECT-gate",
+   "funnel": {
+    "format": "checked-reasons/repair-funnel/1",
+    "task": "e2e",
+    "source": "reflect",
+    "items": 400,
+    "cells": 3200,
+    "witnessed": 584,
+    "by_kind": {
+     "code": 39,
+     "lexical": 545
+    },
+    "actions": {
+     "SOURCE": 584
+    },
+    "outcomes": {
+     "reflect": 127,
+     "fallback": 457
+    },
+    "calls": 0,
+    "changed": 584,
+    "errors_in_outputs": 0,
+    "blocks": [
+     {
+      "field": "eatType",
+      "verdict": "not_in_vocabulary",
+      "case": "",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 9,
+      "reflect": 4,
+      "fallback": 5,
+      "outcomes": {
+       "reflect": 4,
+       "fallback": 5
+      }
+     },
+     {
+      "field": "eatType",
+      "verdict": "unanchored_label",
+      "case": "",
+      "kind": "lexical",
+      "action": "SOURCE",
+      "cells": 6,
+      "reflect": 0,
+      "fallback": 6,
+      "outcomes": {
+       "fallback": 6
+      }
+     },
+     {
+      "field": "food",
+      "verdict": "not_in_vocabulary",
+      "case": "",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 12,
+      "reflect": 1,
+      "fallback": 11,
+      "outcomes": {
+       "fallback": 11,
+       "reflect": 1
+      }
+     },
+     {
+      "field": "food",
+      "verdict": "unanchored_label",
+      "case": "",
+      "kind": "lexical",
+      "action": "SOURCE",
+      "cells": 23,
+      "reflect": 2,
+      "fallback": 21,
+      "outcomes": {
+       "fallback": 21,
+       "reflect": 2
+      }
+     },
+     {
+      "field": "priceRange",
+      "verdict": "not_in_vocabulary",
+      "case": "",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 11,
+      "reflect": 0,
+      "fallback": 11,
+      "outcomes": {
+       "fallback": 11
+      }
+     },
+     {
+      "field": "priceRange",
+      "verdict": "unanchored_label",
+      "case": "",
+      "kind": "lexical",
+      "action": "SOURCE",
+      "cells": 128,
+      "reflect": 4,
+      "fallback": 124,
+      "outcomes": {
+       "fallback": 124,
+       "reflect": 4
+      }
+     },
+     {
+      "field": "customerRating",
+      "verdict": "unanchored_label",
+      "case": "",
+      "kind": "lexical",
+      "action": "SOURCE",
+      "cells": 236,
+      "reflect": 64,
+      "fallback": 172,
+      "outcomes": {
+       "fallback": 172,
+       "reflect": 64
+      }
+     },
+     {
+      "field": "area",
+      "verdict": "not_in_vocabulary",
+      "case": "",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 3,
+      "reflect": 2,
+      "fallback": 1,
+      "outcomes": {
+       "reflect": 2,
+       "fallback": 1
+      }
+     },
+     {
+      "field": "area",
+      "verdict": "unanchored_label",
+      "case": "",
+      "kind": "lexical",
+      "action": "SOURCE",
+      "cells": 79,
+      "reflect": 42,
+      "fallback": 37,
+      "outcomes": {
+       "reflect": 42,
+       "fallback": 37
+      }
+     },
+     {
+      "field": "familyFriendly",
+      "verdict": "unanchored_label",
+      "case": "",
+      "kind": "lexical",
+      "action": "SOURCE",
+      "cells": 73,
+      "reflect": 4,
+      "fallback": 69,
+      "outcomes": {
+       "fallback": 69,
+       "reflect": 4
+      }
+     },
+     {
+      "field": "near",
+      "verdict": "bad_format",
+      "case": "length",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 1,
+      "reflect": 1,
+      "fallback": 0,
+      "outcomes": {
+       "reflect": 1
+      }
+     },
+     {
+      "field": "near",
+      "verdict": "bad_format",
+      "case": "reply",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 3,
+      "reflect": 3,
+      "fallback": 0,
+      "outcomes": {
+       "reflect": 3
+      }
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "field": "eatType",
+     "verdict": "not_in_vocabulary",
+     "case": "",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 9,
+     "reflect": 4,
+     "fallback": 5
+    },
+    {
+     "field": "eatType",
+     "verdict": "unanchored_label",
+     "case": "",
+     "kind": "lexical",
+     "action": "SOURCE",
+     "cells": 6,
+     "reflect": 0,
+     "fallback": 6
+    },
+    {
+     "field": "food",
+     "verdict": "not_in_vocabulary",
+     "case": "",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 12,
+     "reflect": 1,
+     "fallback": 11
+    },
+    {
+     "field": "food",
+     "verdict": "unanchored_label",
+     "case": "",
+     "kind": "lexical",
+     "action": "SOURCE",
+     "cells": 23,
+     "reflect": 2,
+     "fallback": 21
+    },
+    {
+     "field": "priceRange",
+     "verdict": "not_in_vocabulary",
+     "case": "",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 11,
+     "reflect": 0,
+     "fallback": 11
+    },
+    {
+     "field": "priceRange",
+     "verdict": "unanchored_label",
+     "case": "",
+     "kind": "lexical",
+     "action": "SOURCE",
+     "cells": 128,
+     "reflect": 4,
+     "fallback": 124
+    },
+    {
+     "field": "customerRating",
+     "verdict": "unanchored_label",
+     "case": "",
+     "kind": "lexical",
+     "action": "SOURCE",
+     "cells": 236,
+     "reflect": 64,
+     "fallback": 172
+    },
+    {
+     "field": "area",
+     "verdict": "not_in_vocabulary",
+     "case": "",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 3,
+     "reflect": 2,
+     "fallback": 1
+    },
+    {
+     "field": "area",
+     "verdict": "unanchored_label",
+     "case": "",
+     "kind": "lexical",
+     "action": "SOURCE",
+     "cells": 79,
+     "reflect": 42,
+     "fallback": 37
+    },
+    {
+     "field": "familyFriendly",
+     "verdict": "unanchored_label",
+     "case": "",
+     "kind": "lexical",
+     "action": "SOURCE",
+     "cells": 73,
+     "reflect": 4,
+     "fallback": 69
+    },
+    {
+     "field": "near",
+     "verdict": "bad_format",
+     "case": "length",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 1,
+     "reflect": 1,
+     "fallback": 0
+    },
+    {
+     "field": "near",
+     "verdict": "bad_format",
+     "case": "reply",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 3,
+     "reflect": 3,
+     "fallback": 0
+    }
+   ],
+   "reason": null
+  },
+  {
+   "run": "banking77.fold2.natural.REFLECT-gate.heldout",
+   "kind": "reflectgate",
+   "task": "banking77",
+   "variant": "natural",
+   "fold": "fold2",
+   "condition": "REFLECT-gate",
+   "funnel": {
+    "format": "checked-reasons/repair-funnel/1",
+    "task": "banking77",
+    "source": "reflect",
+    "items": 600,
+    "cells": 1200,
+    "witnessed": 172,
+    "by_kind": {
+     "code": 172
+    },
+    "actions": {
+     "SOURCE": 172
+    },
+    "outcomes": {
+     "reflect": 109,
+     "fallback": 63
+    },
+    "calls": 0,
+    "changed": 133,
+    "errors_in_outputs": 0,
+    "blocks": [
+     {
+      "field": "intent",
+      "verdict": "bad_format",
+      "case": "reply",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 1,
+      "reflect": 1,
+      "fallback": 0,
+      "outcomes": {
+       "reflect": 1
+      }
+     },
+     {
+      "field": "intent",
+      "verdict": "not_in_vocabulary",
+      "case": "",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 56,
+      "reflect": 31,
+      "fallback": 25,
+      "outcomes": {
+       "fallback": 25,
+       "reflect": 31
+      }
+     },
+     {
+      "field": "evidence",
+      "verdict": "bad_format",
+      "case": "length",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 7,
+      "reflect": 1,
+      "fallback": 6,
+      "outcomes": {
+       "fallback": 6,
+       "reflect": 1
+      }
+     },
+     {
+      "field": "evidence",
+      "verdict": "bad_format",
+      "case": "reply",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 1,
+      "reflect": 1,
+      "fallback": 0,
+      "outcomes": {
+       "reflect": 1
+      }
+     },
+     {
+      "field": "evidence",
+      "verdict": "not_in_input",
+      "case": "",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 107,
+      "reflect": 75,
+      "fallback": 32,
+      "outcomes": {
+       "reflect": 75,
+       "fallback": 32
+      }
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "field": "intent",
+     "verdict": "bad_format",
+     "case": "reply",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 1,
+     "reflect": 1,
+     "fallback": 0
+    },
+    {
+     "field": "intent",
+     "verdict": "not_in_vocabulary",
+     "case": "",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 56,
+     "reflect": 31,
+     "fallback": 25
+    },
+    {
+     "field": "evidence",
+     "verdict": "bad_format",
+     "case": "length",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 7,
+     "reflect": 1,
+     "fallback": 6
+    },
+    {
+     "field": "evidence",
+     "verdict": "bad_format",
+     "case": "reply",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 1,
+     "reflect": 1,
+     "fallback": 0
+    },
+    {
+     "field": "evidence",
+     "verdict": "not_in_input",
+     "case": "",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 107,
+     "reflect": 75,
+     "fallback": 32
+    }
+   ],
+   "reason": null
+  },
+  {
+   "run": "cord.fold2.natural.REFLECT-gate.heldout",
+   "kind": "reflectgate",
+   "task": "cord",
+   "variant": "natural",
+   "fold": "fold2",
+   "condition": "REFLECT-gate",
+   "funnel": {
+    "format": "checked-reasons/repair-funnel/1",
+    "task": "cord",
+    "source": "reflect",
+    "items": 84,
+    "cells": 588,
+    "witnessed": 71,
+    "by_kind": {
+     "code": 63,
+     "relation": 8
+    },
+    "actions": {
+     "SOURCE": 71
+    },
+    "outcomes": {
+     "reflect": 27,
+     "fallback": 44
+    },
+    "calls": 0,
+    "changed": 71,
+    "errors_in_outputs": 0,
+    "blocks": [
+     {
+      "field": "subtotal",
+      "verdict": "not_in_input",
+      "case": "",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 3,
+      "reflect": 3,
+      "fallback": 0,
+      "outcomes": {
+       "reflect": 3
+      }
+     },
+     {
+      "field": "service",
+      "verdict": "not_in_input",
+      "case": "",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 2,
+      "reflect": 1,
+      "fallback": 1,
+      "outcomes": {
+       "reflect": 1,
+       "fallback": 1
+      }
+     },
+     {
+      "field": "tax",
+      "verdict": "bad_format",
+      "case": "number",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 1,
+      "reflect": 0,
+      "fallback": 1,
+      "outcomes": {
+       "fallback": 1
+      }
+     },
+     {
+      "field": "tax",
+      "verdict": "not_in_input",
+      "case": "",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 9,
+      "reflect": 8,
+      "fallback": 1,
+      "outcomes": {
+       "reflect": 8,
+       "fallback": 1
+      }
+     },
+     {
+      "field": "total",
+      "verdict": "bad_format",
+      "case": "number",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 2,
+      "reflect": 1,
+      "fallback": 1,
+      "outcomes": {
+       "reflect": 1,
+       "fallback": 1
+      }
+     },
+     {
+      "field": "total",
+      "verdict": "cord.total_from_change",
+      "case": "",
+      "kind": "relation",
+      "action": "SOURCE",
+      "cells": 8,
+      "reflect": 0,
+      "fallback": 8,
+      "outcomes": {
+       "fallback": 8
+      }
+     },
+     {
+      "field": "total",
+      "verdict": "not_in_input",
+      "case": "",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 12,
+      "reflect": 9,
+      "fallback": 3,
+      "outcomes": {
+       "reflect": 9,
+       "fallback": 3
+      }
+     },
+     {
+      "field": "cash",
+      "verdict": "not_in_input",
+      "case": "",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 3,
+      "reflect": 3,
+      "fallback": 0,
+      "outcomes": {
+       "reflect": 3
+      }
+     },
+     {
+      "field": "change",
+      "verdict": "bad_format",
+      "case": "number",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 1,
+      "reflect": 0,
+      "fallback": 1,
+      "outcomes": {
+       "fallback": 1
+      }
+     },
+     {
+      "field": "change",
+      "verdict": "not_in_input",
+      "case": "",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 2,
+      "reflect": 2,
+      "fallback": 0,
+      "outcomes": {
+       "reflect": 2
+      }
+     },
+     {
+      "field": "items",
+      "verdict": "not_in_input",
+      "case": "",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 28,
+      "reflect": 0,
+      "fallback": 28,
+      "outcomes": {
+       "fallback": 28
+      }
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "field": "subtotal",
+     "verdict": "not_in_input",
+     "case": "",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 3,
+     "reflect": 3,
+     "fallback": 0
+    },
+    {
+     "field": "service",
+     "verdict": "not_in_input",
+     "case": "",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 2,
+     "reflect": 1,
+     "fallback": 1
+    },
+    {
+     "field": "tax",
+     "verdict": "bad_format",
+     "case": "number",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 1,
+     "reflect": 0,
+     "fallback": 1
+    },
+    {
+     "field": "tax",
+     "verdict": "not_in_input",
+     "case": "",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 9,
+     "reflect": 8,
+     "fallback": 1
+    },
+    {
+     "field": "total",
+     "verdict": "bad_format",
+     "case": "number",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 2,
+     "reflect": 1,
+     "fallback": 1
+    },
+    {
+     "field": "total",
+     "verdict": "cord.total_from_change",
+     "case": "",
+     "kind": "relation",
+     "action": "SOURCE",
+     "cells": 8,
+     "reflect": 0,
+     "fallback": 8
+    },
+    {
+     "field": "total",
+     "verdict": "not_in_input",
+     "case": "",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 12,
+     "reflect": 9,
+     "fallback": 3
+    },
+    {
+     "field": "cash",
+     "verdict": "not_in_input",
+     "case": "",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 3,
+     "reflect": 3,
+     "fallback": 0
+    },
+    {
+     "field": "change",
+     "verdict": "bad_format",
+     "case": "number",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 1,
+     "reflect": 0,
+     "fallback": 1
+    },
+    {
+     "field": "change",
+     "verdict": "not_in_input",
+     "case": "",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 2,
+     "reflect": 2,
+     "fallback": 0
+    },
+    {
+     "field": "items",
+     "verdict": "not_in_input",
+     "case": "",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 28,
+     "reflect": 0,
+     "fallback": 28
+    }
+   ],
+   "reason": null
+  },
+  {
+   "run": "cord.fold2.planted.REFLECT-gate.heldout",
+   "kind": "reflectgate",
+   "task": "cord",
+   "variant": "planted",
+   "fold": "fold2",
+   "condition": "REFLECT-gate",
+   "funnel": {
+    "format": "checked-reasons/repair-funnel/1",
+    "task": "cord",
+    "source": "reflect",
+    "items": 84,
+    "cells": 588,
+    "witnessed": 176,
+    "by_kind": {
+     "code": 171,
+     "relation": 5
+    },
+    "actions": {
+     "SOURCE": 176
+    },
+    "outcomes": {
+     "reflect": 133,
+     "fallback": 43
+    },
+    "calls": 0,
+    "changed": 176,
+    "errors_in_outputs": 0,
+    "blocks": [
+     {
+      "field": "subtotal",
+      "verdict": "not_in_input",
+      "case": "",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 3,
+      "reflect": 2,
+      "fallback": 1,
+      "outcomes": {
+       "reflect": 2,
+       "fallback": 1
+      }
+     },
+     {
+      "field": "service",
+      "verdict": "bad_format",
+      "case": "number",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 1,
+      "reflect": 1,
+      "fallback": 0,
+      "outcomes": {
+       "reflect": 1
+      }
+     },
+     {
+      "field": "service",
+      "verdict": "not_in_input",
+      "case": "",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 54,
+      "reflect": 54,
+      "fallback": 0,
+      "outcomes": {
+       "reflect": 54
+      }
+     },
+     {
+      "field": "tax",
+      "verdict": "bad_format",
+      "case": "number",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 1,
+      "reflect": 0,
+      "fallback": 1,
+      "outcomes": {
+       "fallback": 1
+      }
+     },
+     {
+      "field": "tax",
+      "verdict": "not_in_input",
+      "case": "",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 31,
+      "reflect": 29,
+      "fallback": 2,
+      "outcomes": {
+       "reflect": 29,
+       "fallback": 2
+      }
+     },
+     {
+      "field": "total",
+      "verdict": "cord.total_from_change",
+      "case": "",
+      "kind": "relation",
+      "action": "SOURCE",
+      "cells": 5,
+      "reflect": 1,
+      "fallback": 4,
+      "outcomes": {
+       "fallback": 4,
+       "reflect": 1
+      }
+     },
+     {
+      "field": "total",
+      "verdict": "not_in_input",
+      "case": "",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 12,
+      "reflect": 5,
+      "fallback": 7,
+      "outcomes": {
+       "reflect": 5,
+       "fallback": 7
+      }
+     },
+     {
+      "field": "cash",
+      "verdict": "not_in_input",
+      "case": "",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 14,
+      "reflect": 14,
+      "fallback": 0,
+      "outcomes": {
+       "reflect": 14
+      }
+     },
+     {
+      "field": "change",
+      "verdict": "not_in_input",
+      "case": "",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 27,
+      "reflect": 26,
+      "fallback": 1,
+      "outcomes": {
+       "reflect": 26,
+       "fallback": 1
+      }
+     },
+     {
+      "field": "items",
+      "verdict": "not_in_input",
+      "case": "",
+      "kind": "code",
+      "action": "SOURCE",
+      "cells": 28,
+      "reflect": 1,
+      "fallback": 27,
+      "outcomes": {
+       "fallback": 27,
+       "reflect": 1
+      }
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "field": "subtotal",
+     "verdict": "not_in_input",
+     "case": "",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 3,
+     "reflect": 2,
+     "fallback": 1
+    },
+    {
+     "field": "service",
+     "verdict": "bad_format",
+     "case": "number",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 1,
+     "reflect": 1,
+     "fallback": 0
+    },
+    {
+     "field": "service",
+     "verdict": "not_in_input",
+     "case": "",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 54,
+     "reflect": 54,
+     "fallback": 0
+    },
+    {
+     "field": "tax",
+     "verdict": "bad_format",
+     "case": "number",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 1,
+     "reflect": 0,
+     "fallback": 1
+    },
+    {
+     "field": "tax",
+     "verdict": "not_in_input",
+     "case": "",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 31,
+     "reflect": 29,
+     "fallback": 2
+    },
+    {
+     "field": "total",
+     "verdict": "cord.total_from_change",
+     "case": "",
+     "kind": "relation",
+     "action": "SOURCE",
+     "cells": 5,
+     "reflect": 1,
+     "fallback": 4
+    },
+    {
+     "field": "total",
+     "verdict": "not_in_input",
+     "case": "",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 12,
+     "reflect": 5,
+     "fallback": 7
+    },
+    {
+     "field": "cash",
+     "verdict": "not_in_input",
+     "case": "",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 14,
+     "reflect": 14,
+     "fallback": 0
+    },
+    {
+     "field": "change",
+     "verdict": "not_in_input",
+     "case": "",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 27,
+     "reflect": 26,
+     "fallback": 1
+    },
+    {
+     "field": "items",
+     "verdict": "not_in_input",
+     "case": "",
+     "kind": "code",
+     "action": "SOURCE",
+     "cells": 28,
+     "reflect": 1,
+     "fallback": 27
+    }
+   ],
+   "reason": null
+  }
+ ]
+}

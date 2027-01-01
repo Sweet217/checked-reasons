@@ -1,0 +1,139 @@
+{
+ "format": "checked-reasons/repair-plan/1",
+ "task": "cord",
+ "variant": "natural",
+ "plan": "default",
+ "source": "reflect",
+ "blocks": [
+  {
+   "field": "subtotal",
+   "verdict": "not_in_input",
+   "case": "",
+   "kind": "code",
+   "action": "SOURCE",
+   "cells": 3,
+   "reflect": 3,
+   "fallback": 0
+  },
+  {
+   "field": "service",
+   "verdict": "not_in_input",
+   "case": "",
+   "kind": "code",
+   "action": "SOURCE",
+   "cells": 2,
+   "reflect": 1,
+   "fallback": 1
+  },
+  {
+   "field": "tax",
+   "verdict": "bad_format",
+   "case": "number",
+   "kind": "code",
+   "action": "SOURCE",
+   "cells": 1,
+   "reflect": 0,
+   "fallback": 1
+  },
+  {
+   "field": "tax",
+   "verdict": "not_in_input",
+   "case": "",
+   "kind": "code",
+   "action": "SOURCE",
+   "cells": 9,
+   "reflect": 8,
+   "fallback": 1
+  },
+  {
+   "field": "total",
+   "verdict": "bad_format",
+   "case": "number",
+   "kind": "code",
+   "action": "SOURCE",
+   "cells": 2,
+   "reflect": 1,
+   "fallback": 1
+  },
+  {
+   "field": "total",
+   "verdict": "cord.total_from_change",
+   "case": "",
+   "kind": "relation",
+   "action": "SOURCE",
+   "cells": 8,
+   "reflect": 0,
+   "fallback": 8
+  },
+  {
+   "field": "total",
+   "verdict": "not_in_input",
+   "case": "",
+   "kind": "code",
+   "action": "SOURCE",
+   "cells": 12,
+   "reflect": 9,
+   "fallback": 3
+  },
+  {
+   "field": "cash",
+   "verdict": "not_in_input",
+   "case": "",
+   "kind": "code",
+   "action": "SOURCE",
+   "cells": 3,
+   "reflect": 3,
+   "fallback": 0
+  },
+  {
+   "field": "change",
+   "verdict": "bad_format",
+   "case": "number",
+   "kind": "code",
+   "action": "SOURCE",
+   "cells": 1,
+   "reflect": 0,
+   "fallback": 1
+  },
+  {
+   "field": "change",
+   "verdict": "not_in_input",
+   "case": "",
+   "kind": "code",
+   "action": "SOURCE",
+   "cells": 2,
+   "reflect": 2,
+   "fallback": 0
+  },
+  {
+   "field": "items",
+   "verdict": "not_in_input",
+   "case": "",
+   "kind": "code",
+   "action": "SOURCE",
+   "cells": 28,
+   "reflect": 0,
+   "fallback": 28
+  }
+ ],
+ "sources": {
+  "base": {
+   "run": "cord.heldout.natural.BASE",
+   "path": "results/v3/runs/cord.heldout.natural.BASE/outputs_heldout.jsonl",
+   "sha256": "34e5404ddb9ff5720bea60cbfadd14781692bc246803e3444162a5fa826910a5",
+   "seal_sha256": "4b26b5dded7fefd145e387237aadeea4681877b099934137aa64ef26a60f8432"
+  },
+  "wr": {
+   "run": "cord.heldout.natural.WR",
+   "path": "results/v3/runs/cord.heldout.natural.WR/outputs_heldout.jsonl",
+   "sha256": "2e9fd6d2cdf66d5293eef940a0a84ec48f19c3a7240a0e87cecda045b3bf4462",
+   "seal_sha256": "95b4b7421fbbf6d331f8769fb6cc38117ab3bff6e11d9b57b2d52abdad6053a2"
+  },
+  "reflect": {
+   "run": "cord.fold2.natural.REFLECT.heldout",
+   "path": "results/v3/runs/cord.fold2.natural.REFLECT.heldout/outputs_heldout.jsonl",
+   "sha256": "033f11fd190580c5640934d215c4e3cde708dcadd4f7c14bc0924e5911756e6f",
+   "seal_sha256": "564506c10ac9b0db90d57574645d5158e5335a3cda248a6d3edfcc280c8e852e"
+  }
+ }
+}

@@ -1,0 +1,116 @@
+{
+ "format": "checked-reasons/repair-plan/1",
+ "task": "e2e",
+ "variant": "natural",
+ "plan": "default",
+ "source": "template",
+ "blocks": [
+  {
+   "field": "eatType",
+   "verdict": "not_in_vocabulary",
+   "case": "",
+   "kind": "code",
+   "action": "CLEAR",
+   "cells": 9
+  },
+  {
+   "field": "eatType",
+   "verdict": "unanchored_label",
+   "case": "",
+   "kind": "lexical",
+   "action": "CLEAR",
+   "cells": 6
+  },
+  {
+   "field": "food",
+   "verdict": "not_in_vocabulary",
+   "case": "",
+   "kind": "code",
+   "action": "CLEAR",
+   "cells": 13
+  },
+  {
+   "field": "food",
+   "verdict": "unanchored_label",
+   "case": "",
+   "kind": "lexical",
+   "action": "CLEAR",
+   "cells": 21
+  },
+  {
+   "field": "priceRange",
+   "verdict": "not_in_vocabulary",
+   "case": "",
+   "kind": "code",
+   "action": "CLEAR",
+   "cells": 9
+  },
+  {
+   "field": "priceRange",
+   "verdict": "unanchored_label",
+   "case": "",
+   "kind": "lexical",
+   "action": "CLEAR",
+   "cells": 128
+  },
+  {
+   "field": "customerRating",
+   "verdict": "unanchored_label",
+   "case": "",
+   "kind": "lexical",
+   "action": "CLEAR",
+   "cells": 235
+  },
+  {
+   "field": "area",
+   "verdict": "not_in_vocabulary",
+   "case": "",
+   "kind": "code",
+   "action": "CLEAR",
+   "cells": 5
+  },
+  {
+   "field": "area",
+   "verdict": "unanchored_label",
+   "case": "",
+   "kind": "lexical",
+   "action": "CLEAR",
+   "cells": 75
+  },
+  {
+   "field": "familyFriendly",
+   "verdict": "unanchored_label",
+   "case": "",
+   "kind": "lexical",
+   "action": "CLEAR",
+   "cells": 73
+  },
+  {
+   "field": "near",
+   "verdict": "bad_format",
+   "case": "length",
+   "kind": "code",
+   "action": "REASK",
+   "cells": 1,
+   "rule_id": "bad_format-entity_name-01",
+   "instruction": "Answer in at most 6 words.",
+   "prompt_sha8": "2d625d4a"
+  },
+  {
+   "field": "near",
+   "verdict": "bad_format",
+   "case": "reply",
+   "kind": "code",
+   "action": "CLEAR",
+   "cells": 6
+  }
+ ],
+ "sources": {
+  "base": {
+   "run": "e2e.heldout.natural.BASE",
+   "path": "results/v3/runs/e2e.heldout.natural.BASE/outputs_heldout.jsonl",
+   "sha256": "c690676eafc6aef5702f5395e89149b318627e9f3248dbb03d4e4a0e057d36b2",
+   "seal_sha256": "a9322485a65cbcb18c45d5dc594a1defdad5b81739a256a07873f9963254594e"
+  }
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "run_id": "e2e.fold1.natural.REFLECT-gate.heldout",
+ "sealed_at": "2027-01-01T01:54:00Z",
+ "final_prompt": {
+  "file": "prompt_final.json",
+  "sha256": "442f0e15647420f5e99c751655ed064dd47b323635bdcf7adbef62c7c447c8a6"
+ },
+ "config_sha256": "23c3ca83cad3b847b7dd26a020a3c8809bc14c9a90a98f147fbbc5cd33a439b2",
+ "config_source": "manifest",
+ "files": {
+  "funnel.json": "4fad17d9c5d60b5b1d2ecde18e8acd955e95040f5467904edbde93131595fa6e",
+  "manifest.json": "652499ef5b2b6719f0bbf20a76fb2bcc1a481b6377d922d32d677e9d8161268d",
+  "night.json": "9d98b734a0679f5e3796509460699f098fa5a07588e493de35dde6c466d62cfd",
+  "outputs_heldout.jsonl": "058fff92e855f18953f37bdc0ed9af762958c989a56991f43aaa6fbfc05f10c4",
+  "plan.json": "5116361c4102fe18d8da22437fdff2ab1b3171c702c64a4e331bd4bb331ab724",
+  "prompt_final.json": "442f0e15647420f5e99c751655ed064dd47b323635bdcf7adbef62c7c447c8a6"
+ },
+ "call_log": {
+  "path": "results/v3/calls/v3.jsonl",
+  "present": true,
+  "experiment_prefix": "e2e.fold1.natural.REFLECT-gate.heldout",
+  "calls": 0,
+  "first": null,
+  "last": null,
+  "statuses": {},
+  "log_bytes": 56901574,
+  "log_sha256": "3cbb98268bed7c132c6d913936150085ff633b5fb28b2a44b358da3b4bf2aa1c"
+ },
+ "freezes": {
+  "F1": "43a91c294dabe12986f0b559d8a615a25cdba8c7316273b654b7527c0266ac9f",
+  "F2": "e1eaccf965f6a772a5bb79a0c76043c3527d04d236fbc7a34d24e862400cf072",
+  "F3": "aa62b6a3a217fe6abd577bd0122c1e384c7fffa891a5e62a0c09d1993c279019"
+ }
+}

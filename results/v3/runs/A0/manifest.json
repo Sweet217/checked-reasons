@@ -1,0 +1,319 @@
+{
+ "run_id": "A0",
+ "blocks": [
+  "dev",
+  "r0"
+ ],
+ "tasks": [
+  "e2e",
+  "banking77",
+  "cord"
+ ],
+ "folds": [
+  1,
+  2
+ ],
+ "gateway": "http://localhost:8100",
+ "task_model": {
+  "e2e": "qwen2.5:1.5b",
+  "banking77": "qwen2.5:1.5b",
+  "cord": "qwen2.5:1.5b"
+ },
+ "max_tokens": {
+  "e2e": 256,
+  "banking77": 128,
+  "cord": 256
+ },
+ "seed": 0,
+ "config_sha256": "d928614aa31d77a93540226f6dea00d897f410011ee9074025f9ae022e28ca55",
+ "started": "2026-12-31T15:54:04-0600",
+ "planned_calls": 916,
+ "passes": [
+  {
+   "task": "e2e",
+   "split": "fold1",
+   "variant": "natural",
+   "version": "v0",
+   "block": "dev",
+   "id": "e2e.fold1.natural.v0",
+   "condition": "BASE",
+   "items": 72,
+   "errors": 0,
+   "not_json": 0,
+   "parse_fail_share": 0.0,
+   "bad_format": {
+    "name": 0,
+    "eatType": 0,
+    "food": 0,
+    "priceRange": 0,
+    "customerRating": 0,
+    "area": 0,
+    "familyFriendly": 0,
+    "near": 3
+   },
+   "cached": 0,
+   "seconds": 56.74,
+   "prompt_sha8": "8a0ca709",
+   "file": "/Users/gvb/job-applications/checked-reasons/results/v3/runs/A0/passes/e2e.fold1.natural.v0.jsonl"
+  },
+  {
+   "task": "e2e",
+   "split": "fold1",
+   "variant": "planted",
+   "version": "v0",
+   "block": "dev",
+   "id": "e2e.fold1.planted.v0",
+   "condition": "BASE",
+   "items": 72,
+   "errors": 0,
+   "not_json": 0,
+   "parse_fail_share": 0.0,
+   "bad_format": {
+    "name": 0,
+    "eatType": 0,
+    "food": 0,
+    "priceRange": 0,
+    "customerRating": 0,
+    "area": 0,
+    "familyFriendly": 0,
+    "near": 2
+   },
+   "cached": 0,
+   "seconds": 54.12,
+   "prompt_sha8": "993a0bbd",
+   "file": "/Users/gvb/job-applications/checked-reasons/results/v3/runs/A0/passes/e2e.fold1.planted.v0.jsonl"
+  },
+  {
+   "task": "banking77",
+   "split": "fold1",
+   "variant": "natural",
+   "version": "v0",
+   "block": "dev",
+   "id": "banking77.fold1.natural.v0",
+   "condition": "BASE",
+   "items": 120,
+   "errors": 0,
+   "not_json": 1,
+   "parse_fail_share": 0.0083,
+   "bad_format": {
+    "intent": 1,
+    "evidence": 5
+   },
+   "cached": 0,
+   "seconds": 51.48,
+   "prompt_sha8": "d8c49656",
+   "file": "/Users/gvb/job-applications/checked-reasons/results/v3/runs/A0/passes/banking77.fold1.natural.v0.jsonl"
+  },
+  {
+   "task": "cord",
+   "split": "fold1",
+   "variant": "natural",
+   "version": "v0",
+   "block": "dev",
+   "id": "cord.fold1.natural.v0",
+   "condition": "BASE",
+   "items": 72,
+   "errors": 0,
+   "not_json": 0,
+   "parse_fail_share": 0.0,
+   "bad_format": {
+    "subtotal": 0,
+    "service": 0,
+    "tax": 0,
+    "total": 0,
+    "cash": 0,
+    "change": 0,
+    "items": 4
+   },
+   "cached": 0,
+   "seconds": 60.33,
+   "prompt_sha8": "498b6a6f",
+   "file": "/Users/gvb/job-applications/checked-reasons/results/v3/runs/A0/passes/cord.fold1.natural.v0.jsonl"
+  },
+  {
+   "task": "cord",
+   "split": "fold1",
+   "variant": "planted",
+   "version": "v0",
+   "block": "dev",
+   "id": "cord.fold1.planted.v0",
+   "condition": "BASE",
+   "items": 72,
+   "errors": 0,
+   "not_json": 0,
+   "parse_fail_share": 0.0,
+   "bad_format": {
+    "subtotal": 0,
+    "service": 0,
+    "tax": 0,
+    "total": 0,
+    "cash": 0,
+    "change": 0,
+    "items": 6
+   },
+   "cached": 0,
+   "seconds": 72.53,
+   "prompt_sha8": "9cef700a",
+   "file": "/Users/gvb/job-applications/checked-reasons/results/v3/runs/A0/passes/cord.fold1.planted.v0.jsonl"
+  },
+  {
+   "task": "e2e",
+   "split": "fold2",
+   "variant": "natural",
+   "version": "v0",
+   "block": "dev",
+   "id": "e2e.fold2.natural.v0",
+   "condition": "BASE",
+   "items": 72,
+   "errors": 0,
+   "not_json": 0,
+   "parse_fail_share": 0.0,
+   "bad_format": {
+    "name": 0,
+    "eatType": 0,
+    "food": 0,
+    "priceRange": 0,
+    "customerRating": 0,
+    "area": 0,
+    "familyFriendly": 0,
+    "near": 1
+   },
+   "cached": 0,
+   "seconds": 65.63,
+   "prompt_sha8": "8a0ca709",
+   "file": "/Users/gvb/job-applications/checked-reasons/results/v3/runs/A0/passes/e2e.fold2.natural.v0.jsonl"
+  },
+  {
+   "task": "e2e",
+   "split": "fold2",
+   "variant": "planted",
+   "version": "v0",
+   "block": "dev",
+   "id": "e2e.fold2.planted.v0",
+   "condition": "BASE",
+   "items": 72,
+   "errors": 0,
+   "not_json": 0,
+   "parse_fail_share": 0.0,
+   "bad_format": {
+    "name": 0,
+    "eatType": 0,
+    "food": 0,
+    "priceRange": 0,
+    "customerRating": 0,
+    "area": 0,
+    "familyFriendly": 0,
+    "near": 1
+   },
+   "cached": 0,
+   "seconds": 61.33,
+   "prompt_sha8": "993a0bbd",
+   "file": "/Users/gvb/job-applications/checked-reasons/results/v3/runs/A0/passes/e2e.fold2.planted.v0.jsonl"
+  },
+  {
+   "task": "banking77",
+   "split": "fold2",
+   "variant": "natural",
+   "version": "v0",
+   "block": "dev",
+   "id": "banking77.fold2.natural.v0",
+   "condition": "BASE",
+   "items": 120,
+   "errors": 0,
+   "not_json": 0,
+   "parse_fail_share": 0.0,
+   "bad_format": {
+    "intent": 0,
+    "evidence": 2
+   },
+   "cached": 0,
+   "seconds": 49.12,
+   "prompt_sha8": "d8c49656",
+   "file": "/Users/gvb/job-applications/checked-reasons/results/v3/runs/A0/passes/banking77.fold2.natural.v0.jsonl"
+  },
+  {
+   "task": "cord",
+   "split": "fold2",
+   "variant": "natural",
+   "version": "v0",
+   "block": "dev",
+   "id": "cord.fold2.natural.v0",
+   "condition": "BASE",
+   "items": 72,
+   "errors": 0,
+   "not_json": 0,
+   "parse_fail_share": 0.0,
+   "bad_format": {
+    "subtotal": 0,
+    "service": 0,
+    "tax": 0,
+    "total": 0,
+    "cash": 0,
+    "change": 0,
+    "items": 0
+   },
+   "cached": 0,
+   "seconds": 54.65,
+   "prompt_sha8": "498b6a6f",
+   "file": "/Users/gvb/job-applications/checked-reasons/results/v3/runs/A0/passes/cord.fold2.natural.v0.jsonl"
+  },
+  {
+   "task": "cord",
+   "split": "fold2",
+   "variant": "planted",
+   "version": "v0",
+   "block": "dev",
+   "id": "cord.fold2.planted.v0",
+   "condition": "BASE",
+   "items": 72,
+   "errors": 0,
+   "not_json": 0,
+   "parse_fail_share": 0.0,
+   "bad_format": {
+    "subtotal": 0,
+    "service": 0,
+    "tax": 0,
+    "total": 0,
+    "cash": 0,
+    "change": 0,
+    "items": 2
+   },
+   "cached": 0,
+   "seconds": 58.99,
+   "prompt_sha8": "9cef700a",
+   "file": "/Users/gvb/job-applications/checked-reasons/results/v3/runs/A0/passes/cord.fold2.planted.v0.jsonl"
+  }
+ ],
+ "invocations": [
+  {
+   "started": "2026-12-31T15:54:04-0600",
+   "blocks": [
+    "dev",
+    "r0"
+   ],
+   "tasks": [
+    "e2e",
+    "banking77",
+    "cord"
+   ],
+   "folds": [
+    1,
+    2
+   ],
+   "gateway": "http://localhost:8100",
+   "config_sha256": "d928614aa31d77a93540226f6dea00d897f410011ee9074025f9ae022e28ca55",
+   "planned_calls": 916,
+   "placebo": false,
+   "finished": "2026-12-31T16:04:57-0600"
+  }
+ ],
+ "r0": {
+  "calls": 99,
+  "errors": 0,
+  "flips_raw": 0,
+  "flips_parsed": 0,
+  "first_uncached": 0,
+  "file": "/Users/gvb/job-applications/checked-reasons/results/v3/runs/A0/r0_task.jsonl"
+ },
+ "finished": "2026-12-31T16:04:57-0600"
+}

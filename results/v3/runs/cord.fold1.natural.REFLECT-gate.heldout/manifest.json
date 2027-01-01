@@ -1,0 +1,111 @@
+{
+ "format": "checked-reasons/heldout/1",
+ "run_id": "cord.fold1.natural.REFLECT-gate.heldout",
+ "task": "cord",
+ "condition": "REFLECT-gate",
+ "variant": "natural",
+ "split": "heldout",
+ "items": 84,
+ "items_sha256": "0d2a86c2bf69f751b293e64ec428bb637a9a30b47c324f69cab9e6d056c7e30d",
+ "source": {
+  "kind": "repair",
+  "repair_source": "reflect",
+  "base": {
+   "run": "cord.heldout.natural.BASE",
+   "path": "results/v3/runs/cord.heldout.natural.BASE/outputs_heldout.jsonl",
+   "sha256": "34e5404ddb9ff5720bea60cbfadd14781692bc246803e3444162a5fa826910a5",
+   "seal_sha256": "4b26b5dded7fefd145e387237aadeea4681877b099934137aa64ef26a60f8432"
+  },
+  "wr": {
+   "run": "cord.heldout.natural.WR",
+   "path": "results/v3/runs/cord.heldout.natural.WR/outputs_heldout.jsonl",
+   "sha256": "2e9fd6d2cdf66d5293eef940a0a84ec48f19c3a7240a0e87cecda045b3bf4462",
+   "seal_sha256": "95b4b7421fbbf6d331f8769fb6cc38117ab3bff6e11d9b57b2d52abdad6053a2"
+  },
+  "reflect": {
+   "run": "cord.fold1.natural.REFLECT.heldout",
+   "path": "results/v3/runs/cord.fold1.natural.REFLECT.heldout/outputs_heldout.jsonl",
+   "sha256": "09924a52f1ca23e67c9182ae202e0460bb617aa513294afd37681b90a711a0ac",
+   "seal_sha256": "940516bcea4b672aa6ce4512cdda9d84c1a2067cf1f8c438ebcf8d59aa9b2f8c"
+  }
+ },
+ "base": {
+  "run": "cord.heldout.natural.BASE",
+  "path": "results/v3/runs/cord.heldout.natural.BASE/outputs_heldout.jsonl",
+  "sha256": "34e5404ddb9ff5720bea60cbfadd14781692bc246803e3444162a5fa826910a5",
+  "seal_sha256": "4b26b5dded7fefd145e387237aadeea4681877b099934137aa64ef26a60f8432"
+ },
+ "prompt_sha8": "498b6a6f",
+ "config_sha256": "23c3ca83cad3b847b7dd26a020a3c8809bc14c9a90a98f147fbbc5cd33a439b2",
+ "task_model": "qwen2.5:1.5b",
+ "outputs": {
+  "total": {
+   "filled": 369,
+   "empty": 219,
+   "errors": 0,
+   "bad_format": 0
+  },
+  "by_field": {
+   "subtotal": {
+    "filled": 84,
+    "empty": 0,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "service": {
+    "filled": 14,
+    "empty": 70,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "tax": {
+    "filled": 35,
+    "empty": 49,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "total": {
+    "filled": 77,
+    "empty": 7,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "cash": {
+    "filled": 56,
+    "empty": 28,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "change": {
+    "filled": 46,
+    "empty": 38,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "items": {
+    "filled": 57,
+    "empty": 27,
+    "errors": 0,
+    "bad_format": 0
+   }
+  }
+ },
+ "errors": 0,
+ "repair": {
+  "witnessed": 71,
+  "changed": 71,
+  "calls": 0,
+  "base_equal": true
+ },
+ "status": "finished",
+ "started": "2026-12-31T19:54:01-0600",
+ "finished": "2026-12-31T19:54:01-0600",
+ "experiment": "",
+ "overrides": {
+  "REPAIR_SOURCE": "reflect"
+ },
+ "fold": "fold1",
+ "reflect_run": "cord.fold1.natural.REFLECT.heldout",
+ "subsample": 0,
+ "night_started": "2026-12-31T19:54:01-0600"
+}

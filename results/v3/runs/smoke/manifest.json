@@ -1,0 +1,203 @@
+{
+ "run_id": "smoke",
+ "blocks": [
+  "smoke"
+ ],
+ "tasks": [
+  "e2e",
+  "banking77",
+  "cord"
+ ],
+ "folds": [
+  1,
+  2
+ ],
+ "gateway": "http://localhost:8100",
+ "task_model": {
+  "e2e": "qwen2.5:1.5b",
+  "banking77": "qwen2.5:1.5b",
+  "cord": "qwen2.5:1.5b"
+ },
+ "max_tokens": {
+  "e2e": 256,
+  "banking77": 128,
+  "cord": 256
+ },
+ "seed": 0,
+ "config_sha256": "d928614aa31d77a93540226f6dea00d897f410011ee9074025f9ae022e28ca55",
+ "started": "2026-12-31T15:54:04-0600",
+ "planned_calls": 50,
+ "passes": [
+  {
+   "task": "e2e",
+   "split": "smoke",
+   "variant": "natural",
+   "version": "v0",
+   "block": "smoke",
+   "id": "e2e.smoke.natural.v0",
+   "condition": "BASE",
+   "items": 10,
+   "errors": 0,
+   "not_json": 0,
+   "parse_fail_share": 0.0,
+   "bad_format": {
+    "name": 0,
+    "eatType": 0,
+    "food": 0,
+    "priceRange": 0,
+    "customerRating": 0,
+    "area": 0,
+    "familyFriendly": 0,
+    "near": 0
+   },
+   "cached": 10,
+   "seconds": 0.07,
+   "prompt_sha8": "8a0ca709",
+   "file": "/Users/gvb/job-applications/checked-reasons/results/v3/runs/smoke/passes/e2e.smoke.natural.v0.jsonl"
+  },
+  {
+   "task": "banking77",
+   "split": "smoke",
+   "variant": "natural",
+   "version": "v0",
+   "block": "smoke",
+   "id": "banking77.smoke.natural.v0",
+   "condition": "BASE",
+   "items": 10,
+   "errors": 0,
+   "not_json": 0,
+   "parse_fail_share": 0.0,
+   "bad_format": {
+    "intent": 0,
+    "evidence": 0
+   },
+   "cached": 10,
+   "seconds": 0.0,
+   "prompt_sha8": "d8c49656",
+   "file": "/Users/gvb/job-applications/checked-reasons/results/v3/runs/smoke/passes/banking77.smoke.natural.v0.jsonl"
+  },
+  {
+   "task": "cord",
+   "split": "smoke",
+   "variant": "natural",
+   "version": "v0",
+   "block": "smoke",
+   "id": "cord.smoke.natural.v0",
+   "condition": "BASE",
+   "items": 10,
+   "errors": 0,
+   "not_json": 0,
+   "parse_fail_share": 0.0,
+   "bad_format": {
+    "subtotal": 0,
+    "service": 0,
+    "tax": 0,
+    "total": 0,
+    "cash": 0,
+    "change": 0,
+    "items": 0
+   },
+   "cached": 10,
+   "seconds": 0.0,
+   "prompt_sha8": "498b6a6f",
+   "file": "/Users/gvb/job-applications/checked-reasons/results/v3/runs/smoke/passes/cord.smoke.natural.v0.jsonl"
+  },
+  {
+   "task": "e2e",
+   "split": "smoke",
+   "variant": "planted",
+   "version": "v0",
+   "block": "smoke",
+   "id": "e2e.smoke.planted.v0",
+   "condition": "BASE",
+   "items": 10,
+   "errors": 0,
+   "not_json": 0,
+   "parse_fail_share": 0.0,
+   "bad_format": {
+    "name": 0,
+    "eatType": 0,
+    "food": 0,
+    "priceRange": 0,
+    "customerRating": 0,
+    "area": 0,
+    "familyFriendly": 0,
+    "near": 0
+   },
+   "cached": 10,
+   "seconds": 0.0,
+   "prompt_sha8": "993a0bbd",
+   "file": "/Users/gvb/job-applications/checked-reasons/results/v3/runs/smoke/passes/e2e.smoke.planted.v0.jsonl"
+  },
+  {
+   "task": "cord",
+   "split": "smoke",
+   "variant": "planted",
+   "version": "v0",
+   "block": "smoke",
+   "id": "cord.smoke.planted.v0",
+   "condition": "BASE",
+   "items": 10,
+   "errors": 0,
+   "not_json": 0,
+   "parse_fail_share": 0.0,
+   "bad_format": {
+    "subtotal": 0,
+    "service": 0,
+    "tax": 0,
+    "total": 0,
+    "cash": 0,
+    "change": 0,
+    "items": 0
+   },
+   "cached": 10,
+   "seconds": 0.0,
+   "prompt_sha8": "9cef700a",
+   "file": "/Users/gvb/job-applications/checked-reasons/results/v3/runs/smoke/passes/cord.smoke.planted.v0.jsonl"
+  }
+ ],
+ "invocations": [
+  {
+   "started": "2026-12-31T15:54:04-0600",
+   "blocks": [
+    "smoke"
+   ],
+   "tasks": [
+    "e2e",
+    "banking77",
+    "cord"
+   ],
+   "folds": [
+    1,
+    2
+   ],
+   "gateway": "http://localhost:8100",
+   "config_sha256": "d928614aa31d77a93540226f6dea00d897f410011ee9074025f9ae022e28ca55",
+   "planned_calls": 50,
+   "placebo": false,
+   "finished": "2026-12-31T15:54:04-0600"
+  }
+ ],
+ "smoke_changes": {
+  "e2e": {
+   "name": 0,
+   "eatType": 0,
+   "food": 0,
+   "priceRange": 1,
+   "customerRating": 3,
+   "area": 0,
+   "familyFriendly": 0,
+   "near": 0
+  },
+  "cord": {
+   "subtotal": 1,
+   "service": 10,
+   "tax": 8,
+   "total": 1,
+   "cash": 2,
+   "change": 6,
+   "items": 0
+  }
+ },
+ "finished": "2026-12-31T15:54:04-0600"
+}

@@ -1,0 +1,173 @@
+{
+ "format": "checked-reasons/repair-funnel/1",
+ "task": "cord",
+ "source": "reflect",
+ "items": 84,
+ "cells": 588,
+ "witnessed": 71,
+ "by_kind": {
+  "code": 63,
+  "relation": 8
+ },
+ "actions": {
+  "SOURCE": 71
+ },
+ "outcomes": {
+  "reflect": 28,
+  "fallback": 43
+ },
+ "calls": 0,
+ "changed": 71,
+ "errors_in_outputs": 0,
+ "blocks": [
+  {
+   "field": "subtotal",
+   "verdict": "not_in_input",
+   "case": "",
+   "kind": "code",
+   "action": "SOURCE",
+   "cells": 3,
+   "reflect": 3,
+   "fallback": 0,
+   "outcomes": {
+    "reflect": 3
+   }
+  },
+  {
+   "field": "service",
+   "verdict": "not_in_input",
+   "case": "",
+   "kind": "code",
+   "action": "SOURCE",
+   "cells": 2,
+   "reflect": 1,
+   "fallback": 1,
+   "outcomes": {
+    "reflect": 1,
+    "fallback": 1
+   }
+  },
+  {
+   "field": "tax",
+   "verdict": "bad_format",
+   "case": "number",
+   "kind": "code",
+   "action": "SOURCE",
+   "cells": 1,
+   "reflect": 0,
+   "fallback": 1,
+   "outcomes": {
+    "fallback": 1
+   }
+  },
+  {
+   "field": "tax",
+   "verdict": "not_in_input",
+   "case": "",
+   "kind": "code",
+   "action": "SOURCE",
+   "cells": 9,
+   "reflect": 7,
+   "fallback": 2,
+   "outcomes": {
+    "reflect": 7,
+    "fallback": 2
+   }
+  },
+  {
+   "field": "total",
+   "verdict": "bad_format",
+   "case": "number",
+   "kind": "code",
+   "action": "SOURCE",
+   "cells": 2,
+   "reflect": 1,
+   "fallback": 1,
+   "outcomes": {
+    "reflect": 1,
+    "fallback": 1
+   }
+  },
+  {
+   "field": "total",
+   "verdict": "cord.total_from_change",
+   "case": "",
+   "kind": "relation",
+   "action": "SOURCE",
+   "cells": 8,
+   "reflect": 1,
+   "fallback": 7,
+   "outcomes": {
+    "fallback": 7,
+    "reflect": 1
+   }
+  },
+  {
+   "field": "total",
+   "verdict": "not_in_input",
+   "case": "",
+   "kind": "code",
+   "action": "SOURCE",
+   "cells": 12,
+   "reflect": 8,
+   "fallback": 4,
+   "outcomes": {
+    "reflect": 8,
+    "fallback": 4
+   }
+  },
+  {
+   "field": "cash",
+   "verdict": "not_in_input",
+   "case": "",
+   "kind": "code",
+   "action": "SOURCE",
+   "cells": 3,
+   "reflect": 3,
+   "fallback": 0,
+   "outcomes": {
+    "reflect": 3
+   }
+  },
+  {
+   "field": "change",
+   "verdict": "bad_format",
+   "case": "number",
+   "kind": "code",
+   "action": "SOURCE",
+   "cells": 1,
+   "reflect": 1,
+   "fallback": 0,
+   "outcomes": {
+    "reflect": 1
+   }
+  },
+  {
+   "field": "change",
+   "verdict": "not_in_input",
+   "case": "",
+   "kind": "code",
+   "action": "SOURCE",
+   "cells": 2,
+   "reflect": 2,
+   "fallback": 0,
+   "outcomes": {
+    "reflect": 2
+   }
+  },
+  {
+   "field": "items",
+   "verdict": "not_in_input",
+   "case": "",
+   "kind": "code",
+   "action": "SOURCE",
+   "cells": 28,
+   "reflect": 1,
+   "fallback": 27,
+   "outcomes": {
+    "fallback": 27,
+    "reflect": 1
+   }
+  }
+ ]
+}

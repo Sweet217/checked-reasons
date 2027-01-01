@@ -1,0 +1,293 @@
+{
+ "format": "checked-reasons/figdata/1",
+ "name": "planted",
+ "made_at": "2027-01-01T01:56:07Z",
+ "script_sha256": "00bbebb6b26623bfa555379006f4754bd59cec85661c6de8a974641e3ebe362e",
+ "record": "results/v3/frozen/analysis.json",
+ "deviation": null,
+ "mode": "default",
+ "plan": {
+  "d_tier2": false,
+  "jobs": 46,
+  "tiers": [
+   1
+  ]
+ },
+ "inputs": {
+  "heldout_seal": "3cae6fb84f5eda1896790c35da3da7dd93dd8355004d081fbc7b96c51ee23d9c",
+  "dev_seal": "41bb3cbbc0039ee244e136dbc16fab8b08d585f68382295dc7e673dd329a93f9",
+  "queue": "f64ad5bd54ef6c390fb51f4ffcf76547deb569fa6e8149067d0a7101e7cf4e57",
+  "registry": "389adf8bdab3d0d3e85ebed1083e422538aacd648b101e6081e0ef4665978cce",
+  "call_log_prefix": "3cbb98268bed7c132c6d913936150085ff633b5fb28b2a44b358da3b4bf2aa1c"
+ },
+ "study": "v3",
+ "left_out": [
+  {
+   "what": "restoration e2e.customerRating WR",
+   "job": null,
+   "status": "left out",
+   "reason": "the planted damage is below config.RESTORATION_MIN_DAMAGE"
+  }
+ ],
+ "rows": [
+  {
+   "cause": "E2E-3A",
+   "group": "e2e.customerRating",
+   "causes_in_group": [
+    "E2E-3A"
+   ],
+   "task": "e2e",
+   "field": "customerRating",
+   "kind": "type",
+   "condition": "WR",
+   "fold": "pooled",
+   "folds": [
+    "pooled"
+   ],
+   "damage": -0.0050000000000000044,
+   "restoration": null,
+   "lo": null,
+   "hi": null,
+   "n": 400,
+   "undefined": 10000,
+   "complete": false,
+   "probed_with_v2_gold": true,
+   "known_clear_fixable": true,
+   "cr_may_act": true,
+   "gate_reach": "near full: every bare-digit rating is proven off-list",
+   "reason": "the planted damage is below config.RESTORATION_MIN_DAMAGE"
+  },
+  {
+   "cause": "E2E-3A",
+   "group": "e2e.customerRating",
+   "causes_in_group": [
+    "E2E-3A"
+   ],
+   "task": "e2e",
+   "field": "customerRating",
+   "kind": "type",
+   "condition": "REFLECT",
+   "fold": "pooled",
+   "folds": [
+    "1",
+    "2"
+   ],
+   "damage": -0.0050000000000000044,
+   "restoration": null,
+   "lo": null,
+   "hi": null,
+   "n": 400,
+   "undefined": 10000,
+   "complete": false,
+   "probed_with_v2_gold": true,
+   "known_clear_fixable": true,
+   "cr_may_act": true,
+   "gate_reach": "near full: every bare-digit rating is proven off-list",
+   "reason": "the planted damage is below config.RESTORATION_MIN_DAMAGE"
+  },
+  {
+   "cause": "E2E-3A",
+   "group": "e2e.customerRating",
+   "causes_in_group": [
+    "E2E-3A"
+   ],
+   "task": "e2e",
+   "field": "customerRating",
+   "kind": "type",
+   "condition": "REFLECT-gate",
+   "fold": "pooled",
+   "folds": [
+    "1",
+    "2"
+   ],
+   "damage": -0.0050000000000000044,
+   "restoration": null,
+   "lo": null,
+   "hi": null,
+   "n": 400,
+   "undefined": 10000,
+   "complete": false,
+   "probed_with_v2_gold": true,
+   "known_clear_fixable": true,
+   "cr_may_act": true,
+   "gate_reach": "near full: every bare-digit rating is proven off-list",
+   "reason": "the planted damage is below config.RESTORATION_MIN_DAMAGE"
+  },
+  {
+   "cause": "CORD-3A",
+   "group": "cord.tax",
+   "causes_in_group": [
+    "CORD-3A"
+   ],
+   "task": "cord",
+   "field": "tax",
+   "kind": "type+support",
+   "condition": "WR",
+   "fold": "pooled",
+   "folds": [
+    "pooled"
+   ],
+   "damage": 0.4761904761904762,
+   "restoration": 0.7,
+   "lo": 0.5000000000000001,
+   "hi": 0.9444444444444444,
+   "n": 84,
+   "undefined": 0,
+   "complete": true,
+   "probed_with_v2_gold": true,
+   "known_clear_fixable": false,
+   "cr_may_act": false,
+   "gate_reach": "small: only rates written with '%' or numbers the receipt does not print",
+   "reason": null
+  },
+  {
+   "cause": "CORD-3A",
+   "group": "cord.tax",
+   "causes_in_group": [
+    "CORD-3A"
+   ],
+   "task": "cord",
+   "field": "tax",
+   "kind": "type+support",
+   "condition": "REFLECT",
+   "fold": "pooled",
+   "folds": [
+    "1",
+    "2"
+   ],
+   "damage": 0.4761904761904762,
+   "restoration": 1.175,
+   "lo": 1.03125,
+   "hi": 1.4027777777777777,
+   "n": 84,
+   "undefined": 0,
+   "complete": true,
+   "probed_with_v2_gold": true,
+   "known_clear_fixable": false,
+   "cr_may_act": false,
+   "gate_reach": "small: only rates written with '%' or numbers the receipt does not print",
+   "reason": null
+  },
+  {
+   "cause": "CORD-3A",
+   "group": "cord.tax",
+   "causes_in_group": [
+    "CORD-3A"
+   ],
+   "task": "cord",
+   "field": "tax",
+   "kind": "type+support",
+   "condition": "REFLECT-gate",
+   "fold": "pooled",
+   "folds": [
+    "1",
+    "2"
+   ],
+   "damage": 0.4761904761904762,
+   "restoration": 0.7375,
+   "lo": 0.5370257452574527,
+   "hi": 1.0,
+   "n": 84,
+   "undefined": 0,
+   "complete": true,
+   "probed_with_v2_gold": true,
+   "known_clear_fixable": false,
+   "cr_may_act": false,
+   "gate_reach": "small: only rates written with '%' or numbers the receipt does not print",
+   "reason": null
+  },
+  {
+   "cause": "CORD-3B",
+   "group": "cord.service",
+   "causes_in_group": [
+    "CORD-3B"
+   ],
+   "task": "cord",
+   "field": "service",
+   "kind": "support",
+   "condition": "WR",
+   "fold": "pooled",
+   "folds": [
+    "pooled"
+   ],
+   "damage": 0.8214285714285714,
+   "restoration": 0.7536231884057971,
+   "lo": 0.6285714285714286,
+   "hi": 0.8823529411764706,
+   "n": 84,
+   "undefined": 0,
+   "complete": true,
+   "probed_with_v2_gold": true,
+   "known_clear_fixable": true,
+   "cr_may_act": true,
+   "gate_reach": "partial to large: '0' is flagged unless the receipt prints a zero-valued number",
+   "reason": null
+  },
+  {
+   "cause": "CORD-3B",
+   "group": "cord.service",
+   "causes_in_group": [
+    "CORD-3B"
+   ],
+   "task": "cord",
+   "field": "service",
+   "kind": "support",
+   "condition": "REFLECT",
+   "fold": "pooled",
+   "folds": [
+    "1",
+    "2"
+   ],
+   "damage": 0.8214285714285714,
+   "restoration": 1.0869565217391304,
+   "lo": 1.0205479452054795,
+   "hi": 1.174242424242424,
+   "n": 84,
+   "undefined": 0,
+   "complete": true,
+   "probed_with_v2_gold": true,
+   "known_clear_fixable": true,
+   "cr_may_act": true,
+   "gate_reach": "partial to large: '0' is flagged unless the receipt prints a zero-valued number",
+   "reason": null
+  },
+  {
+   "cause": "CORD-3B",
+   "group": "cord.service",
+   "causes_in_group": [
+    "CORD-3B"
+   ],
+   "task": "cord",
+   "field": "service",
+   "kind": "support",
+   "condition": "REFLECT-gate",
+   "fold": "pooled",
+   "folds": [
+    "1",
+    "2"
+   ],
+   "damage": 0.8214285714285714,
+   "restoration": 0.7608695652173914,
+   "lo": 0.6351351351351352,
+   "hi": 0.8880597014925374,
+   "n": 84,
+   "undefined": 0,
+   "complete": true,
+   "probed_with_v2_gold": true,
+   "known_clear_fixable": true,
+   "cr_may_act": true,
+   "gate_reach": "partial to large: '0' is flagged unless the receipt prints a zero-valued number",
+   "reason": null
+  }
+ ],
+ "role": "descriptive",
+ "probed_with_v2_gold": [
+  "E2E-3A",
+  "CORD-3A",
+  "CORD-3B"
+ ],
+ "known_clear_fixable": [
+  "E2E-3A",
+  "CORD-3B"
+ ]
+}

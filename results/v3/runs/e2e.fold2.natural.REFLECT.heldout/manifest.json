@@ -1,0 +1,83 @@
+{
+ "format": "checked-reasons/heldout/1",
+ "run_id": "e2e.fold2.natural.REFLECT.heldout",
+ "task": "e2e",
+ "condition": "REFLECT",
+ "variant": "natural",
+ "split": "heldout",
+ "items": 400,
+ "items_sha256": "43068e7459d6a61f3e5348e9143a9f9c92aa61c7bfbf5dc0c056c85b786f5faa",
+ "subsample": 0,
+ "source": {
+  "run": "e2e.fold2.natural.REFLECT",
+  "seal_sha256": "fa403dbd252590bf2eb0ee96ca51305519d49315e714a2cd51b02fe5eb0915ec",
+  "kind": "system"
+ },
+ "prompt_sha8": "6a019564",
+ "config_sha256": "843a89bb9d11f2e29bfe24b78e75b75afaa9b802fcfec5ce5f3f744be60e7b29",
+ "overrides": {},
+ "task_model": "qwen2.5:1.5b",
+ "outputs": {
+  "total": {
+   "filled": 3131,
+   "empty": 69,
+   "errors": 0,
+   "bad_format": 0
+  },
+  "by_field": {
+   "name": {
+    "filled": 400,
+    "empty": 0,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "eatType": {
+    "filled": 400,
+    "empty": 0,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "food": {
+    "filled": 361,
+    "empty": 39,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "priceRange": {
+    "filled": 397,
+    "empty": 3,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "customerRating": {
+    "filled": 383,
+    "empty": 17,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "area": {
+    "filled": 396,
+    "empty": 4,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "familyFriendly": {
+    "filled": 400,
+    "empty": 0,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "near": {
+    "filled": 394,
+    "empty": 6,
+    "errors": 0,
+    "bad_format": 0
+   }
+  }
+ },
+ "errors": 0,
+ "status": "finished",
+ "started": "2026-12-31T19:37:20-0600",
+ "finished": "2026-12-31T19:42:35-0600",
+ "experiment": "e2e.fold2.natural.REFLECT.heldout/heldout"
+}

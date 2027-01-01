@@ -1,0 +1,79 @@
+{
+ "format": "checked-reasons/repair-plan/1",
+ "task": "banking77",
+ "variant": "natural",
+ "plan": "default",
+ "source": "reflect",
+ "blocks": [
+  {
+   "field": "intent",
+   "verdict": "bad_format",
+   "case": "reply",
+   "kind": "code",
+   "action": "SOURCE",
+   "cells": 1,
+   "reflect": 0,
+   "fallback": 1
+  },
+  {
+   "field": "intent",
+   "verdict": "not_in_vocabulary",
+   "case": "",
+   "kind": "code",
+   "action": "SOURCE",
+   "cells": 56,
+   "reflect": 0,
+   "fallback": 56
+  },
+  {
+   "field": "evidence",
+   "verdict": "bad_format",
+   "case": "length",
+   "kind": "code",
+   "action": "SOURCE",
+   "cells": 7,
+   "reflect": 0,
+   "fallback": 7
+  },
+  {
+   "field": "evidence",
+   "verdict": "bad_format",
+   "case": "reply",
+   "kind": "code",
+   "action": "SOURCE",
+   "cells": 1,
+   "reflect": 0,
+   "fallback": 1
+  },
+  {
+   "field": "evidence",
+   "verdict": "not_in_input",
+   "case": "",
+   "kind": "code",
+   "action": "SOURCE",
+   "cells": 107,
+   "reflect": 0,
+   "fallback": 107
+  }
+ ],
+ "sources": {
+  "base": {
+   "run": "banking77.heldout.natural.BASE",
+   "path": "results/v3/runs/banking77.heldout.natural.BASE/outputs_heldout.jsonl",
+   "sha256": "ecf0484241ec22e63bbb38706221e2a0f7de60b544b9683b7b7c1b594a56196e",
+   "seal_sha256": "e5f243416eb5d6222fddb957fa775b77abe91375557742e8496ce5e8fb671a39"
+  },
+  "wr": {
+   "run": "banking77.heldout.natural.WR",
+   "path": "results/v3/runs/banking77.heldout.natural.WR/outputs_heldout.jsonl",
+   "sha256": "794edb9c6a8555b0c341dbf704e3a4ee7b5418a92128a8554db55a7ff95e12c7",
+   "seal_sha256": "7d89c7a687b544611aff1d5d222e795476570d066037b4e6764b6da0dd6e44d4"
+  },
+  "reflect": {
+   "run": "banking77.fold1.natural.REFLECT.heldout",
+   "path": "results/v3/runs/banking77.fold1.natural.REFLECT.heldout/outputs_heldout.jsonl",
+   "sha256": "ecf0484241ec22e63bbb38706221e2a0f7de60b544b9683b7b7c1b594a56196e",
+   "seal_sha256": "a7e13b93d6d730695a028d37208e269ce782366675736fa0a23f7770cafba4ae"
+  }
+ }
+}

@@ -1,0 +1,95 @@
+{
+ "format": "checked-reasons/heldout/1",
+ "run_id": "cord.heldout.natural.WR",
+ "task": "cord",
+ "condition": "WR",
+ "variant": "natural",
+ "split": "heldout",
+ "items": 84,
+ "items_sha256": "0d2a86c2bf69f751b293e64ec428bb637a9a30b47c324f69cab9e6d056c7e30d",
+ "source": {
+  "kind": "repair",
+  "repair_source": "template",
+  "base": {
+   "run": "cord.heldout.natural.BASE",
+   "path": "results/v3/runs/cord.heldout.natural.BASE/outputs_heldout.jsonl",
+   "sha256": "34e5404ddb9ff5720bea60cbfadd14781692bc246803e3444162a5fa826910a5",
+   "seal_sha256": "4b26b5dded7fefd145e387237aadeea4681877b099934137aa64ef26a60f8432"
+  }
+ },
+ "base": {
+  "run": "cord.heldout.natural.BASE",
+  "path": "results/v3/runs/cord.heldout.natural.BASE/outputs_heldout.jsonl",
+  "sha256": "34e5404ddb9ff5720bea60cbfadd14781692bc246803e3444162a5fa826910a5",
+  "seal_sha256": "4b26b5dded7fefd145e387237aadeea4681877b099934137aa64ef26a60f8432"
+ },
+ "prompt_sha8": "498b6a6f",
+ "config_sha256": "843a89bb9d11f2e29bfe24b78e75b75afaa9b802fcfec5ce5f3f744be60e7b29",
+ "task_model": "qwen2.5:1.5b",
+ "outputs": {
+  "total": {
+   "filled": 347,
+   "empty": 241,
+   "errors": 0,
+   "bad_format": 0
+  },
+  "by_field": {
+   "subtotal": {
+    "filled": 81,
+    "empty": 3,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "service": {
+    "filled": 14,
+    "empty": 70,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "tax": {
+    "filled": 31,
+    "empty": 53,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "total": {
+    "filled": 68,
+    "empty": 16,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "cash": {
+    "filled": 53,
+    "empty": 31,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "change": {
+    "filled": 44,
+    "empty": 40,
+    "errors": 0,
+    "bad_format": 0
+   },
+   "items": {
+    "filled": 56,
+    "empty": 28,
+    "errors": 0,
+    "bad_format": 0
+   }
+  }
+ },
+ "errors": 0,
+ "repair": {
+  "witnessed": 71,
+  "changed": 71,
+  "calls": 0,
+  "base_equal": true
+ },
+ "status": "finished",
+ "started": "2026-12-31T18:17:40-0600",
+ "finished": "2026-12-31T18:17:40-0600",
+ "experiment": "cord.heldout.natural.WR/heldout",
+ "overrides": {},
+ "subsample": 0,
+ "night_started": "2026-12-31T18:17:40-0600"
+}

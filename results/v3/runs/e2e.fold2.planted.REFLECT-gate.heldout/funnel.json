@@ -1,0 +1,188 @@
+{
+ "format": "checked-reasons/repair-funnel/1",
+ "task": "e2e",
+ "source": "reflect",
+ "items": 400,
+ "cells": 3200,
+ "witnessed": 584,
+ "by_kind": {
+  "code": 39,
+  "lexical": 545
+ },
+ "actions": {
+  "SOURCE": 584
+ },
+ "outcomes": {
+  "reflect": 127,
+  "fallback": 457
+ },
+ "calls": 0,
+ "changed": 584,
+ "errors_in_outputs": 0,
+ "blocks": [
+  {
+   "field": "eatType",
+   "verdict": "not_in_vocabulary",
+   "case": "",
+   "kind": "code",
+   "action": "SOURCE",
+   "cells": 9,
+   "reflect": 4,
+   "fallback": 5,
+   "outcomes": {
+    "reflect": 4,
+    "fallback": 5
+   }
+  },
+  {
+   "field": "eatType",
+   "verdict": "unanchored_label",
+   "case": "",
+   "kind": "lexical",
+   "action": "SOURCE",
+   "cells": 6,
+   "reflect": 0,
+   "fallback": 6,
+   "outcomes": {
+    "fallback": 6
+   }
+  },
+  {
+   "field": "food",
+   "verdict": "not_in_vocabulary",
+   "case": "",
+   "kind": "code",
+   "action": "SOURCE",
+   "cells": 12,
+   "reflect": 1,
+   "fallback": 11,
+   "outcomes": {
+    "fallback": 11,
+    "reflect": 1
+   }
+  },
+  {
+   "field": "food",
+   "verdict": "unanchored_label",
+   "case": "",
+   "kind": "lexical",
+   "action": "SOURCE",
+   "cells": 23,
+   "reflect": 2,
+   "fallback": 21,
+   "outcomes": {
+    "fallback": 21,
+    "reflect": 2
+   }
+  },
+  {
+   "field": "priceRange",
+   "verdict": "not_in_vocabulary",
+   "case": "",
+   "kind": "code",
+   "action": "SOURCE",
+   "cells": 11,
+   "reflect": 0,
+   "fallback": 11,
+   "outcomes": {
+    "fallback": 11
+   }
+  },
+  {
+   "field": "priceRange",
+   "verdict": "unanchored_label",
+   "case": "",
+   "kind": "lexical",
+   "action": "SOURCE",
+   "cells": 128,
+   "reflect": 4,
+   "fallback": 124,
+   "outcomes": {
+    "fallback": 124,
+    "reflect": 4
+   }
+  },
+  {
+   "field": "customerRating",
+   "verdict": "unanchored_label",
+   "case": "",
+   "kind": "lexical",
+   "action": "SOURCE",
+   "cells": 236,
+   "reflect": 64,
+   "fallback": 172,
+   "outcomes": {
+    "fallback": 172,
+    "reflect": 64
+   }
+  },
+  {
+   "field": "area",
+   "verdict": "not_in_vocabulary",
+   "case": "",
+   "kind": "code",
+   "action": "SOURCE",
+   "cells": 3,
+   "reflect": 2,
+   "fallback": 1,
+   "outcomes": {
+    "reflect": 2,
+    "fallback": 1
+   }
+  },
+  {
+   "field": "area",
+   "verdict": "unanchored_label",
+   "case": "",
+   "kind": "lexical",
+   "action": "SOURCE",
+   "cells": 79,
+   "reflect": 42,
+   "fallback": 37,
+   "outcomes": {
+    "reflect": 42,
+    "fallback": 37
+   }
+  },
+  {
+   "field": "familyFriendly",
+   "verdict": "unanchored_label",
+   "case": "",
+   "kind": "lexical",
+   "action": "SOURCE",
+   "cells": 73,
+   "reflect": 4,
+   "fallback": 69,
+   "outcomes": {
+    "fallback": 69,
+    "reflect": 4
+   }
+  },
+  {
+   "field": "near",
+   "verdict": "bad_format",
+   "case": "length",
+   "kind": "code",
+   "action": "SOURCE",
+   "cells": 1,
+   "reflect": 1,
+   "fallback": 0,
+   "outcomes": {
+    "reflect": 1
+   }
+  },
+  {
+   "field": "near",
+   "verdict": "bad_format",
+   "case": "reply",
+   "kind": "code",
+   "action": "SOURCE",
+   "cells": 3,
+   "reflect": 3,
+   "fallback": 0,
+   "outcomes": {
+    "reflect": 3
+   }
+  }
+ ]
+}

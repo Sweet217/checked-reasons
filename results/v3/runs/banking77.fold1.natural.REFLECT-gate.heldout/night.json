@@ -1,0 +1,23 @@
+{
+ "format": "checked-reasons/night/1",
+ "night": "2026-12-31",
+ "job": {
+  "id": "banking77.fold1.natural.REFLECT-gate.heldout",
+  "block": "G",
+  "kind": "reflectgate",
+  "tier": 1,
+  "task": "banking77",
+  "fold": "fold1",
+  "variant": "natural",
+  "condition": "REFLECT-gate",
+  "source": "banking77.fold1.natural.REFLECT.heldout",
+  "depends": [
+   "banking77.fold1.natural.REFLECT.heldout",
+   "banking77.heldout.natural.WR",
+   "banking77.heldout.natural.BASE"
+  ]
+ },
+ "gateway": "http://localhost:8100",
+ "after_dev_opening": false,
+ "labeled": "2026-12-31T19:54:01-0600"
+}

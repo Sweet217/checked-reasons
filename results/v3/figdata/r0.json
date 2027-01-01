@@ -1,0 +1,60 @@
+{
+ "format": "checked-reasons/figdata/1",
+ "name": "r0",
+ "made_at": "2027-01-01T01:56:07Z",
+ "script_sha256": "00bbebb6b26623bfa555379006f4754bd59cec85661c6de8a974641e3ebe362e",
+ "record": "results/v3/frozen/analysis.json",
+ "deviation": null,
+ "mode": "default",
+ "plan": {
+  "d_tier2": false,
+  "jobs": 46,
+  "tiers": [
+   1
+  ]
+ },
+ "inputs": {
+  "heldout_seal": "3cae6fb84f5eda1896790c35da3da7dd93dd8355004d081fbc7b96c51ee23d9c",
+  "dev_seal": "41bb3cbbc0039ee244e136dbc16fab8b08d585f68382295dc7e673dd329a93f9",
+  "queue": "f64ad5bd54ef6c390fb51f4ffcf76547deb569fa6e8149067d0a7101e7cf4e57",
+  "registry": "389adf8bdab3d0d3e85ebed1083e422538aacd648b101e6081e0ef4665978cce",
+  "call_log_prefix": "3cbb98268bed7c132c6d913936150085ff633b5fb28b2a44b358da3b4bf2aa1c"
+ },
+ "study": "v3",
+ "left_out": [
+  {
+   "what": "R0 critic",
+   "job": "A1",
+   "status": "left out",
+   "reason": "the A1 r0_critic record is missing"
+  },
+  {
+   "what": "R0 second",
+   "job": "A1",
+   "status": "left out",
+   "reason": "the A1 r0_second record is missing"
+  }
+ ],
+ "rows": [
+  {
+   "role": "task",
+   "k": 0,
+   "n": 99,
+   "lo": 0.0,
+   "hi": 0.03735321206782739,
+   "errors": 0,
+   "extra": {
+    "first_uncached": 0
+   }
+  },
+  {
+   "role": "task_parsed",
+   "k": 0,
+   "n": 99,
+   "lo": 0.0,
+   "hi": 0.03735321206782739,
+   "errors": 0,
+   "extra": {}
+  }
+ ]
+}

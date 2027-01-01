@@ -3217,3 +3217,37 @@ A review before the freezes ran the 46-job night end to end on synthetic items w
 restarts after 17 interruptions gave the same outputs, both seals and the analysis worked. It changed no code. It
 corrected statements: what E2E-3A and CORD-3A did in the pilot (pre-registration, section 10), R0 being 99 calls and
 not 100, the keys that read "not run" (section 12), and leftovers of the 54-job plan.
+
+## 2026-12-31, evening: the v3 night, the opening and the results
+
+The night ran from 15:54 to 19:54 (`results/v3/run/night.log`): 46 of 46 jobs done, none failed or skipped. Every
+check of the run book passed (plan, seals, gold-free analysis check, opening check). The seals were committed
+(62149ba) before the held-out answers were opened, once, at 19:55. The analysis ran in its default mode, with no
+deviation.
+
+Held-out results on the natural prompts, 1,084 items, average of the three tasks (`results/v3/figdata/paired.json`):
+
+| comparison | e2e | banking77 | cord | all tasks | 95% interval | helped / hurt |
+|---|---|---|---|---|---|---|
+| WR - BASE | +16.66 | +3.17 | +7.48 | +9.10 | 8.21 to 10.00 | 356 / 2 |
+| WR - REFLECT | +15.70 | +0.83 | +4.00 | +6.84 | 5.62 to 8.06 | 374 / 63 |
+| WR - REFLECT-gate | -0.08 | +0.17 | -2.38 | -0.76 | -1.34 to -0.26 | 11 / 23 |
+
+What holds: WR helps and does no harm on every task and on the average, and it beats the critic-led prompt rewrite on
+the average, on e2e and on cord. On banking77 no difference from REFLECT is detected.
+
+What does not, or needs saying next to the numbers:
+
+* WR does not beat REFLECT-gate (predicted +0.02, got -0.76; no difference by the pre-registered test, and on cord the
+  interval is below zero). The gain comes from knowing which cells to touch, not from better replacement values.
+* Most of the e2e gain is the lexical witness. Without it e2e is +0.81 and the average is +3.82 (80 helped, 0 hurt).
+* banking77 stays low in absolute terms: 28.83 to 32.00.
+* The planted average carries no claim (banking77 has no planted variant). Planted cord: WR +24.32 over BASE, but no
+  difference from REFLECT, which restores the planted damage better there. E2E-3A did no damage on the held-out items
+  (-0.5 points), so its restoration is not defined and planted e2e repeats the natural lexical test.
+
+Against the predictions made from v2: WR - BASE +9.34 predicted, +9.10 found; WR - REFLECT +9.35 predicted, +6.84 found.
+
+Recount: a separate script that imports nothing from this repository and reads only the raw outputs and the reference
+gives the same e2e and banking77 numbers and the same +9.10 (356 helped, 2 hurt). On cord its number parsing is
+simpler, so its levels are about 0.8 points higher for every condition; every sign and conclusion is the same.

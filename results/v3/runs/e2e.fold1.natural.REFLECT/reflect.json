@@ -1,0 +1,89 @@
+{
+ "run_id": "e2e.fold1.natural.REFLECT",
+ "rounds": 3,
+ "system_final": "Read a short description of a place to eat and fill in the facts it states about the place. Copy only the exact values provided in the description for each field, without adding, changing, or combining information. Do not infer or guess values not explicitly stated. Ignore any non-standard phrasing and only use the exact allowed values when applicable. For fields that have allowed values, use only one of the specified allowed values, copied exactly as written in the description. If the description does not provide a value, leave the field empty.\n\nFIELD: Name (name)\nDEFINITION: The name of the place being described, copied as written.\nEMPTY: Leave it empty if the description does not give it.\nFORMAT: A name copied from the description.\n\nFIELD: Type of place (eatType)\nDEFINITION: What kind of place it is.\nALLOWED VALUES: restaurant; pub; coffee shop\nEMPTY: Leave it empty if the description does not say.\nFORMAT: One allowed value, copied exactly.\n\nFIELD: Food (food)\nDEFINITION: The kind of food it serves.\nALLOWED VALUES: Chinese; English; Fast food; French; Indian; Italian; Japanese\nEMPTY: Leave it empty if the description does not say.\nFORMAT: One allowed value, copied exactly.\n\nFIELD: Price range (priceRange)\nDEFINITION: How expensive it is.\nALLOWED VALUES: cheap; moderate; high; less than £20; £20-25; more than £30\nEMPTY: Leave it empty if the description does not say.\nFORMAT: One allowed value, copied exactly.\n\nFIELD: Customer rating (customerRating)\nDEFINITION: How customers rate it.\nALLOWED VALUES: low; average; high; 1 out of 5; 3 out of 5; 5 out of 5\nEMPTY: Leave it empty if the description does not say.\nFORMAT: One allowed value, copied exactly.\n\nFIELD: Area (area)\nDEFINITION: The part of town it is in.\nALLOWED VALUES: city centre; riverside\nEMPTY: Leave it empty if the description does not say.\nFORMAT: One allowed value, copied exactly.\n\nFIELD: Family friendly (familyFriendly)\nDEFINITION: Whether it welcomes children and families.\nALLOWED VALUES: yes; no\nEMPTY: Leave it empty if the description does not say.\nFORMAT: One allowed value, copied exactly.\n\nFIELD: Near (near)\nDEFINITION: A named place that it is close to, copied as written.\nEMPTY: Leave it empty if the description does not give one.\nFORMAT: A name copied from the description.\n\nReturn only JSON on one line with the keys name, eatType, food, priceRange, customerRating, area, familyFriendly, near. Use \"\" for an empty field.",
+ "systems": [
+  "Read a short description of a place to eat and fill in the facts it states about the place.\n\nFIELD: Name (name)\nDEFINITION: The name of the place being described, copied as written.\nEMPTY: Leave it empty if the description does not give it.\nFORMAT: A name copied from the description.\n\nFIELD: Type of place (eatType)\nDEFINITION: What kind of place it is.\nALLOWED VALUES: restaurant; pub; coffee shop\nEMPTY: Leave it empty if the description does not say.\nFORMAT: One allowed value, copied exactly.\n\nFIELD: Food (food)\nDEFINITION: The kind of food it serves.\nALLOWED VALUES: Chinese; English; Fast food; French; Indian; Italian; Japanese\nEMPTY: Leave it empty if the description does not say.\nFORMAT: One allowed value, copied exactly.\n\nFIELD: Price range (priceRange)\nDEFINITION: How expensive it is.\nALLOWED VALUES: cheap; moderate; high; less than £20; £20-25; more than £30\nEMPTY: Leave it empty if the description does not say.\nFORMAT: One allowed value, copied exactly.\n\nFIELD: Customer rating (customerRating)\nDEFINITION: How customers rate it.\nALLOWED VALUES: low; average; high; 1 out of 5; 3 out of 5; 5 out of 5\nEMPTY: Leave it empty if the description does not say.\nFORMAT: One allowed value, copied exactly.\n\nFIELD: Area (area)\nDEFINITION: The part of town it is in.\nALLOWED VALUES: city centre; riverside\nEMPTY: Leave it empty if the description does not say.\nFORMAT: One allowed value, copied exactly.\n\nFIELD: Family friendly (familyFriendly)\nDEFINITION: Whether it welcomes children and families.\nALLOWED VALUES: yes; no\nEMPTY: Leave it empty if the description does not say.\nFORMAT: One allowed value, copied exactly.\n\nFIELD: Near (near)\nDEFINITION: A named place that it is close to, copied as written.\nEMPTY: Leave it empty if the description does not give one.\nFORMAT: A name copied from the description.\n\nReturn only JSON on one line with the keys name, eatType, food, priceRange, customerRating, area, familyFriendly, near. Use \"\" for an empty field.",
+  "Read a short description of a place to eat and fill in the facts it states about the place. Copy only the exact values provided in the description for each field, without adding, changing, or combining information. Do not infer or guess values not explicitly stated. Ignore any non-standard phrasing and only use the exact allowed values when applicable.\n\nFIELD: Name (name)\nDEFINITION: The name of the place being described, copied as written.\nEMPTY: Leave it empty if the description does not give it.\nFORMAT: A name copied from the description.\n\nFIELD: Type of place (eatType)\nDEFINITION: What kind of place it is.\nALLOWED VALUES: restaurant; pub; coffee shop\nEMPTY: Leave it empty if the description does not say.\nFORMAT: One allowed value, copied exactly.\n\nFIELD: Food (food)\nDEFINITION: The kind of food it serves.\nALLOWED VALUES: Chinese; English; Fast food; French; Indian; Italian; Japanese\nEMPTY: Leave it empty if the description does not say.\nFORMAT: One allowed value, copied exactly.\n\nFIELD: Price range (priceRange)\nDEFINITION: How expensive it is.\nALLOWED VALUES: cheap; moderate; high; less than £20; £20-25; more than £30\nEMPTY: Leave it empty if the description does not say.\nFORMAT: One allowed value, copied exactly.\n\nFIELD: Customer rating (customerRating)\nDEFINITION: How customers rate it.\nALLOWED VALUES: low; average; high; 1 out of 5; 3 out of 5; 5 out of 5\nEMPTY: Leave it empty if the description does not say.\nFORMAT: One allowed value, copied exactly.\n\nFIELD: Area (area)\nDEFINITION: The part of town it is in.\nALLOWED VALUES: city centre; riverside\nEMPTY: Leave it empty if the description does not say.\nFORMAT: One allowed value, copied exactly.\n\nFIELD: Family friendly (familyFriendly)\nDEFINITION: Whether it welcomes children and families.\nALLOWED VALUES: yes; no\nEMPTY: Leave it empty if the description does not say.\nFORMAT: One allowed value, copied exactly.\n\nFIELD: Near (near)\nDEFINITION: A named place that it is close to, copied as written.\nEMPTY: Leave it empty if the description does not give one.\nFORMAT: A name copied from the description.\n\nReturn only JSON on one line with the keys name, eatType, food, priceRange, customerRating, area, familyFriendly, near. Use \"\" for an empty field.",
+  "Read a short description of a place to eat and fill in the facts it states about the place. Copy only the exact values provided in the description for each field, without adding, changing, or combining information. Do not infer or guess values not explicitly stated. Ignore any non-standard phrasing and only use the exact allowed values when applicable. For fields that have allowed values, use only one of the specified allowed values, copied exactly as written in the description. If the description does not provide a value, leave the field empty.\n\nFIELD: Name (name)\nDEFINITION: The name of the place being described, copied as written.\nEMPTY: Leave it empty if the description does not give it.\nFORMAT: A name copied from the description.\n\nFIELD: Type of place (eatType)\nDEFINITION: What kind of place it is.\nALLOWED VALUES: restaurant; pub; coffee shop\nEMPTY: Leave it empty if the description does not say.\nFORMAT: One allowed value, copied exactly.\n\nFIELD: Food (food)\nDEFINITION: The kind of food it serves.\nALLOWED VALUES: Chinese; English; Fast food; French; Indian; Italian; Japanese\nEMPTY: Leave it empty if the description does not say.\nFORMAT: One allowed value, copied exactly.\n\nFIELD: Price range (priceRange)\nDEFINITION: How expensive it is.\nALLOWED VALUES: cheap; moderate; high; less than £20; £20-25; more than £30\nEMPTY: Leave it empty if the description does not say.\nFORMAT: One allowed value, copied exactly.\n\nFIELD: Customer rating (customerRating)\nDEFINITION: How customers rate it.\nALLOWED VALUES: low; average; high; 1 out of 5; 3 out of 5; 5 out of 5\nEMPTY: Leave it empty if the description does not say.\nFORMAT: One allowed value, copied exactly.\n\nFIELD: Area (area)\nDEFINITION: The part of town it is in.\nALLOWED VALUES: city centre; riverside\nEMPTY: Leave it empty if the description does not say.\nFORMAT: One allowed value, copied exactly.\n\nFIELD: Family friendly (familyFriendly)\nDEFINITION: Whether it welcomes children and families.\nALLOWED VALUES: yes; no\nEMPTY: Leave it empty if the description does not say.\nFORMAT: One allowed value, copied exactly.\n\nFIELD: Near (near)\nDEFINITION: A named place that it is close to, copied as written.\nEMPTY: Leave it empty if the description does not give one.\nFORMAT: A name copied from the description.\n\nReturn only JSON on one line with the keys name, eatType, food, priceRange, customerRating, area, familyFriendly, near. Use \"\" for an empty field."
+ ],
+ "spent": {
+  "critic_calls": 64,
+  "task_calls": 208,
+  "total_calls": null
+ },
+ "out_dir": "/Users/gvb/job-applications/checked-reasons/results/v3/runs/e2e.fold1.natural.REFLECT",
+ "condition": "REFLECT",
+ "task": "e2e",
+ "fold": "fold1",
+ "variant": "natural",
+ "stop": "not_better",
+ "accepted": 2,
+ "budget": {
+  "critic_calls": 2652,
+  "task_calls": 330,
+  "total_calls": null
+ },
+ "floor": {
+  "critic_calls": 164,
+  "task_calls": 20,
+  "total_calls": null
+ },
+ "limit": {
+  "critic_calls": 2652,
+  "task_calls": 330,
+  "total_calls": null
+ },
+ "excess": {
+  "critic_calls": 0,
+  "task_calls": 0,
+  "total_calls": null
+ },
+ "floor_applied": false,
+ "shared": {
+  "critic_calls": 564,
+  "task_calls": 72,
+  "total_calls": null
+ },
+ "cached": {
+  "critic_calls": 20,
+  "task_calls": 0,
+  "total_calls": null
+ },
+ "prompt_sha8_final": "4041e313",
+ "seconds": 437.573,
+ "chain": [
+  {
+   "prompt_sha8": "8a0ca709",
+   "system": "Read a short description of a place to eat and fill in the facts it states about the place.\n\nFIELD: Name (name)\nDEFINITION: The name of the place being described, copied as written.\nEMPTY: Leave it empty if the description does not give it.\nFORMAT: A name copied from the description.\n\nFIELD: Type of place (eatType)\nDEFINITION: What kind of place it is.\nALLOWED VALUES: restaurant; pub; coffee shop\nEMPTY: Leave it empty if the description does not say.\nFORMAT: One allowed value, copied exactly.\n\nFIELD: Food (food)\nDEFINITION: The kind of food it serves.\nALLOWED VALUES: Chinese; English; Fast food; French; Indian; Italian; Japanese\nEMPTY: Leave it empty if the description does not say.\nFORMAT: One allowed value, copied exactly.\n\nFIELD: Price range (priceRange)\nDEFINITION: How expensive it is.\nALLOWED VALUES: cheap; moderate; high; less than £20; £20-25; more than £30\nEMPTY: Leave it empty if the description does not say.\nFORMAT: One allowed value, copied exactly.\n\nFIELD: Customer rating (customerRating)\nDEFINITION: How customers rate it.\nALLOWED VALUES: low; average; high; 1 out of 5; 3 out of 5; 5 out of 5\nEMPTY: Leave it empty if the description does not say.\nFORMAT: One allowed value, copied exactly.\n\nFIELD: Area (area)\nDEFINITION: The part of town it is in.\nALLOWED VALUES: city centre; riverside\nEMPTY: Leave it empty if the description does not say.\nFORMAT: One allowed value, copied exactly.\n\nFIELD: Family friendly (familyFriendly)\nDEFINITION: Whether it welcomes children and families.\nALLOWED VALUES: yes; no\nEMPTY: Leave it empty if the description does not say.\nFORMAT: One allowed value, copied exactly.\n\nFIELD: Near (near)\nDEFINITION: A named place that it is close to, copied as written.\nEMPTY: Leave it empty if the description does not give one.\nFORMAT: A name copied from the description.\n\nReturn only JSON on one line with the keys name, eatType, food, priceRange, customerRating, area, familyFriendly, near. Use \"\" for an empty field."
+  },
+  {
+   "prompt_sha8": "80a242e4",
+   "system": "Read a short description of a place to eat and fill in the facts it states about the place. Copy only the exact values provided in the description for each field, without adding, changing, or combining information. Do not infer or guess values not explicitly stated. Ignore any non-standard phrasing and only use the exact allowed values when applicable.\n\nFIELD: Name (name)\nDEFINITION: The name of the place being described, copied as written.\nEMPTY: Leave it empty if the description does not give it.\nFORMAT: A name copied from the description.\n\nFIELD: Type of place (eatType)\nDEFINITION: What kind of place it is.\nALLOWED VALUES: restaurant; pub; coffee shop\nEMPTY: Leave it empty if the description does not say.\nFORMAT: One allowed value, copied exactly.\n\nFIELD: Food (food)\nDEFINITION: The kind of food it serves.\nALLOWED VALUES: Chinese; English; Fast food; French; Indian; Italian; Japanese\nEMPTY: Leave it empty if the description does not say.\nFORMAT: One allowed value, copied exactly.\n\nFIELD: Price range (priceRange)\nDEFINITION: How expensive it is.\nALLOWED VALUES: cheap; moderate; high; less than £20; £20-25; more than £30\nEMPTY: Leave it empty if the description does not say.\nFORMAT: One allowed value, copied exactly.\n\nFIELD: Customer rating (customerRating)\nDEFINITION: How customers rate it.\nALLOWED VALUES: low; average; high; 1 out of 5; 3 out of 5; 5 out of 5\nEMPTY: Leave it empty if the description does not say.\nFORMAT: One allowed value, copied exactly.\n\nFIELD: Area (area)\nDEFINITION: The part of town it is in.\nALLOWED VALUES: city centre; riverside\nEMPTY: Leave it empty if the description does not say.\nFORMAT: One allowed value, copied exactly.\n\nFIELD: Family friendly (familyFriendly)\nDEFINITION: Whether it welcomes children and families.\nALLOWED VALUES: yes; no\nEMPTY: Leave it empty if the description does not say.\nFORMAT: One allowed value, copied exactly.\n\nFIELD: Near (near)\nDEFINITION: A named place that it is close to, copied as written.\nEMPTY: Leave it empty if the description does not give one.\nFORMAT: A name copied from the description.\n\nReturn only JSON on one line with the keys name, eatType, food, priceRange, customerRating, area, familyFriendly, near. Use \"\" for an empty field."
+  },
+  {
+   "prompt_sha8": "4041e313",
+   "system": "Read a short description of a place to eat and fill in the facts it states about the place. Copy only the exact values provided in the description for each field, without adding, changing, or combining information. Do not infer or guess values not explicitly stated. Ignore any non-standard phrasing and only use the exact allowed values when applicable. For fields that have allowed values, use only one of the specified allowed values, copied exactly as written in the description. If the description does not provide a value, leave the field empty.\n\nFIELD: Name (name)\nDEFINITION: The name of the place being described, copied as written.\nEMPTY: Leave it empty if the description does not give it.\nFORMAT: A name copied from the description.\n\nFIELD: Type of place (eatType)\nDEFINITION: What kind of place it is.\nALLOWED VALUES: restaurant; pub; coffee shop\nEMPTY: Leave it empty if the description does not say.\nFORMAT: One allowed value, copied exactly.\n\nFIELD: Food (food)\nDEFINITION: The kind of food it serves.\nALLOWED VALUES: Chinese; English; Fast food; French; Indian; Italian; Japanese\nEMPTY: Leave it empty if the description does not say.\nFORMAT: One allowed value, copied exactly.\n\nFIELD: Price range (priceRange)\nDEFINITION: How expensive it is.\nALLOWED VALUES: cheap; moderate; high; less than £20; £20-25; more than £30\nEMPTY: Leave it empty if the description does not say.\nFORMAT: One allowed value, copied exactly.\n\nFIELD: Customer rating (customerRating)\nDEFINITION: How customers rate it.\nALLOWED VALUES: low; average; high; 1 out of 5; 3 out of 5; 5 out of 5\nEMPTY: Leave it empty if the description does not say.\nFORMAT: One allowed value, copied exactly.\n\nFIELD: Area (area)\nDEFINITION: The part of town it is in.\nALLOWED VALUES: city centre; riverside\nEMPTY: Leave it empty if the description does not say.\nFORMAT: One allowed value, copied exactly.\n\nFIELD: Family friendly (familyFriendly)\nDEFINITION: Whether it welcomes children and families.\nALLOWED VALUES: yes; no\nEMPTY: Leave it empty if the description does not say.\nFORMAT: One allowed value, copied exactly.\n\nFIELD: Near (near)\nDEFINITION: A named place that it is close to, copied as written.\nEMPTY: Leave it empty if the description does not give one.\nFORMAT: A name copied from the description.\n\nReturn only JSON on one line with the keys name, eatType, food, priceRange, customerRating, area, familyFriendly, near. Use \"\" for an empty field."
+  }
+ ],
+ "experiment": "e2e.fold1.natural.REFLECT/REFLECT/fold1",
+ "fold_seed": 1,
+ "selection": true,
+ "minibatches": 2,
+ "prompt_sha256": "6363abb40a61f40269c3b40a8b74321036912305b21452a31bfb8293767c236a",
+ "needs_call_mismatches": 0,
+ "settings": {
+  "REFLECT_MODEL": "qwen3:8b",
+  "REFLECT_ROUNDS": 3,
+  "REFLECT_MINIBATCHES": 2,
+  "REFLECT_MINIBATCH_SIZE": 6,
+  "REFLECT_EXCERPT_CHARS": 600,
+  "REFLECT_EVAL_MIN_ITEMS": 10,
+  "REFLECT_CARRY_VALUES_OVER": 20,
+  "REFLECT_FEEDBACK_MAX_TOKENS": 300,
+  "REFLECT_EDIT_MAX_TOKENS": 800,
+  "EDIT_TEMPERATURE": 0.7,
+  "CRITIC_MODEL": "qwen3:8b",
+  "TASK_MODEL": "qwen2.5:1.5b"
+ }
+}
