@@ -3239,7 +3239,8 @@ the average, on e2e and on cord. On banking77 no difference from REFLECT is dete
 What does not, or needs saying next to the numbers:
 
 * WR does not beat REFLECT-gate (predicted +0.02, got -0.76; no difference by the pre-registered test, and on cord the
-  interval is below zero). The gain comes from knowing which cells to touch, not from better replacement values.
+  interval is below zero). The gain comes from knowing which cells to touch, not from better replacement values. (This reading was
+  wrong, see the correction of the same night at the end of this log.)
 * Most of the e2e gain is the lexical witness. Without it e2e is +0.81 and the average is +3.82 (80 helped, 0 hurt).
 * banking77 stays low in absolute terms: 28.83 to 32.00.
 * The planted average carries no claim (banking77 has no planted variant). Planted cord: WR +24.32 over BASE, but no
@@ -3250,4 +3251,43 @@ Against the predictions made from v2: WR - BASE +9.34 predicted, +9.10 found; WR
 
 Recount: a separate script that imports nothing from this repository and reads only the raw outputs and the reference
 gives the same e2e and banking77 numbers and the same +9.10 (356 helped, 2 hurt). On cord its number parsing is
-simpler, so its levels are about 0.8 points higher for every condition; every sign and conclusion is the same.
+simpler, so its levels are higher (about 0.8 points for most conditions, about 1.1 for REFLECT); every sign and
+conclusion is the same. The script is `scripts/recount_v3.py`.
+
+## 2026-12-31, night: constrained decoding, added after the opening
+
+`scripts/posthoc_constrained_v3.py` (decision D32) answered all 1,084 held-out items again with a JSON schema. Control: 120
+requests repeated without a schema, 120 equal to the sealed BASE. Scores: e2e 74.1 to 74.6, banking77 28.8 to 30.5, cord
+70.7 to 71.9, average +1.1 (0.2 to 2.1). WR minus the constrained model: +16.1, +1.5 and +6.3, average +8.0 (6.8 to 9.1).
+
+What was expected and what came: on banking77 the constrained model was expected to do as well as the re-ask or better,
+and it did worse (30.5 against 32.0). On cord and e2e it went as expected. On cord, of the 63 cells that code had
+flagged, the constrained model wrote another printed number in 60, and 15 of those were right. The checks then flag 16
+cells instead of 71, so the constraint hides most of these errors.
+
+A first version skipped five banking77 control items, because their ids are also e2e ids and the resume check looked at
+the id alone. Fixed, and the five were run.
+
+## 2026-12-31, night: correction, what REFLECT-gate shows
+
+A review of the paper's draft found a wrong reading in this log, in the README and in the draft. They said that REFLECT
+gained 9.9 points when it could change only the flagged cells, so the gain came from knowing which cells to touch. But
+REFLECT-gate takes WR's value wherever REFLECT's value fails the checks, and that was 1,235 of the 1,418 scored flagged
+cells over the two folds. `scripts/posthoc_gate_v3.py` (decision D33) takes the two apart. With REFLECT's own value on every
+flagged cell the gain is +2.0 (1.4 to 2.7), 94 better and 0 worse, where WR gains +9.1 on the same cells. On 1,102 of them
+REFLECT gave BASE's value again. What holds: limiting the change to the flagged cells removes the harm (72 items worse
+before, 0 after), and WR's fixed repairs give most of the gain. On cord the two together do best. The registered results
+and verdicts do not change, only what was said about them.
+
+The same review found that the e2e answer key is made by a script that looks for word patterns (the cleaned E2E data).
+The lexical check also looks for words, so the two agree more than a key written by people might. The paper and the README
+now say so. It also found that the sentence "the gain of the kept banking77 rule was mostly a side effect" was wrong: of
+the net 21 messages gained, 14 were the rule's own targets. Most of its changes were a side effect, not most of its gain.
+
+## 2026-12-31, night: last check before the paper is read
+
+The scoring of the constrained decoding run now also counts the answers that had no flag and changed under the schema
+(`unflagged_made_wrong`, `unflagged_made_right`): on cord 10 right answers became wrong and 2 wrong ones became right. The
+rest of `score.json` is the same as before. The list of printed numbers leaves out the minus sign, which made one right
+answer impossible to write (D32 has the details). Without the built data in the checkout, the tests that need it now
+skip; before, 21 of them failed in a fresh clone.

@@ -1,0 +1,26 @@
+{
+ "format": "checked-reasons/posthoc/1",
+ "study": "v2",
+ "note": "descriptive; made after the opening",
+ "items": 600,
+ "off_list_in_base": 46,
+ "same_prompt_both_folds": true,
+ "rule": {
+  "changed": 328,
+  "changed_targets": 41,
+  "changed_not_targets": 287,
+  "better": 63,
+  "better_targets": 14,
+  "worse": 42,
+  "worse_targets": 0
+ },
+ "placebo": {
+  "changed": 402,
+  "changed_targets": 36,
+  "changed_not_targets": 366,
+  "better": 22,
+  "better_targets": 3,
+  "worse": 95,
+  "worse_targets": 0
+ }
+}

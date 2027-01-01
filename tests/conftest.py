@@ -619,6 +619,22 @@ class StubServer:
 
 # --------------------------------------------------------------------------- fixtures
 
+BUILT_DATA = re.compile(r"(data/\w+/items|reference/\w+/reference)\.jsonl")
+
+
+@pytest.hookimpl(wrapper=True)
+def pytest_runtest_call(item: pytest.Item):
+    """The items and the right answers are not in the repository. A test that stops because one of those files has
+    not been built here is skipped, not failed; once the file exists this changes nothing."""
+    try:
+        return (yield)
+    except FileNotFoundError as e:
+        path = Path(str(e.filename or ""))
+        if path.is_relative_to(REPO_ROOT) and BUILT_DATA.fullmatch(path.relative_to(REPO_ROOT).as_posix()):
+            pytest.skip(f"{path.relative_to(REPO_ROOT)} is not built")
+        raise
+
+
 @pytest.fixture(autouse=True)
 def _isolated(tmp_path_factory: pytest.TempPathFactory, monkeypatch: pytest.MonkeyPatch) -> Path:
     """No test reaches a real gateway or writes into the repository's results or reference folders. Every test runs

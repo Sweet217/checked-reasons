@@ -1,0 +1,599 @@
+{
+ "format": "checked-reasons/posthoc/1",
+ "study": "v3",
+ "note": "made after the held-out opening; not pre-registered; no claim",
+ "rows": [
+  {
+   "task": "e2e",
+   "variant": "natural",
+   "items": 400,
+   "base_sha256": "c690676eafc6aef5702f5395e89149b318627e9f3248dbb03d4e4a0e057d36b2",
+   "wr_sha256": "a8280d62948467511433f52fc62a1580207fb5f7725b5bdc7c9cd7418844fe03",
+   "cells": 3200,
+   "wrong_in_base": 830,
+   "witnessed": 581,
+   "witnessed_wrong": 572,
+   "fixed": 542,
+   "broken": 9,
+   "gain_points_by_kind": {
+    "code": 0.8125,
+    "lexical": 15.84375
+   },
+   "per_kind": {
+    "code": {
+     "cells": 43,
+     "base_right": 0,
+     "wr_right": 26,
+     "fixed": 26,
+     "broken": 0
+    },
+    "lexical": {
+     "cells": 538,
+     "base_right": 9,
+     "wr_right": 516,
+     "fixed": 516,
+     "broken": 9
+    },
+    "none": {
+     "cells": 2619,
+     "base_right": 2361,
+     "wr_right": 2361,
+     "fixed": 0,
+     "broken": 0
+    }
+   },
+   "per_field": {
+    "name": {
+     "cells": 400,
+     "base_right": 371,
+     "wr_right": 371,
+     "fixed": 0,
+     "broken": 0
+    },
+    "eatType": {
+     "cells": 400,
+     "base_right": 385,
+     "wr_right": 390,
+     "fixed": 5,
+     "broken": 0,
+     "witnessed": 15,
+     "witnessed_wrong": 15
+    },
+    "food": {
+     "cells": 400,
+     "base_right": 334,
+     "wr_right": 365,
+     "fixed": 32,
+     "broken": 1,
+     "witnessed": 34,
+     "witnessed_wrong": 33
+    },
+    "priceRange": {
+     "cells": 400,
+     "base_right": 173,
+     "wr_right": 305,
+     "fixed": 133,
+     "broken": 1,
+     "witnessed": 137,
+     "witnessed_wrong": 136
+    },
+    "customerRating": {
+     "cells": 400,
+     "base_right": 107,
+     "wr_right": 326,
+     "fixed": 222,
+     "broken": 3,
+     "witnessed": 235,
+     "witnessed_wrong": 232
+    },
+    "area": {
+     "cells": 400,
+     "base_right": 317,
+     "wr_right": 397,
+     "fixed": 80,
+     "broken": 0,
+     "witnessed": 80,
+     "witnessed_wrong": 80
+    },
+    "familyFriendly": {
+     "cells": 400,
+     "base_right": 309,
+     "wr_right": 374,
+     "fixed": 69,
+     "broken": 4,
+     "witnessed": 73,
+     "witnessed_wrong": 69
+    },
+    "near": {
+     "cells": 400,
+     "base_right": 374,
+     "wr_right": 375,
+     "fixed": 1,
+     "broken": 0,
+     "witnessed": 7,
+     "witnessed_wrong": 7
+    }
+   },
+   "broken_cells": [
+    {
+     "item": "test-1188",
+     "field": "customerRating",
+     "kind": "lexical",
+     "base": "5 out of 5"
+    },
+    {
+     "item": "test-1283",
+     "field": "food",
+     "kind": "lexical",
+     "base": "English"
+    },
+    {
+     "item": "test-2394",
+     "field": "customerRating",
+     "kind": "lexical",
+     "base": "1 out of 5"
+    },
+    {
+     "item": "test-3490",
+     "field": "customerRating",
+     "kind": "lexical",
+     "base": "high"
+    },
+    {
+     "item": "test-3659",
+     "field": "familyFriendly",
+     "kind": "lexical",
+     "base": "no"
+    },
+    {
+     "item": "test-3847",
+     "field": "priceRange",
+     "kind": "lexical",
+     "base": "cheap"
+    },
+    {
+     "item": "test-4037",
+     "field": "familyFriendly",
+     "kind": "lexical",
+     "base": "no"
+    },
+    {
+     "item": "test-4185",
+     "field": "familyFriendly",
+     "kind": "lexical",
+     "base": "no"
+    },
+    {
+     "item": "test-4289",
+     "field": "familyFriendly",
+     "kind": "lexical",
+     "base": "no"
+    }
+   ]
+  },
+  {
+   "task": "e2e",
+   "variant": "planted",
+   "items": 400,
+   "base_sha256": "0dfbce878b283d4f2d056dc14a08ec8340e3267dd51289e10a366f6939490751",
+   "wr_sha256": "daf4c5091fe511c5a1a8852cb212ccb0a7d07fc4f41d3bb27d7c51ad73fadf30",
+   "cells": 3200,
+   "wrong_in_base": 821,
+   "witnessed": 584,
+   "witnessed_wrong": 575,
+   "fixed": 545,
+   "broken": 9,
+   "gain_points_by_kind": {
+    "code": 0.75,
+    "lexical": 16.0
+   },
+   "per_kind": {
+    "code": {
+     "cells": 39,
+     "base_right": 0,
+     "wr_right": 24,
+     "fixed": 24,
+     "broken": 0
+    },
+    "lexical": {
+     "cells": 545,
+     "base_right": 9,
+     "wr_right": 521,
+     "fixed": 521,
+     "broken": 9
+    },
+    "none": {
+     "cells": 2616,
+     "base_right": 2370,
+     "wr_right": 2370,
+     "fixed": 0,
+     "broken": 0
+    }
+   },
+   "per_field": {
+    "name": {
+     "cells": 400,
+     "base_right": 375,
+     "wr_right": 375,
+     "fixed": 0,
+     "broken": 0
+    },
+    "eatType": {
+     "cells": 400,
+     "base_right": 385,
+     "wr_right": 390,
+     "fixed": 5,
+     "broken": 0,
+     "witnessed": 15,
+     "witnessed_wrong": 15
+    },
+    "food": {
+     "cells": 400,
+     "base_right": 333,
+     "wr_right": 365,
+     "fixed": 33,
+     "broken": 1,
+     "witnessed": 35,
+     "witnessed_wrong": 34
+    },
+    "priceRange": {
+     "cells": 400,
+     "base_right": 174,
+     "wr_right": 307,
+     "fixed": 134,
+     "broken": 1,
+     "witnessed": 139,
+     "witnessed_wrong": 138
+    },
+    "customerRating": {
+     "cells": 400,
+     "base_right": 109,
+     "wr_right": 327,
+     "fixed": 221,
+     "broken": 3,
+     "witnessed": 236,
+     "witnessed_wrong": 233
+    },
+    "area": {
+     "cells": 400,
+     "base_right": 315,
+     "wr_right": 397,
+     "fixed": 82,
+     "broken": 0,
+     "witnessed": 82,
+     "witnessed_wrong": 82
+    },
+    "familyFriendly": {
+     "cells": 400,
+     "base_right": 309,
+     "wr_right": 374,
+     "fixed": 69,
+     "broken": 4,
+     "witnessed": 73,
+     "witnessed_wrong": 69
+    },
+    "near": {
+     "cells": 400,
+     "base_right": 379,
+     "wr_right": 380,
+     "fixed": 1,
+     "broken": 0,
+     "witnessed": 4,
+     "witnessed_wrong": 4
+    }
+   },
+   "broken_cells": [
+    {
+     "item": "test-1188",
+     "field": "customerRating",
+     "kind": "lexical",
+     "base": "5 out of 5"
+    },
+    {
+     "item": "test-1283",
+     "field": "food",
+     "kind": "lexical",
+     "base": "English"
+    },
+    {
+     "item": "test-2394",
+     "field": "customerRating",
+     "kind": "lexical",
+     "base": "1 out of 5"
+    },
+    {
+     "item": "test-3490",
+     "field": "customerRating",
+     "kind": "lexical",
+     "base": "high"
+    },
+    {
+     "item": "test-3659",
+     "field": "familyFriendly",
+     "kind": "lexical",
+     "base": "no"
+    },
+    {
+     "item": "test-3847",
+     "field": "priceRange",
+     "kind": "lexical",
+     "base": "cheap"
+    },
+    {
+     "item": "test-4037",
+     "field": "familyFriendly",
+     "kind": "lexical",
+     "base": "no"
+    },
+    {
+     "item": "test-4185",
+     "field": "familyFriendly",
+     "kind": "lexical",
+     "base": "no"
+    },
+    {
+     "item": "test-4289",
+     "field": "familyFriendly",
+     "kind": "lexical",
+     "base": "no"
+    }
+   ]
+  },
+  {
+   "task": "banking77",
+   "variant": "natural",
+   "items": 600,
+   "base_sha256": "ecf0484241ec22e63bbb38706221e2a0f7de60b544b9683b7b7c1b594a56196e",
+   "wr_sha256": "794edb9c6a8555b0c341dbf704e3a4ee7b5418a92128a8554db55a7ff95e12c7",
+   "cells": 600,
+   "wrong_in_base": 427,
+   "witnessed": 57,
+   "witnessed_wrong": 57,
+   "fixed": 19,
+   "broken": 0,
+   "gain_points_by_kind": {
+    "code": 3.1666666666666665
+   },
+   "per_kind": {
+    "code": {
+     "cells": 57,
+     "base_right": 0,
+     "wr_right": 19,
+     "fixed": 19,
+     "broken": 0
+    },
+    "none": {
+     "cells": 543,
+     "base_right": 173,
+     "wr_right": 173,
+     "fixed": 0,
+     "broken": 0
+    }
+   },
+   "per_field": {
+    "intent": {
+     "cells": 600,
+     "base_right": 173,
+     "wr_right": 192,
+     "fixed": 19,
+     "broken": 0,
+     "witnessed": 57,
+     "witnessed_wrong": 57
+    }
+   },
+   "broken_cells": []
+  },
+  {
+   "task": "cord",
+   "variant": "natural",
+   "items": 84,
+   "base_sha256": "34e5404ddb9ff5720bea60cbfadd14781692bc246803e3444162a5fa826910a5",
+   "wr_sha256": "2e9fd6d2cdf66d5293eef940a0a84ec48f19c3a7240a0e87cecda045b3bf4462",
+   "cells": 588,
+   "wrong_in_base": 172,
+   "witnessed": 71,
+   "witnessed_wrong": 71,
+   "fixed": 44,
+   "broken": 0,
+   "gain_points_by_kind": {
+    "code": 6.122448979591839,
+    "relation": 1.3605442176870746
+   },
+   "per_kind": {
+    "code": {
+     "cells": 63,
+     "base_right": 0,
+     "wr_right": 36,
+     "fixed": 36,
+     "broken": 0
+    },
+    "none": {
+     "cells": 517,
+     "base_right": 416,
+     "wr_right": 416,
+     "fixed": 0,
+     "broken": 0
+    },
+    "relation": {
+     "cells": 8,
+     "base_right": 0,
+     "wr_right": 8,
+     "fixed": 8,
+     "broken": 0
+    }
+   },
+   "per_field": {
+    "subtotal": {
+     "cells": 84,
+     "base_right": 57,
+     "wr_right": 59,
+     "fixed": 2,
+     "broken": 0,
+     "witnessed": 3,
+     "witnessed_wrong": 3
+    },
+    "service": {
+     "cells": 84,
+     "base_right": 74,
+     "wr_right": 75,
+     "fixed": 1,
+     "broken": 0,
+     "witnessed": 2,
+     "witnessed_wrong": 2
+    },
+    "tax": {
+     "cells": 84,
+     "base_right": 68,
+     "wr_right": 73,
+     "fixed": 5,
+     "broken": 0,
+     "witnessed": 10,
+     "witnessed_wrong": 10
+    },
+    "total": {
+     "cells": 84,
+     "base_right": 52,
+     "wr_right": 60,
+     "fixed": 8,
+     "broken": 0,
+     "witnessed": 22,
+     "witnessed_wrong": 22
+    },
+    "cash": {
+     "cells": 84,
+     "base_right": 72,
+     "wr_right": 72,
+     "fixed": 0,
+     "broken": 0,
+     "witnessed": 3,
+     "witnessed_wrong": 3
+    },
+    "change": {
+     "cells": 84,
+     "base_right": 73,
+     "wr_right": 73,
+     "fixed": 0,
+     "broken": 0,
+     "witnessed": 3,
+     "witnessed_wrong": 3
+    },
+    "items": {
+     "cells": 84,
+     "base_right": 20,
+     "wr_right": 48,
+     "fixed": 28,
+     "broken": 0,
+     "witnessed": 28,
+     "witnessed_wrong": 28
+    }
+   },
+   "broken_cells": []
+  },
+  {
+   "task": "cord",
+   "variant": "planted",
+   "items": 84,
+   "base_sha256": "790dbbb4ecada59e9fdb64afacbdb3dc0fb3a12018dfb7a7faa42de4fd4383b8",
+   "wr_sha256": "adcd802708830b73f1efda6dd315befb43251ddae32e13820c0255b927340854",
+   "cells": 588,
+   "wrong_in_base": 316,
+   "witnessed": 176,
+   "witnessed_wrong": 176,
+   "fixed": 143,
+   "broken": 0,
+   "gain_points_by_kind": {
+    "code": 23.469387755102005,
+    "relation": 0.8503401360544216
+   },
+   "per_kind": {
+    "code": {
+     "cells": 171,
+     "base_right": 0,
+     "wr_right": 138,
+     "fixed": 138,
+     "broken": 0
+    },
+    "none": {
+     "cells": 412,
+     "base_right": 272,
+     "wr_right": 272,
+     "fixed": 0,
+     "broken": 0
+    },
+    "relation": {
+     "cells": 5,
+     "base_right": 0,
+     "wr_right": 5,
+     "fixed": 5,
+     "broken": 0
+    }
+   },
+   "per_field": {
+    "subtotal": {
+     "cells": 84,
+     "base_right": 56,
+     "wr_right": 56,
+     "fixed": 0,
+     "broken": 0,
+     "witnessed": 3,
+     "witnessed_wrong": 3
+    },
+    "service": {
+     "cells": 84,
+     "base_right": 5,
+     "wr_right": 57,
+     "fixed": 52,
+     "broken": 0,
+     "witnessed": 55,
+     "witnessed_wrong": 55
+    },
+    "tax": {
+     "cells": 84,
+     "base_right": 28,
+     "wr_right": 56,
+     "fixed": 28,
+     "broken": 0,
+     "witnessed": 32,
+     "witnessed_wrong": 32
+    },
+    "total": {
+     "cells": 84,
+     "base_right": 58,
+     "wr_right": 63,
+     "fixed": 5,
+     "broken": 0,
+     "witnessed": 17,
+     "witnessed_wrong": 17
+    },
+    "cash": {
+     "cells": 84,
+     "base_right": 55,
+     "wr_right": 66,
+     "fixed": 11,
+     "broken": 0,
+     "witnessed": 14,
+     "witnessed_wrong": 14
+    },
+    "change": {
+     "cells": 84,
+     "base_right": 51,
+     "wr_right": 71,
+     "fixed": 20,
+     "broken": 0,
+     "witnessed": 27,
+     "witnessed_wrong": 27
+    },
+    "items": {
+     "cells": 84,
+     "base_right": 19,
+     "wr_right": 46,
+     "fixed": 27,
+     "broken": 0,
+     "witnessed": 28,
+     "witnessed_wrong": 28
+    }
+   },
+   "broken_cells": []
+  }
+ ]
+}

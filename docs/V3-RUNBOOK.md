@@ -8,7 +8,7 @@ gold before its opening, and every step after the freezes is checked by the scri
 its reason).
 
 ```
-cd ~/job-applications/checked-reasons
+cd checked-reasons
 ```
 
 Keep the lid open and the machine on power for the pilot and the night. The runners start `caffeinate -i`, which

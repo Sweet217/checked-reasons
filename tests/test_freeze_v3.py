@@ -388,6 +388,9 @@ def _check(root: Path, study: str, *args: str) -> subprocess.CompletedProcess:
 
 
 def test_v1_and_v2_checks_are_unchanged_with_every_v3_file_present(tmp_path):
+    if any(not (REPO / d / t / f).exists() for d, f in (("data", "items.jsonl"), ("reference", "reference.jsonl"))
+           for t in ("squad2", "e2e", "banking77", "cord")):
+        pytest.skip("data not built")
     root = _copy_repo(tmp_path / "copy")
     added = []
     for rel, text in V3_STAND_INS.items():

@@ -1,0 +1,233 @@
+{
+ "format": "checked-reasons/posthoc/1",
+ "study": "v3",
+ "note": "notes/decisions.md D32; not pre-registered; no claim",
+ "control": {
+  "n": 120,
+  "same_as_base": 120
+ },
+ "tasks": {
+  "e2e": {
+   "scored_answers": {
+    "flagged_before": 581,
+    "flagged_after": 558,
+    "code_flagged_before": 43,
+    "constrained_wrote_another_value": 42,
+    "another_value_right": 13,
+    "constrained_right": 13,
+    "wr_right": 26,
+    "unflagged_made_wrong": 3,
+    "unflagged_made_right": 8
+   },
+   "items": 400,
+   "scores": {
+    "BASE": 74.0625,
+    "WR": 90.71875,
+    "CONSTRAINED": 74.625,
+    "CONSTRAINED+CHECKS": 91.03125
+   },
+   "changed_by_checks": {
+    "code": 0,
+    "lexical": 557,
+    "relation": 0,
+    "left_reask": 1
+   },
+   "blank_cells": {
+    "BASE": 63,
+    "CONSTRAINED": 57
+   },
+   "pairs": {
+    "CONSTRAINED - BASE": {
+     "diff": 0.5625,
+     "lo": 0.25,
+     "hi": 0.9062499999999999,
+     "better": 18,
+     "worse": 3,
+     "sign_p": 0.0014896392822265625
+    },
+    "WR - CONSTRAINED": {
+     "diff": 16.09375,
+     "lo": 14.781250000000002,
+     "hi": 17.46875,
+     "better": 291,
+     "worse": 6,
+     "sign_p": 7.265097064493831e-78
+    },
+    "CONSTRAINED+CHECKS - CONSTRAINED": {
+     "diff": 16.40625,
+     "lo": 15.125,
+     "hi": 17.71875,
+     "better": 298,
+     "worse": 3,
+     "sign_p": 2.2313803255351217e-84
+    },
+    "CONSTRAINED+CHECKS - WR": {
+     "diff": 0.3125,
+     "lo": -0.09375,
+     "hi": 0.71875,
+     "better": 18,
+     "worse": 9,
+     "sign_p": 0.12207812070846558
+    }
+   }
+  },
+  "banking77": {
+   "scored_answers": {
+    "flagged_before": 57,
+    "flagged_after": 0,
+    "code_flagged_before": 57,
+    "constrained_wrote_another_value": 57,
+    "another_value_right": 13,
+    "constrained_right": 13,
+    "wr_right": 19,
+    "unflagged_made_wrong": 3,
+    "unflagged_made_right": 0
+   },
+   "items": 600,
+   "scores": {
+    "BASE": 28.833333333333332,
+    "WR": 32.0,
+    "CONSTRAINED": 30.5,
+    "CONSTRAINED+CHECKS": 30.5
+   },
+   "changed_by_checks": {
+    "code": 0,
+    "lexical": 0,
+    "relation": 0,
+    "left_reask": 111
+   },
+   "blank_cells": {
+    "BASE": 0,
+    "CONSTRAINED": 0
+   },
+   "pairs": {
+    "CONSTRAINED - BASE": {
+     "diff": 1.6666666666666667,
+     "lo": 0.33333333333333337,
+     "hi": 3.0,
+     "better": 13,
+     "worse": 3,
+     "sign_p": 0.021270751953125
+    },
+    "WR - CONSTRAINED": {
+     "diff": 1.5,
+     "lo": 0.16666666666666669,
+     "hi": 3.0,
+     "better": 13,
+     "worse": 4,
+     "sign_p": 0.049041748046875
+    },
+    "CONSTRAINED+CHECKS - CONSTRAINED": {
+     "diff": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "better": 0,
+     "worse": 0,
+     "sign_p": 1.0
+    },
+    "CONSTRAINED+CHECKS - WR": {
+     "diff": -1.5,
+     "lo": -3.0,
+     "hi": -0.16666666666666669,
+     "better": 4,
+     "worse": 13,
+     "sign_p": 0.049041748046875
+    }
+   }
+  },
+  "cord": {
+   "scored_answers": {
+    "flagged_before": 71,
+    "flagged_after": 16,
+    "code_flagged_before": 63,
+    "constrained_wrote_another_value": 60,
+    "another_value_right": 15,
+    "constrained_right": 15,
+    "wr_right": 36,
+    "unflagged_made_wrong": 10,
+    "unflagged_made_right": 2
+   },
+   "items": 84,
+   "scores": {
+    "BASE": 70.74829931972788,
+    "WR": 78.23129251700678,
+    "CONSTRAINED": 71.93877551020405,
+    "CONSTRAINED+CHECKS": 74.31972789115643
+   },
+   "changed_by_checks": {
+    "code": 5,
+    "lexical": 0,
+    "relation": 11,
+    "left_reask": 0
+   },
+   "blank_cells": {
+    "BASE": 178,
+    "CONSTRAINED": 181
+   },
+   "pairs": {
+    "CONSTRAINED - BASE": {
+     "diff": 1.1904761904761905,
+     "lo": -1.3605442176870743,
+     "hi": 3.741496598639455,
+     "better": 10,
+     "worse": 6,
+     "sign_p": 0.454498291015625
+    },
+    "WR - CONSTRAINED": {
+     "diff": 6.292517006802722,
+     "lo": 3.401360544217687,
+     "hi": 9.18367346938776,
+     "better": 36,
+     "worse": 6,
+     "sign_p": 2.8288777684792876e-06
+    },
+    "CONSTRAINED+CHECKS - CONSTRAINED": {
+     "diff": 2.3809523809523805,
+     "lo": 1.3605442176870748,
+     "hi": 3.5714285714285707,
+     "better": 14,
+     "worse": 0,
+     "sign_p": 0.0001220703125
+    },
+    "CONSTRAINED+CHECKS - WR": {
+     "diff": -3.91156462585034,
+     "lo": -6.632653061224494,
+     "hi": -1.1904761904761902,
+     "better": 9,
+     "worse": 29,
+     "sign_p": 0.0016580525261815637
+    }
+   }
+  }
+ },
+ "all": {
+  "CONSTRAINED - BASE": {
+   "diff": 1.1398809523809526,
+   "lo": 0.19926126700680297,
+   "hi": 2.083971088435374,
+   "better": 41,
+   "worse": 12
+  },
+  "WR - CONSTRAINED": {
+   "diff": 7.962089002267575,
+   "lo": 6.83391085600907,
+   "hi": 9.10887188208617,
+   "better": 340,
+   "worse": 16
+  },
+  "CONSTRAINED+CHECKS - CONSTRAINED": {
+   "diff": 6.2624007936507935,
+   "lo": 5.693098072562358,
+   "hi": 6.846726190476189,
+   "better": 312,
+   "worse": 3
+  },
+  "CONSTRAINED+CHECKS - WR": {
+   "diff": -1.6996882086167797,
+   "lo": -2.753757440476191,
+   "hi": -0.7093944869614511,
+   "better": 31,
+   "worse": 51
+  }
+ }
+}

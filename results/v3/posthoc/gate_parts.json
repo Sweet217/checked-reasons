@@ -1,0 +1,165 @@
+{
+ "format": "checked-reasons/posthoc/1",
+ "study": "v3",
+ "note": "notes/decisions.md D33; not pre-registered; no claim",
+ "sources": {
+  "e2e": {
+   "folds": [
+    {
+     "flagged": 581,
+     "from_rewrite": 65,
+     "from_wr": 516,
+     "rewrite_equals_base": 475
+    },
+    {
+     "flagged": 581,
+     "from_rewrite": 31,
+     "from_wr": 550,
+     "rewrite_equals_base": 484
+    }
+   ],
+   "flagged": 1162,
+   "from_rewrite": 96,
+   "from_wr": 1066,
+   "rewrite_equals_base": 959
+  },
+  "banking77": {
+   "folds": [
+    {
+     "flagged": 57,
+     "from_rewrite": 0,
+     "from_wr": 57,
+     "rewrite_equals_base": 57
+    },
+    {
+     "flagged": 57,
+     "from_rewrite": 32,
+     "from_wr": 25,
+     "rewrite_equals_base": 17
+    }
+   ],
+   "flagged": 114,
+   "from_rewrite": 32,
+   "from_wr": 82,
+   "rewrite_equals_base": 74
+  },
+  "cord": {
+   "folds": [
+    {
+     "flagged": 71,
+     "from_rewrite": 28,
+     "from_wr": 43,
+     "rewrite_equals_base": 35
+    },
+    {
+     "flagged": 71,
+     "from_rewrite": 27,
+     "from_wr": 44,
+     "rewrite_equals_base": 34
+    }
+   ],
+   "flagged": 142,
+   "from_rewrite": 55,
+   "from_wr": 87,
+   "rewrite_equals_base": 69
+  },
+  "ALL": {
+   "flagged": 1418,
+   "from_rewrite": 183,
+   "from_wr": 1235,
+   "rewrite_equals_base": 1102
+  }
+ },
+ "pairs": {
+  "REWRITE-ONLY - BASE": {
+   "e2e": {
+    "diff": 1.375,
+    "lo": 1.0621093750000037,
+    "hi": 1.7187500000000002,
+    "better": 66,
+    "worse": 0
+   },
+   "banking77": {
+    "diff": 0.9166666666666666,
+    "lo": 0.4166666666666667,
+    "hi": 1.5,
+    "better": 11,
+    "worse": 0
+   },
+   "cord": {
+    "diff": 3.6564625850340127,
+    "lo": 1.9557823129251695,
+    "hi": 5.697278911564624,
+    "better": 17,
+    "worse": 0
+   },
+   "ALL": {
+    "diff": 1.982709750566893,
+    "lo": 1.3614149305555556,
+    "hi": 2.6659376771541945,
+    "better": 94,
+    "worse": 0
+   }
+  },
+  "WR - REWRITE-ONLY": {
+   "e2e": {
+    "diff": 15.281249999999998,
+    "lo": 14.015625000000002,
+    "hi": 16.5625,
+    "better": 289,
+    "worse": 4
+   },
+   "banking77": {
+    "diff": 2.25,
+    "lo": 1.1666666666666667,
+    "hi": 3.4166666666666665,
+    "better": 19,
+    "worse": 1
+   },
+   "cord": {
+    "diff": 3.8265306122448974,
+    "lo": 1.6156462585034022,
+    "hi": 5.952380952380952,
+    "better": 28,
+    "worse": 6
+   },
+   "ALL": {
+    "diff": 7.119260204081633,
+    "lo": 6.202704258786848,
+    "hi": 8.025123122165532,
+    "better": 336,
+    "worse": 11
+   }
+  },
+  "REFLECT-gate - BASE": {
+   "e2e": {
+    "diff": 16.734375,
+    "lo": 15.437500000000002,
+    "hi": 18.0625,
+    "better": 299,
+    "worse": 2
+   },
+   "banking77": {
+    "diff": 3.0,
+    "lo": 1.7500000000000002,
+    "hi": 4.416666666666667,
+    "better": 20,
+    "worse": 0
+   },
+   "cord": {
+    "diff": 9.863945578231293,
+    "lo": 7.312925170068027,
+    "hi": 12.670068027210885,
+    "better": 42,
+    "worse": 0
+   },
+   "ALL": {
+    "diff": 9.866106859410433,
+    "lo": 8.79251523526077,
+    "hi": 10.944104308390024,
+    "better": 361,
+    "worse": 2
+   }
+  }
+ }
+}

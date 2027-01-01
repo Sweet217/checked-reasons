@@ -990,3 +990,46 @@ reason, and because WR re-asks unreadable replies.
 
 **Checked.** A test compares `PLANTED_TASKS` with the planted files, the builder refuses a registry whose active causes
 name other tasks, F1 records the setting, and the queue, the task passes, the pilot and the freezes read it.
+
+## D32. A constrained-decoding comparison, added after the opening (2026-12-31)
+
+**Decision.** Run one more condition on v3's held-out items, natural prompts only: CONSTRAINED, the BASE request with a
+JSON schema that the decoder must follow. Written before its first call. It is not in the pre-registration, it carries
+no claim, and it is reported whatever it shows.
+
+**Why.** A search of related work for the paper made the gap plain: a grammar can stop the model from writing a label
+outside the list in the first place, so a reader will ask whether the repair fixes errors a better decoder setting
+would never produce.
+
+**What it is.** Same model, prompt, temperature, seed and limits as BASE. The schema has the task's fields in order. A
+closed field may take only its allowed values (and "" when it may be empty). On receipts every field may take only a
+number printed on that receipt, or "". Names and quotes stay free text. Calls go straight to Ollama with the body the
+gateway sends, because the gateway's log belongs to the sealed study. A control first repeats 40 requests per task with
+no schema and compares them with the sealed BASE outputs.
+
+**What is read.** CONSTRAINED minus BASE, WR minus CONSTRAINED, and CONSTRAINED with the same checks applied after it
+(clears and the receipt sum only, no second call) minus CONSTRAINED. Same scorer and bootstrap as the study.
+
+**Expected.** On bank messages it does about as well as the re-ask, or better. On receipts it removes the values that
+are not printed, but a forced choice may put another wrong number where a blank was right. On restaurant texts it
+removes few errors, since most invented labels are allowed ones, so the word check should still add most of its gain.
+
+**Result.** `results/v3/posthoc/constrained/score.json`. CONSTRAINED minus BASE: +1.1 (0.2 to 2.1), 41 items better, 12
+worse. WR minus CONSTRAINED: +8.0 (6.8 to 9.1), 340 better, 16 worse. The checks after it add 6.3 (5.7 to 6.8), which
+leaves it 1.7 below WR (0.7 to 2.8). Receipts and restaurant texts came out as expected. Bank messages did not: the
+schema did worse than the re-ask there (30.5 against 32.0). All 120 control requests gave the sealed outputs; five of
+them ran after the schema runs, because a first version skipped them.
+
+**Known limit.** The list of printed numbers leaves out the minus sign. One right answer (train-767, change) could not be
+written because of it, which is 0.06 points on the average.
+
+## D33. Taking REFLECT-gate apart, added after the opening (2026-12-31)
+
+**Decision.** Score one more output on v3's held-out items, natural prompts: BASE with REFLECT's own value on every
+flagged cell, passed or not, and no WR value anywhere. No model call. Not in the pre-registration, no claim.
+
+**Why.** REFLECT-gate mixes two sources. It was read as the rewrite's gain on the flagged cells, and it is not: most of its
+values are WR's. Without this count the text cannot say what the rewrite is worth there.
+
+**Result.** `results/v3/posthoc/gate_parts.json`: +2.0 points (1.4 to 2.7), 94 better, 0 worse. WR minus it: +7.1 (6.2 to 8.0),
+336 better, 11 worse. It was computed after the results were known, so it describes these items and predicts nothing.

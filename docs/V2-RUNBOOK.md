@@ -6,7 +6,7 @@ reads and writes v1's files. Nothing here reads gold before its opening, and eve
 checked by the scripts themselves (each refuses with its reason).
 
 ```
-cd ~/job-applications/checked-reasons
+cd checked-reasons
 ```
 
 Each night has its queue in `results/v2/night/<night>/queue.json`, named by the date it starts (`NIGHT1` and
