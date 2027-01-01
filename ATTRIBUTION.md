@@ -8,17 +8,18 @@ for underscores in `tasks/prompts/banking77.planted_prompt.txt`), which stay und
 exactly from the sources below, under their licenses. If derived subsets are ever committed, each stays under its
 dataset's license (the SQuAD 2.0 and E2E subsets under CC BY-SA 4.0) and is listed here.
 
-The run records do quote the datasets. The records under `results/` and the gateway call log
-(`results/calls/night1.jsonl.gz`, every prompt and answer) contain the items' text and the label lists, in the
-prompts the models were sent and in the judges' quotes. ORACLE's feedback requests in the call log (20 calls in
+The run records do quote the datasets. The records under `results/` and the gateway call logs
+(`results/calls/night1.jsonl.gz`, `results/v2/calls/v2.jsonl.gz` and `results/v3/calls/v3.jsonl.gz`, every prompt and
+answer) contain the items' text and the label lists, in the
+prompts the models were sent and in the judges' quotes. ORACLE's feedback requests in v1's call log (20 calls in
 the `<task>.fold1.<variant>.ORACLE` runs, made after the dev opening) also show dev-fold gold values, and ORACLE's
 answers, in the call log and in its `reflect_rounds.jsonl`, can repeat some of them. No held-out gold is in any
 record.
 
 The MIT license does not cover the dataset text in these records. A record that quotes SQuAD 2.0 or E2E text is
 shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). A record that quotes only Banking77 or
-CORD text is shared under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). The gateway call log quotes all
-four and is shared as a whole under CC BY-SA 4.0. The credits below apply to every such record.
+CORD text is shared under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). The call logs of v1 and v2 quote all four
+and v3's quotes E2E, Banking77 and CORD; each is shared as a whole under CC BY-SA 4.0. The credits below apply to every such record.
 
 The creators of each dataset are credited at the source pages linked below, which name them; the dataset's
 publication is given for citation. Every source URL is pinned to a commit or revision. No warranty is given for

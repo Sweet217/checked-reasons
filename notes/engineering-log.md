@@ -3166,8 +3166,8 @@ The open items above, closed:
   `CR_STUDY=v3` it read v3's splits file, which has no squad2 entry, and two squad2 tests failed. It now loads the
   tasks under v1's settings itself.
 
-An independent review of the build in four areas (gold firewall and freezes, witnesses and repair, the runner and
-pilot, the analysis and the documents), each finding checked by a second reader who tried to refute it, found no
+A review of the build in four areas (gold firewall and freezes, witnesses and repair, the runner and
+pilot, the analysis and the documents), with a second pass that tried to refute each finding, found no
 gold read and no change to v1's or v2's behaviour. It confirmed twelve minor defects, all fixed before any run:
 
 - F3 did not record `PLANTED_REGISTRY` (a place setting, so outside the config hash): it now records it for studies
